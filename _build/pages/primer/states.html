@@ -1,0 +1,165 @@
+lede: You never see what a crowd of neurons is doing. You see spikes. What averages hide, how to work out which hidden state a population is in and which rule carries it along, and why the only real test of a rule is a push.
+description: Hidden states and neural population dynamics in depth, hands on: trial averages, ramps and steps, hidden Markov models, expectation maximization, model comparison, linear dynamical systems, eigenvalues, attractors, perturbations, and a lab with 142 neurons from a reaching monkey.
+---
+<p class="lead">Some cells in the parietal cortex of a monkey fire faster and faster while the animal makes up its mind where to look. Average many decisions, and you see a slow climb, like a scale filling up. In 2015, a group looked at single decisions instead. In 31 of 40 cells, the spikes were better described by a sudden jump, at a different moment each time.[[c:latimer2015]] So the climb could be something that only the averaging had made. A year later, a group of colleagues objected: the comparison had been unfair to the climb.[[c:shadlen2016]]</p>
+<p>Both sides were talking about the same spikes. That’s the trouble with everything in this chapter. The state that a population is in, and the rule that moves it along, can’t be seen. You have to work them out, and every method for doing so can fool you. You’ll meet three of these methods, fool yourself with each of them, and then find out what helps. Bring the crowd as a moving point from [[ch:brain]] and the habit of testing on new data from [[ch:machine-learning]].</p>
+
+<h2 id="average">What the average hides</h2>
+<p>Say a cell fires at a low rate $r_{0}$ and jumps to a high rate $r_{1}$ at a moment $T$ that’s different in every trial. What does the average over trials look like?</p>
+<div class="eq">$$\overline{r}(t) = r_{0} + (r_{1} - r_{0}) \cdot \class{hi}{P(T \le t)}$$<p class="where">$\class{hi}{P(T \le t)}$ is the share of trials in which the jump has happened by time $t$. If every moment is equally likely, that’s a straight line</p></div>
+<p>So the average is a picture of <em>when</em> the jumps come. No single trial looks like it. To find out what happens in one trial, you compare models on its spikes: how probable are they if the rate ramps, and how probable if it jumps? For the jump there’s a catch, since nobody tells you $T$. The way out works for hidden things of every kind. Try all the values, and average:</p>
+<div class="eq">$$P(\text{spikes} \mid \text{jump}) = \sum_{T} \class{k}{P(T)} \; \class{na}{P(\text{spikes} \mid T)}$$<p class="where">$\class{k}{P(T)}$ is how likely a jump at $T$ was before you looked, and $\class{na}{P(\text{spikes} \mid T)}$ how well a jump there would explain what you recorded</p></div>
+
+<figure class="bench" data-sim="ramp" data-title="Three worlds, one average" data-tag="Three ways a rate can rise, and what 200 trials show of them">
+<p class="intro">In one of these worlds the rate jumps. In one it makes a short climb of 0.3 seconds. In one it climbs the same way in every trial. For each trial, a method looks for the moment where a jump would fit best.</p>
+<ol class="try">
+<li data-task="same">Compare the averages of A, B and C.</li>
+<li data-task="ghost">With one cell, line the trials up on the jump we find, in all three worlds. What do you get?</li>
+<li data-task="match">Which world is which? Record more cells, and watch the ones that didn’t choose the moment.</li>
+<li data-task="blur">Now make the true jump look like a climb.</li>
+</ol>
+<div class="model"><p>All cells in a world do the same thing at the same time: 10 spikes a second before and 40 after, with the randomness of a Poisson process. Real cells differ, and many of them go down instead of up. Half of the cells choose the moment and the other half don’t. “Step” is the rate just after the moment minus the rate just before it, as a share of the whole climb. The two models that are compared know both rates exactly, so they’re far more certain than anyone could be with real cells, where the rates have to be estimated as well.</p></div>
+</figure>
+
+<p>Two traps in one bench. The first: line trials up on a moment that you found in the data, and you’ll see something at that moment. One cell gives you a perfect step in every world, even in the one without any. The cure is cheap. Let some cells choose the moment, and look at the others.</p>
+<div class="call call--trap"><b class="call-t">Trap: the better of two wrong models</b><p>In the world with the short climb, the comparison says “jump”, with more certainty than you’ll ever meet again, and it’s wrong. It knew only two answers. A short climb at a random moment is more like a jump than like a ramp that takes the whole second. This was the heart of the objection: the jump was allowed to come at any time, while the climb had to start at a fixed one.[[c:shadlen2016]] In 2019, authors of the first study gave the climb more freedom. Now each model won about as many cells, and the two had become hard to tell apart.[[c:zoltowski2019]] A comparison tells you which of your models is better. It never tells you that one of them is right.</p></div>
+
+<h2 id="states">Let the spikes say when</h2>
+<p>Before and after a jump: those are two hidden states. Allow a few more, in any order, and you have a [[t:hmm|hidden Markov model]]. Each state has its own firing rate for every cell. From one moment to the next, the population stays in its state or switches, with fixed chances. To follow it, do what the Kalman filter did in [[ch:machine-learning]]: predict, then correct.</p>
+<div class="eq">$$p_{t}(j) \;\propto\; \class{na}{P(\text{spikes}_{t} \mid j)} \cdot \sum_{i} p_{t-1}(i) \; \class{k}{Q_{ij}}$$<p class="where">$p_{t}(j)$ is how likely state $j$ is now, given everything so far. The sum asks where the population could have come from, with $\class{k}{Q_{ij}}$ the chance of going from $i$ to $j$. The first factor asks which state makes the newest spikes likely</p></div>
+<p>If you have the whole trial, you can do the same backward from its end and combine the two. And the firing rates of the states? Start with random ones. Work out which state fits each moment, then change the rates to fit the moments each state was given, and repeat. This is called [[t:em|expectation maximization]]. Every round makes the recording more probable, until nothing changes any more.</p>
+
+<figure class="bench" data-sim="hmm" data-title="Color by state" data-tag="A hidden Markov model that learns states from the spikes of twelve cells">
+<p class="intro">Twelve cells, twelve trials. Nobody tells the model what the states are or when they change. Each color is a state, and its height at the top is how likely that state is.</p>
+<ol class="try">
+<li data-task="settle">Press “One round” until the colors settle.</li>
+<li data-task="count">How many states does it take? Let new trials decide, then set the model to that number.</li>
+<li data-task="stuck">Start over from other guesses until the search gets stuck in a worse answer.</li>
+<li data-task="none">Switch to the world without states, and try 1 to 8 again. What does the model say?</li>
+</ol>
+<div class="model"><p>Trials last two seconds, in steps of 20 ms, and new trials are twelve others from the same world. Scores are bits per trial, compared with a model that has a single state. “Try 1 to 8 states” starts each search four times and keeps the best. In the world without states, every cell has a favorite point on a circle, and the activity turns through more than half of it, at a slightly different speed each time. A hidden Markov model also assumes that the chance of leaving a state never changes, however long it has lasted. Real states don’t keep to that.</p></div>
+</figure>
+
+<p>In 2007, a group used this on rats that were tasting something. Cells in the taste cortex went through a series of states. The series was reliable and different for each taste, but its timing changed from trial to trial.[[c:jones2007]] An average smears that. In a later study, the ramp toward the decision to spit something out turned into a jump, once each trial was lined up on its own switch. You know by now that this alone proves little. So the group sent simulated climbs through the same steps, and the real cells came out closer to a true jump.[[c:sadacca2016]]</p>
+<p>The states don’t have to be in the brain. From nothing but the choices of 37 mice, such a model found long stretches in which they paid attention, and others in which they simply preferred one side. One mouse got 90% right in the first and about 60% in the others. Its overall score of 80% describes no part of its day.[[c:ashwood2022]] And devices use hidden states as well. One group detected when a monkey had begun to plan a reach, which nothing on the outside shows.[[c:kemere2008]] Another worked out which target a person had been heading for, and kept a cursor calibrated that way for a month.[[c:wilson2025]]</p>
+<div class="call call--trap"><b class="call-t">Trap: how many states does a brain have?</b><p>A hidden Markov model finds states because that’s all it can say. In a world with one smooth wave, it’s about 90% sure of states that don’t exist. New trials tell you how many states to use, but their answer depends on how much you’ve recorded. In our lab below, 20 reaches vote for 4 states, 80 for 15, and 400 for 28 or more. The brain is the same. So read the number as a resolution, like pixels, and not as a discovery.</p></div>
+
+<h2 id="rule">Where is it heading?</h2>
+<p>States suit things that switch. When a monkey reaches, the state of its motor cortex glides, and in [[ch:brain]] you met a rule for that: $\mathbf{x}_{t+1} = A\,\mathbf{x}_{t}$. What such a rule does is easier to see than it looks. For a state that turns, it comes down to one number, an [[t:eigenvalue|eigenvalue]] of $A$:</p>
+<div class="eq">$$\lambda = \class{hi}{e^{-\Delta t/\tau}} \cdot \class{k}{e^{2\pi i f \Delta t}}$$<p class="where">Think of $\lambda$ as an arrow. $\class{hi}{e^{-\Delta t/\tau}}$ is its length: how much of the state is left after one step $\Delta t$, if it fades to about a third in the time $\tau$. $\class{k}{e^{2\pi i f \Delta t}}$ is its angle: how far the state turns in one step, at $f$ turns per second. The tip lies inside a circle of radius 1. Closer to the rim, the state fades more slowly. Higher up, it turns faster</p></div>
+<aside class="side"><p>Outside the circle, activity would grow without end. A fitted rule that lands there is telling you that something is missing.</p></aside>
+<p>To fit $A$, record many trials, average them, and look for the matrix that carries each point best to the next one. That’s ordinary least squares.</p>
+
+<figure class="bench" data-sim="flow" data-title="Drag the rule" data-tag="A population state carried around by a rule, a fit to the recording, and a push">
+<p class="intro">The yellow dot is the state of a population, shown about five times slower than life. The arrows are the rule that was fitted to a recording with eight starting points. Press anywhere to push the state there, or drag the coral dot to change the rule.</p>
+<ol class="try">
+<li data-task="hold">Build a memory: a sideways push that’s still there after three seconds.</li>
+<li data-task="shrink">Average five trials or fewer, and record again a few times. Which way does the fit miss?</li>
+<li data-task="push">Push the state while a rule inside moves it, and again while an input from outside does.</li>
+</ol>
+<div class="model"><p>Two dimensions instead of dozens. Each recording follows eight starting points for one second, in steps of 50 ms, with noise that shrinks with the square root of the number of trials. With an input from outside, the population itself forgets within 0.06 seconds and is led along the same path step by step. Without turning, the second direction always fades within 0.15 seconds. In a real brain, rule and input are mixed, and both change with time.</p></div>
+</figure>
+
+<p>Noise makes every fitted rule forgetful. It enters each point twice, once as “now” and once as “next”, and only the first of these does damage: noise in the points you predict <em>from</em> makes the past look less useful than it is.</p>
+<div class="eq">$$\lambda_{\text{fit}} \;\approx\; \lambda \cdot \frac{S}{S + \class{hi}{N}}$$<p class="where">$S$ is the variance of the true states and $\class{hi}{N}$ that of the noise that’s left after averaging. The angle survives, so the turning is right. The length shrinks</p></div>
+<p>Five percent of noise sounds harmless. With steps of 50 ms, it turns a fading time of 0.4 seconds into 0.29, and a memory of ten seconds into one of less than a second.</p>
+<p>So what about the turning state in the motor cortex?[[c:churchland2012]] Is it a rule? In 2017, a test with fake recordings that shared the tuning, the smoothness and the correlations of the real ones found that these features don’t explain it.[[c:elsayed2017]] In 2019, another group pointed out that you get a rotation whenever cells peak one after the other, in the same order for every reach.[[c:lebedev2019]] The rotation is there. By itself, it doesn’t tell you what makes it.</p>
+
+<h2 id="push">Push it</h2>
+<p>A fitted rule makes predictions about places where the state has never been. So put it there. In the bench, the recording and the fit were the same for a rule inside and for an input from outside. Only the push could tell them apart.</p>
+<p>In 2023, a model fitted to cells in the hypothalamus of mice found a direction in which activity hardly faded at all, with a time constant of more than 50 seconds. The farther along it the state was, the more aggressive the mouse.[[c:nair2023]] Such a line on which a state stays put is a [[t:attractor|line attractor]]. That was a fit. A year later, with light, the group activated five of the cells that counted most for this direction. The activity stayed, and with every further pulse it moved on. Pushed in another direction, it soon fell back.[[c:vinograd2024]] That’s what the rule had promised. (These cells were also read with light, which has traps of its own. You’ll meet them in [[ch:light]].)</p>
+<p>The rats got a push, too. Half a second of silence in the taste cortex delayed the gape with which a rat rejects something bitter, but only if it came <em>before</em> the switch in that trial. Right after it, the same silence did nothing.[[c:mukherjee2019]] The moment that counted was one that only the model could see.</p>
+<p>Not every rule survives. In the prefrontal cortex, the strong rotation during eye movements seems to be driven from other areas.[[c:galgali2023]] And when a group silenced the parietal cells with the famous climb, the monkeys decided as well as before.[[c:katz2016]] A signal can follow a decision beautifully without making it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Model</th><th>What it says</th><th>Good for</th><th>How it fools you</th></tr></thead><tbody>
+<tr><td>Hidden Markov</td><td>The crowd is in one of a few states, and switches</td><td>When something changes, on single trials</td><td>It finds states in anything</td></tr>
+<tr><td>Linear dynamics</td><td>The state moves by one rule</td><td>Turning and memory, and decoders like the Kalman filter</td><td>An input looks like a rule, and noise makes it forgetful</td></tr>
+<tr><td>Switching linear</td><td>A few rules take turns</td><td>Long, natural behavior[[c:nair2023]]</td><td>So many settings that something always fits</td></tr>
+<tr><td>Neural network</td><td>The rule can have any shape</td><td>Cleaning up single trials[[c:pandarinath2018]]</td><td>It predicts well and explains little</td></tr>
+</tbody></table></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>Two people in this story work here. Joshua Gold signed the objection of 2016,[[c:shadlen2016]] and the Gold Lab studies how brains gather evidence and when they stop. Konrad Kording, with Eric Jonas, asked a ruder question: do our methods work on something we already understand? They took the kind of chip that ran old Atari games, simulated its 3,510 transistors while it played Donkey Kong, and treated them like neurons. The standard methods found interesting structure. They didn’t find out how the chip works.[[c:jonas2017]]</p></div>
+
+<h2 id="paper">One paper, closely</h2>
+[[paper:steinemann2024]]
+<p>So, does it climb or jump? This paper has the best answer so far, and it’s free to read, with the arguments of its reviewers printed below it.[[c:steinemann2024]]</p>
+<ol class="look">
+<li><b>Why nobody had seen it.</b> One cell gives you a handful of spikes per decision, far too few to see a path. This group recorded up to 203 cells of the same area at once, in two monkeys.</li>
+<li><b>From 200 cells to one line.</b> They add up all cells with weights. Weights that were chosen to give a ramp will give you ramps, so they also use the direction in which the cells vary most, and a plain average of the cells that respond to the chosen target. The three lines look alike on single trials. One reviewer found the argument circular. Read both sides and decide for yourself.</li>
+<li><b>What drift looks like.</b> A slope would prove nothing, since averages had always shown one. Look for paths that wander apart: their spread grows with time, and each moment resembles the one before it more than earlier ones. Both came out close to what noisy evidence that adds up would do.</li>
+<li><b>Does it matter to the animal?</b> The first 300 ms of the line already said something about the choice and its timing, in decisions that ended much later. And later moments took over much of what earlier ones had said, as they should if evidence adds up.</li>
+<li><b>The soft spot.</b> The lines are compared with simulated drift. A model with jumps isn’t fitted to the same spikes. And the last author had led the objection of 2016. Everyone in this argument has a side. That’s normal, and it’s one more reason to publish the data, as this group did.</li>
+</ol>
+<p>In another area, a group let the model choose the shape of the rule by itself, instead of picking the better of two. In the premotor cortex of two monkeys, the state slid smoothly toward the right choice, and had to get over a barrier to reach the wrong one.[[c:genkin2025]]</p>
+
+<h2 id="lab">Lab: when does a plan become a movement?</h2>
+<p>A monkey sees a target, waits for a go signal, and reaches. You get the spikes of 142 cells during 100 reaches,[[c:mazedata]] from a public benchmark for exactly this kind of model.[[c:pei2021]] Give a hidden Markov model two states and nothing but spikes. The script needs NumPy and h5py, downloads 29 MB, and works for about 20 seconds.</p>
+<p><a class="get" href="../assets/labs/states.py" download>states.py <small>Python, 110 lines, needs NumPy and h5py</small></a></p>
+<p><b>It finds the moment.</b> In reaches the model hadn’t learned from, the state switched 128 ms before the hand moved, in the median. When the hand was late, so was the switch (r&nbsp;=&nbsp;0.87). Don’t be too impressed by that number: without the slowest 5% of the reaches it’s 0.59. With each cell taken from a different reach, 0.14 is left.</p>
+<p><b>It isn’t a jump.</b> Let half of the cells choose the moment, and the other half take 178 ms to change. In fake reaches with one true jump each, the same method says 60. The model calls it a switch because it has no word for a slide.</p>
+<p>Three things to try:</p>
+<ul>
+<li>Run it with <code>medium</code> and <code>large</code>, two more recordings from the same monkey. Which of the results hold, and which get weaker?</li>
+<li>Take cells away. How few can still find the moment?</li>
+<li>Cut the window around the <em>movement</em> instead of the go signal, and take each cell from a different reach. The match should be gone, and it’s better than ever (r&nbsp;=&nbsp;0.92). Where does the answer leak in?</li>
+</ul>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>Have a go at the big argument. The recordings of those decisions are public, 814 MB.[[c:steinemanndata]] Fit a jump and a drift to single trials, and give both the same freedom: any starting moment, any height. Then let half of the cells choose the moment and look at the others. Before you touch the real data, make fake data of both kinds, with as many cells and trials, and count how often your method names the right one. Write down first what you would accept as a jump.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>An average over trials can show something that happens in no trial at all.</li>
+<li>A moment found in the data always looks special in the same data. Let some cells choose, and others judge.</li>
+<li>A model finds what it was built to find. Give it fake data in which that thing is missing, and see what it says.</li>
+<li>A rule tells you what happens after a push. So push.</li>
+</ol></section>
+
+[[quiz]]
+? Averaged over 300 trials, a cell’s rate climbs slowly for a second. What do you know about single trials?
+- The rate climbs slowly there, too
+* Not much. Jumps at different moments would give the same average
+- The rate jumps there
+= The average shows how many trials have changed by each moment. Ramps, short climbs and jumps can all add up to the same line.
+? You line up the trials on the moment when a cell seems to jump, and the average shows a sharp step. What’s the best next check?
+- More trials
+* Cells that had no part in choosing the moment
+- A finer time scale
+= The moment was chosen because the cell fired more after it. More trials of the same trick give a cleaner step out of the same nothing.
+? With ten times more data, your best hidden Markov model has 25 states instead of 8. What happened?
+- The brain learned new states
+- The first model was broken
+* More data can support finer slices
+= The number depends on the recording as much as on the brain, above all if the activity really moves smoothly.
+? Your fitted rule says that a memory fades within one second. The recording is noisy. What do you suspect?
+* In truth it fades more slowly
+- In truth it fades faster
+- Nothing, noise averages out
+= Noise pulls the fitted eigenvalue toward zero, always in the same direction. More trials reduce the noise, and the fitted fading time grows.
+? Activity in an area rotates, and a rule fitted there describes it almost perfectly. How can you find out whether the area makes the rotation itself?
+- Fit a larger model
+- Record more cells there
+* Push the activity, and see whether it goes where the rule says
+= An input from elsewhere can lead the state along the same path. After a push, only a rule inside carries the state on from its new place.
+[[/quiz]]
+
+=== refs ===
+latimer2015: Free. Ramps or steps, one trial at a time.
+shadlen2016: Free. Two pages, and a good lesson in how to disagree.
+zoltowski2019: Both models get more freedom, and move closer together.
+jones2007: Free. The taste of something as a series of states.
+sadacca2016: Free. A ramp that turns out to be a jump.
+ashwood2022: Free. Mice that take turns between paying attention and not.
+kemere2008: Free. Finding the start of a plan automatically.
+wilson2025: Free. Hidden states as a calibration that never stops. See [[ch:colearning]].
+churchland2012: Free. The rotation that started it. See [[ch:brain]].
+elsayed2017: Free. How to make fake recordings that are fair.
+lebedev2019: Free. The skeptical side.
+nair2023: Free. A fitted rule with a very long memory.
+vinograd2024: Free. The push.
+mukherjee2019: Free. Silence before the switch, and after it.
+galgali2023: Finding the rule in what varies from trial to trial.
+katz2016: Free. The famous cells, switched off.
+pandarinath2018: Free. A neural network that cleans up single trials. See [[ch:machine-learning]].
+jonas2017: Free, and fun to read.
+steinemann2024: Free, with reviews.
+genkin2025: Free. The rule gets to choose its own shape.
+mazedata: The recording used in the lab. Two larger ones are next to it.
+pei2021: The benchmark it belongs to, with four areas and tasks.
+steinemanndata: The single decisions.

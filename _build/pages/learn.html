@@ -1,0 +1,186 @@
+title: Neurotech 101
+description: A friendly introduction to neurotechnology from Neurotech@Penn — brain signals, recording methods, an interactive brainwave mixer, a glossary, and the best free resources to keep learning.
+header: light
+---
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Neurotech 101</span>
+    <h1 data-split>The brain is <em>noisy.</em> Here's how to listen anyway.</h1>
+    <p class="lede reveal">A short, friendly introduction for anyone who's ever wondered how a headset can read your brainwaves. No background needed; give it ten minutes.</p>
+  </div>
+  <svg class="trace-deco" data-trace="learn" aria-hidden="true"></svg>
+</section>
+
+<section class="section" style="padding-block:0 clamp(64px,8vw,110px)">
+  <div class="wrap">
+    <div class="primer-band">
+      <div>
+        <span class="kicker">The full course</span>
+        <h2>Got longer than ten&nbsp;minutes? Read the <em>Primer.</em></h2>
+        <p>{{primer:nch_word}} chapters and about {{primer:hours}} hours, from what a neuron does to building something people can use. Take one at a time, in any order. {{primer:ndeep_word}} more chapters go deeper, for when you want equations and real recordings. There are {{primer:nsims}} simulations along the way.</p>
+        <div class="btn-row">
+          <a class="btn btn--aqua" href="primer/index.html">Open the Primer <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="primer/index.html#simulations">Just show me the simulations</a>
+        </div>
+      </div>
+{{primer:map}}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><div><span class="kicker">The 60-second version</span><h2>Neurotech does three things.</h2></div></div>
+    <div class="grid grid-3 reveal-stagger">
+      <div class="card"><span class="mono" style="color:var(--aqua-ink)">01 / Read</span><h3>Record activity.</h3><p class="muted">Neurons communicate with tiny electrical pulses. Electrodes, on the scalp or inside the skull, pick up the combined voltage of thousands to billions of them.</p></div>
+      <div class="card"><span class="mono" style="color:var(--aqua-ink)">02 / Decode</span><h3>Make sense of it.</h3><p class="muted">Filtering, signal processing and machine learning turn messy voltage into something useful: a letter selected, a hand opened, a seizure predicted.</p></div>
+      <div class="card"><span class="mono" style="color:var(--aqua-ink)">03 / Write</span><h3>Change activity.</h3><p class="muted">Stimulation, with electricity, magnetic fields, ultrasound or light, can nudge neural activity. Deep brain stimulation for Parkinson's is the best-known example.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Try it</span><h2>Mix your own brainwaves.</h2></div>
+      <p class="lede">EEG is usually described in frequency bands. Each slider adds one band to the composite signal (the white line). Try the presets, then hit <em>Blink</em> to see the artifact that ruins everyone's first recording.</p>
+    </div>
+    <div class="mixer" id="mixer">
+      <div class="mixer-scope">
+        <span class="scope-label">Composite · 1 ch · 2 s window</span>
+        <canvas aria-label="Animated plot of the mixed brainwave signal" role="img"></canvas>
+        <p class="scope-state" aria-live="polite">Eyes closed, <em>relaxed</em></p>
+      </div>
+      <div class="mixer-controls">
+        <div class="band" style="--band:#f3d36b"><label for="m-delta">Delta<small>0.5–4 Hz</small></label><input id="m-delta" type="range" name="delta" min="0" max="100" value="20"><output for="m-delta">20%</output></div>
+        <div class="band" style="--band:#ff8a6b"><label for="m-theta">Theta<small>4–8 Hz</small></label><input id="m-theta" type="range" name="theta" min="0" max="100" value="25"><output for="m-theta">25%</output></div>
+        <div class="band" style="--band:#85ced1"><label for="m-alpha">Alpha<small>8–13 Hz</small></label><input id="m-alpha" type="range" name="alpha" min="0" max="100" value="85"><output for="m-alpha">85%</output></div>
+        <div class="band" style="--band:#c6e8e9"><label for="m-beta">Beta<small>13–30 Hz</small></label><input id="m-beta" type="range" name="beta" min="0" max="100" value="20"><output for="m-beta">20%</output></div>
+        <div class="band" style="--band:#b9a6ff"><label for="m-gamma">Gamma<small>30+ Hz</small></label><input id="m-gamma" type="range" name="gamma" min="0" max="100" value="5"><output for="m-gamma">5%</output></div>
+        <div class="presets">
+          <button data-preset="sleep" aria-pressed="false">Deep sleep</button>
+          <button data-preset="relaxed" aria-pressed="true">Relaxed</button>
+          <button data-preset="meditating" aria-pressed="false">Meditating</button>
+          <button data-preset="focused" aria-pressed="false">Focused</button>
+          <button data-preset="blink">Blink!</button>
+          <button data-preset="noise" aria-pressed="false">Filter noise</button>
+        </div>
+      </div>
+    </div>
+    <p class="u-mt" style="color:rgba(240,238,233,.55);font-size:14px;max-width:70ch">A simplification, of course: real EEG bands overlap, vary between people, and the "states" here are rough rules of thumb. The wobbly 60 Hz hum is mains electricity, which is why every EEG pipeline in North America starts with a notch filter.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">The trade-off</span><h2>Closer to the neuron, sharper the picture.</h2></div>
+      <p class="lede">Every recording method trades invasiveness against resolution. Hover or tap a method.</p>
+    </div>
+    <div class="split split--wide" style="align-items:center">
+      <svg id="modalities" viewBox="0 0 640 420" role="group" aria-label="Chart of brain recording methods by spatial resolution and invasiveness" style="width:100%;overflow:visible">
+        <g stroke="rgba(1,31,91,.12)">
+          <line x1="70" y1="40" x2="610" y2="40"/><line x1="70" y1="160" x2="610" y2="160"/><line x1="70" y1="250" x2="610" y2="250"/><line x1="70" y1="360" x2="610" y2="360" stroke="rgba(1,31,91,.4)"/>
+          <line x1="70" y1="40" x2="70" y2="360" stroke="rgba(1,31,91,.4)"/>
+        </g>
+        <g class="mod-axes" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#4a5570" letter-spacing=".06em">
+          <text x="60" y="105" text-anchor="end">INSIDE</text><text x="60" y="118" text-anchor="end">TISSUE</text>
+          <text x="60" y="200" text-anchor="end">UNDER</text><text x="60" y="213" text-anchor="end">SKULL</text>
+          <text x="60" y="305" text-anchor="end">OUTSIDE</text><text x="60" y="318" text-anchor="end">HEAD</text>
+          <text x="70" y="384">10 cm</text><text x="205" y="384">1 cm</text><text x="340" y="384">1 mm</text><text x="475" y="384">100 µm</text><text x="595" y="384">10 µm</text>
+          <text x="340" y="410" text-anchor="middle" fill="#011f5b">SPATIAL RESOLUTION →</text>
+        </g>
+        <g class="mods" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#011f5b">
+          <g class="mod" tabindex="0" data-name="EEG" data-kind="Electroencephalography · non-invasive" data-text="Electrodes on the scalp pick up the summed activity of millions of neurons. Cheap, safe and millisecond-fast, but blurry: the skull smears the signal across centimeters. What most student BCIs, including ours, use."><circle cx="140" cy="318" r="13" fill="#85ced1"/><text x="160" y="323">EEG</text></g>
+          <g class="mod" tabindex="0" data-name="fNIRS" data-kind="Functional near-infrared spectroscopy · non-invasive" data-text="Shines near-infrared light into the head to measure changes in blood oxygen. Portable and tolerant of movement, but slow, because blood flow lags neural activity by seconds."><circle cx="168" cy="346" r="7" fill="#dad5c9" stroke="#011f5b"/><text x="182" y="351">fNIRS</text></g>
+          <g class="mod" tabindex="0" data-name="MEG" data-kind="Magnetoencephalography · non-invasive" data-text="Measures the tiny magnetic fields produced by neural currents. Better localization than EEG with the same speed, but traditionally requires a shielded room and a very expensive machine."><circle cx="245" cy="292" r="13" fill="#85ced1"/><text x="265" y="297">MEG</text></g>
+          <g class="mod" tabindex="0" data-name="fMRI" data-kind="Functional MRI · non-invasive" data-text="Tracks blood-oxygen changes across the whole brain at millimeter scale. Superb maps of where; poor at when, with a resolution of seconds. Not something you can wear."><circle cx="300" cy="334" r="7" fill="#dad5c9" stroke="#011f5b"/><text x="314" y="339">fMRI</text></g>
+          <g class="mod" tabindex="0" data-name="ECoG" data-kind="Electrocorticography · invasive (surface)" data-text="Electrode grids placed directly on the brain's surface, often during epilepsy monitoring. Much cleaner and more local than EEG, and a workhorse of speech-decoding research."><circle cx="345" cy="205" r="13" fill="#85ced1"/><text x="365" y="210">ECoG</text></g>
+          <g class="mod" tabindex="0" data-name="sEEG" data-kind="Stereo-EEG · invasive (depth)" data-text="Thin depth electrodes inserted through small holes to record from structures deep in the brain. Widely used to locate where seizures start."><circle cx="280" cy="118" r="13" fill="#85ced1"/><text x="300" y="123">sEEG</text></g>
+          <g class="mod" tabindex="0" data-name="Intracortical arrays" data-kind="Microelectrodes · invasive (penetrating)" data-text="Arrays of microscopic electrodes, such as Utah arrays or Neuropixels probes, that record individual neurons firing. The highest-fidelity signal available, and the basis of the most dramatic BCI results, at the cost of brain surgery."><circle cx="520" cy="72" r="13" fill="#85ced1"/><text x="500" y="77" text-anchor="end">Intracortical</text></g>
+        </g>
+        <g class="mod-key" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4a5570"><circle cx="460" cy="320" r="7" fill="#85ced1"/><text x="474" y="324">ms timing</text><circle cx="460" cy="342" r="5" fill="#dad5c9" stroke="#011f5b"/><text x="474" y="346">seconds</text></g>
+      </svg>
+      <div id="modality-detail" aria-live="polite" class="card"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper2">
+  <div class="wrap">
+    <div class="section-head"><div><span class="kicker">Glossary</span><h2>Words you'll hear in week one.</h2></div>
+      <a class="btn btn--ghost" href="primer/glossary.html">All {{primer:nterms}} terms <span class="arr">→</span></a></div>
+    <dl class="glossary">
+      <div><dt>Action potential</dt><dd>The all-or-nothing electrical spike a neuron fires to signal. About a millisecond long; the basic unit of neural communication.</dd></div>
+      <div><dt>Local field potential (LFP)</dt><dd>The slower voltage from many neurons near an electrode. Somewhere between single spikes and EEG.</dd></div>
+      <div><dt>Electrode impedance</dt><dd>How well an electrode connects to skin or tissue. High impedance means more noise; it's why gel exists.</dd></div>
+      <div><dt>Reference</dt><dd>EEG measures voltage differences, so every channel is relative to a reference electrode. Choosing it changes everything.</dd></div>
+      <div><dt>Artifact</dt><dd>Any signal that isn't brain: blinks, jaw clenches, heartbeats, cables swinging, the lights.</dd></div>
+      <div><dt>Notch filter</dt><dd>Removes one narrow frequency, usually the 60 Hz hum from power lines in the US.</dd></div>
+      <div><dt>Band-pass filter</dt><dd>Keeps a range of frequencies (say 1–40 Hz) and discards the rest. Step one of almost every pipeline.</dd></div>
+      <div><dt>ERP</dt><dd>Event-related potential: the brain's average response to a stimulus, found by averaging many trials.</dd></div>
+      <div><dt>P300</dt><dd>A positive bump about 300 ms after you notice something rare or meaningful. The basis of classic BCI spellers.</dd></div>
+      <div><dt>SSVEP</dt><dd>Steady-state visually evoked potential: look at something flickering at 12 Hz and your visual cortex echoes 12 Hz.</dd></div>
+      <div><dt>Motor imagery</dt><dd>Imagining a movement changes rhythms over motor cortex, and a decoder can learn to spot the difference.</dd></div>
+      <div><dt>ICA</dt><dd>Independent component analysis: a way to unmix signals, often used to isolate and remove eye-blink artifacts.</dd></div>
+      <div><dt>Spike sorting</dt><dd>Assigning each recorded spike to the neuron that most likely fired it, based on its shape.</dd></div>
+      <div><dt>Closed loop</dt><dd>A system that reads brain activity and responds to it in real time, like stimulation that triggers only when a seizure begins.</dd></div>
+      <div><dt>Neuromodulation</dt><dd>Changing neural activity with electrical, magnetic, ultrasonic or chemical stimulation.</dd></div>
+      <div><dt>Decoder</dt><dd>The model that maps neural signals to an output: a cursor position, a letter, a word.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Keep going</span><h2>The good stuff, free.</h2></div>
+      <p class="lede">Where we'd send a friend. Start at the top of either column.</p>
+    </div>
+    <div class="grid grid-2">
+      <div>
+        <h3 class="mono res-group">Learn &amp; build</h3>
+        <a class="resource" href="https://neuromatch.io" target="_blank" rel="noopener"><h4>Neuromatch Academy</h4><span class="r-type">Course</span><p>Free, rigorous online courses in computational neuroscience and NeuroAI, taught in Python notebooks.</p></a>
+        <a class="resource" href="https://mne.tools" target="_blank" rel="noopener"><h4>MNE-Python</h4><span class="r-type">Library</span><p>The standard open-source toolkit for EEG and MEG analysis. Its tutorials double as a textbook.</p></a>
+        <a class="resource" href="https://brainflow.org" target="_blank" rel="noopener"><h4>BrainFlow</h4><span class="r-type">Library</span><p>One API for streaming data from dozens of consumer and research biosensing boards.</p></a>
+        <a class="resource" href="https://docs.openbci.com" target="_blank" rel="noopener"><h4>OpenBCI documentation</h4><span class="r-type">Hardware docs</span><p>Practical guides to open-source biosensing hardware: electrode placement, setup and troubleshooting.</p></a>
+        <a class="resource" href="https://neurotechx.org" target="_blank" rel="noopener"><h4>NeuroTechX</h4><span class="r-type">Community</span><p>The international neurotech community behind student clubs and competitions worldwide.</p></a>
+      </div>
+      <div>
+        <h3 class="mono res-group">Read &amp; explore</h3>
+        <div class="resource"><h4>Brain–Computer Interfaces: Principles and Practice</h4><span class="r-type">Book</span><p>Jonathan R. Wolpaw &amp; Elizabeth Winter Wolpaw (eds.). The field's standard reference.</p></div>
+        <div class="resource"><h4>The Idea of the Brain</h4><span class="r-type">Book</span><p>Matthew Cobb. A highly readable history of how we came to think about the brain at all.</p></div>
+        <div class="resource"><h4>Principles of Neural Science</h4><span class="r-type">Textbook</span><p>Kandel et al. Enormous and authoritative. Use it as a reference rather than reading it cover to cover.</p></div>
+        <a class="resource" href="https://dandiarchive.org" target="_blank" rel="noopener"><h4>DANDI Archive</h4><span class="r-type">Open data</span><p>Hundreds of public neurophysiology datasets, from single neurons to whole-brain recordings.</p></a>
+        <a class="resource" href="https://portal.brain-map.org" target="_blank" rel="noopener"><h4>Allen Brain Map</h4><span class="r-type">Open data</span><p>Atlases and cell-type data from the Allen Institute. A beautiful rabbit hole.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Before you build</span>
+      <p class="quote u-mt">Brain data is the most personal data there is. Treat it that way.</p>
+    </div>
+    <ul class="list-dash" style="padding-top:12px;color:rgba(240,238,233,.8)">
+      <li>Get real consent, even from friends. Explain what you're recording, why, and who will see it.</li>
+      <li>Store as little as you can, de-identified, and delete it when you're done.</li>
+      <li>Never stimulate anyone (including yourself) without proper oversight. Recording is low-risk; writing to the brain isn't.</li>
+      <li>Be honest about what consumer EEG can and can't do. It can't read minds, and saying so is part of the job.</li>
+      <li>Anything that becomes a study needs ethics review through Penn's IRB. Ask us and we'll point you to the right people.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <svg class="cta-trace" data-trace="learn-cta" data-color="#011f5b" aria-hidden="true"></svg>
+      <h2>Rather learn it hands-on?</h2>
+      <p>Join a project. NeuroRave's team went from an empty repository to an EEG cap that picks the music in about ten weeks.</p>
+      <div class="btn-row"><a class="btn" href="projects.html">See the projects <span class="arr">→</span></a><a class="btn btn--ghost" href="join.html">How to join</a></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="A free, hands-on introduction to neurotechnology from Neurotech@Penn: neuroscience, electronics, signal processing, machine learning, robotics and ethics, with interactive simulations and real sources.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="A free, hands-on introduction to neurotechnology from Neurotech@Penn: neuroscience, electronics, signal processing, machine learning, robotics and ethics, with interactive simulations and real sources.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="dark" data-primer="index">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header on-dark">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="hub-hero" id="map">
+  <div class="wrap hub-grid">
+    <div class="hub-text">
+      <p class="kicker">Free course · No experience needed</p>
+      <h1 data-split>The Neurotech <em>Primer</em></h1>
+      <div class="hub-swap">
+        <div class="hub-intro">
+          <p class="lede">What a neuron is, how to hear one, how to decode one, and what to do with the answer. Read a little, then break something in a simulation. We wrote it for new members. Anyone can use it.</p>
+          <div class="btn-row"><a class="btn btn--aqua" href="loop.html" data-start><span>Start with Chapter 0</span> <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--ghost" href="#chapters">See all chapters</a></div>
+          
+        </div>
+        <div class="hub-card" aria-live="polite" hidden></div>
+      </div>
+    </div>
+    <div class="hub-map">
+      <canvas aria-hidden="true"></canvas>
+      <ol class="hub-nodes">
+<li><a class="node" href="loop.html" style="--x:0.0000;--y:0.0000" data-ch="loop" data-part="start"><i>0</i><span>The loop</span></a></li>
+<li><a class="node" href="neurons.html" style="--x:0.2292;--y:-0.6296" data-ch="neurons" data-part="source"><i>1</i><span>Neurons</span></a></li>
+<li><a class="node" href="brain.html" style="--x:0.5802;--y:-0.3350" data-ch="brain" data-part="source"><i>2</i><span>Brain</span></a></li>
+<li><a class="node" href="recording.html" style="--x:0.6598;--y:0.1163" data-ch="recording" data-part="pickup"><i>3</i><span>Recording</span></a></li>
+<li><a class="node" href="electronics.html" style="--x:0.4307;--y:0.5132" data-ch="electronics" data-part="pickup"><i>4</i><span>Electronics</span></a></li>
+<li><a class="node" href="signals.html" style="--x:0.0000;--y:0.6700" data-ch="signals" data-part="decode"><i>5</i><span>Signals</span></a></li>
+<li><a class="node" href="machine-learning.html" style="--x:-0.4307;--y:0.5132" data-ch="machine-learning" data-part="decode"><i>6</i><span>Machine learning</span></a></li>
+<li><a class="node" href="bci.html" style="--x:-0.6598;--y:0.1163" data-ch="bci" data-part="action"><i>7</i><span>BCIs</span></a></li>
+<li><a class="node" href="mechatronics.html" style="--x:-0.5802;--y:-0.3350" data-ch="mechatronics" data-part="action"><i>8</i><span>Mechatronics</span></a></li>
+<li><a class="node" href="stimulation.html" style="--x:-0.2292;--y:-0.6296" data-ch="stimulation" data-part="action"><i>9</i><span>Stimulation</span></a></li>
+<li><a class="node" href="people.html" style="--x:-1.1150;--y:0.0200" data-ch="people" data-part="ground"><i>10</i><span>People</span></a></li>
+<li><a class="node" href="toolkit.html" style="--x:1.1150;--y:0.0200" data-ch="toolkit" data-part="ground"><i>11</i><span>Toolkit</span></a></li>
+      </ol>
+      <p class="hub-tip mono" aria-hidden="true">Chapters 1 to 9 follow a signal around the loop.<br>The ears are what keeps it honest.</p>
+    </div>
+  </div>
+  <div class="wrap hub-routes">
+    <div class="routes-head"><h2 id="routes">What are you here for?</h2><a href="#deep-end">Know all this already? Try the deep end <span aria-hidden="true">↓</span></a></div>
+    <div class="route-row" role="group" aria-labelledby="routes">
+<button type="button" class="route" data-route="essentials" aria-pressed="false"><b>The essentials</b><span>New to all of this? Start here.</span><small class="mono">5 chapters · about 2.6 h</small></button>
+<button type="button" class="route" data-route="hardware" aria-pressed="false"><b>Hardware & robotics</b><span>You like soldering irons, or want to.</span><small class="mono">6 chapters · about 2.9 h</small></button>
+<button type="button" class="route" data-route="software" aria-pressed="false"><b>Signals & ML</b><span>You write code and want real data.</span><small class="mono">6 chapters · about 2.9 h</small></button>
+<button type="button" class="route" data-route="studies" aria-pressed="false"><b>Studies, design & policy</b><span>You care about people and evidence.</span><small class="mono">5 chapters · about 2.2 h</small></button>
+<button type="button" class="route" data-route="all" aria-pressed="false"><b>The whole thing</b><span>All twelve, in order.</span><small class="mono">12 chapters · about 5.9 h</small></button>
+    </div>
+    <p class="route-say" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="section hub-chapters" id="chapters">
+  <div class="wrap">
+    <div class="section-head"><h2>Twelve chapters, <em>one signal.</em></h2>
+      <p class="lede">Each one stands on its own, and says what it builds on. Your progress is saved in this browser and nowhere else.</p></div>
+<div class="part" data-part="start"><div class="part-head"><h3>Orientation</h3><p>What neurotech is, and the one diagram behind all of it.</p></div><div class="part-list">
+<a class="ch-row" href="loop.html" data-ch="loop">
+  <span class="ch-n">0</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="loop"></canvas></div>
+  <span class="ch-main"><b>Follow the <em>signal.</em></b><span class="ch-name mono">The loop</span><span class="ch-blurb">What counts as neurotechnology, how it got here, and the closed loop that every chapter after this one zooms in on.</span></span>
+  <span class="ch-facts"><span class="mono">20 min</span><ul><li>Follow one thought</li><li>Close the loop</li></ul></span>
+</a>
+</div></div>
+<div class="part" data-part="source"><div class="part-head"><h3>The source</h3><p>Where the signal comes from: single cells, then whole brains.</p></div><div class="part-list">
+<a class="ch-row" href="neurons.html" data-ch="neurons">
+  <span class="ch-n">1</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="neurons"></canvas></div>
+  <span class="ch-main"><b>Salt, voltage, <em>spikes.</em></b><span class="ch-name mono">Neurons</span><span class="ch-blurb">How a cell bag of salty water becomes a battery, fires a spike, and talks to thousands of others.</span></span>
+  <span class="ch-facts"><span class="mono">35 min</span><ul><li>Build a battery</li><li>Poke a neuron</li><li>The axon race</li><li>Tug of war</li><li>Who fired first?</li></ul></span>
+</a>
+<a class="ch-row" href="brain.html" data-ch="brain">
+  <span class="ch-n">2</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="brain"></canvas></div>
+  <span class="ch-main"><b>Maps, codes, <em>rhythms.</em></b><span class="ch-name mono">The brain</span><span class="ch-blurb">Which bits do what, how populations of cells carry a message, and why the brain hums.</span></span>
+  <span class="ch-facts"><span class="mono">30 min</span><ul><li>A brain atlas for builders</li><li>Poll the neurons</li><li>Teach a crowd to clap</li></ul></span>
+</a>
+</div></div>
+<div class="part" data-part="pickup"><div class="part-head"><h3>The pickup</h3><p>Getting a few microvolts out of a head and into a file.</p></div><div class="part-list">
+<a class="ch-row" href="recording.html" data-ch="recording">
+  <span class="ch-n">3</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="recording"></canvas></div>
+  <span class="ch-main"><b>Ways to <em>listen in.</em></b><span class="ch-name mono">Recording</span><span class="ch-blurb">EEG, fMRI, implants and everything between: what each one really measures, and what it misses.</span></span>
+  <span class="ch-facts"><span class="mono">30 min</span><ul><li>A battery in your head</li><li>Name that squiggle</li><li>Thirty people close their eyes</li><li>Average out the noise</li></ul></span>
+</a>
+<a class="ch-row" href="electronics.html" data-ch="electronics">
+  <span class="ch-n">4</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="electronics"></canvas></div>
+  <span class="ch-main"><b>Catching a <em>microvolt.</em></b><span class="ch-name mono">Electronics</span><span class="ch-blurb">Electrodes, amplifiers, converters and materials. How to pull a tiny signal out of a very loud room.</span></span>
+  <span class="ch-facts"><span class="mono">25 min</span><ul><li>What the electrode keeps</li><li>Hunt the hum</li><li>Why 24 bits?</li></ul></span>
+</a>
+</div></div>
+<div class="part" data-part="decode"><div class="part-head"><h3>The decode</h3><p>Turning voltage into something a computer can act on.</p></div><div class="part-list">
+<a class="ch-row" href="signals.html" data-ch="signals">
+  <span class="ch-n">5</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="signals"></canvas></div>
+  <span class="ch-main"><b>Squiggles into <em>numbers.</em></b><span class="ch-name mono">Signals</span><span class="ch-blurb">Sampling, Fourier, filters, spectrograms, ICA and spike sorting, with every knob in your hands.</span></span>
+  <span class="ch-facts"><span class="mono">40 min</span><ul><li>Catch a ghost</li><li>Build a chord</li><li>Filter with care</li><li>Two tones and two bursts</li><li>Unmix the room</li><li>Sort the spikes</li></ul></span>
+</a>
+<a class="ch-row" href="machine-learning.html" data-ch="machine-learning">
+  <span class="ch-n">6</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="machine-learning"></canvas></div>
+  <span class="ch-main"><b>Teaching a <em>decoder.</em></b><span class="ch-name mono">Machine learning</span><span class="ch-blurb">From a line through a scatter plot to Kalman filters and neural manifolds, plus the many ways to fool yourself.</span></span>
+  <span class="ch-facts"><span class="mono">35 min</span><ul><li>Draw the line</li><li>Decode pure noise</li><li>Trust, but verify</li><li>Find the flower</li></ul></span>
+</a>
+</div></div>
+<div class="part" data-part="action"><div class="part-head"><h3>The action</h3><p>Spelling, moving, and writing back to the nervous system.</p></div><div class="part-list">
+<a class="ch-row" href="bci.html" data-ch="bci">
+  <span class="ch-n">7</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="bci"></canvas></div>
+  <span class="ch-main"><b>From intent to <em>action.</em></b><span class="ch-name mono">Brain–computer interfaces</span><span class="ch-blurb">Spellers, flickers, imagined movement and implanted speech. How the real systems work and how good they are.</span></span>
+  <span class="ch-facts"><span class="mono">30 min</span><ul><li>A typewriter that runs on surprise</li><li>Six rates, one gaze</li><li>You are the motor cortex</li><li>Bits are not words</li></ul></span>
+</a>
+<a class="ch-row" href="mechatronics.html" data-ch="mechatronics">
+  <span class="ch-n">8</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="mechatronics"></canvas></div>
+  <span class="ch-main"><b>Making something <em>move.</em></b><span class="ch-name mono">Mechatronics</span><span class="ch-blurb">Muscle signals, motors, feedback control and robot arms: the body at the far end of the loop.</span></span>
+  <span class="ch-facts"><span class="mono">35 min</span><ul><li>Close the hand</li><li>Pick a gear</li><li>Hold the elbow</li><li>One hand, three objects</li><li>Reach</li></ul></span>
+</a>
+<a class="ch-row" href="stimulation.html" data-ch="stimulation">
+  <span class="ch-n">9</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="stimulation"></canvas></div>
+  <span class="ch-main"><b>Writing <em>back.</em></b><span class="ch-name mono">Stimulation</span><span class="ch-blurb">What it takes to make a neuron fire on purpose, safely, from cochlear implants to adaptive deep brain stimulation.</span></span>
+  <span class="ch-facts"><span class="mono">30 min</span><ul><li>Hard, or long?</li><li>A budget for charge</li><li>Three channels of speech</li><li>Only when needed</li></ul></span>
+</a>
+</div></div>
+<div class="part" data-part="ground"><div class="part-head"><h3>The grounding</h3><p>The people, the rules, and your first build.</p></div><div class="part-list">
+<a class="ch-row" href="people.html" data-ch="people">
+  <span class="ch-n">10</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="people"></canvas></div>
+  <span class="ch-main"><b>Studies, safety, <em>ethics.</em></b><span class="ch-name mono">People</span><span class="ch-blurb">Good experiments, honest statistics, consent, regulation and neural-data law. The part that decides whether any of it matters.</span></span>
+  <span class="ch-facts"><span class="mono">25 min</span><ul><li>A thousand studies</li><li>Which door?</li><li>Five hard cases</li></ul></span>
+</a>
+<a class="ch-row" href="toolkit.html" data-ch="toolkit">
+  <span class="ch-n">11</span>
+  <div class="plate plate--row" aria-hidden="true"><canvas data-plate="toolkit"></canvas></div>
+  <span class="ch-main"><b>Your first <em>build.</em></b><span class="ch-name mono">Toolkit</span><span class="ch-blurb">Software, hardware and open data, a working Python pipeline, and a capstone where you run the whole system.</span></span>
+  <span class="ch-facts"><span class="mono">20 min</span><ul><li>Build the whole loop</li><li>Late packets</li></ul></span>
+</a>
+</div></div>
+  </div>
+</section>
+
+<section class="hub-deep" id="deep-end" aria-labelledby="deep-t">
+<div class="wrap section-head deep-head"><h2 id="deep-t">The deep <em>end.</em></h2><p class="lede">For people who’ve finished the twelve, or who already speak the language. More equations and fewer safety rails. Each one comes with a lab in Python, a paper to read closely, and a project big enough for a semester.</p></div>
+<ol class="shank">
+<li class="layer" data-part="action"><a class="wrap layer-in" href="colearning.html" data-ch="colearning"><span class="contact" aria-hidden="true"></span><div class="plate plate--row" aria-hidden="true"><canvas data-plate="colearning"></canvas></div><span class="ch-main"><b>Two learners, <em>one loop.</em></b><span class="ch-name mono">D1 · Two learners</span><span class="ch-blurb">The decoder adapts to you while you adapt to the decoder. When that helps, when it goes in circles, and what a brain can’t learn in a day.</span></span><span class="ch-facts"><span class="mono">25 min</span><span class="layer-after">After Machine learning and Brain–computer interfaces</span><ul><li>Learn a crooked cursor</li><li>After you. No, after you.</li><li>Out of reach</li></ul></span></a></li>
+<li class="layer" data-part="decode"><a class="wrap layer-in" href="speech.html" data-ch="speech"><span class="contact" aria-hidden="true"></span><div class="plate plate--row" aria-hidden="true"><canvas data-plate="speech"></canvas></div><span class="ch-main"><b>From cortex to <em>sentences.</em></b><span class="ch-name mono">D2 · Decoding speech</span><span class="ch-blurb">Phonemes, language models and word error rates, and how to tell what the brain said from what the computer made up.</span></span><span class="ch-facts"><span class="mono">25 min</span><span class="layer-after">After Machine learning and Brain–computer interfaces</span><ul><li>A mouth, read from cortex</li><li>Who wrote this sentence?</li><li>Say it now, or say it right</li></ul></span></a></li>
+<li class="layer" data-part="pickup"><a class="wrap layer-in" href="connections.html" data-ch="connections"><span class="contact" aria-hidden="true"></span><div class="plate plate--row" aria-hidden="true"><canvas data-plate="connections"></canvas></div><span class="ch-main"><b>Linked, or <em>leaking?</em></b><span class="ch-name mono">D3 · False connections</span><span class="ch-blurb">Why two electrodes can agree when no two brain areas are talking, and what it takes to show that one drives the other.</span></span><span class="ch-facts"><span class="mono">30 min</span><span class="layer-after">After Recording and Signals</span><ul><li>One source, two electrodes</li><li>A network made of nothing</li><li>Guess the wiring, then poke it</li></ul></span></a></li>
+<li class="layer on-ink" data-part="action"><a class="wrap layer-in" href="timing.html" data-ch="timing"><span class="contact" aria-hidden="true"></span><div class="plate plate--row" aria-hidden="true"><canvas data-plate="timing"></canvas></div><span class="ch-main"><b>Push at the <em>right moment.</em></b><span class="ch-name mono">D4 · The right moment</span><span class="ch-blurb">The same pulse can feed a rhythm or stop it. It depends on when, and by the time you know when, it’s already later.</span></span><span class="ch-facts"><span class="mono">30 min</span><span class="layer-after">After Signals and Stimulation</span><ul><li>Feed it or stop it</li><li>What time is it on the wave?</li><li>Teach a connection</li></ul></span></a></li>
+<li class="layer on-ink" data-part="source"><a class="wrap layer-in" href="states.html" data-ch="states"><span class="contact" aria-hidden="true"></span><div class="plate plate--row" aria-hidden="true"><canvas data-plate="states"></canvas></div><span class="ch-main"><b>The rules <em>underneath.</em></b><span class="ch-name mono">D5 · Hidden states</span><span class="ch-blurb">What averages hide, and how to work out from spikes alone which state a population is in and where it’s heading.</span></span><span class="ch-facts"><span class="mono">30 min</span><span class="layer-after">After The brain and Machine learning</span><ul><li>Three worlds, one average</li><li>Color by state</li><li>Drag the rule</li></ul></span></a></li>
+<li class="layer on-ink" data-part="source"><a class="wrap layer-in" href="light.html" data-ch="light"><span class="contact" aria-hidden="true"></span><div class="plate plate--row" aria-hidden="true"><canvas data-plate="light"></canvas></div><span class="ch-main"><b>Neurons that <em>glow.</em></b><span class="ch-name mono">D6 · Reading with light</span><span class="ch-blurb">Calcium imaging shows thousands of cells at once, late and blurred. How to get the spikes back, and when you can’t.</span></span><span class="ch-facts"><span class="mono">30 min</span><span class="layer-after">After Neurons and Recording</span><ul><li>One laser, many cells</li><li>From glow to spikes</li><li>Friends in the fog</li></ul></span></a></li>
+<li class="layer on-ink" data-part="pickup"><a class="wrap layer-in" href="chips.html" data-ch="chips"><span class="contact" aria-hidden="true"></span><div class="plate plate--row" aria-hidden="true"><canvas data-plate="chips"></canvas></div><span class="ch-main"><b>A thousand channels, <em>no wires.</em></b><span class="ch-name mono">D7 · Chips in the skull</span><span class="ch-blurb">Every channel costs power, and power becomes heat. How implants fit a thousand of them into a very small budget.</span></span><span class="ch-facts"><span class="mono">30 min</span><span class="layer-after">After Electronics</span><ul><li>The price of silence</li><li>A thousand electrodes and one degree</li><li>How little can you send?</li></ul></span></a></li>
+</ol>
+</section>
+
+<section class="section section--deep hub-sims" id="simulations">
+  <div class="wrap">
+    <div class="section-head"><h2>Skip the reading. <em>Play.</em></h2>
+      <p class="lede">Every simulation in the course, in order. They’re real models running in your browser, and each comes with a few things to try.</p>
+      <label class="sim-find"><span class="visually-hidden">Filter simulations</span><input type="search" placeholder="Filter: neuron, noise, cursor…" autocomplete="off"></label></div>
+    <ul class="sim-index">
+<li data-part="start" data-search="follow one thought one imagined movement, seen at every stage from neuron to robot hand the loop"><a href="loop.html#sim-follow"><span class="mono">0.1</span><b>Follow one thought</b><small>One imagined movement, seen at every stage from neuron to robot hand</small></a></li>
+<li data-part="start" data-search="close the loop noise, delay, smoothing and feedback in a brain-controlled cursor the loop"><a href="loop.html#sim-closeloop"><span class="mono">0.2</span><b>Close the loop</b><small>Noise, delay, smoothing and feedback in a brain-controlled cursor</small></a></li>
+<li data-part="source" data-search="build a battery resting potential and the goldman–hodgkin–katz equation neurons"><a href="neurons.html#sim-ghk"><span class="mono">1.1</span><b>Build a battery</b><small>Resting potential and the Goldman–Hodgkin–Katz equation</small></a></li>
+<li data-part="source" data-search="poke a neuron a live hodgkin–huxley action potential neurons"><a href="neurons.html#sim-hh"><span class="mono">1.2</span><b>Poke a neuron</b><small>A live Hodgkin–Huxley action potential</small></a></li>
+<li data-part="source" data-search="the axon race conduction speed, with and without myelin neurons"><a href="neurons.html#sim-axon"><span class="mono">1.3</span><b>The axon race</b><small>Conduction speed, with and without myelin</small></a></li>
+<li data-part="source" data-search="tug of war synaptic summation in an integrate-and-fire neuron neurons"><a href="neurons.html#sim-lif"><span class="mono">1.4</span><b>Tug of war</b><small>Synaptic summation in an integrate-and-fire neuron</small></a></li>
+<li data-part="source" data-search="who fired first? spike-timing-dependent plasticity neurons"><a href="neurons.html#sim-stdp"><span class="mono">1.5</span><b>Who fired first?</b><small>Spike-timing-dependent plasticity</small></a></li>
+<li data-part="source" data-search="a brain atlas for builders eighteen regions: what they do, and which devices talk to them the brain"><a href="brain.html#sim-atlas"><span class="mono">2.1</span><b>A brain atlas for builders</b><small>Eighteen regions: what they do, and which devices talk to them</small></a></li>
+<li data-part="source" data-search="poll the neurons decode a reach direction from a handful of noisy cells the brain"><a href="brain.html#sim-popvec"><span class="mono">2.2</span><b>Poll the neurons</b><small>Decode a reach direction from a handful of noisy cells</small></a></li>
+<li data-part="source" data-search="teach a crowd to clap synchrony, and the tipping point where a rhythm appears the brain"><a href="brain.html#sim-sync"><span class="mono">2.3</span><b>Teach a crowd to clap</b><small>Synchrony, and the tipping point where a rhythm appears</small></a></li>
+<li data-part="pickup" data-search="a battery in your head one patch of cortex, four layers of head, and the voltage that comes out on top recording"><a href="recording.html#sim-dipole"><span class="mono">3.1</span><b>A battery in your head</b><small>One patch of cortex, four layers of head, and the voltage that comes out on top</small></a></li>
+<li data-part="pickup" data-search="name that squiggle seven recordings, one of which is actually brain recording"><a href="recording.html#sim-artifacts"><span class="mono">3.2</span><b>Name that squiggle</b><small>Seven recordings, one of which is actually brain</small></a></li>
+<li data-part="pickup" data-search="thirty people close their eyes real eeg: power at the back of the head, eyes open and closed recording"><a href="recording.html#sim-alpha"><span class="mono">3.3</span><b>Thirty people close their eyes</b><small>Real EEG: power at the back of the head, eyes open and closed</small></a></li>
+<li data-part="pickup" data-search="average out the noise a 5 microvolt response under a 12 microvolt crowd recording"><a href="recording.html#sim-erp"><span class="mono">3.4</span><b>Average out the noise</b><small>A 5 microvolt response under a 12 microvolt crowd</small></a></li>
+<li data-part="pickup" data-search="what the electrode keeps electrode and amplifier input, at every frequency electronics"><a href="electronics.html#sim-bode"><span class="mono">4.1</span><b>What the electrode keeps</b><small>Electrode and amplifier input, at every frequency</small></a></li>
+<li data-part="pickup" data-search="hunt the hum a person, a cable, two electrodes and a ground electronics"><a href="electronics.html#sim-hum"><span class="mono">4.2</span><b>Hunt the hum</b><small>A person, a cable, two electrodes and a ground</small></a></li>
+<li data-part="pickup" data-search="why 24 bits? a 20 µv wave on top of a large offset electronics"><a href="electronics.html#sim-adc"><span class="mono">4.3</span><b>Why 24 bits?</b><small>A 20 µV wave on top of a large offset</small></a></li>
+<li data-part="decode" data-search="catch a ghost sampling, aliasing, and why the filter has to come first signals"><a href="signals.html#sim-alias"><span class="mono">5.1</span><b>Catch a ghost</b><small>Sampling, aliasing, and why the filter has to come first</small></a></li>
+<li data-part="decode" data-search="build a chord mix three sines, and read them back out of the spectrum signals"><a href="signals.html#sim-fourier"><span class="mono">5.2</span><b>Build a chord</b><small>Mix three sines, and read them back out of the spectrum</small></a></li>
+<li data-part="decode" data-search="filter with care clean a recording, then see how filters invent things signals"><a href="signals.html#sim-filter"><span class="mono">5.3</span><b>Filter with care</b><small>Clean a recording, then see how filters invent things</small></a></li>
+<li data-part="decode" data-search="two tones and two bursts a spectrogram, and the trade between time and frequency signals"><a href="signals.html#sim-spectro"><span class="mono">5.4</span><b>Two tones and two bursts</b><small>A spectrogram, and the trade between time and frequency</small></a></li>
+<li data-part="decode" data-search="unmix the room independent component analysis, first by hand, then on three electrodes signals"><a href="signals.html#sim-ica"><span class="mono">5.5</span><b>Unmix the room</b><small>Independent component analysis, first by hand, then on three electrodes</small></a></li>
+<li data-part="decode" data-search="sort the spikes threshold, shapes and clusters for three neurons on one electrode signals"><a href="signals.html#sim-spikes"><span class="mono">5.6</span><b>Sort the spikes</b><small>Threshold, shapes and clusters for three neurons on one electrode</small></a></li>
+<li data-part="decode" data-search="draw the line two features, two classifiers, and the difference between learning and memorizing machine learning"><a href="machine-learning.html#sim-classify"><span class="mono">6.1</span><b>Draw the line</b><small>Two features, two classifiers, and the difference between learning and memorizing</small></a></li>
+<li data-part="decode" data-search="decode pure noise feature selection, done wrong and done right, on data with nothing in it machine learning"><a href="machine-learning.html#sim-leak"><span class="mono">6.2</span><b>Decode pure noise</b><small>Feature selection, done wrong and done right, on data with nothing in it</small></a></li>
+<li data-part="decode" data-search="trust, but verify a kalman filter tracking a hand from noisy neurons machine learning"><a href="machine-learning.html#sim-kalman"><span class="mono">6.3</span><b>Trust, but verify</b><small>A Kalman filter tracking a hand from noisy neurons</small></a></li>
+<li data-part="decode" data-search="find the flower sixty neurons, eight reaches, and the few dimensions they share machine learning"><a href="machine-learning.html#sim-manifold"><span class="mono">6.4</span><b>Find the flower</b><small>Sixty neurons, eight reaches, and the few dimensions they share</small></a></li>
+<li data-part="action" data-search="a typewriter that runs on surprise a p300 speller: 36 characters, 12 flashes a round brain–computer interfaces"><a href="bci.html#sim-speller"><span class="mono">7.1</span><b>A typewriter that runs on surprise</b><small>A P300 speller: 36 characters, 12 flashes a round</small></a></li>
+<li data-part="action" data-search="six rates, one gaze frequency tagging, decoded with canonical correlation (nothing on this screen flickers) brain–computer interfaces"><a href="bci.html#sim-ssvep"><span class="mono">7.2</span><b>Six rates, one gaze</b><small>Frequency tagging, decoded with canonical correlation (nothing on this screen flickers)</small></a></li>
+<li data-part="action" data-search="you are the motor cortex a cursor driven by simulated neurons, with you in the loop brain–computer interfaces"><a href="bci.html#sim-cortex"><span class="mono">7.3</span><b>You are the motor cortex</b><small>A cursor driven by simulated neurons, with you in the loop</small></a></li>
+<li data-part="action" data-search="bits are not words information transfer rate against usable text brain–computer interfaces"><a href="bci.html#sim-itr"><span class="mono">7.4</span><b>Bits are not words</b><small>Information transfer rate against usable text</small></a></li>
+<li data-part="action" data-search="close the hand three squeezes, one of them gentle mechatronics"><a href="mechatronics.html#sim-emg"><span class="mono">8.1</span><b>Close the hand</b><small>Three squeezes, one of them gentle</small></a></li>
+<li data-part="action" data-search="pick a gear a 6 v motor, a gearbox and a weight mechatronics"><a href="mechatronics.html#sim-gears"><span class="mono">8.2</span><b>Pick a gear</b><small>A 6 V motor, a gearbox and a weight</small></a></li>
+<li data-part="action" data-search="hold the elbow one joint, gravity, three gains and a delay mechatronics"><a href="mechatronics.html#sim-pid"><span class="mono">8.3</span><b>Hold the elbow</b><small>One joint, gravity, three gains and a delay</small></a></li>
+<li data-part="action" data-search="one hand, three objects close, lift, shake mechatronics"><a href="mechatronics.html#sim-grip"><span class="mono">8.4</span><b>One hand, three objects</b><small>Close, lift, shake</small></a></li>
+<li data-part="action" data-search="reach two joints, two solutions mechatronics"><a href="mechatronics.html#sim-arm"><span class="mono">8.5</span><b>Reach</b><small>Two joints, two solutions</small></a></li>
+<li data-part="action" data-search="hard, or long? a myelinated fiber and an electrode, solved in time and space stimulation"><a href="stimulation.html#sim-strength"><span class="mono">9.1</span><b>Hard, or long?</b><small>A myelinated fiber and an electrode, solved in time and space</small></a></li>
+<li data-part="action" data-search="a budget for charge charge, charge density, and the zone where damage has been reported stimulation"><a href="stimulation.html#sim-shannon"><span class="mono">9.2</span><b>A budget for charge</b><small>Charge, charge density, and the zone where damage has been reported</small></a></li>
+<li data-part="action" data-search="three channels of speech a noise vocoder: roughly what reaches the nerve, for ears that still work (sound on) stimulation"><a href="stimulation.html#sim-vocoder"><span class="mono">9.3</span><b>Three channels of speech</b><small>A noise vocoder: roughly what reaches the nerve, for ears that still work (sound on)</small></a></li>
+<li data-part="action" data-search="only when needed simulated beta bursts and three ways to stimulate stimulation"><a href="stimulation.html#sim-adbs"><span class="mono">9.4</span><b>Only when needed</b><small>Simulated beta bursts and three ways to stimulate</small></a></li>
+<li data-part="ground" data-search="a thousand studies two groups, one t-test, repeated a thousand times people"><a href="people.html#sim-studies"><span class="mono">10.1</span><b>A thousand studies</b><small>Two groups, one t-test, repeated a thousand times</small></a></li>
+<li data-part="ground" data-search="which door? five routes for a device in the us, simplified people"><a href="people.html#sim-fda"><span class="mono">10.2</span><b>Which door?</b><small>Five routes for a device in the US, simplified</small></a></li>
+<li data-part="ground" data-search="five hard cases no score and no answer key people"><a href="people.html#sim-ethics"><span class="mono">10.3</span><b>Five hard cases</b><small>No score and no answer key</small></a></li>
+<li data-part="ground" data-search="build the whole loop from electrode to device, scored on data it hasn’t seen toolkit"><a href="toolkit.html#sim-pipeline"><span class="mono">11.1</span><b>Build the whole loop</b><small>From electrode to device, scored on data it hasn’t seen</small></a></li>
+<li data-part="ground" data-search="late packets five samples per packet, 50 packets a second toolkit"><a href="toolkit.html#sim-late"><span class="mono">11.2</span><b>Late packets</b><small>Five samples per packet, 50 packets a second</small></a></li>
+<li data-part="action" data-search="learn a crooked cursor your own learning curve, and what is left of it afterward two learners"><a href="colearning.html#sim-rotate"><span class="mono">D1.1</span><b>Learn a crooked cursor</b><small>Your own learning curve, and what is left of it afterward</small></a></li>
+<li data-part="action" data-search="after you. no, after you. two learning speeds in one loop, over two days two learners"><a href="colearning.html#sim-chase"><span class="mono">D1.2</span><b>After you. No, after you.</b><small>Two learning speeds in one loop, over two days</small></a></li>
+<li data-part="action" data-search="out of reach three neurons, one plane, and a cursor that listens somewhere else two learners"><a href="colearning.html#sim-offmanifold"><span class="mono">D1.3</span><b>Out of reach</b><small>Three neurons, one plane, and a cursor that listens somewhere else</small></a></li>
+<li data-part="decode" data-search="a mouth, read from cortex thirty-nine sounds from thirteen movements decoding speech"><a href="speech.html#sim-phones"><span class="mono">D2.1</span><b>A mouth, read from cortex</b><small>Thirty-nine sounds from thirteen movements</small></a></li>
+<li data-part="decode" data-search="who wrote this sentence? a brain and a language model, writing together decoding speech"><a href="speech.html#sim-invent"><span class="mono">D2.2</span><b>Who wrote this sentence?</b><small>A brain and a language model, writing together</small></a></li>
+<li data-part="decode" data-search="say it now, or say it right what a little patience buys decoding speech"><a href="speech.html#sim-lag"><span class="mono">D2.3</span><b>Say it now, or say it right</b><small>What a little patience buys</small></a></li>
+<li data-part="pickup" data-search="one source, two electrodes how one voice becomes a connection false connections"><a href="connections.html#sim-ghostlink"><span class="mono">D3.1</span><b>One source, two electrodes</b><small>How one voice becomes a connection</small></a></li>
+<li data-part="pickup" data-search="a network made of nothing sixty-four electrodes, 2,016 pairs false connections"><a href="connections.html#sim-hairball"><span class="mono">D3.2</span><b>A network made of nothing</b><small>Sixty-four electrodes, 2,016 pairs</small></a></li>
+<li data-part="pickup" data-search="guess the wiring, then poke it four wirings that look alike false connections"><a href="connections.html#sim-wiring"><span class="mono">D3.3</span><b>Guess the wiring, then poke it</b><small>Four wirings that look alike</small></a></li>
+<li data-part="action" data-search="feed it or stop it the same pulse at twelve different moments the right moment"><a href="timing.html#sim-swing"><span class="mono">D4.1</span><b>Feed it or stop it</b><small>The same pulse at twelve different moments</small></a></li>
+<li data-part="action" data-search="what time is it on the wave? aim for the trough with old information the right moment"><a href="timing.html#sim-predict"><span class="mono">D4.2</span><b>What time is it on the wave?</b><small>Aim for the trough with old information</small></a></li>
+<li data-part="action" data-search="teach a connection one spike, one pulse, and the wait in between the right moment"><a href="timing.html#sim-pairing"><span class="mono">D4.3</span><b>Teach a connection</b><small>One spike, one pulse, and the wait in between</small></a></li>
+<li data-part="source" data-search="three worlds, one average three ways a rate can rise, and what 200 trials show of them hidden states"><a href="states.html#sim-ramp"><span class="mono">D5.1</span><b>Three worlds, one average</b><small>Three ways a rate can rise, and what 200 trials show of them</small></a></li>
+<li data-part="source" data-search="color by state a hidden markov model that learns states from the spikes of twelve cells hidden states"><a href="states.html#sim-hmm"><span class="mono">D5.2</span><b>Color by state</b><small>A hidden Markov model that learns states from the spikes of twelve cells</small></a></li>
+<li data-part="source" data-search="drag the rule a population state carried around by a rule, a fit to the recording, and a push hidden states"><a href="states.html#sim-flow"><span class="mono">D5.3</span><b>Drag the rule</b><small>A population state carried around by a rule, a fit to the recording, and a push</small></a></li>
+<li data-part="source" data-search="one laser, many cells a microscope whose laser is shared by one cell or by a million reading with light"><a href="light.html#sim-movie"><span class="mono">D6.1</span><b>One laser, many cells</b><small>A microscope whose laser is shared by one cell or by a million</small></a></li>
+<li data-part="source" data-search="from glow to spikes spikes, the glow they cause, and what a method makes of it reading with light"><a href="light.html#sim-unglow"><span class="mono">D6.2</span><b>From glow to spikes</b><small>Spikes, the glow they cause, and what a method makes of it</small></a></li>
+<li data-part="source" data-search="friends in the fog two cells, the light around them, and how much of it to subtract reading with light"><a href="light.html#sim-whose"><span class="mono">D6.3</span><b>Friends in the fog</b><small>Two cells, the light around them, and how much of it to subtract</small></a></li>
+<li data-part="pickup" data-search="the price of silence one electrode, and an amplifier you pay for by the microwatt chips in the skull"><a href="chips.html#sim-quiet"><span class="mono">D7.1</span><b>The price of silence</b><small>One electrode, and an amplifier you pay for by the microwatt</small></a></li>
+<li data-part="pickup" data-search="a thousand electrodes and one degree amplifiers, computing and radio against a heat budget chips in the skull"><a href="chips.html#sim-heat"><span class="mono">D7.2</span><b>A thousand electrodes and one degree</b><small>Amplifiers, computing and radio against a heat budget</small></a></li>
+<li data-part="pickup" data-search="how little can you send? a hand, 96 electrodes, and a decoder that gets fewer and fewer bits chips in the skull"><a href="chips.html#sim-throwaway"><span class="mono">D7.3</span><b>How little can you send?</b><small>A hand, 96 electrodes, and a decoder that gets fewer and fewer bits</small></a></li>
+    </ul>
+    <p class="sim-none mono" hidden>Nothing matches that. Yet.</p>
+  </div>
+</section>
+
+<section class="section hub-honest" id="checked">
+  <div class="wrap">
+    <div class="section-head"><h2>How we <em>checked it.</em></h2></div>
+    <div class="honest-grid">
+      <div><h3>Every number has a source</h3><p>Each claim links to a paper we opened, and the reference list at the bottom of every chapter says what we used it for. So far that’s 358 sources. Where a free copy exists, we link to it.</p></div>
+      <div><h3>Every simulation has a referee</h3><p>We compared the models with theory or with standard scientific software. Open the drawer under any simulation to see what it is and, just as important, what it leaves out.</p></div>
+      <div><h3>We say when we’re not sure</h3><p>If a result comes from one person, or from a company’s own press release, the text says so. This field moves quickly, so facts that will age carry a date.</p></div>
+      <div><h3>You will find a mistake</h3><p>If you do, tell us at a <a href="../events.html">meeting</a> or <a href="../join.html">write to us</a>. Correcting the Primer is a perfectly good first contribution.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--aqua hub-end">
+  <div class="wrap hub-end-grid">
+    <h2>Then put it <em>to work.</em></h2>
+    <div><p>The Primer gets you to the point where a project meeting makes sense. The rest you learn by building something that doesn’t work yet, next to people who’ve been there.</p>
+    <div class="btn-row"><a class="btn" href="../projects.html">See the projects <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--ghost" href="../join.html">Join the club</a></div></div>
+  </div>
+</section>
+<script type="application/json" id="course">{"chapters": [{"id": "loop", "n": 0, "name": "The loop", "title": "Follow the <em>signal.<\/em>", "blurb": "What counts as neurotechnology, how it got here, and the closed loop that every chapter after this one zooms in on.", "part": "start", "needs": [], "mins": 20, "sims": 2}, {"id": "neurons", "n": 1, "name": "Neurons", "title": "Salt, voltage, <em>spikes.<\/em>", "blurb": "How a cell bag of salty water becomes a battery, fires a spike, and talks to thousands of others.", "part": "source", "needs": ["loop"], "mins": 35, "sims": 5}, {"id": "brain", "n": 2, "name": "The brain", "title": "Maps, codes, <em>rhythms.<\/em>", "blurb": "Which bits do what, how populations of cells carry a message, and why the brain hums.", "part": "source", "needs": ["neurons"], "mins": 30, "sims": 3}, {"id": "recording", "n": 3, "name": "Recording", "title": "Ways to <em>listen in.<\/em>", "blurb": "EEG, fMRI, implants and everything between: what each one really measures, and what it misses.", "part": "pickup", "needs": ["neurons", "brain"], "mins": 30, "sims": 4}, {"id": "electronics", "n": 4, "name": "Electronics", "title": "Catching a <em>microvolt.<\/em>", "blurb": "Electrodes, amplifiers, converters and materials. How to pull a tiny signal out of a very loud room.", "part": "pickup", "needs": ["recording"], "mins": 25, "sims": 3}, {"id": "signals", "n": 5, "name": "Signals", "title": "Squiggles into <em>numbers.<\/em>", "blurb": "Sampling, Fourier, filters, spectrograms, ICA and spike sorting, with every knob in your hands.", "part": "decode", "needs": ["electronics"], "mins": 40, "sims": 6}, {"id": "machine-learning", "n": 6, "name": "Machine learning", "title": "Teaching a <em>decoder.<\/em>", "blurb": "From a line through a scatter plot to Kalman filters and neural manifolds, plus the many ways to fool yourself.", "part": "decode", "needs": ["signals"], "mins": 35, "sims": 4}, {"id": "bci", "n": 7, "name": "Brain–computer interfaces", "title": "From intent to <em>action.<\/em>", "blurb": "Spellers, flickers, imagined movement and implanted speech. How the real systems work and how good they are.", "part": "action", "needs": ["machine-learning"], "mins": 30, "sims": 4}, {"id": "mechatronics", "n": 8, "name": "Mechatronics", "title": "Making something <em>move.<\/em>", "blurb": "Muscle signals, motors, feedback control and robot arms: the body at the far end of the loop.", "part": "action", "needs": ["signals"], "mins": 35, "sims": 5}, {"id": "stimulation", "n": 9, "name": "Stimulation", "title": "Writing <em>back.<\/em>", "blurb": "What it takes to make a neuron fire on purpose, safely, from cochlear implants to adaptive deep brain stimulation.", "part": "action", "needs": ["neurons", "electronics"], "mins": 30, "sims": 4}, {"id": "people", "n": 10, "name": "People", "title": "Studies, safety, <em>ethics.<\/em>", "blurb": "Good experiments, honest statistics, consent, regulation and neural-data law. The part that decides whether any of it matters.", "part": "ground", "needs": ["loop"], "mins": 25, "sims": 3}, {"id": "toolkit", "n": 11, "name": "Toolkit", "title": "Your first <em>build.<\/em>", "blurb": "Software, hardware and open data, a working Python pipeline, and a capstone where you run the whole system.", "part": "ground", "needs": ["signals", "machine-learning"], "mins": 20, "sims": 2}], "parts": {"start": {"name": "Orientation", "color": "#f0eee9", "blurb": "What neurotech is, and the one diagram behind all of it."}, "source": {"name": "The source", "color": "#85ced1", "blurb": "Where the signal comes from: single cells, then whole brains."}, "pickup": {"name": "The pickup", "color": "#f3d36b", "blurb": "Getting a few microvolts out of a head and into a file."}, "decode": {"name": "The decode", "color": "#b9a6ff", "blurb": "Turning voltage into something a computer can act on."}, "action": {"name": "The action", "color": "#ff8a6b", "blurb": "Spelling, moving, and writing back to the nervous system."}, "ground": {"name": "The grounding", "color": "#c6e8e9", "blurb": "The people, the rules, and your first build."}}, "routes": [{"id": "essentials", "name": "The essentials", "who": "New to all of this? Start here.", "chapters": ["loop", "neurons", "recording", "signals", "bci"]}, {"id": "hardware", "name": "Hardware & robotics", "who": "You like soldering irons, or want to.", "chapters": ["loop", "neurons", "recording", "electronics", "mechatronics", "stimulation"]}, {"id": "software", "name": "Signals & ML", "who": "You write code and want real data.", "chapters": ["loop", "recording", "signals", "machine-learning", "bci", "toolkit"]}, {"id": "studies", "name": "Studies, design & policy", "who": "You care about people and evidence.", "chapters": ["loop", "brain", "recording", "bci", "people"]}, {"id": "all", "name": "The whole thing", "who": "All twelve, in order.", "chapters": ["loop", "neurons", "brain", "recording", "electronics", "signals", "machine-learning", "bci", "mechatronics", "stimulation", "people", "toolkit"]}]}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/hub.js"></script>
+</body>
+</html>

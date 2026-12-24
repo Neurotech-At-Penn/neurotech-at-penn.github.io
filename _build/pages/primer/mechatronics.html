@@ -1,0 +1,178 @@
+lede: A decoder gives you a number. This chapter turns that number into a hand that closes gently, holds on, and stops when it should.
+description: Muscle signals, motors and gears, PID control, grip force, robot arm kinematics and modern prostheses, with five simulations.
+---
+<p class="lead">Pick up a paper cup full of water. Too gentle, and it slides. Too firm, and it folds over your fingers. You never think about it, because your hand keeps its grip just 10 to 40 percent above the minimum. If the cup slips anyway, your spinal cord starts to tighten your fingers within 25 to 50 milliseconds, without asking you.[[c:slip2021]]</p>
+
+<p>Now build a machine that does the same. That’s [[t:mechatronics|mechatronics]]: mechanics, electronics and software that only work together. We’ll follow one command from a muscle to a robotic hand, and break every part of the chain once.</p>
+
+<h2 id="muscles">Muscles are free amplifiers</h2>
+<p>A motor neuron in the spinal cord connects to many muscle fibers at once. When it fires, all of them fire. The neuron and its fibers together are a [[t:motor-unit|motor unit]], and to anyone recording from the skin it’s a gift: one small spike in a nerve becomes a large, synchronized signal in the muscle.</p>
+<p>The nervous system controls force in two ways. It makes units fire faster, and it adds more of them, starting with the small, weak ones. That order is known as the size principle.[[c:henneman1965,farina2024]] It’s why you can thread a needle and carry a suitcase with the same hand.</p>
+<p>Recorded on the skin, this is the [[t:emg|electromyogram]], EMG. It ranges from about 50 microvolts to 20 millivolts,[[c:biopot2021]] so the smallest useful EMG is about as large as a good alpha wave. Where you put the electrodes matters. A European project found large differences between labs, and then worked out recommendations for 27 muscles.[[c:hermens2000]]</p>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>The first recordings of single motor units in people were made in the late 1920s by Edgar Adrian and Detlev Bronk, with a wire inside a needle. Bronk went on to work at Penn, among other places.[[c:farina2024]] For what happens here now, see our <a href="../penn.html">guide to neuro at Penn</a>.</p></div>
+
+<h2 id="command">From a muscle to a command</h2>
+<p>Raw EMG looks like noise that gets louder. To use it, you flip the negative half up and average over a short window. That gives you a smooth curve, the [[t:envelope]]. Then you compare it with a level. Above it, the hand closes. Three steps, and two ways to go wrong.</p>
+
+<figure class="bench" data-sim="emg" data-title="Close the hand" data-tag="Three squeezes, one of them gentle">
+<p class="intro">The person squeezes three times, and moves the arm a little in between. The hand should close three times, and quickly. At the bottom you see what it really does.</p>
+<ol class="try">
+<li data-task="flicker">Make the hand chatter: at least 40 unwanted switches.</li>
+<li data-task="clean">Get zero unwanted switches with an average delay of 125 ms or less.</li>
+<li data-task="late">Get zero unwanted switches the lazy way, with more than 200 ms of delay.</li>
+</ol>
+<div class="model">
+<p>Random noise between 20 and 400 Hz whose size follows the effort. The effort wavers, as it does in real people, and twice the muscle is active although nobody meant to squeeze. The strength is the average absolute value over the window that has just passed. The delay is the average over all closings and openings. Real EMG also changes with sweat, fatigue and electrode position.</p>
+</div>
+</figure>
+
+<p>The trick with two levels is called [[t:hysteresis]]. Closing takes a clear signal, and once closed, the hand stays closed until the signal clearly drops. Your thermostat does the same. And if you want more than open and closed, let the strength of the signal set the speed of the motor. That’s called proportional control.</p>
+<p>How much delay can people live with? In one study, 20 able-bodied people moved blocks with an artificial hand strapped on. The best delay was about 100 ms for a fast hand and 125 ms for a slower one. Beyond that, performance got steadily worse.[[c:farrell2007]]</p>
+<p>With enough data, muscle signals can do much more than open and close. A team at Meta trained a wristband on recordings from thousands of people. It then worked for new users without any training. They wrote 20.9 words per minute by moving their fingers as if they held a pen. Adapting the system to one person’s handwriting improved it by another 16%.[[c:ctrllabs2025]]</p>
+
+<h2 id="motors">Motors and gears</h2>
+<p>A small DC motor obeys two short equations. The voltage pays for heat and for speed. The current makes the turning force, or [[t:torque]]:</p>
+<div class="eq">$$V = I R + k\,\omega \qquad\qquad \tau = k\,I$$<p class="where">$R$: resistance of the winding, $\omega$: speed, $k$: a constant printed on the data sheet</p></div>
+<p>So the harder the motor has to push, the more current it draws and the slower it turns. When it can’t turn at all, it draws the most. Small motors are fast and weak, and arms need slow and strong. A gearbox trades one for the other. With a [[t:gear-ratio|ratio]] of $N$, you get $N$ times the torque, minus friction, at $1/N$ of the speed.</p>
+
+<figure class="bench" data-sim="gears" data-title="Pick a gear" data-tag="A 6 V motor, a gearbox and a weight">
+<p class="intro">The motor is stuck. It can’t lift half a kilogram with this gear. Find one that can, and then find the best one.</p>
+<ol class="try">
+<li data-task="lift">Lift the weight.</li>
+<li data-task="fast">Find the ratio that lifts it fastest. What’s the motor’s speed then, compared with running free?</li>
+<li data-task="stall">Block the arm. Where does all the power go?</li>
+</ol>
+<div class="model">
+<p>The two equations above, for a 6 V motor with 3 Ω and 0.006 N·m per ampere, and a gearbox that passes on 70% of the torque. The arm is 15 cm long and is treated as if it were always horizontal, the hardest position. Acceleration and the motor’s own friction are left out.</p>
+</div>
+</figure>
+
+<p>Look at the last one again. A blocked motor turns every watt into heat. In a prosthetic hand, that happens each time it holds something, so a real hand needs a current limit, or a gear that the load can’t turn backward, such as a worm gear.[[c:nbdc2024]]</p>
+<div class="call call--bench"><b class="call-t">On the bench: before anything moves</b><p>Have a switch that cuts the motor’s power, and keep it within reach. Limit the current. Limit the angles in software <em>and</em> with something solid. Start slowly after power-up. Test with a bottle, then with a stuffed glove, and with a person last. And keep the motor on its own supply, far from the electrodes, or you’ll record the motor.</p></div>
+
+<h2 id="control">Getting there, and staying there</h2>
+<p>You want the elbow at 60 degrees. The arm has weight, somebody bumps into it, and the battery is getting low. You can’t calculate the right push in advance, so you measure the angle and keep correcting. The classic recipe has three ingredients and is called [[t:pid|PID]]:</p>
+<div class="eq">$$u = K_p\,e + K_i \int e\,dt + K_d\,\frac{de}{dt}$$<p class="where">$e$: target minus measured angle, $u$: torque</p></div>
+<p>P pushes in proportion to the error. I adds up the error over time, so even a small one gets noticed if it stays. D reacts to speed and acts like a brake.</p>
+
+<figure class="bench" data-sim="pid" data-title="Hold the elbow" data-tag="One joint, gravity, three gains and a delay">
+<p class="intro">The forearm should swing up to 60 degrees and stay there. With P alone, it doesn’t quite.</p>
+<ol class="try">
+<li data-task="sag">With P alone, end up within 2° of the target. What does the arm do on the way there?</li>
+<li data-task="fix">Use I to get rid of the rest: less than 0.5° off.</li>
+<li data-task="calm">Use D to stop it from shooting past the target.</li>
+<li data-task="delay">Keep your good settings and add delay until the arm swings out of control.</li>
+</ol>
+<div class="model">
+<p>A forearm of 30 cm with 0.5 kg at the end, some friction in the joint, and a motor that can give at most 6 N·m. The controller runs 1,000 times a second. While the motor is at its limit, the I part stops adding up, otherwise it would wind up and overshoot badly. D works on the measured speed. Sensor noise is left out.</p>
+</div>
+</figure>
+
+<p>A hobby [[t:servo]] does all of this in one small box: motor, gears, angle sensor and controller. You send it an angle, and it goes there.</p>
+<p>The last task is the one to remember. A tuning that’s perfect without delay can fail completely with 50 ms, and a brain or muscle signal always arrives late. If your loop swings back and forth, turn the gains <em>down</em> first. Then find the delay. You met the same effect in [[ch:loop]], with a person in place of the controller.</p>
+
+<h2 id="grip">Holding on</h2>
+<p>Back to the cup. Two fingers press from both sides, and friction holds it up. To keep it from sliding, each finger has to press with at least</p>
+<div class="eq">$$F \ge \frac{m\,(g + a)}{2\mu}$$<p class="where">$m$: mass, $a$: upward acceleration, $\mu$: friction between finger and object</p></div>
+<p>That’s the lower limit. The upper one is set by the object, and it has nothing to do with weight.</p>
+
+<figure class="bench" data-sim="grip" data-title="One hand, three objects" data-tag="Close, lift, shake">
+<p class="intro">The hand squeezes everything with the same force. It lifts each object, then shakes it a little, as a walking person would.</p>
+<ol class="try">
+<li data-task="cup">Carry the full paper cup.</li>
+<li data-task="bottle">Carry the glass bottle. What happens to the cup?</li>
+<li data-task="all">Carry all three with one setting. You’ll need more than the slider.</li>
+</ol>
+<div class="model">
+<p>The formula above with a friction of 0.5, or 0.3 with wet fingers. The hand needs about 50 ms to build up force, and its grip wavers by 7%. An object that slides more than 4 cm is dropped. The slip reflex starts 40 ms after sliding begins and tightens until it stops, about as quick as the reflex in your spinal cord.[[c:slip2021]] The weights and breaking forces are plausible examples, not measurements.</p>
+</div>
+</figure>
+
+<p>No single force works for everything, which is why touch matters so much. Signals from your fingertips tell the brain what the object is like and when it moves, and the brain adjusts the grip to match.[[c:johansson2009]] Most artificial hands feel nothing,[[c:raspopovic2014]] so their users have to watch. That only helps so much, because a grip is hard to judge by eye.[[c:flesher2021]]</p>
+<p>Giving touch back works. One person who had lost a hand got electrodes in the nerves of the arm, connected to sensors in an artificial hand. Without seeing or hearing anything, they could use three different levels of force, and tell objects apart by stiffness and shape.[[c:raspopovic2014]] And when a person with paralysis steered a robotic arm from the brain, adding touch cut the time for a set of tasks from a median of 20.9 to 10.2 seconds, mostly because grasping took fewer attempts.[[c:flesher2021]]</p>
+
+<h2 id="arm">Where is my hand?</h2>
+<p>Motors set angles. People think in places: over there, by the cup. Getting from angles to a place is easy, and it’s called forward [[t:kinematics]]. Getting from a place to the angles is the useful direction, and it has a catch.</p>
+
+<figure class="bench" data-sim="arm" data-title="Reach" data-tag="Two joints, two solutions">
+<p class="intro">Drag the hand. The computer finds the angles.</p>
+<ol class="try">
+<li data-task="reach">Touch all three yellow points.</li>
+<li data-task="flip">Touch the same point with the elbow bent both ways.</li>
+<li data-task="edge">Find a position where a joint would have to spin at 50 rpm or more to keep up with a slow hand.</li>
+</ol>
+<div class="model">
+<p>An upper arm of 30 cm and a forearm of 26 cm, in one plane. No joint limits, so it can do things that would hurt you. The last number is the fastest that either joint must turn if the hand moves at 20 cm per second in the worst direction.</p>
+</div>
+</figure>
+
+<p>Two solutions for most places, one at the very edge, none beyond. A real arm has more joints than it needs for that, and so an endless number of solutions. You can hold a cup still and move your elbow up and down. Every robotic arm needs a rule for choosing.</p>
+
+<h2 id="prostheses">Artificial arms and legs today</h2>
+<p>Now put the pieces together, and you get a modern [[t:prosthesis]]. Researchers who measured six commercial hands describe a list of trade-offs: more motors and joints on one side, weight, complexity and a strong grip on the other.[[c:belter2013]] People vote with their feet. In a review that covered 25 years, about one adult in four had given up on their powered or cable-driven arm, and more children had.[[c:biddiss2007]] A device that’s impressive in a video can still be left in a drawer.</p>
+<p>Some of the most interesting progress comes from surgery that gives machines better signals:</p>
+<ul>
+<li><b>New homes for nerves.</b> After an amputation, the nerves that used to move the hand are still there. Surgeons can connect them to other muscles, which then act as amplifiers. Five people with this surgery completed 96% of elbow and wrist movements and 87% of hand grasps with a virtual arm in time.[[c:kuiken2009]]</li>
+<li><b>An arm on the bone.</b> Four people have used an arm [[t:osseointegration|anchored to the bone]], with electrodes in nerves and muscles, for three to seven years in daily life.[[c:ortizcatalan2020]]</li>
+<li><b>Muscles that work in pairs again.</b> In your leg, one muscle stretches when its partner shortens, and that tells you where your foot is. This sense is called [[t:proprioception]]. Seven people whose muscles were reconnected this way reached walking speeds 41% higher than a similar group without the surgery.[[c:song2024]]</li>
+</ul>
+<p>These groups are small. But the pattern is worth noticing: all three work with the body’s own wiring instead of around it.</p>
+
+<h2 id="jacobian" data-deep>Speeds, forces and a matrix</h2>
+<p>For the two-joint arm, the position of the hand is</p>
+<div class="eq">$$\begin{aligned}x &= l_1\cos\theta_1 + l_2\cos(\theta_1+\theta_2) \\ y &= l_1\sin\theta_1 + l_2\sin(\theta_1+\theta_2)\end{aligned}$$</div>
+<p>Take derivatives, and you get a matrix that turns joint speeds into hand speed, the [[t:jacobian|Jacobian]]:</p>
+<div class="eq">$$\begin{pmatrix}\dot x\\ \dot y\end{pmatrix} = J\begin{pmatrix}\dot\theta_1\\ \dot\theta_2\end{pmatrix}$$</div>
+<div class="eq">$$J = \begin{pmatrix} -l_1 s_1 - l_2 s_{12} & -l_2 s_{12}\\ l_1 c_1 + l_2 c_{12} & l_2 c_{12}\end{pmatrix}$$<p class="where">$s_1$ is short for $\sin\theta_1$ and $s_{12}$ for $\sin(\theta_1+\theta_2)$. $c$ is the same with cosines.</p></div>
+<p>To move the hand in a certain way, you invert it. That works as long as the determinant isn’t zero, and it’s surprisingly simple: $\det J = l_1 l_2 \sin\theta_2$. With a straight elbow, $\theta_2 = 0$, and the matrix can’t be inverted. That’s a singularity. Near it, the joint speeds explode, as you saw in the last task.</p>
+<p>The same matrix answers a different question for free. If the hand pushes with force $F$, the joints need the torques $\tau = J^{\mathrm{T}} F$. With a straight arm, some forces need no torque at all. This is why you lock your elbow to carry something heavy, and why your arm gets tired when you can’t.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>EMG is large, fast and easy to get. If a muscle works, use it.</li>
+<li>Two levels are better than one. Hysteresis stops the chatter without adding much delay.</li>
+<li>Gears trade speed for force. A motor gives the most power at half its free speed, and the most heat when it’s stuck.</li>
+<li>P gets you close, I gets you there, D keeps you calm. Delay ruins all three.</li>
+<li>Grip is a range, not a number. Touch tells you where in the range you are.</li>
+</ol>
+</section>
+
+[[quiz]]
+? Your robotic hand opens and closes rapidly when someone holds a light squeeze. Which fix costs the least delay?
+- Smooth over a much longer window
+* Use a lower level for opening than for closing
+- Raise the level for closing
+= A longer window works, but everything gets slower. A higher level only moves the problem to stronger squeezes. With two levels, small wobbles no longer cross both.
+? A motor with a 50:1 gear is too weak to lift the arm. You try 200:1, and now it lifts. Will 400:1 be faster still?
+- Yes, since more gear means more force
+- It makes no difference
+* Probably not. Past the best ratio, the arm gets slower
+= Once the motor has force to spare, a higher ratio just makes it spin faster to move the arm slower. The best ratio lets it run at half its free speed.
+? With P control, your arm always stops 5 degrees below the target. Why?
+- The sensor is off by 5 degrees
+* Holding the arm up takes some torque, and P only gives torque if there’s an error
+- P is too high
+= At 5 degrees, the P part is just strong enough to carry the weight. The I part keeps adding until the error is gone.
+? A controller works well on the bench. Over Bluetooth, the arm starts to swing back and forth. What do you try first?
+* Lower the gains, then look for ways to cut the delay
+- Raise P, so it corrects harder
+- Raise I, so it corrects for longer
+= Late corrections are wrong corrections, and stronger ones make it worse. Lower gains are slower and stable.
+[[/quiz]]
+=== refs ===
+slip2021: How your fingers notice a slip and what they do about it. Free to read.
+henneman1965: The size principle, in cats. A classic.
+farina2024: A hundred years of listening to motor units, well told. Free to read.
+biopot2021: A survey of systems for recording from muscles, heart and brain. Free to read.
+hermens2000: Where to put electrodes on 27 muscles.
+farrell2007: The best delay for an artificial hand, measured. Free to read.
+ctrllabs2025: A wristband that reads muscles, by a team at Meta. Free to read.
+johansson2009: How touch steers your grip. The review to start with.
+raspopovic2014: One person, and an artificial hand that can feel.
+flesher2021: Touch for a brain-controlled robotic arm. One person. Free to read.
+nbdc2024: How artificial joints hold still without wasting power, and a new way to do it. Free to read.
+belter2013: Six commercial hands, measured side by side.
+biddiss2007: Why people stop using artificial arms, over 25 years.
+kuiken2009: Nerves moved to new muscles, five people. Free to read.
+ortizcatalan2020: Arms anchored to the bone, four people.
+song2024: Muscle pairs reconnected for walking, seven people. Free to read.

@@ -1,0 +1,223 @@
+title: The NeuroHack dance game
+description: A dance game played through a neural decoder, built in 48 hours at Global NeuroHack 2026. Play it in your browser and see how the decoder worked.
+header: light
+css: assets/css/projects.css
+scripts: assets/js/projects/posters.js, assets/js/projects/flow.js, assets/js/projects/dance-trace.js, assets/js/projects/dance.js
+---
+<section class="page-hero proj-hero proj-hero--dance">
+  <div class="wrap proj-hero-grid">
+    <div>
+      <p class="crumb"><a href="{{root}}projects.html">Projects</a><span>NTP-02</span><span>Finished, April 2026</span></p>
+      <h1 data-split>Dance with a <em>pretend brain.</em></h1>
+      <p class="lede reveal">Five of us spent a weekend in San Francisco building a game you play through a neural decoder. The brain signals were made up. The decoder, the deadline and the flying sardines were real.</p>
+      <div class="btn-row reveal"><a class="btn" href="#play">Play it <span class="arr">↓</span></a><a class="btn btn--ghost" href="#how">How it works</a></div>
+    </div>
+    <div class="proj-hero-art"><canvas data-poster="dance" aria-hidden="true"></canvas></div>
+  </div>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>Where</dt><dd>Global NeuroHack, San Francisco, April 10–12, 2026</dd></div>
+      <div><dt>Challenge</dt><dd>Science Corp's track: get as many bits per second as you can</dd></div>
+      <div><dt>Hardware</dt><dd>SciFi headstage, game controller</dd></div>
+      <div><dt>Written in</dt><dd>Python, with Pygame, scikit-learn and ONNX</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="play" style="padding-top:clamp(48px,6vw,84px)">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Play it</span><h2>Sixty seconds, fourteen moves.</h2></div>
+      <p class="lede">Press whatever lights up. Get it right and the dancer grows. Get it wrong and the sardines come. The big number is your bit rate: how much information you get across every second.</p>
+    </div>
+    <div class="game" id="game" tabindex="-1" aria-label="The dance game">
+      <div class="game-screen">
+        <canvas role="img" aria-label="A dancer on a stage, and the next three moves drawn on game controllers"></canvas>
+        <div class="game-start"><button class="btn" type="button" data-play>Play <span class="arr">→</span></button></div>
+        <div class="game-over" role="group" aria-label="Your result" hidden>
+          <div>
+            <p class="game-rate"><b data-rate>0</b> bits per second</p>
+            <p data-sum></p>
+            <ul class="game-bars" data-bars></ul>
+            <p class="game-small">The other values are from the organizers' challenge sheet. The people with implants did all that without moving a hand.</p>
+            <button class="btn" type="button" data-play>Play again <span class="arr">→</span></button>
+          </div>
+        </div>
+        <noscript><p class="game-off">The game needs JavaScript, which is switched off in your browser.</p></noscript>
+      </div>
+      <div class="game-bar">
+        <span id="game-odds">The decoder gets it right</span>
+        <div class="rave-chips" role="group" aria-labelledby="game-odds">
+          <button class="chip" type="button" data-odds="1" aria-pressed="true">always</button>
+          <button class="chip" type="button" data-odds="0.9" aria-pressed="false">9 times in 10</button>
+          <button class="chip" type="button" data-odds="0.75" aria-pressed="false">3 times in 4</button>
+        </div>
+        <span class="game-hint"><span class="hint-fine">Use the keys, the mouse or a game controller</span><span class="hint-touch">Tap the part that lights up</span></span>
+        <button class="btn-sm" type="button" data-stop hidden>Stop</button>
+      </div>
+      <p class="visually-hidden" data-say aria-live="polite"></p>
+    </div>
+    <div class="aside-pair reveal">
+      <p><b>Try it once with a worse decoder.</b> A right answer is worth 3.7 bits here, and a wrong one takes 3.7 away. If the decoder mishears you one time in ten, a fifth of your bit rate is gone, however good your thumbs are.</p>
+      <p><b>What's different from the original.</b> The rules, the dancer and the sardines come straight from the team's code. The mirror ball turns more slowly, the key hints are new, and the music is missing, because the song belongs to somebody else. Humming is allowed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper2" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">How it works</span><h2>From thumb to disco.</h2></div>
+      <p class="lede">At the hackathon a real controller went in at one end. By the time it reached the game, everything had passed through made-up brain signals and a model that had to guess what your thumbs did. <span class="hint-fine">Click</span><span class="hint-touch">Tap</span> a box for the details and the code, shortened to fit.</p>
+    </div>
+    <div class="flow" data-flow>
+      <div class="flow-map">
+        <ol class="flow-cols" style="--cols:7">
+          <li class="flow-col" data-zone="In your hands"><button type="button" class="fnode" id="d-pad" data-to="d-signal" data-pic="pad"><b>Controller</b><small>one of 14 moves</small></button></li>
+          <li class="flow-col" data-zone="On the headset"><button type="button" class="fnode" id="d-signal" data-to="d-bins" data-pic="raster"><b>Fake neurons</b><small>64 channels</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="d-bins" data-to="d-stack" data-pic="bins"><b>Bins</b><small>10 ms at a time</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="d-stack" data-to="d-ridge" data-pic="stack"><b>History</b><small>the last 200 ms</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="d-ridge" data-to="d-decide" data-pic="weights"><b>Ridge model</b><small>2,560 numbers in, 10 out</small></button></li>
+          <li class="flow-col" data-zone="On the laptop"><button type="button" class="fnode" id="d-decide" data-to="d-game" data-pic="stick"><b>Decision</b><small>average, then a limit</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="d-game" data-pic="dancer" data-back="d-pad" data-back-label="you see the next move"><b>Game</b><small>right or wrong</small></button></li>
+        </ol>
+      </div>
+      <div class="flow-notes">
+        <article class="flow-note" data-for="d-pad">
+          <div><h3>Controller</h3>
+          <p>The challenge had one strict rule: every prompt is drawn at random, so nobody can see the next one coming. More possible moves means more bits for each right answer. The team settled on 14: four directions on each stick, four buttons and two bumpers. With more than that, the decoder got shaky.</p></div>
+          <pre><code>def random_prompt() -&gt; str:
+    return random.choice(INPUT_NAMES)
+
+# A B X Y LB RB
+# L_UP L_DOWN L_LEFT L_RIGHT
+# R_UP R_DOWN R_LEFT R_RIGHT</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-signal">
+          <div><h3>Fake neurons</h3>
+          <p>No brains were involved. Science set up its SciFi headstage to turn the controller's moves into made-up neural signals: 64 channels, 32,000 values a second in each. In training mode it also sent along what the controller had really done, so that a model could learn from it. In the test it didn't.</p></div>
+          <pre><code>TOTAL_CHANNELS   = 76
+ENCODED_CHANNELS = 64   # "neurons"
+GT_CHANNELS      = 12   # the truth
+FS = 32000</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-bins">
+          <div><h3>Bins</h3>
+          <p>Two million values a second is too many to look at one by one. So they're cut into slices of 10 milliseconds, and every slice keeps two numbers per channel: the average, and the RMS, which says how strong the signal was. Adding the RMS lifted the scores by about 0.05.</p></div>
+          <pre><code>frames = flat.reshape(-1, BIN_SIZE, 76)
+mean = frames.mean(axis=1)
+rms  = np.sqrt((frames ** 2).mean(axis=1))</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-stack">
+          <div><h3>History</h3>
+          <p>One slice doesn't say much. The model always sees the last twenty, which is a fifth of a second: 20 slices × 64 channels × 2 numbers makes 2,560. The team also tried 300, 400 and 600 milliseconds, and every step up made the scores a little worse.</p></div>
+          <pre><code>CONTEXT_BINS = 20        # 200 ms
+
+Xw = _strided_windows(mean)
+Xw = np.concatenate(
+    [Xw, _strided_windows(rms)], axis=1)</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-ridge">
+          <div><h3>Ridge model</h3>
+          <p>Each of the ten outputs is a weighted sum of those 2,560 numbers. Finding the weights is called regression, and the ridge part keeps them small, so that the model doesn't fall for noise. Moments when somebody was really pressing something counted up to four times as much. The finished model runs on the headset itself.</p></div>
+          <pre><code>w  = np.ones(len(Y))
+w += 1.0 * (sticks &gt; 0.10)
+w += 2.0 * (buttons &gt; 0.05)
+
+model = Pipeline([
+    ("scaler", StandardScaler()),
+    ("ridge",  Ridge(alpha=100))])
+model.fit(X, Y, ridge__sample_weight=w)</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-decide">
+          <div><h3>Decision</h3>
+          <p>The model answers a hundred times a second with things like “left stick, 0.41 to the right”. The game needs a yes or a no. A small program on the laptop averages the last twenty answers, checks whether the stick went far enough, picks a direction and sends its name to the game.</p></div>
+          <pre><code>y = np.mean(buf, axis=0)   # last 20
+lx, ly = y[0], y[1]
+if np.sqrt(lx*lx + ly*ly) &gt;= joy_thresh:
+    if abs(lx) &gt;= abs(ly):
+        action = "L_RIGHT" if lx &gt;= 0 \
+            else "L_LEFT"
+sock.sendto(action.encode(), (host, port))</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-game">
+          <div><h3>Game</h3>
+          <p>The game compares the name with the prompt. Then it works out the bit rate the way BCI labs do: right answers minus wrong ones, times the bits in each, divided by the time so far. Everything else on the screen is there to stop you from noticing that you're doing a measurement.</p></div>
+          <pre><code>def bitrate(self, N: int) -&gt; float:
+    Sc = self.total_inputs \
+       - self.incorrect_inputs
+    Si = self.incorrect_inputs
+    return math.log2(N - 1) \
+         * max(Sc - Si, 0) / elapsed</code></pre>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dance-paper" id="decoder">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">The decoder</span><h2>What it saw, sixteen seconds of it.</h2></div>
+      <p class="lede">These are real predictions, on a recording the model had never seen. It gets the timing and usually the direction. It's shy about the size, and it can't sit still.</p>
+    </div>
+    <figure class="fig trace" id="trace">
+      <div class="trace-key"><span style="--c:#3f63cf">where the stick was</span><span style="--c:#c2590c">where the decoder put it</span></div>
+      <div class="trace-grid">
+        <canvas data-stick role="img" aria-label="A joystick seen from above, with one dot for the real position and one for the decoded position"></canvas>
+        <canvas data-lines role="img" aria-label="The same sixteen seconds as three pairs of lines: the left stick sideways, the left stick up and down, and the A button"></canvas>
+      </div>
+      <div class="trace-bar"><button class="btn-sm" type="button" data-hold>Pause</button><label class="visually-hidden" for="trace-time">Time in seconds</label><input id="trace-time" type="range" min="0" max="16" step="0.04" value="0"></div>
+      <figcaption>Easy mode, which used only the left stick and the A button. Over this whole recording, 88 seconds long, the predictions reach r = 0.48 sideways, 0.51 up and down, and 0.45 for the button. An r of 1 would be perfect, 0 would be guessing.</figcaption>
+      <details class="fig-table"><summary>Show the numbers</summary><div><table><thead><tr><th>Seconds</th><th>Sideways, real</th><th>decoded</th><th>Up and down, real</th><th>decoded</th><th>A button, real</th><th>decoded</th></tr></thead><tbody></tbody></table></div></details>
+    </figure>
+
+    <div class="split u-mt-xl score-split">
+      <div>
+        <h3 class="big-h3">Then they switched everything on.</h3>
+        <p class="muted u-mt-s">With both sticks, four buttons and two bumpers there are ten outputs to predict at once. The team recorded in two settings. In the easier one, which they called medium, the average score was 0.67. In hard mode it fell to 0.29.</p>
+        <p class="muted u-mt-s">The code and the organizers' sheet disagree about which button is in which column, so the buttons only have numbers here.</p>
+      </div>
+      <figure class="fig" id="scores">
+        <div class="score-key"><span class="is-medium">easier recordings</span><span class="is-hard">hard mode</span></div>
+        <svg class="score-chart" tabindex="0" role="img" aria-label="Scores for each of the ten controls, from 0 to 1. Use the up and down arrow keys to read the values."></svg>
+        <p class="score-read" aria-live="polite"></p>
+        <details class="fig-table"><summary>Show the numbers</summary><div><table><thead><tr><th>Control</th><th>Easier recordings, r</th><th>Hard mode, r</th></tr></thead><tbody></tbody></table></div></details>
+        <figcaption>Each score comes from one recording that was kept out of the training: 134 seconds for the easier setting, 123 for hard mode. The easier scores are without the RMS numbers.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <div class="wrap split">
+    <div class="sticky">
+      <span class="kicker">Small print</span>
+      <h2 class="u-mt">What didn't work, and what we don't know.</h2>
+    </div>
+    <div class="limits">
+      <div><h3>Asking for the answer directly</h3><p>Instead of guessing how far the stick moved, a model can guess the move itself. With four options it was right 33 percent of the time, where blind luck gives 25. With all 14 it managed 7 percent, which is exactly blind luck.</p></div>
+      <div><h3>A bigger model</h3><p>A small neural network learned the training recordings almost perfectly (r = 0.99) and then did poorly on new ones. It had memorized them. The plain ridge model stayed.</p></div>
+      <div><h3>Our final score</h3><p>Three things we'd like to tell you: what the judges scored, how we ranked, and that we slept. We don't have the first two in writing, so they aren't here.</p></div>
+      <div><h3>Real brains</h3><p>Made-up signals are kind. They don't drift overnight, and the truth comes with them. For what the real thing is like, see <a href="{{root}}projects/finger-movement.html">the finger predictor</a>, or read about <a href="{{root}}primer/bci.html">brain–computer interfaces</a> in the primer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section dance-paper">
+  <div class="wrap split split--wide">
+    <h2>The next one is April&nbsp;9–&#8288;11, 2027.</h2>
+    <div>
+      <p class="lede">Global NeuroHack brings students from all over the world to San Francisco for 48 hours. We help organize it, and we're sending Penn students again.</p>
+      <p class="u-mt-s" data-until-link="neurohackApply"><strong>The application isn't open yet. Stay tuned.</strong></p>
+      <div class="btn-row u-mt"><a class="btn" data-link="neurohackApply" data-hide-empty href="#">Apply now <span class="arr">→</span></a><a class="btn btn--ghost" href="{{root}}events.html#neurohack">About Global NeuroHack</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-media="dance" hidden></section>
+
+<nav class="proj-next" aria-label="More projects">
+  <a class="proj-next--fingers" href="{{root}}projects/finger-movement.html"><span>Next project</span><b>Finger movement predictor</b><i>Which finger is moving, read from the surface of the brain.</i></a>
+  <a class="proj-next--all" href="{{root}}projects.html"><span>All of them</span><b>Projects</b><i>The finished ones, and the ones waiting for a team.</i></a>
+</nav>

@@ -1,0 +1,171 @@
+lede: Every electrode needs an amplifier, every bit needs a radio, and all of their power ends up as heat next to the brain. What an implant can afford, and how little a decoder really needs.
+description: The electronics of brain implants, hands on: amplifier noise against power, heat limits, data rates and the energy of a bit, wireless power, spikes and counts instead of voltages, decoding on the chip, and a lab that throws away real recordings until the decoder notices.
+---
+<p class="lead">At 2:22 one afternoon, a man known as T10 began a day without a cable.[[c:simeral2021]] He had tetraplegia, and two arrays of 96 electrodes in his cortex. For 24 hours, while he ate, talked on the phone, watched television and slept, two small transmitters on his head sent nearly everything the electrodes heard across the room, 46 million bits every second. The files took up a terabyte. On other days, he moved a cursor with the same transmitters. What he told the computer that way came to about 1.5 bits per second.</p>
+<p>This chapter lives in the gap between those two numbers. T10’s transmitters were screwed onto plugs that go through the skin, and a hole in the skin can let an infection in.[[c:bisc2025]] To close it, the electronics have to move inside. There, every electrode costs power, every bit costs power, and all of that power becomes heat. So what can an implant afford, and what can it leave out? Bring the noise and the converter from [[ch:electronics]], and the decoder from [[ch:bci]].</p>
+
+<h2 id="budget">Everything becomes heat</h2>
+<p>A computer has a fan. An implant has blood. Nearly every milliwatt it uses ends up as warmth in the tissue around it, and the blood has to carry that away. How warm may it get? On the brain and in the skull, most of the studies we read draw the line at 1 °C more than usual. An older rule of thumb allows 2 °C, and at most 40 mW for every square centimeter of the implant.[[c:marblestone2013]] What does a degree buy? That depends on the place:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">The electronics sit</th><th scope="col">Limit</th><th scope="col">Reached at</th></tr></thead>
+<tbody>
+<tr><td>On the brain, on top of an array[[c:kim2007]]</td><td>1&nbsp;°C</td><td>34&nbsp;mW</td></tr>
+<tr><td>In the skull[[c:serrano2023]]</td><td>1&nbsp;°C</td><td>70&nbsp;mW (47 to 81)</td></tr>
+<tr><td>Under the skin of the chest[[c:serrano2024]]</td><td>2&nbsp;°C</td><td>378 to 538&nbsp;mW</td></tr>
+</tbody></table></div>
+<p>All three come from computer models of warm tissue. The first was also checked with measurements, in the lab and in living tissue. It says that every milliwatt on the brain adds 0.029 °C, and that gives us an equation for the rest of this chapter:</p>
+<div class="eq">$$\Delta T = 0.029 \cdot N \cdot \left( \class{na}{P} + \class{hi}{R \cdot E} \right)$$<p class="where">$N$ electrodes, each with $\class{na}{P}$ milliwatts for its amplifier and converter. $\class{hi}{R}$ is how many bits per second the radio sends for each, and $\class{hi}{E}$ the energy of one bit, in millijoules</p></div>
+<p>With 1,000 electrodes on the brain, 34 mW leave 34 millionths of a watt for each. Keep that number in mind: 34 µW.</p>
+
+<h2 id="quiet">What silence costs</h2>
+<p>First comes the amplifier. A current is a stream of single electrons, and a thin stream is grainy. The more electrons flow through the first transistor, the smoother the stream, and the quieter the amplifier:</p>
+<div class="eq">$$\class{k}{v_{n}^{2}} = \text{NEF}^{2} \cdot \frac{4kT \, U_{T}}{\class{na}{I}} \cdot \class{hi}{\Delta f}$$<p class="where">$\class{k}{v_{n}}$ is the noise, $\class{na}{I}$ the current, and $\class{hi}{\Delta f}$ the width of the band the amplifier listens to. $U_{T}$ is 27 mV at body temperature. The [[t:nef|noise efficiency factor]] NEF compares the amplifier with one ideal transistor that gets the same current.[[c:evenchen2020]] The lower, the better. A well-known design reaches 4 with 16 µA[[c:nason2020]]</p></div>
+<p>The noise is squared, and the current isn’t. So half the noise costs four times the power.</p>
+<p>Is it worth it? The amplifier isn’t the only thing that hums. Thousands of neurons fire too far away to be told apart, and on the electrodes in our lab below, the noise between the spikes is about 9 µV. Independent noises add as squares. An amplifier with 4.5 µV, half as loud as that, raises the total to 10.1 µV, and that’s all. A perfect one would bring it back to 9.</p>
+
+<figure class="bench" data-sim="quiet" data-title="The price of silence" data-tag="One electrode, and an amplifier you pay for by the microwatt">
+<p class="intro">An electrode hears a loud cell, a quiet cell and the hum of the brain. You decide how much power its amplifier gets. A spike counts as found when it crosses the red line.</p>
+<ol class="try">
+<li data-task="half">Cut the noise of the amplifier in half. What does it cost?</li>
+<li data-task="floor">Now pay ten times as much again. What happens to all noise together?</li>
+<li data-task="cheap">Find 9 of 10 spikes of the quiet cell, for 6 µW or less.</li>
+<li data-task="narrow">You can only spend 0.3 µW. Which band finds more spikes of the quiet cell?</li>
+</ol>
+<div class="model"><p>The two spikes are averages of two real cells from the recording in the lab, 124 and 54 µV tall. The brain’s hum is made of many small spikes at random times, and set to the 9 µV that we measured there. That number includes the amplifier used back then, so the true hum is a bit lower. The amplifier in the bench follows the equation, with a factor of 4 and a supply of 1 volt, so 1 µA is 1 µW. The filter is a simple one, and it makes the spikes smaller, too. The diamond is a chip from 2019.[[c:musk2019]] It listens to frequencies down to 3 Hz, and it’s noisier than the ideal curve for its power, like most real chips.</p></div>
+</figure>
+
+<p>So a good amplifier for an implant isn’t the quietest one. It’s the one that’s just quiet enough. The chip from 2019 spends 5.2 µW on each amplifier and gets 5.9 µV of noise.[[c:musk2019]]</p>
+<div class="call call--trap"><b class="call-t">Trap: the number on the data sheet</b><p>A wireless chip from 2009 had 100 amplifiers. One of them alone, on a clean supply, had 4.8 µV of noise. With the whole chip running on its own regulator, it was 20 to 30 µV. And when the power came in through a coil, it was 30 to 40.[[c:harrison2009]] So ask how the noise was measured. With everything switched on, or in peace and quiet?</p></div>
+
+<h2 id="bits">What a bit costs</h2>
+<p>Next, a converter turns the voltage into numbers. Clinical systems take 30,000 samples a second with 16 bits each. That makes 480,000 bits a second from every electrode.[[c:evenchen2020]] With 10 bits, which is enough for spikes, 1,024 electrodes still produce 307 million.</p>
+<p>Then the numbers have to get out, which is called [[t:telemetry|telemetry]]. The radio of the 2009 chip needed about 2.1 nanojoules for each bit.[[c:harrison2009]] At that price, 307 million bits a second take 645 mW, nearly 20 times what the brain puts up with. Radios have become better. Good ones now need between a few and a few tens of picojoules, about a hundred times less.[[c:evenchen2020]] And there’s a cheaper way: don’t send it.</p>
+
+<figure class="bench" data-sim="heat" data-title="A thousand electrodes and one degree" data-tag="Amplifiers, computing and radio against a heat budget">
+<p class="intro">Build an implant. You choose how many electrodes it has, what its parts cost, what it sends, and where it sits. It starts with 100 electrodes, a chip from 2019 and the radio from 2009.</p>
+<ol class="try">
+<li data-task="all">Send every voltage from 1,000 electrodes, with that old radio. How warm does it get?</li>
+<li data-task="cool">Keep the 1,000 electrodes, the radio and the place on the brain, and get below 1 °C.</li>
+<li data-task="ten">Now fit 10,000 electrodes. What makes the heat this time?</li>
+</ol>
+<div class="model"><p>The warming per milliwatt comes from the three studies in the table above. In the chest, we use the careful end of the range. Heat grows in proportion to power, so the lines are straight. The amplifier and converter start at 23 µW per electrode, which is what the 2019 chip takes altogether.[[c:musk2019]] “Every voltage” means 30,000 samples a second with 10 bits, “a bit per ms” says whether there was a spike, and “counts” are 3 bits every 50 ms. “Only the answer” is a decoder on the implant that sends 320 bits a second for everything, and takes 6.3 µW per electrode, like a chip described below.[[c:an2022]] The glow around the implant shows how warm it gets, not the true shape of the warm spot. Real implants also lose power in their regulators and coils.</p></div>
+</figure>
+
+<p>Real designs make the same choices. The 2009 chip had 100 amplifiers, but it sent the full voltage of only one at a time. For the others, it sent the moments when they crossed a threshold.[[c:harrison2009]] An implant from 2025 packs 65,536 electrodes onto a chip that’s 12 millimeters wide and 0.05 millimeters thick, and slides between the brain and its outer cover. Its radio carries 108 million bits a second. That’s enough for 1,024 of the electrodes at a time, with 8,475 samples a second, or for 256 with four times as many. All of it runs on less than 64 mW.[[c:bisc2025]] With our equation, 64 mW would make it 1.9 °C warmer. But that equation belongs to a Utah array, and a chip made for one is about 5 millimeters wide.[[c:harrison2009]] This one is 12, so its heat is spread out. Per square centimeter, it’s 44 mW. That’s below the limit the group cites, and just above the older rule of thumb.</p>
+<p>And don’t judge a device by its amplifiers. In the 2019 chip, an amplifier takes 5.2 µW. With the rest of its chip, that’s 23 µW per electrode. With everything in the box, it’s 244 to 358.[[c:musk2019]]</p>
+
+<h2 id="coil">Power through the skin</h2>
+<p>Where do the milliwatts come from? A battery is the obvious answer, but it’s a small one. An earlier system in Michigan ran on 33.6 mW, and that would have emptied a typical medical battery of 200 mAh every day.[[c:an2022]] So many designs use a coil. One coil on the scalp makes a magnetic field that changes millions of times a second. A second one in the implant turns it back into a current.</p>
+<p>How strong is the field at a depth $d$ below a loop with the radius $r$?</p>
+<div class="eq">$$B \propto \frac{r^{2}}{\left( r^{2} + d^{2} \right)^{3/2}} \quad \text{largest for} \quad \class{hi}{r = \sqrt{2} \, d}$$<p class="where">For the same current and the same number of turns. A small loop is strong up close and weak a little farther down. A large one wastes its field on everything around the implant</p></div>
+<p>So for a chip 10 mm deep, a loop 28 mm across is best. Twice as deep, the same rule asks for twice the size, and the field is down to half even then. That’s why the outer part has to sit right above the implant. For the 2025 chip it’s a box of 75 by 75 by 45 mm on the head, and it weighs 151 grams.[[c:bisc2025]] The field warms the tissue it passes through, too, and there’s a limit for that as well, 2 watts per kilogram.[[c:khan2020]]</p>
+
+<h2 id="less">What the decoder doesn’t need</h2>
+<p>Let’s throw things away, and ask the decoder each time whether it noticed.</p>
+<p><b>Names.</b> [[t:spike-sorting|Spike sorting]] finds out which cell fired. In motor cortex, the activity of a whole population looks nearly the same without it, if you simply count every [[t:thresholdcrossing|threshold crossing]].[[c:trautmann2019]] Decoders lose about 5%.[[c:evenchen2020]]</p>
+<p><b>Shapes.</b> Without names, nobody needs to know what a spike looked like. One bit per millisecond will do: spike, or no spike.</p>
+<p><b>Even the spikes.</b> Take only the frequencies from 300 to 1,000 Hz, and measure how strong they are. This is called [[t:spikingbandpower|spiking band power]]. It’s ruled by the cells nearby, predicted finger movements of monkeys as well as spikes did or better, and needs only 2,000 samples a second. In a simulation of the electronics, that cut the power from 11 to 1.1 mW.[[c:nason2020]]</p>
+
+<figure class="bench" data-sim="throwaway" data-title="How little can you send?" data-tag="A hand, 96 electrodes, and a decoder that gets fewer and fewer bits">
+<p class="intro">A decoder follows a hand that reaches from target to target. You decide what the electrodes send. Each setting leaves a dot in the plot. Look for the corner where the bits are few and the dot is still high.</p>
+<ol class="try">
+<li data-task="one">Go from every voltage to one bit per millisecond. What does the decoder lose?</li>
+<li data-task="thousand">Stay above 0.5 with 1,000 bits per second, for all electrodes together.</li>
+<li data-task="late">Send one count every 300 ms. Why is that so bad?</li>
+<li data-task="wrong">Let more and more bits arrive wrong. When has the decoder lost half?</li>
+</ol>
+<div class="model"><p>The reaches, the electrodes and the noise are simulated, and set to match the recording in the lab: a new target every 1.2 seconds, 8 or 9 spikes per second and electrode, cells that run 125 ms ahead of the hand, and information that’s spread very unevenly. Nearly all scores land within 0.05 of the first day in the lab. Only the roughest code, one bit every 100 ms, does 0.1 better here than in the real monkey. R² says how much of the ups and downs of the hand’s speed the decoder explains. It learns from five minutes, and is tested on the next two.</p></div>
+</figure>
+
+<p>Why not put the whole decoder on the implant? In 2022, a group in Michigan did that with a chip for 93 electrodes. It measured the band power, worked out how two groups of fingers should move, and used 588 µW, not counting the amplifiers. The arithmetic of the decoder itself took only 17 of them, and only 1 bit in 2,325 was left to send. A monkey hit 96% of its targets with it, and needed 2.4 seconds for each. With a rack of computers, 20 days earlier, it had been 100% and 0.96 seconds.[[c:an2022]]</p>
+<div class="call call--trap"><b class="call-t">Trap: gone is gone</b><p>What you throw away in the skull, nobody can bring back. You can’t try a better decoder on last year’s recordings. You can’t see that an electrode has gone bad and only hears noise. And questions about single cells need single cells, so there the names do matter.[[c:trautmann2019]] A good implant can also send everything, from a few electrodes, for a minute, when someone asks.</p></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>The 2025 chip with 65,536 electrodes was built at Columbia. Bijan Pesaran and two colleagues from Penn’s department of neurosurgery were among those who tested it on the motor cortex of a monkey.[[c:bisc2025]] Ten years earlier, engineers and neurosurgeons at Penn made a wireless system called PennBMBI, which records in one place, looks for spikes, and can stimulate in another.[[c:pennbmbi]] And Konrad Kording, now at Penn, counted with a colleague how many neurons people could record at once. Since the 1950s, the number has doubled about every seven years.[[c:stevenson2011]] At that pace, it takes 46 years to get from 1,000 to 100,000. If the power per electrode doesn’t fall a hundredfold in that time, heat will stop us first.</p></div>
+
+<h2 id="paper">One paper, closely</h2>
+<p>Most engineers ask how good a recording can get. This group asked how bad it may get before anyone notices. They took recordings from three monkeys and one person with paralysis, spoiled them on purpose, and decoded the movement again.</p>
+[[paper:evenchen2020]]
+<ol class="look">
+<li><b>One number for all mistakes.</b> It doesn’t matter whether a spike was lost in the amplifier, in the converter or in the radio. So they flipped bits at random, spike to no spike and back, one millisecond at a time.</li>
+<li><b>The result.</b> Up to 1 wrong bit in 1,000, the decoder did about as well as before. That fits. At 10 spikes a second, 1 millisecond in 100 holds a spike, so false ones start to matter when they’re no longer rare next to the true ones. Today’s implants are built for fewer than 1 in 10,000, and pay for it in power.</li>
+<li><b>Everything else can be worse, too.</b> A band from 0.5 to 3 kHz did as well as a wide one, 7 good bits were enough, and so was a noisier amplifier.</li>
+<li><b>The bill.</b> From 480,000 bits a second and electrode to 1,000. The estimated power drops about a hundredfold against a commercial system, and tenfold against other research chips. After that, 92% of what’s left goes into the amplifier. Solve one problem, and you meet the next.</li>
+<li><b>The soft spots.</b> Nothing was built. The power was calculated with some of the best parts ever published, such as a radio at 8.5 picojoules per bit. The movements were simple, with about two minutes from each day. And for every setting, the best threshold was searched again. An implant would have to do that by itself.</li>
+<li><b>Read the last page.</b> Two of the authors were consultants to a company that builds such implants. That doesn’t make the result wrong. It’s good that they say so, and good to know.</li>
+</ol>
+
+<h2 id="lab">Lab: throw it away</h2>
+<p>A monkey reached from target to target for six minutes, with 96 electrodes in its motor cortex.[[c:odoherty2020]] The script predicts the speed of the hand from the spikes, and then sends less and less. The file makes the point before you even start. It holds 84 MB. 77 of them are the shapes of the spikes, and 2 are their times. We ran it on two days of the same monkey:</p>
+<p><a class="get" href="../assets/labs/chips.py" download>chips.py <small>Python, 100 lines, needs NumPy and h5py</small></a></p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Sent by each electrode</th><th scope="col">Bits per second</th><th scope="col">R², day 1</th><th scope="col">R², day 2</th></tr></thead>
+<tbody>
+<tr><td>Every millisecond, and which cell it was</td><td>about 2,300</td><td>0.59</td><td>0.68</td></tr>
+<tr><td>Every millisecond, spike or not</td><td>1,000</td><td>0.57</td><td>0.65</td></tr>
+<tr><td>A count every 50&nbsp;ms, up to 7</td><td>60</td><td>0.57</td><td>0.65</td></tr>
+<tr><td>Every 50&nbsp;ms, any spike or none</td><td>20</td><td>0.40</td><td>0.52</td></tr>
+<tr><td>A count every 100&nbsp;ms, up to 7</td><td>30</td><td>0.55</td><td>0.63</td></tr>
+<tr><td>A count every 300&nbsp;ms, up to 15</td><td>13</td><td>0.29</td><td>0.38</td></tr>
+<tr><td>Every 100&nbsp;ms, up to 7, best 33 electrodes</td><td>30, or 990 in total</td><td>0.52</td><td>0.59</td></tr>
+</tbody></table></div>
+<p>So 990 bits per second, for everything, keep 91% of the score on both days. A clinical system would send 46 million for these electrodes. The paper’s limit shows up as well: with 1 wrong bit in 1,000, day 1 drops from 0.57 to 0.55, and with 1 in 100 to 0.43. And electrodes count more than bits. With 32 electrodes picked at random you get 0.39. With the best 32, it’s 0.54. Three things to try:</p>
+<ul>
+<li>One bit every 50 ms, but a smarter one. Let it say “more spikes than usual for this electrode” instead of “any spike”. We got 0.50 instead of 0.40.</li>
+<li>Your radio is bad, and 1 bit in 30 arrives wrong. Send every bit three times, and let the majority decide. What do you gain, and what does it cost in power?</li>
+<li>Beat us. With 1,000 bits per second in total, we got 0.52. We tried eight other codes, and none was clearly better.</li>
+</ul>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>A code that ages well. Another monkey’s finger movements were recorded on 303 days in three and a half years, and all of it is public.[[c:temmar2025]] We took the band power of 96 electrodes on the first of three days, and squeezed it into 3 bits every 100 ms, with a scale for each electrode. The decoder kept 0.41 of 0.43. Then we left the scales as they were. The signals shrank over the years. After 506 days, the old scales gave 0.36 where fresh ones gave 0.39. After 1,148 days, it was 0.08 against 0.19. So an implant that sends little has to retune itself, and nobody outside sees the raw signal to tell it when. Build a rule for that. When does it retune, how does it know, and how many bits does it spend on telling the outside? Test it on 20 days that you haven’t looked at before.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>All power becomes heat. On the brain, about 34 mW make 1 °C, so 1,000 electrodes get 34 µW each.</li>
+<li>Half the noise costs four times the power. Once the amplifier is half as loud as the brain, stop paying.</li>
+<li>First the radio makes the heat. Send less, and it’s the amplifiers. There’s always a next bottleneck.</li>
+<li>A decoder for movement needs few bits, and many good electrodes. But what you throw away in the skull is gone.</li>
+</ol></section>
+
+[[quiz]]
+? The noise between the spikes is 9 µV, and your amplifier adds 4.5. You pay four times as much for one with half the noise. What happens to all noise together?
+- It falls by half
+* It falls by 8%
+- It stays exactly the same
+= Noises add as squares. The total goes from 10.1 to 9.3 µV. The brain makes most of it, and that part isn’t for sale.
+? An implant on the brain sends only spikes, and 9 parts in 10 of its heat come from the amplifiers. You halve its bits once more. How much cooler does it get?
+- Half as warm
+- A quarter cooler
+* At most 5%
+= Only the radio’s tenth can shrink, and you took away half of that. Now the amplifiers are the place to save.
+? A press release says: “65,536 electrodes.” What do you ask first?
+- How long the battery lasts
+* How many at the same time, and with how many samples per second
+- Which cells they touch
+= The radio decides that. The implant in this chapter reads 1,024 of its 65,536 at a time.
+? An implant sits 20 mm below the scalp. Which radius is best for the loop outside?
+- 10 mm
+* 28 mm
+- As large as possible
+= The best radius is the square root of 2 times the depth. A larger loop spreads its field over tissue that doesn’t need it.
+? A decoder on the implant sends only the finished movement. What can’t you do any more?
+- Control a cursor
+- Change the speed of the cursor
+* Find out later whether another decoder would have been better
+= For that, you’d need the signals that never left the skull.
+[[/quiz]]
+
+=== refs ===
+simeral2021: Free. The day without a cable, minute by minute.
+kim2007: The heat of a chip on a Utah array, calculated and measured.
+serrano2023: The same question for a box in the skull.
+serrano2024: And for one in the chest.
+marblestone2013: Free. What physics allows, if you wanted to record a whole mouse brain. Long, and worth it.
+evenchen2020: Free.
+nason2020: Free. Why the power in a low band does so well.
+harrison2009: Free. 100 amplifiers, spike detectors and a radio on one chip, and an honest report of what went wrong.
+musk2019: Free. A company describes its first chips and the robot that places the threads.
+bisc2025: Free. The thinnest one, with power and data through the air.
+an2022: Free. A decoder on less than a milliwatt.
+khan2020: Free. Coils, plates and sound: all the ways to send power into a body.
+trautmann2019: Free. When you can skip spike sorting, and when you can’t.
+stevenson2011: Free. Seven years to double, and what that means for analysis.
+pennbmbi: Recording, sensing and stimulating without wires.
+odoherty2020: Free, CC BY. The recordings in the lab. There are 47 sessions.
+temmar2025: Free. 312 sessions with one monkey. The data are DANDI set 001201.

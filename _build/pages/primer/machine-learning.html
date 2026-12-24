@@ -1,0 +1,191 @@
+lede: A decoder is a rule learned from examples. This chapter is about teaching one, and then about the harder part, which is finding out whether it learned anything.
+description: Machine learning for neurotech, hands on: classifiers, overfitting, data leakage, honest cross-validation, Kalman filters, deep learning for EEG, Riemannian geometry and neural manifolds.
+---
+<p class="lead">For a few years, a string of papers reported that a computer could tell which picture a person was looking at from their EEG alone. Then another team repeated the experiment with one change: they shuffled the order of the pictures. The decoding stopped working.[[c:li2021]]</p>
+
+<p>In the original recordings, all the pictures of one kind had been shown together, in a block. Brain signals drift slowly over minutes, so any two moments from the same block look alike. The network had learned to tell what time it was. Nobody cheated, and the accuracy was real. It just wasn’t the accuracy of anything interesting.</p>
+
+<p>That is the theme of this chapter. Training a decoder takes ten lines of code. Knowing what its score means takes some practice, and you can get most of that practice on this page.</p>
+
+<h2 id="line">Features, and a line between them</h2>
+<aside class="side"><b>Why the left side drops</b> Moving the right hand, or imagining it, quiets the mu rhythm over the <em>left</em> motor cortex. See [[ch:brain]] for the crossing over.</aside>
+<p>A decoder never sees “a thought”. It sees [[t:feature|features]]: a few numbers computed from each trial. Say you ask someone to imagine moving their left or right hand. From [[ch:signals]] you know how to measure the strength of a rhythm, so take two numbers per trial, the 8 to 30 Hz power over the left motor cortex and over the right. Now each trial is a dot on a sheet of paper.</p>
+<p>A [[t:classifier|classifier]] divides the paper into regions. The oldest one worth knowing is still one of the best: [[t:lda|linear discriminant analysis]], or LDA, which goes back to a 1936 paper about measuring iris flowers.[[c:fisher1936]] It draws a straight line, and the recipe fits on one line too:</p>
+<div class="eq">$$\mathbf{w} = \Sigma^{-1}\left(\boldsymbol{\mu}_1 - \boldsymbol{\mu}_0\right)$$<p class="where">$\boldsymbol{\mu}_0$ and $\boldsymbol{\mu}_1$ are the centers of the two clouds, $\Sigma$ is their shared [[t:covariance|covariance]] (how the features spread and move together), and $\mathbf{w}$ points across the boundary</p></div>
+<p>In words: start with the direction from one cloud to the other, then lean away from directions where the noise is large.</p>
+
+<figure class="bench" data-sim="classify" data-title="Draw the line" data-tag="Two features, two classifiers, and the difference between learning and memorizing">
+<p class="intro">Every dot is one trial. The decoder learns from these dots only, and then gets tested on 1,000 trials it has never seen.</p>
+<ol class="try">
+<li data-task="few">Drop to 12 training trials or fewer and record new ones five times. How far does the line swing?</li>
+<li data-task="overfit">Switch to nearest neighbors with one vote. Compare its score on its own trials with its score on new ones.</li>
+<li data-task="tune">With 60 or more trials, find a number of voters that does nearly as well as anything could.</li>
+</ol>
+<div class="model">
+<p>Both clouds are bell-shaped with the same spread, and the two features are correlated at 0.5, as neighboring channels tend to be. That is exactly the situation LDA assumes, so here it can’t be beaten in the long run. “The best any rule could do” is computed from the true clouds. A score on 1,000 trials is itself only good to about two points either way, so now and then you’ll seem to beat it. Real features have outliers, drift during a session, and come in dozens rather than two.</p>
+</div>
+</figure>
+
+<h2 id="overfitting">Learning versus memorizing</h2>
+<p>One nearest neighbor scores 100% on the trials it was trained on, because the nearest neighbor of any training trial is itself. On new trials it does worse than a plain line. It learned the noise along with the signal. This is [[t:overfitting|overfitting]], and it’s why a score on training data tells you nothing.</p>
+<p>More features make it worse. Each one adds another direction in which chance can line up with your labels. With 64 channels and a few dozen trials, even LDA is in trouble, because it has to estimate how every channel varies with every other: 2,080 numbers. The standard fix is [[t:regularization|regularization]], which means holding the model back on purpose. For LDA it’s called shrinkage: blend the measured covariance with a plain, round one.</p>
+<div class="eq">$$\Sigma_\gamma = (1-\gamma)\,\Sigma + \gamma\,\nu I$$<p class="where">$\nu$ is the average variance, $I$ the identity matrix, and $\gamma$ between 0 and 1 can be computed from the data, with no tuning</p></div>
+<p>For brain responses to single flashes this was “far superior” to plain LDA.[[c:blankertz2011]] In scikit-learn it’s one argument, <code>shrinkage="auto"</code>. A review of ten years of EEG classifiers also recommends it when training data are short,[[c:lotte2018]] and they always are.</p>
+
+<h2 id="leakage">How to decode nothing at all</h2>
+<p>You can’t test on training data, so you hold some trials back. With few trials you take turns: train on four fifths, test on the last fifth, and rotate until every trial has been tested once. That’s [[t:cross-validation|cross-validation]], and it works if the test trials had no influence on the decoder. None. If they did, you have [[t:leakage|leakage]].</p>
+<p>Here is the classic way to get it wrong. You have 1,000 features: every channel, at every frequency, at several moments. Too many. So you find the ten that differ most between left and right, keep those, and cross-validate. It sounds careful. Try it on random numbers.</p>
+
+<figure class="bench" data-sim="leak" data-title="Decode pure noise" data-tag="Feature selection, done wrong and done right, on data with nothing in it">
+<p class="intro">Every “study” here is random numbers with random labels. There’s nothing to find. Each one still reports an accuracy.</p>
+<ol class="try">
+<li data-task="magic">Get an average accuracy above 80% out of nothing.</li>
+<li data-task="honest">Keep at least 500 features, and fix the analysis so that noise scores 50% again.</li>
+<li data-task="small">Stay honest, but use 30 trials or fewer. How good does the luckiest study look?</li>
+</ol>
+<div class="model">
+<p>Each study draws fresh random numbers, keeps the ten features with the largest difference between classes, and runs five-fold cross-validation with a nearest-center classifier. The only thing the switch changes is whether the ten are chosen from all trials or only from the training trials of each round. The pale band is where 95% of studies would land if every trial were an independent coin flip.</p>
+</div>
+</figure>
+
+<p>The selection step had already seen the answers to the test. Neuroscientists call this circular analysis, or double dipping,[[c:kriegeskorte2009]] and it’s not a beginner’s mistake. A survey found leakage in 17 scientific fields, touching 294 papers. In the one case its authors reworked in full, predicting civil wars, the complex models lost their advantage over decades-old statistics once the errors were fixed.[[c:kapoor2023]]</p>
+<p>We made the same mistake on purpose with real brain data. The recordings are public: people imagining their left or right fist, 45 trials each.[[c:goldberger2000,schalk2004]] For each of 30 people, our script learned [[t:csp|CSP]] filters and trained an LDA on their output. The filters are learned from labeled trials, so they can leak like any other feature.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Labels</th><th scope="col">Filters learned from all trials</th><th scope="col">Filters learned from training trials only</th></tr></thead>
+<tbody>
+<tr><td>Real</td><td class="num">86%</td><td class="num">58%</td></tr>
+<tr><td>Shuffled</td><td class="num">80%</td><td class="num">50%</td></tr>
+</tbody><caption>Average accuracy at telling imagined left from right fist, over the same 30 people. With shuffled labels there is nothing to find.</caption></table></div>
+<p>Read the bottom row first. With the labels scrambled, the leaky version still reports 80%. So its 86% on real labels says almost nothing, and the honest number is 58%. That average hides a lot: the best person reached 100% and the worst 42%. The script is in our repository, and [[ch:toolkit]] walks through it.</p>
+<div class="call call--trap"><b class="call-t">Trap: neighbors in time</b><p>Leakage doesn’t need feature selection. Cut one long recording into overlapping windows, shuffle, and split, and nearly identical windows land on both sides. The block-design story above is the same thing. Split by whole trials at least, by session if you want to know about next week, and by person if you want to know about the next user.</p></div>
+
+<h2 id="chance">What would luck look like?</h2>
+<p>With two choices, a coin gets 50%. But a coin tossed 45 times doesn’t land on heads exactly half the time. It takes 29 right out of 45, or 64%, before luck alone becomes an unlikely explanation (under 5%). The formula is the binomial, and it’s worth having on a sticky note:</p>
+<div class="eq">$$p = \sum_{k=c}^{n} \binom{n}{k}\, p_0^{\,k}\,(1-p_0)^{\,n-k}$$<p class="where">the probability of $c$ or more correct out of $n$ trials when guessing right with [[t:chance-level|chance]] $p_0$</p></div>
+<p>Simulations with small samples of pure noise found scores up to 70% and higher.[[c:combrisson2015]] Even at 100 samples, the error bar on a cross-validated accuracy is around ±10 percentage points, and the usual way of computing it, from the spread across folds, comes out much too small.[[c:varoquaux2018]]</p>
+<p>The most reliable check is the one in the table above. Shuffle the labels, rerun <em>everything</em>, feature selection included, and repeat a few hundred times. If your pipeline finds signal in shuffled labels, the pipeline is broken.</p>
+<div class="call call--bench"><b class="call-t">On the bench: six questions for any accuracy</b><p>1. What is chance, for this many classes and this many trials? 2. How many people, and how do the individuals look? 3. Was it split by trial, session or person? 4. What was tuned, and on which data? 5. Was it live, or worked out afterward? 6. How did a simple method do on the same data? A paper that answers all six deserves your trust. So does a teammate.</p></div>
+
+<h2 id="tracking">Following something that moves</h2>
+<p>Left or right is a choice. A cursor needs a position, fifty times a second. Neurons in motor cortex are tuned to the hand’s movement ([[ch:brain]]), so you can fit a line from firing rates to velocity and read it out. The result jitters terribly, because every reading starts from scratch.</p>
+<p>But you know something about hands. They don’t teleport. Where a hand is now, and how fast it’s going, tells you a lot about where it will be 20 milliseconds from now. A [[t:kalman-filter|Kalman filter]] combines that expectation with the evidence, and it does it in two steps, over and over:[[c:kalman1960]]</p>
+<div class="eq">$$\begin{aligned}\text{predict:}\quad & \hat{\mathbf{x}}^- = A\,\hat{\mathbf{x}} \\ \text{correct:}\quad & \hat{\mathbf{x}} = \hat{\mathbf{x}}^- + K\left(\mathbf{y} - C\,\hat{\mathbf{x}}^-\right)\end{aligned}$$<p class="where">$A$ is how hands move, $C$ is how neurons respond, $\mathbf{y}$ is what they did, and $K$ decides how much to believe them</p></div>
+<p>The term in brackets is surprise: what the neurons said, minus what you expected them to say. The gain $K$ is worked out from the two uncertainties. Noisy neurons, small $K$. Unpredictable hand, large $K$.</p>
+
+<figure class="bench" data-sim="kalman" data-title="Trust, but verify" data-tag="A Kalman filter tracking a hand from noisy neurons">
+<p class="intro">The orange dots are read straight from the neurons, one time step at a time. Aqua is the Kalman filter, using the very same neurons.</p>
+<ol class="try">
+<li data-task="best">Find the balance between physics and neurons that misses by the least.</li>
+<li data-task="turn">Trust the physics far too much. Where does the filter go wrong?</li>
+<li data-task="drop">Silence a third of the neurons halfway. Then recalibrate, and compare.</li>
+</ol>
+<div class="model">
+<p>The state is position and velocity in two dimensions, updated every 20 ms. Each simulated neuron responds linearly to both, plus bell-curve noise. The field is 20 cm wide. The slider sets how much the filter lets position and velocity change by surprise at each step. The shaded ellipse holds about 86% of the filter’s own belief about where the hand is. Real neurons are noisier in odder ways, real rates can’t go below zero, and the decoder has to learn its $A$ and $C$ from data.</p>
+</div>
+</figure>
+
+<p>This idea has a long history in the field. Kalman decoding of hand movement was worked out on recordings from monkeys,[[c:wu2006]] and the same kind of filter has since driven a cursor for a person with paralysis.[[c:simeral2011]] The next big gain didn’t come from a fancier filter. It came from thinking about the person: assume they always want to move <em>toward</em> the target, and retrain the decoder on what they meant instead of what the cursor did. In two monkeys, that halved the time to reach a target.[[c:gilja2012]]</p>
+
+<h2 id="deep">Deep networks, honestly</h2>
+<p>A [[t:neural-network|neural network]] learns its own features instead of taking yours. For pictures and text that changed everything. For brain signals the record is good and less dramatic, and it depends a great deal on how much data there is.</p>
+<ul>
+<li><strong>EEG, one person at a time.</strong> Well-designed convolutional networks averaged 84.0% on movement decoding, against 82.1% for a tuned classic built on [[t:csp|CSP]].[[c:schirrmeister2017]] That’s a tie with extra steps. A small network, EEGNet, did well across four quite different kinds of EEG task,[[c:lawhern2018]] and it’s a sensible first one to try.</li>
+<li><strong>Spikes.</strong> For decoding movement and position from recorded neurons, modern methods clearly beat the Kalman and Wiener filters,[[c:glaser2020]] offline.</li>
+<li><strong>Pooling people.</strong> With 175 volunteers and a network shared between them, 3 seconds of MEG were enough to pick the right snippet of speech from more than 1,000, up to 41% of the time.[[c:defossez2023]] That means recognizing what someone <em>heard</em>, from a list, in a lab scanner.</li>
+<li><strong>Pretraining.</strong> Language models learn from unlabeled text first. The same trick works on EEG: one model pretrained on a huge pile of recordings could be adapted to new people, tasks and hardware.[[c:kostas2021]] This is [[t:transfer-learning|transfer learning]], and it’s where much of the current effort goes. A review calls its benefits real and hard to predict.[[c:lotte2018]]</li>
+</ul>
+<p>How do you compare all of these fairly? Run them on the same public datasets with the same splits. A project called MOABB did it with 12 datasets and more than 250 people, and found that many methods validated on one dataset didn’t hold up on others.[[c:jayaram2018]] Use it before you believe a new method, especially your own. And if your decoder’s output is text, feed it noise as well. [[ch:speech]] shows why.</p>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>The comparison of decoders on spikes comes with a tutorial and code,[[c:glaser2020]] from the Kording Lab here at Penn. It’s the best single weekend project we can suggest for this chapter. More labs in our <a href="../penn.html">guide to neuro at Penn</a>.</p></div>
+
+<h2 id="geometry">The covariance trick</h2>
+<p>One method deserves its own section, because it does so well with so little.[[c:lotte2018]] Forget band power. Describe each trial by its covariance matrix: how strong each channel is, and how every pair moves together. That’s all CSP ever looks at, too.</p>
+<p>The catch is that covariance matrices don’t live on flat ground. A variance can’t be negative, so the space has an edge, and straight-line distances mislead near it. If you measure distances along the curved space instead, a trial can be classified by asking which class average is closer. The distance is</p>
+<div class="eq">$$\delta(P_1, P_2) = \sqrt{\sum_i \ln^2 \lambda_i}$$<p class="where">$\lambda_i$ are the eigenvalues of $P_1^{-1}P_2$. Doubling a variance and halving it now count as equally big changes</p></div>
+<p>On a four-class motor imagery benchmark, flattening this space around its average and then running LDA raised the mean accuracy from 65.1% to 70.2%, compared with CSP and LDA.[[c:barachant2012]] There’s a bonus: this distance doesn’t change if the channels are mixed by any invertible matrix. Rescale a channel, or re-reference from one electrode to another, and the answer stays the same. The Python library is called pyRiemann. Make it your second baseline, right after LDA.</p>
+
+<h2 id="manifold" data-deep>The shape of a movement</h2>
+<p>Record 60 neurons and you have 60 numbers at every moment, a point in a 60-dimensional space. Neurons share inputs and talk to each other, though, so the point doesn’t wander everywhere. Again and again it stays near a surface with far fewer dimensions, a [[t:manifold|neural manifold]].[[c:gallego2017]]</p>
+<p>[[t:pca|Principal component analysis]] is the plainest way to find it. Write the covariance of the neurons as</p>
+<div class="eq">$$\Sigma = V \Lambda V^{\text{T}}$$$$\text{share held by the first } k = \frac{\sum_{i \le k} \lambda_i}{\sum_i \lambda_i}$$<p class="where">the columns of $V$ are directions in neuron space, sorted by how much activity varies along them</p></div>
+<p>and keep the first few directions. You have already met the surprise it can reveal: in monkeys reaching, the population state rotates, even though the reach itself doesn’t.[[c:churchland2012]]</p>
+
+<figure class="bench" data-sim="manifold" data-title="Find the flower" data-tag="Sixty neurons, eight reaches, and the few dimensions they share">
+<p class="intro">Each colored path is the whole population during one reach, squeezed into three dimensions. Drag to look around.</p>
+<ol class="try">
+<li data-task="flat">How many dimensions does it take to hold 90% of the activity? Watch the rebuilt neuron as you add them.</li>
+<li data-task="find">Turn the cloud until all eight reaches separate.</li>
+<li data-task="noise">Compare one trial per reach with an average of many.</li>
+</ol>
+<div class="model">
+<p>Sixty simulated neurons, each a random mixture of five hidden signals: a strong rotation, a “now moving” signal, and a weak extra pair. Their spike counts carry noise that shrinks as trials are averaged, and are smoothed over about 70 ms. The analysis is ordinary PCA, and it isn’t told about the hidden signals or the reach directions. Since we built the data from few dimensions, finding few dimensions is no discovery. In real data it is one, though smoothing and averaging also make data look simpler than they are.</p>
+</div>
+</figure>
+
+<p>PCA is the start of a family.[[c:cunningham2014]] LFADS trains a network to generate the activity of single trials from a learned dynamical system, and it could stitch together recordings from different days, months apart.[[c:pandarinath2018]] CEBRA uses behavior or time to shape the space, and gave consistent maps from two very different ways of recording.[[c:schneider2023]] What moves the point along, and how you’d prove it, is a chapter of its own: [[ch:states]].</p>
+
+<h2 id="drift">Decoders age</h2>
+<p>You train a decoder on Monday. By Thursday it’s worse. Gel dries, and the cap never sits in quite the same place. Implants aren’t immune: even within one session, 84% of the units recorded in three people changed their firing rate, and the authors put most of that down to the brain itself, not the hardware.[[c:perge2013]]</p>
+<p>Three remedies are in use. You can recalibrate with fresh labeled trials, which costs the user time every day. You can let the decoder adapt as it runs: in EEG, adaptive classifiers generally beat fixed ones, even without labels.[[c:lotte2018]] Or you can line up the low-dimensional shape of today’s activity with last month’s, and keep the old decoder. In monkeys that rescued control after sudden, severe changes, without knowing what the animals were trying to do.[[c:degenhart2020]] All three assume that the person holds still in the meantime. People don’t: they learn too, and [[ch:colearning]] is about what happens then.</p>
+<p>And one part of the loop is always adapting: the person. They’re learning your decoder while it’s learning them. Change it too often and you’ve moved the target. [[ch:bci]] is about what happens next.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Start with a line. Shrinkage LDA on sensible features is the baseline that everything else has to beat.</li>
+<li>A score counts only if the test data influenced nothing, feature selection included.</li>
+<li>Shuffle the labels and rerun the whole pipeline. If it still “works”, it doesn’t.</li>
+<li>Small samples swing widely. Say how many trials, how many people, and what chance looks like.</li>
+<li>Knowing how the world moves is information. Combine it with the neurons, in proportion to how much you trust each.</li>
+</ol>
+</section>
+
+[[quiz]]
+? You z-score every feature using the mean and spread of the whole dataset, then cross-validate. Is this leakage?
+- No, because z-scoring doesn’t use the labels
+* Yes, though usually a mild one, because test trials shaped the numbers the decoder was trained on
+- Only if the classifier is a neural network
+= Anything computed from the test trials counts. Without labels the damage is often small, but it can be large when sessions or people differ. Put the scaling inside the pipeline, so it’s fitted on training data only.
+? A headset demo reports 70% accuracy at telling “focused” from “relaxed”, from 20 trials of one person. What’s the best first reaction?
+- 70% beats 50%, so it works
+- It’s useless, because decoders need at least 90%
+* With 20 trials, 14 right happens by luck about 6% of the time, so ask for more trials
+= The chance of 14 or more heads in 20 tosses is 5.8%. It might work. It might be a coin. (And ask what else differed: did they close their eyes to relax?)
+? You lower a Kalman filter’s trust in the neurons a lot. What will the user notice?
+* The cursor is smooth, but it lags and overshoots when they change direction
+- The cursor shakes more
+- Nothing, because the neurons haven’t changed
+= Trusting the motion model means assuming the hand keeps going as it was. That removes jitter and makes sharp turns look like noise.
+? Which split tells you how a decoder will do on a new user who gives no training data?
+- Random trials from everyone, held back for testing
+- The last session of each person, held back
+* Entire people, held back one at a time
+= If any trial of a person is in the training set, the decoder has met them. Splitting by person usually gives the lowest score of the three, and it’s the honest one for this question.
+[[/quiz]]
+=== refs ===
+li2021: The block-design story. Read it before designing any experiment with categories.
+fisher1936: Where linear discriminants come from, with the original iris data.
+blankertz2011: The tutorial on LDA with shrinkage for single-trial brain responses.
+lotte2018: What was tried for EEG between 2007 and 2017, and what held up.
+kriegeskorte2009: Names the problem of using the same data twice, and shows it on noise.
+kapoor2023: Leakage across science, with a taxonomy of eight kinds and a checklist.
+goldberger2000: PhysioNet, the archive that hosts the motor imagery recordings we used.
+schalk2004: BCI2000, the system those recordings were made with.
+combrisson2015: How far above 50% luck can take you, with tables.
+varoquaux2018: Why the error bars on cross-validation are larger than they look.
+kalman1960: The original filter, developed for engineering problems.
+wu2006: Kalman decoding of hand motion from motor cortex, tested offline on recordings from monkeys.
+simeral2011: One person, 1,000 days after their implant, controlling a cursor with a Kalman filter.
+gilja2012: The ReFIT filter. Tested in two monkeys, live.
+schirrmeister2017: Convolutional networks against filter-bank CSP, plus a look at what the networks learned. Free to read.
+lawhern2018: EEGNet, one small network tested on four kinds of EEG task.
+glaser2020: Old and new decoding methods compared on three brain areas, with tutorial code. Free to read.
+defossez2023: Matching MEG and EEG to speech people heard, using four public datasets.
+kostas2021: BENDR, an early large pretrained model for EEG. Free to read.
+jayaram2018: MOABB, a fair comparison of BCI algorithms on many open datasets.
+barachant2012: The paper that brought Riemannian geometry to BCIs.
+gallego2017: A readable introduction to neural manifolds in movement. Free to read.
+churchland2012: Rotations in motor cortex during reaching. See [[ch:brain]].
+cunningham2014: Which dimensionality-reduction method to use, and how not to over-read it. Free to read.
+pandarinath2018: LFADS, for single trials. Free to read.
+schneider2023: CEBRA, which can use behavior to shape the map. Free to read.
+perge2013: How much signals change within a session, in three people with implants. Free to read.
+degenhart2020: Keeping a decoder alive by aligning manifolds, in monkeys. Free to read.

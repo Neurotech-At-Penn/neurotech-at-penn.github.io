@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chips in the skull · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="The electronics of brain implants, hands on: amplifier noise against power, heat limits, data rates and the energy of a bit, wireless power, spikes and counts instead of voltages, decoding on the chip, and a lab that throws away real recordings until the decoder notices.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/chips.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Chips in the skull · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="The electronics of brain implants, hands on: amplifier noise against power, heat limits, data rates and the energy of a bit, wireless power, spikes and counts instead of voltages, decoding on the chip, and a lab that throws away real recordings until the decoder notices.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/chips.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="chips" data-part="pickup" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="chips">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span><a href="index.html#deep-end">The deep end</a><span>/</span>Chapter D7<span>/</span>Chips in the skull</p>
+      <h1 data-split>A thousand channels, <em>no wires.</em></h1>
+      <p class="lede reveal">Every electrode needs an amplifier, every bit needs a radio, and all of their power ends up as heat next to the brain. What an implant can afford, and how little a decoder really needs.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 30 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-quiet">3 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="electronics.html">Electronics</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">17 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="chips"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#budget"><span>D7.1</span>Everything becomes heat</a></li><li><a href="#quiet"><span>D7.2</span>What silence costs</a></li><li><a href="#bits"><span>D7.3</span>What a bit costs</a></li><li><a href="#coil"><span>D7.4</span>Power through the skin</a></li><li><a href="#less"><span>D7.5</span>What the decoder doesn’t need</a></li><li><a href="#paper"><span>D7.6</span>One paper, closely</a></li><li><a href="#lab"><span>D7.7</span>Lab: throw it away</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">At 2:22 one afternoon, a man known as T10 began a day without a cable.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup> He had tetraplegia, and two arrays of 96 electrodes in his cortex. For 24 hours, while he ate, talked on the phone, watched television and slept, two small transmitters on his head sent nearly everything the electrodes heard across the room, 46 million bits every second. The files took up a terabyte. On other days, he moved a cursor with the same transmitters. What he told the computer that way came to about 1.5 bits per second.</p>
+<p>This chapter lives in the gap between those two numbers. T10’s transmitters were screwed onto plugs that go through the skin, and a hole in the skin can let an infection in.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> To close it, the electronics have to move inside. There, every electrode costs power, every bit costs power, and all of that power becomes heat. So what can an implant afford, and what can it leave out? Bring the noise and the converter from <a href="electronics.html">Chapter&nbsp;4</a>, and the decoder from <a href="bci.html">Chapter&nbsp;7</a>.</p>
+
+<h2 id="budget"><span class="sec-n">D7.1</span>Everything becomes heat</h2>
+<p>A computer has a fan. An implant has blood. Nearly every milliwatt it uses ends up as warmth in the tissue around it, and the blood has to carry that away. How warm may it get? On the brain and in the skull, most of the studies we read draw the line at 1 °C more than usual. An older rule of thumb allows 2 °C, and at most 40 mW for every square centimeter of the implant.⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> What does a degree buy? That depends on the place:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">The electronics sit</th><th scope="col">Limit</th><th scope="col">Reached at</th></tr></thead>
+<tbody>
+<tr><td>On the brain, on top of an array⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup></td><td>1&nbsp;°C</td><td>34&nbsp;mW</td></tr>
+<tr><td>In the skull⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup></td><td>1&nbsp;°C</td><td>70&nbsp;mW (47 to 81)</td></tr>
+<tr><td>Under the skin of the chest⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup></td><td>2&nbsp;°C</td><td>378 to 538&nbsp;mW</td></tr>
+</tbody></table></div>
+<p>All three come from computer models of warm tissue. The first was also checked with measurements, in the lab and in living tissue. It says that every milliwatt on the brain adds 0.029 °C, and that gives us an equation for the rest of this chapter:</p>
+<div class="eq"><math display="block" alttext="\Delta T = 0.029 \cdot N \cdot \left( {P} + {R \cdot E} \right)"><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>=</mo><mn>0.029</mn><mo>⋅</mo><mi>N</mi><mo>⋅</mo><mrow><mo>(</mo><mrow class="na"><mi>P</mi></mrow><mo>+</mo><mrow class="hi"><mrow><mi>R</mi><mo>⋅</mo><mi>E</mi></mrow></mrow><mo>)</mo></mrow></mrow></math><p class="where"><math alttext="N"><mrow><mi>N</mi></mrow></math> electrodes, each with <math alttext="{P}"><mrow><mrow class="na"><mi>P</mi></mrow></mrow></math> milliwatts for its amplifier and converter. <math alttext="{R}"><mrow><mrow class="hi"><mi>R</mi></mrow></mrow></math> is how many bits per second the radio sends for each, and <math alttext="{E}"><mrow><mrow class="hi"><mi>E</mi></mrow></mrow></math> the energy of one bit, in millijoules</p></div>
+<p>With 1,000 electrodes on the brain, 34 mW leave 34 millionths of a watt for each. Keep that number in mind: 34 µW.</p>
+
+<h2 id="quiet"><span class="sec-n">D7.2</span>What silence costs</h2>
+<p>First comes the amplifier. A current is a stream of single electrons, and a thin stream is grainy. The more electrons flow through the first transistor, the smoother the stream, and the quieter the amplifier:</p>
+<div class="eq"><math display="block" alttext="{v_{n}^{2}} = \text{NEF}^{2} \cdot \frac{4kT \, U_{T}}{{I}} \cdot {\Delta f}"><mrow><mrow class="k"><msubsup><mi>v</mi><mi>n</mi><mn>2</mn></msubsup></mrow><mo>=</mo><msup><mtext>NEF</mtext><mn>2</mn></msup><mo>⋅</mo><mfrac><mrow><mn>4</mn><mi>k</mi><mi>T</mi><mspace width="0.167em"/><msub><mi>U</mi><mi>T</mi></msub></mrow><mrow class="na"><mi>I</mi></mrow></mfrac><mo>⋅</mo><mrow class="hi"><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow></mrow></mrow></math><p class="where"><math alttext="{v_{n}}"><mrow><mrow class="k"><msub><mi>v</mi><mi>n</mi></msub></mrow></mrow></math> is the noise, <math alttext="{I}"><mrow><mrow class="na"><mi>I</mi></mrow></mrow></math> the current, and <math alttext="{\Delta f}"><mrow><mrow class="hi"><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow></mrow></mrow></math> the width of the band the amplifier listens to. <math alttext="U_{T}"><mrow><msub><mi>U</mi><mi>T</mi></msub></mrow></math> is 27 mV at body temperature. The <a class="term" href="glossary.html#nef" data-term="nef">noise efficiency factor</a> NEF compares the amplifier with one ideal transistor that gets the same current.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> The lower, the better. A well-known design reaches 4 with 16 µA⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup></p></div>
+<p>The noise is squared, and the current isn’t. So half the noise costs four times the power.</p>
+<p>Is it worth it? The amplifier isn’t the only thing that hums. Thousands of neurons fire too far away to be told apart, and on the electrodes in our lab below, the noise between the spikes is about 9 µV. Independent noises add as squares. An amplifier with 4.5 µV, half as loud as that, raises the total to 10.1 µV, and that’s all. A perfect one would bring it back to 9.</p>
+
+<figure class="bench" id="sim-quiet" data-sim="quiet" aria-labelledby="sim-quiet-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D7.1</span>
+<h3 id="sim-quiet-t">The price of silence</h3><div class="bench-tools"></div>
+<p class="bench-intro">An electrode hears a loud cell, a quiet cell and the hum of the brain. You decide how much power its amplifier gets. A spike counts as found when it crosses the red line.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="half">Cut the noise of the amplifier in half. What does it cost?</li>
+<li data-task="floor">Now pay ten times as much again. What happens to all noise together?</li>
+<li data-task="cheap">Find 9 of 10 spikes of the quiet cell, for 6 µW or less.</li>
+<li data-task="narrow">You can only spend 0.3 µW. Which band finds more spikes of the quiet cell?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The two spikes are averages of two real cells from the recording in the lab, 124 and 54 µV tall. The brain’s hum is made of many small spikes at random times, and set to the 9 µV that we measured there. That number includes the amplifier used back then, so the true hum is a bit lower. The amplifier in the bench follows the equation, with a factor of 4 and a supply of 1 volt, so 1 µA is 1 µW. The filter is a simple one, and it makes the spikes smaller, too. The diamond is a chip from 2019.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup> It listens to frequencies down to 3 Hz, and it’s noisier than the ideal curve for its power, like most real chips.</p></div></details>
+</figure>
+
+<p>So a good amplifier for an implant isn’t the quietest one. It’s the one that’s just quiet enough. The chip from 2019 spends 5.2 µW on each amplifier and gets 5.9 µV of noise.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup></p>
+<div class="call call--trap"><b class="call-t">Trap: the number on the data sheet</b><p>A wireless chip from 2009 had 100 amplifiers. One of them alone, on a clean supply, had 4.8 µV of noise. With the whole chip running on its own regulator, it was 20 to 30 µV. And when the power came in through a coil, it was 30 to 40.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> So ask how the noise was measured. With everything switched on, or in peace and quiet?</p></div>
+
+<h2 id="bits"><span class="sec-n">D7.3</span>What a bit costs</h2>
+<p>Next, a converter turns the voltage into numbers. Clinical systems take 30,000 samples a second with 16 bits each. That makes 480,000 bits a second from every electrode.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> With 10 bits, which is enough for spikes, 1,024 electrodes still produce 307 million.</p>
+<p>Then the numbers have to get out, which is called <a class="term" href="glossary.html#telemetry" data-term="telemetry">telemetry</a>. The radio of the 2009 chip needed about 2.1 nanojoules for each bit.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> At that price, 307 million bits a second take 645 mW, nearly 20 times what the brain puts up with. Radios have become better. Good ones now need between a few and a few tens of picojoules, about a hundred times less.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> And there’s a cheaper way: don’t send it.</p>
+
+<figure class="bench" id="sim-heat" data-sim="heat" aria-labelledby="sim-heat-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D7.2</span>
+<h3 id="sim-heat-t">A thousand electrodes and one degree</h3><div class="bench-tools"></div>
+<p class="bench-intro">Build an implant. You choose how many electrodes it has, what its parts cost, what it sends, and where it sits. It starts with 100 electrodes, a chip from 2019 and the radio from 2009.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="all">Send every voltage from 1,000 electrodes, with that old radio. How warm does it get?</li>
+<li data-task="cool">Keep the 1,000 electrodes, the radio and the place on the brain, and get below 1 °C.</li>
+<li data-task="ten">Now fit 10,000 electrodes. What makes the heat this time?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The warming per milliwatt comes from the three studies in the table above. In the chest, we use the careful end of the range. Heat grows in proportion to power, so the lines are straight. The amplifier and converter start at 23 µW per electrode, which is what the 2019 chip takes altogether.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup> “Every voltage” means 30,000 samples a second with 10 bits, “a bit per ms” says whether there was a spike, and “counts” are 3 bits every 50 ms. “Only the answer” is a decoder on the implant that sends 320 bits a second for everything, and takes 6.3 µW per electrode, like a chip described below.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> The glow around the implant shows how warm it gets, not the true shape of the warm spot. Real implants also lose power in their regulators and coils.</p></div></details>
+</figure>
+
+<p>Real designs make the same choices. The 2009 chip had 100 amplifiers, but it sent the full voltage of only one at a time. For the others, it sent the moments when they crossed a threshold.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> An implant from 2025 packs 65,536 electrodes onto a chip that’s 12 millimeters wide and 0.05 millimeters thick, and slides between the brain and its outer cover. Its radio carries 108 million bits a second. That’s enough for 1,024 of the electrodes at a time, with 8,475 samples a second, or for 256 with four times as many. All of it runs on less than 64 mW.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> With our equation, 64 mW would make it 1.9 °C warmer. But that equation belongs to a Utah array, and a chip made for one is about 5 millimeters wide.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> This one is 12, so its heat is spread out. Per square centimeter, it’s 44 mW. That’s below the limit the group cites, and just above the older rule of thumb.</p>
+<p>And don’t judge a device by its amplifiers. In the 2019 chip, an amplifier takes 5.2 µW. With the rest of its chip, that’s 23 µW per electrode. With everything in the box, it’s 244 to 358.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup></p>
+
+<h2 id="coil"><span class="sec-n">D7.4</span>Power through the skin</h2>
+<p>Where do the milliwatts come from? A battery is the obvious answer, but it’s a small one. An earlier system in Michigan ran on 33.6 mW, and that would have emptied a typical medical battery of 200 mAh every day.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> So many designs use a coil. One coil on the scalp makes a magnetic field that changes millions of times a second. A second one in the implant turns it back into a current.</p>
+<p>How strong is the field at a depth <math alttext="d"><mrow><mi>d</mi></mrow></math> below a loop with the radius <span class="nb"><math alttext="r"><mrow><mi>r</mi></mrow></math>?</span></p>
+<div class="eq"><math display="block" alttext="B \propto \frac{r^{2}}{\left( r^{2} + d^{2} \right)^{3/2}} \quad \text{largest for} \quad {r = \sqrt{2} \, d}"><mrow><mi>B</mi><mo>∝</mo><mfrac><msup><mi>r</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup><mo>)</mo></mrow><mrow><mn>3</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></msup></mfrac><mspace width="1em"/><mtext>largest for</mtext><mspace width="1em"/><mrow class="hi"><mrow><mi>r</mi><mo>=</mo><msqrt><mn>2</mn></msqrt><mspace width="0.167em"/><mi>d</mi></mrow></mrow></mrow></math><p class="where">For the same current and the same number of turns. A small loop is strong up close and weak a little farther down. A large one wastes its field on everything around the implant</p></div>
+<p>So for a chip 10 mm deep, a loop 28 mm across is best. Twice as deep, the same rule asks for twice the size, and the field is down to half even then. That’s why the outer part has to sit right above the implant. For the 2025 chip it’s a box of 75 by 75 by 45 mm on the head, and it weighs 151 grams.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> The field warms the tissue it passes through, too, and there’s a limit for that as well, 2 watts per kilogram.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup></p>
+
+<h2 id="less"><span class="sec-n">D7.5</span>What the decoder doesn’t need</h2>
+<p>Let’s throw things away, and ask the decoder each time whether it noticed.</p>
+<p><b>Names.</b> <a class="term" href="glossary.html#spike-sorting" data-term="spike-sorting">Spike sorting</a> finds out which cell fired. In motor cortex, the activity of a whole population looks nearly the same without it, if you simply count every <a class="term" href="glossary.html#thresholdcrossing" data-term="thresholdcrossing">threshold crossing</a>.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup> Decoders lose about 5%.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup></p>
+<p><b>Shapes.</b> Without names, nobody needs to know what a spike looked like. One bit per millisecond will do: spike, or no spike.</p>
+<p><b>Even the spikes.</b> Take only the frequencies from 300 to 1,000 Hz, and measure how strong they are. This is called <a class="term" href="glossary.html#spikingbandpower" data-term="spikingbandpower">spiking band power</a>. It’s ruled by the cells nearby, predicted finger movements of monkeys as well as spikes did or better, and needs only 2,000 samples a second. In a simulation of the electronics, that cut the power from 11 to 1.1 mW.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup></p>
+
+<figure class="bench" id="sim-throwaway" data-sim="throwaway" aria-labelledby="sim-throwaway-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D7.3</span>
+<h3 id="sim-throwaway-t">How little can you send?</h3><div class="bench-tools"></div>
+<p class="bench-intro">A decoder follows a hand that reaches from target to target. You decide what the electrodes send. Each setting leaves a dot in the plot. Look for the corner where the bits are few and the dot is still high.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="one">Go from every voltage to one bit per millisecond. What does the decoder lose?</li>
+<li data-task="thousand">Stay above 0.5 with 1,000 bits per second, for all electrodes together.</li>
+<li data-task="late">Send one count every 300 ms. Why is that so bad?</li>
+<li data-task="wrong">Let more and more bits arrive wrong. When has the decoder lost half?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The reaches, the electrodes and the noise are simulated, and set to match the recording in the lab: a new target every 1.2 seconds, 8 or 9 spikes per second and electrode, cells that run 125 ms ahead of the hand, and information that’s spread very unevenly. Nearly all scores land within 0.05 of the first day in the lab. Only the roughest code, one bit every 100 ms, does 0.1 better here than in the real monkey. R² says how much of the ups and downs of the hand’s speed the decoder explains. It learns from five minutes, and is tested on the next two.</p></div></details>
+</figure>
+
+<p>Why not put the whole decoder on the implant? In 2022, a group in Michigan did that with a chip for 93 electrodes. It measured the band power, worked out how two groups of fingers should move, and used 588 µW, not counting the amplifiers. The arithmetic of the decoder itself took only 17 of them, and only 1 bit in 2,325 was left to send. A monkey hit 96% of its targets with it, and needed 2.4 seconds for each. With a rack of computers, 20 days earlier, it had been 100% and 0.96 seconds.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup></p>
+<div class="call call--trap"><b class="call-t">Trap: gone is gone</b><p>What you throw away in the skull, nobody can bring back. You can’t try a better decoder on last year’s recordings. You can’t see that an electrode has gone bad and only hears noise. And questions about single cells need single cells, so there the names do matter.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup> A good implant can also send everything, from a few electrodes, for a minute, when someone asks.</p></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>The 2025 chip with 65,536 electrodes was built at Columbia. Bijan Pesaran and two colleagues from Penn’s department of neurosurgery were among those who tested it on the motor cortex of a monkey.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> Ten years earlier, engineers and neurosurgeons at Penn made a wireless system called PennBMBI, which records in one place, looks for spikes, and can stimulate in another.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup> And Konrad Kording, now at Penn, counted with a colleague how many neurons people could record at once. Since the 1950s, the number has doubled about every seven years.⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a></sup> At that pace, it takes 46 years to get from 1,000 to 100,000. If the power per electrode doesn’t fall a hundredfold in that time, heat will stop us first.</p></div>
+
+<h2 id="paper"><span class="sec-n">D7.6</span>One paper, closely</h2>
+<p>Most engineers ask how good a recording can get. This group asked how bad it may get before anyone notices. They took recordings from three monkeys and one person with paralysis, spoiled them on purpose, and decoded the movement again.</p>
+<p class="paper-ref">Even-Chen N, Muratore DG, Stavisky SD, et al. <cite>Power-saving design opportunities for wireless intracortical brain–computer interfaces.</cite> <i>Nature Biomedical Engineering</i> 4:984–⁠996 (2020). <a href="https://doi.org/10.1038/s41551-020-0595-9" target="_blank" rel="noopener">doi:10.1038/s41551-020-0595-9</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8286886/" target="_blank" rel="noopener">Free full text</a></p>
+<ol class="look">
+<li><b>One number for all mistakes.</b> It doesn’t matter whether a spike was lost in the amplifier, in the converter or in the radio. So they flipped bits at random, spike to no spike and back, one millisecond at a time.</li>
+<li><b>The result.</b> Up to 1 wrong bit in 1,000, the decoder did about as well as before. That fits. At 10 spikes a second, 1 millisecond in 100 holds a spike, so false ones start to matter when they’re no longer rare next to the true ones. Today’s implants are built for fewer than 1 in 10,000, and pay for it in power.</li>
+<li><b>Everything else can be worse, too.</b> A band from 0.5 to 3 kHz did as well as a wide one, 7 good bits were enough, and so was a noisier amplifier.</li>
+<li><b>The bill.</b> From 480,000 bits a second and electrode to 1,000. The estimated power drops about a hundredfold against a commercial system, and tenfold against other research chips. After that, 92% of what’s left goes into the amplifier. Solve one problem, and you meet the next.</li>
+<li><b>The soft spots.</b> Nothing was built. The power was calculated with some of the best parts ever published, such as a radio at 8.5 picojoules per bit. The movements were simple, with about two minutes from each day. And for every setting, the best threshold was searched again. An implant would have to do that by itself.</li>
+<li><b>Read the last page.</b> Two of the authors were consultants to a company that builds such implants. That doesn’t make the result wrong. It’s good that they say so, and good to know.</li>
+</ol>
+
+<h2 id="lab"><span class="sec-n">D7.7</span>Lab: throw it away</h2>
+<p>A monkey reached from target to target for six minutes, with 96 electrodes in its motor cortex.⁠<sup class="cites"><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup> The script predicts the speed of the hand from the spikes, and then sends less and less. The file makes the point before you even start. It holds 84 MB. 77 of them are the shapes of the spikes, and 2 are their times. We ran it on two days of the same monkey:</p>
+<p><a class="get" href="../assets/labs/chips.py" download>chips.py <small>Python, 100 lines, needs NumPy and h5py</small></a></p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Sent by each electrode</th><th scope="col">Bits per second</th><th scope="col">R², day 1</th><th scope="col">R², day 2</th></tr></thead>
+<tbody>
+<tr><td>Every millisecond, and which cell it was</td><td>about 2,300</td><td>0.59</td><td>0.68</td></tr>
+<tr><td>Every millisecond, spike or not</td><td>1,000</td><td>0.57</td><td>0.65</td></tr>
+<tr><td>A count every 50&nbsp;ms, up to 7</td><td>60</td><td>0.57</td><td>0.65</td></tr>
+<tr><td>Every 50&nbsp;ms, any spike or none</td><td>20</td><td>0.40</td><td>0.52</td></tr>
+<tr><td>A count every 100&nbsp;ms, up to 7</td><td>30</td><td>0.55</td><td>0.63</td></tr>
+<tr><td>A count every 300&nbsp;ms, up to 15</td><td>13</td><td>0.29</td><td>0.38</td></tr>
+<tr><td>Every 100&nbsp;ms, up to 7, best 33 electrodes</td><td>30, or 990 in total</td><td>0.52</td><td>0.59</td></tr>
+</tbody></table></div>
+<p>So 990 bits per second, for everything, keep 91% of the score on both days. A clinical system would send 46 million for these electrodes. The paper’s limit shows up as well: with 1 wrong bit in 1,000, day 1 drops from 0.57 to 0.55, and with 1 in 100 to 0.43. And electrodes count more than bits. With 32 electrodes picked at random you get 0.39. With the best 32, it’s 0.54. Three things to try:</p>
+<ul>
+<li>One bit every 50 ms, but a smarter one. Let it say “more spikes than usual for this electrode” instead of “any spike”. We got 0.50 instead of 0.40.</li>
+<li>Your radio is bad, and 1 bit in 30 arrives wrong. Send every bit three times, and let the majority decide. What do you gain, and what does it cost in power?</li>
+<li>Beat us. With 1,000 bits per second in total, we got 0.52. We tried eight other codes, and none was clearly better.</li>
+</ul>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>A code that ages well. Another monkey’s finger movements were recorded on 303 days in three and a half years, and all of it is public.⁠<sup class="cites"><a class="cite" href="#ref-17" aria-label="Reference 17">17</a></sup> We took the band power of 96 electrodes on the first of three days, and squeezed it into 3 bits every 100 ms, with a scale for each electrode. The decoder kept 0.41 of 0.43. Then we left the scales as they were. The signals shrank over the years. After 506 days, the old scales gave 0.36 where fresh ones gave 0.39. After 1,148 days, it was 0.08 against 0.19. So an implant that sends little has to retune itself, and nobody outside sees the raw signal to tell it when. Build a rule for that. When does it retune, how does it know, and how many bits does it spend on telling the outside? Test it on 20 days that you haven’t looked at before.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>All power becomes heat. On the brain, about 34 mW make 1 °C, so 1,000 electrodes get 34 µW each.</li>
+<li>Half the noise costs four times the power. Once the amplifier is half as loud as the brain, stop paying.</li>
+<li>First the radio makes the heat. Send less, and it’s the amplifiers. There’s always a next bottleneck.</li>
+<li>A decoder for movement needs few bits, and many good electrodes. But what you throw away in the skull is gone.</li>
+</ol></section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>The noise between the spikes is 9 µV, and your amplifier adds 4.5. You pay four times as much for one with half the noise. What happens to all noise together?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>It falls by half</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>It falls by 8%</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>It stays exactly the same</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Noises add as squares. The total goes from 10.1 to 9.3 µV. The brain makes most of it, and that part isn’t for sale.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">2</span>An implant on the brain sends only spikes, and 9 parts in 10 of its heat come from the amplifiers. You halve its bits once more. How much cooler does it get?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>Half as warm</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>A quarter cooler</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>At most 5%</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Only the radio’s tenth can shrink, and you took away half of that. Now the amplifiers are the place to save.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">3</span>A press release says: “65,536 electrodes.” What do you ask first?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>How long the battery lasts</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>How many at the same time, and with how many samples per second</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>Which cells they touch</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The radio decides that. The implant in this chapter reads 1,024 of its 65,536 at a time.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">4</span>An implant sits 20 mm below the scalp. Which radius is best for the loop outside?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>10 mm</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>28 mm</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>As large as possible</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The best radius is the square root of 2 times the depth. A larger loop spreads its field over tissue that doesn’t need it.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">5</span>A decoder on the implant sends only the finished movement. What can’t you do any more?</legend>
+<label><input type="radio" name="q5" value="a"><span class="q-l">A</span><span>Control a cursor</span></label>
+<label><input type="radio" name="q5" value="b"><span class="q-l">B</span><span>Change the speed of the cursor</span></label>
+<label><input type="radio" name="q5" value="c"><span class="q-l">C</span><span>Find out later whether another decoder would have been better</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>For that, you’d need the signals that never left the skull.</div></fieldset>
+</section>
+
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Simeral JD, Hosman T, Saab J, et al. <cite>Home Use of a Percutaneous Wireless Intracortical Brain-Computer Interface by Individuals With Tetraplegia.</cite> <i>IEEE Transactions on Biomedical Engineering</i> 68:2313–⁠2325 (2021). <a href="https://doi.org/10.1109/TBME.2021.3069119" target="_blank" rel="noopener">doi:10.1109/TBME.2021.3069119</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8218873/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. The day without a cable, minute by minute.</span></li>
+<li id="ref-2" data-n="2">Jung T, Zeng N, Fabbri JD, et al. <cite>A wireless subdural-contained brain–computer interface with 65,536 electrodes and 1,024 channels.</cite> <i>Nature Electronics</i> 8:1272–⁠1288 (2025). <a href="https://doi.org/10.1038/s41928-025-01509-9" target="_blank" rel="noopener">doi:10.1038/s41928-025-01509-9</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13327737/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. The thinnest one, with power and data through the air.</span></li>
+<li id="ref-3" data-n="3">Marblestone AH, Zamft BM, Maguire YG, et al. <cite>Physical principles for scalable neural recording.</cite> <i>Frontiers in Computational Neuroscience</i> 7:137 (2013). <a href="https://doi.org/10.3389/fncom.2013.00137" target="_blank" rel="noopener">doi:10.3389/fncom.2013.00137</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3807567/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. What physics allows, if you wanted to record a whole mouse brain. Long, and worth it.</span></li>
+<li id="ref-4" data-n="4">Kim S, Tathireddy P, Normann RA, et al. <cite>Thermal Impact of an Active 3-D Microelectrode Array Implanted in the Brain.</cite> <i>IEEE Transactions on Neural Systems and Rehabilitation Engineering</i> 15:493–⁠501 (2007). <a href="https://doi.org/10.1109/TNSRE.2007.908429" target="_blank" rel="noopener">doi:10.1109/TNSRE.2007.908429</a><span class="ref-note">The heat of a chip on a Utah array, calculated and measured.</span></li>
+<li id="ref-5" data-n="5">Serrano-Amenos C, Heydari P, Liu CY, et al. <cite>Power Budget of a Skull Unit in a Fully-Implantable Brain-Computer Interface: Bio-Heat Model.</cite> <i>IEEE Transactions on Neural Systems and Rehabilitation Engineering</i> 31:4029–⁠4039 (2023). <a href="https://doi.org/10.1109/tnsre.2023.3323916" target="_blank" rel="noopener">doi:10.1109/tnsre.2023.3323916</a><span class="ref-note">The same question for a box in the skull.</span></li>
+<li id="ref-6" data-n="6">Serrano-Amenos C, Hu F, Wang PT, et al. <cite>Simulation-Informed Power Budget Estimate of a Fully-Implantable Brain–Computer Interface.</cite> <i>Annals of Biomedical Engineering</i> 52:2269–⁠2281 (2024). <a href="https://doi.org/10.1007/s10439-024-03528-7" target="_blank" rel="noopener">doi:10.1007/s10439-024-03528-7</a><span class="ref-note">And for one in the chest.</span></li>
+<li id="ref-7" data-n="7">Even-Chen N, Muratore DG, Stavisky SD, et al. <cite>Power-saving design opportunities for wireless intracortical brain–computer interfaces.</cite> <i>Nature Biomedical Engineering</i> 4:984–⁠996 (2020). <a href="https://doi.org/10.1038/s41551-020-0595-9" target="_blank" rel="noopener">doi:10.1038/s41551-020-0595-9</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8286886/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free.</span></li>
+<li id="ref-8" data-n="8">Nason SR, Vaskov AK, Willsey MS, et al. <cite>A low-power band of neuronal spiking activity dominated by local single units improves the performance of brain–machine interfaces.</cite> <i>Nature Biomedical Engineering</i> 4:973–⁠983 (2020). <a href="https://doi.org/10.1038/s41551-020-0591-0" target="_blank" rel="noopener">doi:10.1038/s41551-020-0591-0</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7982996/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. Why the power in a low band does so well.</span></li>
+<li id="ref-9" data-n="9">Musk E, Neuralink. <cite>An Integrated Brain-Machine Interface Platform With Thousands of Channels.</cite> <i>Journal of Medical Internet Research</i> 21:e16194 (2019). <a href="https://doi.org/10.2196/16194" target="_blank" rel="noopener">doi:10.2196/16194</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6914248/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. A company describes its first chips and the robot that places the threads.</span></li>
+<li id="ref-10" data-n="10">Harrison RR, Kier RJ, Chestek CA, et al. <cite>Wireless Neural Recording With Single Low-Power Integrated Circuit.</cite> <i>IEEE Transactions on Neural Systems and Rehabilitation Engineering</i> 17:322–⁠329 (2009). <a href="https://doi.org/10.1109/tnsre.2009.2023298" target="_blank" rel="noopener">doi:10.1109/tnsre.2009.2023298</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2941647/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. 100 amplifiers, spike detectors and a radio on one chip, and an honest report of what went wrong.</span></li>
+<li id="ref-11" data-n="11">An H, Nason-Tomaszewski SR, Lim J, et al. <cite>A Power-Efficient Brain-Machine Interface System With a Sub-mw Feature Extraction and Decoding ASIC Demonstrated in Nonhuman Primates.</cite> <i>IEEE Transactions on Biomedical Circuits and Systems</i> 16:395–⁠408 (2022). <a href="https://doi.org/10.1109/tbcas.2022.3175926" target="_blank" rel="noopener">doi:10.1109/tbcas.2022.3175926</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9375520/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. A decoder on less than a milliwatt.</span></li>
+<li id="ref-12" data-n="12">Khan SR, Pavuluri SK, Cummins G, et al. <cite>Wireless Power Transfer Techniques for Implantable Medical Devices: A Review.</cite> <i>Sensors</i> 20:3487 (2020). <a href="https://doi.org/10.3390/s20123487" target="_blank" rel="noopener">doi:10.3390/s20123487</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7349694/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. Coils, plates and sound: all the ways to send power into a body.</span></li>
+<li id="ref-13" data-n="13">Trautmann EM, Stavisky SD, Lahiri S, et al. <cite>Accurate Estimation of Neural Population Dynamics without Spike Sorting.</cite> <i>Neuron</i> 103:292–⁠308.e4 (2019). <a href="https://doi.org/10.1016/j.neuron.2019.05.003" target="_blank" rel="noopener">doi:10.1016/j.neuron.2019.05.003</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7002296/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. When you can skip spike sorting, and when you can’t.</span></li>
+<li id="ref-14" data-n="14">Liu X, Zhang M, Subei B, et al. <cite>The PennBMBI: Design of a General Purpose Wireless Brain-Machine-Brain Interface System.</cite> <i>IEEE Transactions on Biomedical Circuits and Systems</i> 9:248–⁠258 (2015). <a href="https://doi.org/10.1109/tbcas.2015.2392555" target="_blank" rel="noopener">doi:10.1109/tbcas.2015.2392555</a><span class="ref-note">Recording, sensing and stimulating without wires.</span></li>
+<li id="ref-15" data-n="15">Stevenson IH, Kording KP. <cite>How advances in neural recording affect data analysis.</cite> <i>Nature Neuroscience</i> 14:139–⁠142 (2011). <a href="https://doi.org/10.1038/nn.2731" target="_blank" rel="noopener">doi:10.1038/nn.2731</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3410539/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. Seven years to double, and what that means for analysis.</span></li>
+<li id="ref-16" data-n="16">O&#x27;Doherty JE, Cardoso MMB, Makin JG, Sabes PN. <cite>Nonhuman Primate Reaching with Multichannel Sensorimotor Cortex Electrophysiology (data set).</cite> (2020). <a href="https://zenodo.org/records/3854034" target="_blank" rel="noopener">zenodo.org/records/3854034</a><span class="ref-note">Free, CC BY. The recordings in the lab. There are 47 sessions.</span></li>
+<li id="ref-17" data-n="17">Temmar H, Wang Y, Gill N, Mellon NB. <cite>Long-term Intracortical Neural activity and Kinematics (LINK): An intracortical neural dataset for chronic brain-machine interfaces, neuroscience, and machine learning.</cite> (2025). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13322217/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC13322217</a><span class="ref-note">Free. 312 sessions with one monkey. The data are DANDI set 001201.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="light.html"><span class="mono">← Chapter D6</span><b>Reading with light</b></a>
+<a class="ch-fwd" href="../projects.html" data-part="ground"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="loop"></canvas></div><span><span class="mono">That’s the bottom</span><b>Now build <em>something.</em></b><small>You know enough to argue with the project leads. Go and do that.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"nef": {"t": "Noise efficiency factor", "d": "NEF: how noisy an amplifier is for the current it uses, compared with one ideal transistor that gets the same current. The lower, the better the design. A well-known amplifier for neurons has a value of 4."}, "telemetry": {"t": "Telemetry", "d": "Sending measurements to a receiver without a wire, for example from an implant through the skin."}, "spike-sorting": {"t": "Spike sorting", "d": "Deciding which neuron produced each recorded spike, mostly from its shape."}, "thresholdcrossing": {"t": "Threshold crossing", "d": "A moment when the voltage of an electrode passes a fixed level, for example 4.5 times the noise. It’s counted as a spike without asking which cell it came from."}, "spikingbandpower": {"t": "Spiking band power", "d": "How strong an electrode’s signal is between 300 and 1,000 Hz. It rises with the firing of nearby cells, and it takes far fewer samples than catching each spike."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/chips.js"></script>
+</body>
+</html>

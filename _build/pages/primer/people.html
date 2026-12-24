@@ -1,0 +1,169 @@
+lede: Neurotech is done with people and to people. Here is how to run a study that’s fair to them, one you can believe, and what to think about before you build something they’ll wear.
+description: Consent, study design, false positives and statistical power, FDA routes for neural devices, neuroethics and brain data laws, with simulations of a thousand studies and five hard cases.
+---
+<p class="lead">In 2019 a company that made an implant for cluster headaches went out of business. More than 700 people were left with the device in their heads. It still worked, but nobody could adjust it any more, because the software went away with the company.[[c:drew2022]]</p>
+
+<p>No electrode failed in that story. The technology was fine. What failed was everything around it, and that’s what this chapter is about: the person on the other end, whether you can trust your own results, and the rules and promises that surround a device.</p>
+
+<h2 id="person">A person on the other end</h2>
+<p>US research ethics rests on a short report from 1979, written after a series of abuses. It names three principles.[[c:belmont]]</p>
+<ul>
+<li><b>Respect for persons.</b> People decide for themselves, and those who can’t fully do so are protected.</li>
+<li><b>Beneficence.</b> Do no harm, and make the likely good outweigh the risk.</li>
+<li><b>Justice.</b> The people who carry the risks should be among those who benefit.</li>
+</ul>
+<p>In practice, that means [[t:informed-consent|informed consent]]. Tell people what you’ll do, what could go wrong, what happens to their data, and that they can stop at any time without giving a reason. Then ask. A signature is only the receipt.</p>
+<p>When does a student project become research with human subjects? In the federal definition, research is a systematic investigation designed to develop or contribute to generalizable knowledge.[[c:commonrule]] A workshop where you look at your own alpha waves usually isn’t. Recording twenty classmates for a poster probably is. The decision isn’t yours to make alone: it belongs to an [[t:irb|institutional review board]], so ask Penn’s before you start.</p>
+<div class="call call--bench"><b class="call-t">Our rules for recording people</b><p>Ask first, every time. Say what the recording is for. Before anything flickers, ask about seizures and epilepsy ([[ch:bci]]). Never offer a medical opinion. If a trace looks odd, say that you aren’t qualified to judge it, and that a doctor is the person to ask if they’re worried. Store data without names. Delete it when asked. Nobody is ever recorded as a favor to their team lead.</p></div>
+
+<h2 id="design">A study you can believe</h2>
+<p>You will want your project to work. That’s the biggest threat to finding out whether it does. A few habits protect you from yourself:</p>
+<ul>
+<li><b>Write down the question first</b>, including what result would prove you wrong. Doing it publicly is called [[t:preregistration|preregistration]].</li>
+<li><b>Compare with something.</b> A focus app needs a version without the feedback, or with someone else’s feedback.</li>
+<li><b>Mix up the order.</b> People get better with practice and worse with boredom. If everyone does your condition second, you’re measuring the clock.</li>
+<li><b>Hide what you can.</b> If the person, or whoever scores the data, knows which condition it is, that knowledge leaks into the result. Not knowing is called [[t:blinding|blinding]].</li>
+</ul>
+
+<h2 id="vanish">Why findings vanish</h2>
+<p>Suppose you compare two groups of 15 people and get p = .03. How excited should you be? It’s hard to get a feeling for that from one study. So let’s run a thousand.</p>
+
+<figure class="bench" data-sim="studies" data-title="A thousand studies" data-tag="Two groups, one t-test, repeated a thousand times">
+<p class="intro">You control the truth, which nobody ever gets to do. Decide how large the real effect is, then see what a thousand honest teams would find.</p>
+<ol class="try">
+<li data-task="null">Set the real effect to none. How many clean studies find one anyway?</li>
+<li data-task="tricks">Still with no effect, use the tempting habits until at least 1 in 5 studies is significant.</li>
+<li data-task="curse">With a real effect and clean studies, make the published average at least twice the truth.</li>
+<li data-task="power">For an effect of 0.5 SD, find how many people per group it takes for 80% of studies to see it.</li>
+</ol>
+<div class="model">
+<p>Each study draws two groups from bell curves with equal spread and runs a standard two-sided t-test. “Check every 5 people” starts at 10 per group. The three measures are correlated at 0.5, as related questionnaires often are. Dropping outliers removes anyone beyond two standard deviations, and only if the result wasn’t significant before. “Published” means p below .05, which is a caricature, though not by much.</p>
+</div>
+</figure>
+
+<p>Three things to take away. First, one in twenty clean studies of nothing will look like something. Second, small freedoms add up fast. Researchers showed this with simulations, and with two real experiments that produced significant evidence for something false.[[c:simmons2011]] Third, when studies are small, the ones that reach significance are the lucky ones, so they exaggerate.</p>
+<p>The last point is a real problem in our field. When a team estimated the [[t:statistical-power|statistical power]] of neuroscience studies, the average was very low. That means missed effects, and it also means that a significant result is less likely to be true.[[c:button2013]] Software can add its own errors. In 2016, researchers ran three million analyses on brain scans in which nothing was happening, and found that a common way of judging clusters of activity gave false alarms more often than the promised 5%.[[c:eklund2016]]</p>
+<div class="call call--trap"><b class="call-t">Trap: your own demo</b><p>You try your focus detector on yourself, tweak it, try again, and stop when it works. That’s “check and stop” and “report the best”, with one participant. Freeze the settings, then test on new people and new days. If it still works, you have something.</p></div>
+
+<h2 id="whose">Whose problem is it?</h2>
+<p>Many devices solve a problem that nobody had. The cure is to work with the people who’d use it, from the first sketch and not at the final demo. This is [[t:co-design|co-design]]. You saw what asking turns up in [[ch:bci]]: people with ALS cared about accuracy, and about a system that doesn’t wake up by accident,[[c:huggins2011]] and people with spinal cord injuries often ranked other things above walking.[[c:anderson2004]]</p>
+<p>It also shows who’s missing. Standard EEG electrodes struggle with thick and curly hair ([[ch:recording]]). If those testers get dropped as “bad data”, the product will fail the same people later, and the paper won’t say so.</p>
+
+<h2 id="market">Getting it to people</h2>
+<p>In the US, medical devices are the business of the Food and Drug Administration, the FDA. How much it asks of you depends mostly on risk. Class I is the lowest, Class III the highest.[[c:fdaclass]]</p>
+
+<figure class="bench" data-sim="fda" data-title="Which door?" data-tag="Five routes for a device in the US, simplified">
+<p class="intro">Start with a headband that “helps you relax”. Change what you promise, what could go wrong, and whether anything like it exists.</p>
+<ol class="try">
+<li data-task="words">Turn the headband into a medical device by changing a single thing.</li>
+<li data-task="first">Find the route for something that nobody has made before.</li>
+<li data-task="strict">Reach the strictest route.</li>
+</ol>
+<div class="model">
+<p>A teaching simplification. Real classification depends on the exact intended use and on a long list of existing categories, and companies ask the FDA before they commit. Sources: the FDA’s own pages on classification,[[c:fdaclass]] wellness products,[[c:fdawellness]] 510(k),[[c:fda510k]] De Novo[[c:fdadenovo]] and premarket approval.[[c:fdapma]] Read on 22 December 2026. None of this is legal advice.</p>
+</div>
+</figure>
+
+<ul>
+<li><b>[[t:510k|510(k)]].</b> Show that your device is “substantially equivalent” to one that’s already legally sold.[[c:fda510k]] Only a small share of these need data from patients.[[c:fdaide]]</li>
+<li><b>[[t:de-novo|De Novo]].</b> For new kinds of devices with nothing to compare to, when the risk is manageable.[[c:fdadenovo]]</li>
+<li><b>[[t:fda-pma|Premarket approval]].</b> For devices that support life or carry serious risk.[[c:fdapma]]</li>
+<li><b>[[t:ide|Investigational device exemption]].</b> Permission to use an unapproved device in a clinical study. It needs an ethics board and informed consent, and for riskier devices the FDA’s approval too.[[c:fdaide]]</li>
+</ul>
+<p>Watch the words. A device can be <em>cleared</em>, through 510(k), or <em>approved</em>, through premarket approval, and those are very different amounts of evidence. Some brain electrodes are cleared for up to 30 days. By the end of 2023, no implanted brain–computer interface had been approved for sale.[[c:patrick2024]]</p>
+
+<h2 id="ethics">Questions without a form</h2>
+<p>You can follow every rule and still build something you shouldn’t. In 2017, a group of researchers, clinicians and ethicists named four concerns for neurotechnology: privacy and consent, agency and identity, augmentation, and bias.[[c:yuste2017]] The same year, two others proposed four rights: to cognitive liberty, mental privacy, mental integrity and psychological continuity.[[c:ienca2017]] Practical recommendations followed,[[c:goering2021]] and in November 2025 the 194 member states of UNESCO adopted a first global standard.[[c:unescobrochure]]</p>
+<p>Lists are easy to agree with. Cases aren’t.</p>
+
+<figure class="bench" data-sim="ethics" data-title="Five hard cases" data-tag="No score and no answer key">
+<p class="intro">Read the case, then decide what you’d do. You’ll see what your choice leans on, what it puts at risk, and a question it leaves open. These are best argued about with someone.</p>
+<ol class="try">
+<li data-task="one">Take a position on one case, and read what it leaves open.</li>
+<li data-task="all">Go through all five. Did you use the same rule each time?</li>
+</ol>
+<div class="model">
+<p>The cases are invented, except that the second follows what happened to people with a real implant.[[c:drew2022]] The six values are our own shorthand for the frameworks cited above. Which ones a choice “leans on” is our judgment, and you’re welcome to disagree.</p>
+</div>
+</figure>
+
+<h2 id="law">Brain data and the law</h2>
+<p>Laws have started to name brain data, and they don’t agree on what it is. By mid-2025, four US states had added it to their privacy laws.[[c:fpf2025]]</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">State</th><th scope="col">In force</th><th scope="col">What counts</th></tr></thead>
+<tbody>
+<tr><td>Colorado</td><td>August 2024</td><td>Signals from brain, spinal cord or nerves, but only if used to identify someone[[c:cohb1058,fpf2025]]</td></tr>
+<tr><td>California</td><td>January 2025</td><td>Signals from brain, spinal cord or nerves. The strict rules apply when they’re used to infer something about a person[[c:fpf2025]]</td></tr>
+<tr><td>Montana</td><td>Signed in 2025</td><td>A broader “neurotechnology data”, added to a law on genetic privacy[[c:fpf2025]]</td></tr>
+<tr><td>Connecticut</td><td>Mostly July 2026</td><td>Only signals from the central nervous system[[c:ctsb1295,fpf2025]]</td></tr>
+</tbody></table></div>
+<p>Think about what falls between the definitions. Signals from the nerves in your arm are covered in some of these states and not in others. And a law can only do so much once you’ve clicked “I agree” without reading. This changes quickly, so check the date: we read these sources on 22 December 2026.</p>
+
+<h2 id="after">When the company disappears</h2>
+<p>Back to the headache implant. The people who had it hadn’t done anything wrong. Neither had their doctors. Some went back to severe pain they thought they’d left behind.[[c:drew2022]]</p>
+<p>If you ever build something that stays with a person, plan its end while you plan its launch. Who can service it if you’re gone? Is the software in someone else’s hands? Who pays to take it out? And did the consent form say any of that?</p>
+
+<h2 id="power" data-deep>How likely is a significant result to be true?</h2>
+<p>A p-value answers an odd question: how surprising is this, if nothing is going on? What you want to know is the reverse. For that you need two more numbers: the power $1-\beta$, which is the chance of detecting an effect that’s there, and the share $\pi$ of the ideas you test that are true.</p>
+<p>Out of many studies, a fraction $\pi(1-\beta)$ are true and detected. A fraction $(1-\pi)\alpha$ are false and look detected anyway. So among the significant ones, the share that’s true is</p>
+<div class="eq">$$\text{PPV} = \frac{\pi\,(1-\beta)}{\pi\,(1-\beta) + (1-\pi)\,\alpha}$$<p class="where">with $\alpha = 0.05$, the usual threshold</p></div>
+<p>Say one idea in ten is right. With 80% power, 64% of significant results are true. With 20% power, it’s 31%. Nothing about the individual p-value has changed. This is the argument in the power paper above,[[c:button2013]] and it’s why a small study can’t rescue itself with a good p-value.</p>
+<p>How many people do you need? For two groups, 80% power and an effect of $d$ standard deviations, a good approximation is</p>
+<div class="eq">$$n \approx \frac{2\,(1.96 + 0.84)^2}{d^2} \approx \frac{16}{d^2} \quad \text{per group}$$</div>
+<p>For $d = 0.5$, that’s 64 people in each group. For $d = 0.2$, it’s 400. This is why within-person designs are so popular: everyone is their own control, and much of the variation drops out.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Ask, explain, let people stop. When unsure whether it’s research, ask the review board before you start.</li>
+<li>Decide on the question, the measure and the number of people before you look at data.</li>
+<li>Small studies miss real effects and exaggerate the ones they find.</li>
+<li>“Cleared”, “approved” and “wellness” mean very different amounts of evidence.</li>
+<li>Plan for the day your device, or your company, is gone.</li>
+</ol>
+</section>
+
+[[quiz]]
+? You test ten different EEG features for a link with mood, and one gives p = .04. What’s the best next step?
+- Report it, since it’s below .05
+* Test that one feature again in new data
+- Collect data until the others are significant too
+= With ten tries, a p-value of .04 somewhere is close to what chance alone delivers. A fresh test of a single, fixed question tells you much more.
+? Two studies of the same training find effects of 0.9 and 0.3 SD. The first had 12 people per group, the second 150. Which estimate do you trust?
+- The first, since the effect is larger
+- Neither, since they disagree
+* The second. A small study only reaches significance when it overestimates
+= With 12 per group, an effect has to look like about 0.85 SD or more to be significant at all. So the ones you hear about are inflated.
+? A startup’s website says its headset is “FDA cleared”. What does that tell you?
+- The FDA tested it and found that it works
+* It was judged substantially equivalent to a device already on the market
+- It was approved for treating patients
+= Clearance through 510(k) is a comparison with an existing device. Look up what it was cleared for: it may be recording EEG, not improving your sleep.
+? A classmate agrees to be recorded, then says halfway through that they’d like to stop. The dataset would be ruined. What now?
+* Stop, thank them, and ask what they’d like done with the data
+- Ask them to finish, since they already consented
+- Stop, but keep the data, since they signed
+= Consent can be withdrawn at any time and for any reason. A dataset is replaceable.
+[[/quiz]]
+=== refs ===
+drew2022: What happens to people when neurotech companies fail. Read this one first.
+belmont: Short, clear, and the root of US research ethics.
+commonrule: The definitions that decide whether your project is research.
+simmons2011: How small freedoms create false findings, and a simple fix. Very readable.
+button2013: Why small studies mislead in both directions.
+eklund2016: Three million analyses of nothing. Free to read.
+huggins2011: What people with ALS want from a brain–computer interface. Free to read.
+anderson2004: What people with spinal cord injuries want back.
+fdaclass: The FDA on how devices are sorted by risk.
+fdawellness: The FDA’s policy on wellness products.
+fda510k: The FDA on proving that something is like something else.
+fdadenovo: The FDA on devices with nothing to compare to.
+fdapma: The FDA on the strictest route.
+fdaide: The FDA on using unapproved devices in studies.
+patrick2024: Every implanted brain–computer interface trial up to 2023, counted.
+yuste2017: Four concerns, stated early. Free to read.
+ienca2017: The case for new rights. Free to read.
+goering2021: From concerns to recommendations. Free to read.
+unescobrochure: The global standard in brief.
+fpf2025: How four states define brain data, compared by privacy lawyers. Free to read.
+cohb1058: The Colorado law on the legislature’s own site.
+ctsb1295: The Connecticut law on the legislature’s own site.

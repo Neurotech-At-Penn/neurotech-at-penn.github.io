@@ -1,0 +1,184 @@
+lede: The same pulse can calm a tremor or feed it, and what decides is the moment it arrives. How a push changes a rhythm, why a device always hears about the rhythm too late, whether timing matters in people, and how well-timed pulses teach a connection.
+description: Phase-locked and closed-loop stimulation in depth, hands on: coupled oscillators, phase response curves, real-time phase estimation, autoregressive forecasting, tremor, TMS and brain rhythms, sleep sounds, spike-timing-dependent plasticity, and a lab with real EEG.
+---
+<p class="lead">Some people’s hands start shaking several times a second as soon as they hold them out. In 2017, a group tried an unusual treatment through electrodes that these people already had in their brains. A sensor on the hand followed the shaking, and at one chosen point of every swing the electrode gave a burst of four to six pulses. In the four who responded best, the right point shrank the tremor by 64% on average in half a minute, with less than half the energy of normal stimulation, which never pauses.[[c:cagnan2017]] In an earlier test, pulses in one half of the swing had made tremors smaller, and pulses in the other half had made them larger.[[c:cagnan2013]]</p>
+
+<p>The pulse was the same. Only its moment was different. The adaptive stimulators in [[ch:stimulation]] ask how strong a rhythm is. Here the question is finer: where in its cycle is it right now, and is this the moment to push? In this chapter you find that moment, try to hit it with a device that hears everything too late, see how timing holds up in people, and time pulses to single spikes until a connection learns. It helps to have met filters in [[ch:signals]].</p>
+
+<h2 id="push">Pushing a crowd</h2>
+<p>On a playground, a push at the right moment sends a swing higher, and the same push half a cycle later stops it. A brain rhythm works a little like that, except that there’s no swing. There’s a crowd of cells that listen to each other. You know its equation from [[ch:brain]]: every cell runs at its own pace and is drawn toward the average of the others. A pulse adds one thing. It makes cells fire, so it pulls each of them toward the point in the cycle where it fires, which we’ll call 0°.</p>
+<div class="eq">$$\frac{d\theta_{i}}{dt} = \class{na}{\omega_{i}} + \class{k}{K}\,r\,\sin(\psi - \theta_{i})$$ $$\text{at a pulse:} \quad \theta_{i} \;\to\; \theta_{i} - \class{hi}{\varepsilon}\,\sin\theta_{i}$$<p class="where">$\theta_{i}$ is where cell $i$ is in its cycle, $\class{na}{\omega_{i}}$ its own pace, $\class{k}{K}$ how much it listens, $\psi$ the crowd’s average position and $r$ the size of the rhythm, from 0 to 1. The pulse has strength $\class{hi}{\varepsilon}$. A cell just before its firing point is hurried, and one just past it is held back</p></div>
+<aside class="side"><p>Strictly, the phase response curve is about timing. The same plot for the size of a rhythm is called the amplitude response curve.</p></aside>
+<p>How far a pulse shifts a cell, depending on when it comes, is the cell’s [[t:prc|phase response curve]]. A sine is the simplest one there is. For a large crowd, it leads to a short rule:</p>
+<div class="eq">$$\Delta r \approx \frac{\class{hi}{\varepsilon}}{2}\,\left(1 - r^{2}\right)\cos\psi$$<p class="where">$\Delta r$ is how much one pulse changes the size of the rhythm if it arrives when the crowd is at $\psi$. This assumes the spread of phases that a large crowd of this kind settles into[[c:ott2008]]</p></div>
+<p>If the crowd is just firing, at $\psi = 0°$, the pulse gathers the stragglers and the rhythm grows. Half a turn later, at 180°, it pulls the cells apart and the rhythm shrinks. In between, it mostly shifts the timing. Firing pulses at one chosen point of the cycle, again and again, is called [[t:phaselocked|phase-locked stimulation]].</p>
+
+<figure class="bench" data-sim="swing" data-title="Feed it or stop it" data-tag="The same pulse at twelve different moments">
+<p class="intro">Eighty cells that together make a hand shake 4.5 times a second, shown five times slower than life. The yellow arrow is what they add up to. The coral handle sets when the pulse fires. Drag it around the ring.</p>
+<ol class="try">
+<li data-task="calm">Take person A. Find a moment for the pulse that keeps the tremor below half its normal size.</li>
+<li data-task="feed">Now find a moment that feeds it.</li>
+<li data-task="clock">Give as many pulses on a clock that doesn’t watch the hand. What does the tremor do?</li>
+<li data-task="fake">In one of the four people, the pulses do nothing at all. Try all twelve phases on each, test the best one again, and find out who it is.</li>
+</ol>
+<div class="model">
+<p>This is the equation above with 80 cells, their own paces spread around 4.5 per second, and some noise, which is why the tremor wanders by itself. The pulses are stronger than in the study, so that you can see what they do: five seconds at the best phase take about 60% off this tremor. In people with a clear response it was 28 to 51%.[[c:cagnan2017]] “Try all twelve” gives each phase three trials of five seconds. “Test again” gives nine new ones.</p>
+<p>A real tremor comes from several areas in a loop, and a pulse in the thalamus also reaches fibers that have nothing to do with it. What carries over is that size depends on phase, and that luck looks a lot like an effect.</p>
+</div>
+</figure>
+
+<p>Pulses on a clock are not harmless either. If the clock runs at about the tremor’s own pace, the tremor falls into step with it, which is called [[t:entrainment|entrainment]]. That happened to patients as well.[[c:cagnan2013]]</p>
+<p>The best moment differs from person to person. In the study it was 240° for one and 150° for another.[[c:cagnan2017]] One reason is easy to see: the sensor is on the hand, the pulse acts in the brain, and the way between them takes its own time. So you have to search in everyone, and that’s where it gets easy to fool yourself.</p>
+<div class="call call--trap"><b class="call-t">Trap: there’s always a best phase</b><p>Test twelve phases on a tremor that ignores you, and one of them will look good. In our bench, the best of twelve makes such a tremor look 23% smaller on average, and new trials bring that back to about zero. In 2021, another group sent weak currents through the back of the head of 11 people with tremor. No single phase helped the group. Lined up on everybody’s own best phase, the reduction was significant, but that step finds something in noise too. So the authors did the right thing and asked six people back. Timed currents reduced the tremor again. The phases that had worked before worked again in only 20% of cases.[[c:schreglmann2021]]</p></div>
+<p>The rule also predicts that a small rhythm is easier to push than a large one. That’s the bracket $(1 - r^{2})$. A group that built such a model for tremor checked it against recordings from three patients. One of them fit.[[c:weerasinghe2019]] So use the model to think, and measure the person in front of you.</p>
+
+<h2 id="late">By the time you know, it’s later</h2>
+<p>To hit a phase, you have to know it now. But a filter needs samples from both sides of a moment to say what the rhythm did there, and for “now”, one side hasn’t happened yet. So the last point you can be sure of lies a little in the past. Computing and switching on the pulse take time as well. How bad that is depends on the rhythm:</p>
+<div class="eq">$$\text{miss} = 360^{\circ} \cdot \class{k}{f} \cdot \class{hi}{t_{\text{lag}}}$$<p class="where">$\class{k}{f}$ is the rhythm’s frequency and $\class{hi}{t_{\text{lag}}}$ the time from the last sure point to the pulse. A lag of 25 ms is 40° of a tremor at 4.5 Hz, 90° of alpha at 10 Hz, and 180° of beta at 20 Hz, where the pulse does the opposite of what you planned</p></div>
+<p>So devices forecast, usually with an [[t:autoregressive|autoregressive model]]. It describes each sample as a weighted sum of the ones before it, with weights taken from the last half second or so. Then it keeps going, past now, up to the moment when the pulse will land.[[c:chen2013]]</p>
+<div class="eq">$$\hat{x}_{t} = \class{k}{a_{1}}\,x_{t-1} + \class{k}{a_{2}}\,x_{t-2} + \dots + \class{k}{a_{p}}\,x_{t-p}$$<p class="where">$\hat{x}_{t}$ is the forecast for the next sample and $\class{k}{a_{1}} \dots \class{k}{a_{p}}$ are the weights. Feed the forecast back in as if it had been measured, and you get the one after</p></div>
+
+<figure class="bench" data-sim="predict" data-title="What time is it on the wave?" data-tag="Aim for the trough with old information">
+<p class="intro">A device listens to a noisy rhythm and wants to fire in the trough. Everything to the right of “now” is hidden from it. Press “Next moment” to see one attempt. The circle below collects many of them.</p>
+<ol class="try">
+<li data-task="opp">With the forecast off, choose a delay for which the pulses do the opposite of what was planned.</li>
+<li data-task="turn">Now find a delay for which they land right on average. Why would you never build it that way?</li>
+<li data-task="beta">Switch the forecast on, choose beta and a delay of at least 40 ms. How much of the push is left?</li>
+<li data-task="strong">Get what’s left above 80%.</li>
+</ol>
+<div class="model">
+<p>A 10 Hz rhythm (or 4.5 or 20) that keeps losing and finding its phase, about once in 3.5 cycles, on top of brain-like noise. The device sees the last 7.2 cycles, filters them forward and backward, throws away the last 0.64 cycles because a filter is wrong at its edge, and continues the rest with an autoregressive model of order 12. That’s the recipe most EEG labs start from.[[c:zrenner2020truth]] The circle and the curves use 320 moments of one recording.</p>
+<p>We know the true phase only because we made the rhythm ourselves. In a real brain nobody does, and the paper below is about exactly that.</p>
+</div>
+</figure>
+
+<p>What is a miss worth? By the rule of the first section, the effect of a pulse goes with the cosine of its phase. If the misses scatter by $\delta$ around the right moment, the average cosine tells you how much of the push is left:</p>
+<div class="eq">$$\text{what’s left} = \text{average of } \cos\delta \approx e^{-\class{hi}{\sigma}^{2}/2}$$<p class="where">$\class{hi}{\sigma}$ is the spread of the misses in radians, and the second form assumes that they’re bell-shaped and right on average. A spread of 30° leaves 87%, 50° leaves 68%, and 90° leaves 29%. Pulses at random leave nothing</p></div>
+<p>A forecast can take out the average miss. It can’t take out the spread, because a brain rhythm is no clock. It fades, and comes back at a different phase. What helps is to be choosy, since a strong rhythm is easier to read than a weak one.</p>
+
+<h2 id="people">Does it matter in people?</h2>
+<p>We’d like to give you a clear answer. There isn’t one yet, and the reasons are worth your time.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th>Where</th><th>What was timed</th><th>What came out</th></tr></thead>
+<tbody>
+<tr><td>Tremor, thalamus</td><td>Bursts at one phase of the hand’s swing, 9 people</td><td>Five seconds at the best phase shrank essential tremor by 36% on average. In dystonic tremor it was 20%, in two of three people.[[c:cagnan2017]]</td></tr>
+<tr><td>Tremor, through the skin</td><td>Weak current over the cerebellum, 11 people</td><td>About a fifth smaller at each person’s own best phase, which rarely stayed the same.[[c:schreglmann2021]]</td></tr>
+<tr><td>Parkinson’s disease, deep in the brain</td><td>Pulses at one phase of the beta rhythm, 10 people during surgery</td><td>The rhythm shrank by up to 40%. Making it grow was harder.[[c:holt2019]]</td></tr>
+<tr><td>Motor cortex</td><td>Magnetic pulses at one phase of a 10 Hz rhythm</td><td>Yes, no, and it depends. See below.</td></tr>
+<tr><td>Deep sleep</td><td>Quiet clicks as a slow wave rises</td><td>The waves grow. Memory probably doesn’t. See below.</td></tr>
+<tr><td>Depression</td><td>Magnetic pulses timed to a patient’s own rhythm, 28 people</td><td>Still running. A pilot, so it can’t settle the question.[[c:lieb2026]]</td></tr>
+</tbody></table></div>
+<p><b>The twitch.</b> A magnetic pulse over the motor cortex (this is [[t:tms|TMS]]) makes the hand twitch, sometimes a lot and sometimes barely. Does the phase of the local 10 Hz rhythm, called [[t:mu|mu]], decide? In 2018 one lab reported larger twitches at the trough. Hundreds of pulses at the trough also left the pathway more excitable afterward, and the same pulses at the peak didn’t.[[c:zrenner2018]] In 2019 another lab tested 14 people not picked for a strong rhythm. The title of that paper starts with “No trace of phase”.[[c:madsen2019]] In 2023, with 52 people, there was an effect on average, strongest about 10 ms after the trough.[[c:zrenner2023]] In 2025, with 60, only part of the group showed it, the best phase wandered within a session, and results from ten people who came twice matched poorly.[[c:hougland2025]] So there’s probably something, and it’s small, shifting and personal.</p>
+<p><b>The clicks.</b> In deep sleep, the cortex swings slowly, less than once a second. A quiet click at the right point makes the next swing larger. In 2013, people who got such clicks also remembered more word pairs the next morning.[[c:ngo2013]] Then others tried. In 2019, in 19 people, with neither sleeper nor experimenter knowing which night was which, the clicks enlarged the waves again, and memory stayed where it was.[[c:henin2019]] By 2023 there were 14 results from 206 people, and they had shrunk year by year, from one standard deviation in favor of the clicks in 2013 to 0.4 against them in 2021.[[c:harlow2023]] In 2026, a study with 34 people at home found the same: larger waves, no better memory.[[c:baldassarri2026]] Devices that do this are on sale. A summary from 2021 found the evidence too thin to recommend them.[[c:wunderlin2021]]</p>
+<div class="call call--trap"><b class="call-t">Trap: what does the ± stand for?</b><p>One summary of these sleep studies had found a solid effect. It was retracted in 2026. Among other errors, standard errors had been entered as if they were standard deviations.[[c:stanyerretraction]] An effect size is a difference divided by the standard deviation, and the standard error is smaller than that by $\sqrt{n}$. With 16 people, this one slip makes every effect look four times as large. When a number seems too good, find out what follows the ±.</p></div>
+<p>There’s a pattern here. A well-timed push often changes the <em>rhythm</em>. Whether it changes what a person can do, feel or remember is a second question, and it needs evidence of its own.</p>
+
+<h2 id="writes">Timing writes</h2>
+<p>Now go from rhythms to single spikes, and from seconds to days. In [[ch:neurons]] you met a rule about order. If a cell fires shortly <em>after</em> a spike reaches it, as if the spike had been the cause, the connection gets stronger. If it fires shortly <em>before</em>, the connection gets weaker. Both need the two moments to lie within about 20 ms.[[c:bipoo1998]] This is [[t:stdp|spike-timing-dependent plasticity]], and as a formula it looks like this:</p>
+<div class="eq">$$\Delta w = \begin{cases} +A_{+}\,e^{-\class{hi}{\Delta t}/\tau_{+}} & \;\;\text{if } \class{hi}{\Delta t} > 0 \\ -A_{-}\,e^{\,\class{hi}{\Delta t}/\tau_{-}} & \;\;\text{if } \class{hi}{\Delta t} < 0 \end{cases}$$<p class="where">$\Delta w$ is the change in strength and $\class{hi}{\Delta t}$ the time from the arrival of the spike to the firing of the second cell. $\tau_{+}$ and $\tau_{-}$ say how fast the credit and the blame fade, over some tens of milliseconds</p></div>
+<p>A device can use that. Record a cell, wait for its spike, and make another place fire a few milliseconds later, thousands of times, while the animal goes about its day. That’s [[t:spiketriggered|spike-triggered stimulation]]. In 2006 it was used to tie two places in the motor cortex of monkeys together. After a day or more, stimulating the first place produced movements that looked more like those of the second, and in some cases that lasted for over a week.[[c:jackson2006]]</p>
+
+<figure class="bench" data-sim="pairing" data-title="Teach a connection" data-tag="One spike, one pulse, and the wait in between">
+<p class="intro">A cell in the cortex, its fiber down to a cell in the spinal cord, and a box that hears the first and pulses the second. Choose how long the box waits and run it for a night. The top is slowed down forty times.</p>
+<ol class="try">
+<li data-task="up">Find a wait that makes the connection at least 40% stronger in one night.</li>
+<li data-task="down">Keep the trigger and make the connection weaker instead. How can a pulse that follows the spike come too early?</li>
+<li data-task="rand">Give the same number of pulses at random times.</li>
+<li data-task="slow">Set the travel time to 16 ms or more. Find a wait that works again.</li>
+</ol>
+<div class="model">
+<p>The first cell fires 15 times a second at irregular moments. Every pulse makes the second cell fire 1 ms later. All pairs of spikes count. We set $\tau_{+}$ to 17 ms and $\tau_{-}$ to 34 ms, and balanced the two sides so that random pairs cancel out. Up-steps shrink near a ceiling, and down-steps near zero. A night is 20 hours. Without the box, the change fades by half in about 18 hours.</p>
+<p>The size of the changes and how fast they fade are our choice, too. What works and what doesn’t follows an experiment in monkeys that you’ll read about next. Real pulses also reach fibers and cells nearby, which the bench leaves out.</p>
+</div>
+</figure>
+
+<p>In 2013, this was done for real, from single cells in the motor cortex to the spinal cord of two monkeys. With a wait of 12 to 25 ms, the connection grew stronger. With 50 ms or more, nothing changed, although the number of pulses was about the same. And with no wait at all, it got weaker.[[c:nishimura2013]] The fiber explains that last one. A pulse travels through the wire at once, while the spike still needs several milliseconds to get down the spinal cord. When it arrives, the cell has already fired.</p>
+<p>The two halves of this chapter meet in a study from 2018. Pulses at one phase of a monkey’s beta rhythm strengthened a connection between two places in the cortex, and pulses at the opposite phase weakened it. It lasted for one or two seconds.[[c:zanos2018]]</p>
+<p>Most of the changes faded once the box was switched off, many within days. A connection like this is less like a weld and more like a habit.</p>
+
+<div class="call call--penn"><b class="call-t">At Penn</b><p>“When” can also mean seconds instead of milliseconds. A team led from Michael Kahana’s lab in Penn’s Department of Psychology worked with 25 people who had electrodes in their brains because of epilepsy. While they memorized words, a decoder estimated from their brain activity whether the current word would stick. If the chance looked lower than half, it triggered half a second of stimulation. On the side of the temporal lobe, that raised the chance of remembering a word by 15%, compared with similar words without it. At other places it didn’t help.[[c:ezzyat2018]] Here the trigger isn’t a phase. It’s a guess that right now, help is needed.</p></div>
+
+<h2 id="paper">One paper, closely</h2>
+<p>[[paper:zrenner2020truth]]</p>
+<p>You’ve built a forecaster and want to know how good it is, so you compare it with the true phase. In a real brain, where do you get that from? The paper is free to read. Its code and its data from 140 people are, too.</p>
+<ol class="look">
+<li><b>The answer key is a guess, too.</b> Offline, with the future in hand, everybody filters and calls the result the truth. The authors used 15 filters, all reasonable, and looked at where they disagree. Where the rhythm is weak, they do.</li>
+<li><b>Agreeing isn’t being right.</b> Look at the simulated recordings, where the true phase is known. At a middling signal quality (6 dB), the filters differ by only 10°, and their average is still off by 22° in the median. You can’t see that from the data.</li>
+<li><b>The moment matters more than the person.</b> How well the phase is defined changes more within one person’s recording than from one person to the next. Picking the right moments may be worth more than picking the right people.</li>
+<li><b>Size and phase are tangled.</b> When a rhythm is weak, nobody knows its phase, so a pulse can’t be timed to it. If timing seems to matter only for strong rhythms, that may say something about the brain, or only about the measurement.</li>
+<li><b>The soft spot,</b> which the authors name themselves: they tuned the forecaster for each person on the same recording they tested it on, and that flatters it. The people were also young, at rest, and not being stimulated.</li>
+</ol>
+
+<h2 id="lab">Lab: guess the phase before it happens</h2>
+<p>Take a real recording of someone resting with their eyes closed, stop it at 400 moments, hide the future, and forecast. Then look at what came next. The script needs only NumPy, downloads one minute of EEG (1.3 MB), and runs in a few seconds.</p>
+<p><a class="get" href="../assets/labs/timing.py" download>timing.py <small>Python, 90 lines, needs NumPy</small></a></p>
+<p>We chose its settings on ten people and then ran it on twenty others. With 20 ms of delay, 68% of the push was left in the typical person, and 92% in the best. Two people had hardly any alpha rhythm and kept 23% and 32%. That sounds like something, until you see the last line of the output: on pure noise, the same recipe keeps 30%. A filter turns anything into a wave, and every wave is a little predictable.</p>
+<p>Then look at line 3. In the strongest quarter of the moments, 91% was left in the typical person. In the weakest it was 33%, about what noise gets. Three things to try:</p>
+<ul>
+<li>Run it on five people. Before you look at line 3, guess from the height of the rhythm in the first line who will do well.</li>
+<li>Use electrode C3, over the motor cortex, where the twitch studies listen. What would you tell someone who wants to time a pulse there?</li>
+<li>Write down a rule for when your device should stay silent. How many pulses does it cost you, and what do you get for them?</li>
+</ul>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>Build a clicker. It listens to the alpha rhythm at the back of the head and plays a quiet click at a phase you choose. Start with the unglamorous part: feed the click into a spare channel of the amplifier and measure how late it really comes, and how much that varies, over a thousand clicks. Then replay recordings into it and compare with the offline phase. Only then ask one question about brains, written down before you collect anything: does the brain answer a click at the peak differently than one at the trough? Keep half of the people aside to test what you find. Sound only, battery power only, and no currents into anyone. Before you test people, talk to a faculty advisor about ethics review.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>What a pulse does depends on when it comes. Half a cycle turns help into harm, and the right moment is different in everyone.</li>
+<li>A device always hears about a rhythm late. A forecast fixes the average miss, and being choosy shrinks the spread.</li>
+<li>There’s always a best phase. Test it again on new data before you believe it, and don’t take a changed rhythm for a changed person.</li>
+<li>Timed to spikes, pulses teach. Just after the spike arrives, a connection grows, and just before, it shrinks. Stop, and it fades.</li>
+</ol></section>
+
+[[quiz]]
+? Your loop takes 25 ms from the last sure point to the pulse, and there’s no forecast. You aim at the trough of a 20 Hz rhythm. Where do the pulses land?
+- In the trough, 25 ms is nothing
+* Near the peak
+- Anywhere, at random
+= 25 ms are half a cycle at 20 Hz. The pulses are perfectly regular and do the opposite of what you wanted.
+? You test eight phases on each of ten people, line everybody up on their own best phase, and find a clear reduction there. What do you need before you believe it?
+- More phases per person
+- A stricter filter
+* New trials at the phases you picked
+= Picking the best of eight finds a reduction in noise as well. Only data that had no part in the picking can tell you whether it was luck.
+? Your forecast is right on average, with a spread of 50°. By the cosine rule, how much of the push is left?
+* About two thirds
+- All of it, since the average is right
+- About a quarter
+= The average cosine is about $e^{-\sigma^{2}/2}$. With 50°, which is 0.87 in radians, that’s 68%. The typical person in our lab got the same.
+? A box pulses the spinal cord at the very instant a cell in the cortex fires. After a night, their connection is weaker. Why?
+- The pulse damaged the fiber
+* The pulse gets there before the spike does
+- Instant pulses are too weak
+= The spike needs several milliseconds to travel. When it arrives, the cell has already fired, and a spike that comes too late loses strength.
+? Clicks in deep sleep make slow waves larger, but memory doesn’t improve. What follows?
+- The clicks were badly timed
+- Slow waves have nothing to do with memory
+* Changing a rhythm and changing what it’s supposed to do are two different results
+= The clicks did their job on the waves. Why memory didn’t follow is open. Larger waves may not be what helps, or the memory test may be too noisy to tell.
+[[/quiz]]
+
+=== refs ===
+cagnan2017: Free. Look at Figure 2: twelve phases, person by person, including the one whose tremor only grew.
+cagnan2013: Free. The study before it, where pulses at a fixed rate drifted through all phases.
+holt2019: Free. The same idea for the beta rhythm in Parkinson’s disease, during surgery.
+schreglmann2021: Free. Read the part about the repeated experiment twice.
+weerasinghe2019: Free. The crowd as a model of a tremor, with an honest report of where it fits and where it doesn’t.
+ott2008: Why a huge crowd can be described by one arrow. Short, and mathematical.
+chen2013: Free. A complete recipe for hitting a phase in real time, tested on recordings from inside the brain.
+zrenner2020truth: Free, with data and code.
+zrenner2018: The case for the trough.
+madsen2019: The case against, in 14 people.
+zrenner2023: Free. The largest test by the group that made the case for it.
+hougland2025: Sixty people, and a best phase that wanders.
+ngo2013: The study that started the clicks.
+henin2019: Free. A careful repeat, with nobody knowing which night was which.
+wunderlin2021: Ten studies put together, with a careful verdict.
+harlow2023: Free. What happened to the effect, year by year.
+baldassarri2026: Free. Clicks at home.
+stanyerretraction: One paragraph that explains what went wrong. Worth reading as a warning.
+lieb2026: Free. The plan of a running trial, not a result.
+bipoo1998: Free. The rule, measured in a dish.
+jackson2006: The first implant that rewired by timing.
+nishimura2013: Free. The experiment in the third bench.
+zanos2018: Free. Rhythm and learning in one experiment.
+ezzyat2018: Free. The Penn study.

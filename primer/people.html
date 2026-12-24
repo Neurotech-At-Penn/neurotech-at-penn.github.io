@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="Consent, study design, false positives and statistical power, FDA routes for neural devices, neuroethics and brain data laws, with simulations of a thousand studies and five hard cases.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/people.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="People · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="Consent, study design, false positives and statistical power, FDA routes for neural devices, neuroethics and brain data laws, with simulations of a thousand studies and five hard cases.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/people.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="people" data-part="ground" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="people">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span>Chapter 10<span>/</span>People</p>
+      <h1 data-split>Studies, safety, <em>ethics.</em></h1>
+      <p class="lede reveal">Neurotech is done with people and to people. Here is how to run a study that’s fair to them, one you can believe, and what to think about before you build something they’ll wear.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 25 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-studies">3 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="loop.html">The loop</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">22 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="people"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#person"><span>10.1</span>A person on the other end</a></li><li><a href="#design"><span>10.2</span>A study you can believe</a></li><li><a href="#vanish"><span>10.3</span>Why findings vanish</a></li><li><a href="#whose"><span>10.4</span>Whose problem is it?</a></li><li><a href="#market"><span>10.5</span>Getting it to people</a></li><li><a href="#ethics"><span>10.6</span>Questions without a form</a></li><li><a href="#law"><span>10.7</span>Brain data and the law</a></li><li><a href="#after"><span>10.8</span>When the company disappears</a></li><li class=deep><a href="#power"><span>10.9</span>How likely is a significant result to be true?</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">In 2019 a company that made an implant for cluster headaches went out of business. More than 700 people were left with the device in their heads. It still worked, but nobody could adjust it any more, because the software went away with the company.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup></p>
+
+<p>No electrode failed in that story. The technology was fine. What failed was everything around it, and that’s what this chapter is about: the person on the other end, whether you can trust your own results, and the rules and promises that surround a device.</p>
+
+<h2 id="person"><span class="sec-n">10.1</span>A person on the other end</h2>
+<p>US research ethics rests on a short report from 1979, written after a series of abuses. It names three principles.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup></p>
+<ul>
+<li><b>Respect for persons.</b> People decide for themselves, and those who can’t fully do so are protected.</li>
+<li><b>Beneficence.</b> Do no harm, and make the likely good outweigh the risk.</li>
+<li><b>Justice.</b> The people who carry the risks should be among those who benefit.</li>
+</ul>
+<p>In practice, that means <a class="term" href="glossary.html#informed-consent" data-term="informed-consent">informed consent</a>. Tell people what you’ll do, what could go wrong, what happens to their data, and that they can stop at any time without giving a reason. Then ask. A signature is only the receipt.</p>
+<p>When does a student project become research with human subjects? In the federal definition, research is a systematic investigation designed to develop or contribute to generalizable knowledge.⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> A workshop where you look at your own alpha waves usually isn’t. Recording twenty classmates for a poster probably is. The decision isn’t yours to make alone: it belongs to an <a class="term" href="glossary.html#irb" data-term="irb">institutional review board</a>, so ask Penn’s before you start.</p>
+<div class="call call--bench"><b class="call-t">Our rules for recording people</b><p>Ask first, every time. Say what the recording is for. Before anything flickers, ask about seizures and epilepsy (<a href="bci.html">Chapter&nbsp;7</a>). Never offer a medical opinion. If a trace looks odd, say that you aren’t qualified to judge it, and that a doctor is the person to ask if they’re worried. Store data without names. Delete it when asked. Nobody is ever recorded as a favor to their team lead.</p></div>
+
+<h2 id="design"><span class="sec-n">10.2</span>A study you can believe</h2>
+<p>You will want your project to work. That’s the biggest threat to finding out whether it does. A few habits protect you from yourself:</p>
+<ul>
+<li><b>Write down the question first</b>, including what result would prove you wrong. Doing it publicly is called <a class="term" href="glossary.html#preregistration" data-term="preregistration">preregistration</a>.</li>
+<li><b>Compare with something.</b> A focus app needs a version without the feedback, or with someone else’s feedback.</li>
+<li><b>Mix up the order.</b> People get better with practice and worse with boredom. If everyone does your condition second, you’re measuring the clock.</li>
+<li><b>Hide what you can.</b> If the person, or whoever scores the data, knows which condition it is, that knowledge leaks into the result. Not knowing is called <a class="term" href="glossary.html#blinding" data-term="blinding">blinding</a>.</li>
+</ul>
+
+<h2 id="vanish"><span class="sec-n">10.3</span>Why findings vanish</h2>
+<p>Suppose you compare two groups of 15 people and get p = .03. How excited should you be? It’s hard to get a feeling for that from one study. So let’s run a thousand.</p>
+
+<figure class="bench" id="sim-studies" data-sim="studies" aria-labelledby="sim-studies-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 10.1</span>
+<h3 id="sim-studies-t">A thousand studies</h3><div class="bench-tools"></div>
+<p class="bench-intro">You control the truth, which nobody ever gets to do. Decide how large the real effect is, then see what a thousand honest teams would find.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="null">Set the real effect to none. How many clean studies find one anyway?</li>
+<li data-task="tricks">Still with no effect, use the tempting habits until at least 1 in 5 studies is significant.</li>
+<li data-task="curse">With a real effect and clean studies, make the published average at least twice the truth.</li>
+<li data-task="power">For an effect of 0.5 SD, find how many people per group it takes for 80% of studies to see it.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Each study draws two groups from bell curves with equal spread and runs a standard two-sided t-test. “Check every 5 people” starts at 10 per group. The three measures are correlated at 0.5, as related questionnaires often are. Dropping outliers removes anyone beyond two standard deviations, and only if the result wasn’t significant before. “Published” means p below .05, which is a caricature, though not by much.</p></div></details>
+</figure>
+
+<p>Three things to take away. First, one in twenty clean studies of nothing will look like something. Second, small freedoms add up fast. Researchers showed this with simulations, and with two real experiments that produced significant evidence for something false.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> Third, when studies are small, the ones that reach significance are the lucky ones, so they exaggerate.</p>
+<p>The last point is a real problem in our field. When a team estimated the <a class="term" href="glossary.html#statistical-power" data-term="statistical-power">statistical power</a> of neuroscience studies, the average was very low. That means missed effects, and it also means that a significant result is less likely to be true.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> Software can add its own errors. In 2016, researchers ran three million analyses on brain scans in which nothing was happening, and found that a common way of judging clusters of activity gave false alarms more often than the promised 5%.⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup></p>
+<div class="call call--trap"><b class="call-t">Trap: your own demo</b><p>You try your focus detector on yourself, tweak it, try again, and stop when it works. That’s “check and stop” and “report the best”, with one participant. Freeze the settings, then test on new people and new days. If it still works, you have something.</p></div>
+
+<h2 id="whose"><span class="sec-n">10.4</span>Whose problem is it?</h2>
+<p>Many devices solve a problem that nobody had. The cure is to work with the people who’d use it, from the first sketch and not at the final demo. This is <a class="term" href="glossary.html#co-design" data-term="co-design">co-design</a>. You saw what asking turns up in <a href="bci.html">Chapter&nbsp;7</a>: people with ALS cared about accuracy, and about a system that doesn’t wake up by accident,⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> and people with spinal cord injuries often ranked other things above walking.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup></p>
+<p>It also shows who’s missing. Standard EEG electrodes struggle with thick and curly hair (<a href="recording.html">Chapter&nbsp;3</a>). If those testers get dropped as “bad data”, the product will fail the same people later, and the paper won’t say so.</p>
+
+<h2 id="market"><span class="sec-n">10.5</span>Getting it to people</h2>
+<p>In the US, medical devices are the business of the Food and Drug Administration, the FDA. How much it asks of you depends mostly on risk. Class I is the lowest, Class III the highest.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup></p>
+
+<figure class="bench" id="sim-fda" data-sim="fda" aria-labelledby="sim-fda-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 10.2</span>
+<h3 id="sim-fda-t">Which door?</h3><div class="bench-tools"></div>
+<p class="bench-intro">Start with a headband that “helps you relax”. Change what you promise, what could go wrong, and whether anything like it exists.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="words">Turn the headband into a medical device by changing a single thing.</li>
+<li data-task="first">Find the route for something that nobody has made before.</li>
+<li data-task="strict">Reach the strictest route.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>A teaching simplification. Real classification depends on the exact intended use and on a long list of existing categories, and companies ask the FDA before they commit. Sources: the FDA’s own pages on classification,⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup> wellness products,⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> 510(k),⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> De Novo⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup> and premarket approval.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup> Read on 22 December 2026. None of this is legal advice.</p></div></details>
+</figure>
+
+<ul>
+<li><b><a class="term" href="glossary.html#510k" data-term="510k">510(k)</a>.</b> Show that your device is “substantially equivalent” to one that’s already legally sold.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> Only a small share of these need data from patients.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup></li>
+<li><b><a class="term" href="glossary.html#de-novo" data-term="de-novo">De Novo</a>.</b> For new kinds of devices with nothing to compare to, when the risk is manageable.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup></li>
+<li><b><a class="term" href="glossary.html#fda-pma" data-term="fda-pma">Premarket approval</a>.</b> For devices that support life or carry serious risk.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup></li>
+<li><b><a class="term" href="glossary.html#ide" data-term="ide">Investigational device exemption</a>.</b> Permission to use an unapproved device in a clinical study. It needs an ethics board and informed consent, and for riskier devices the FDA’s approval too.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup></li>
+</ul>
+<p>Watch the words. A device can be <em>cleared</em>, through 510(k), or <em>approved</em>, through premarket approval, and those are very different amounts of evidence. Some brain electrodes are cleared for up to 30 days. By the end of 2023, no implanted brain–computer interface had been approved for sale.⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a></sup></p>
+
+<h2 id="ethics"><span class="sec-n">10.6</span>Questions without a form</h2>
+<p>You can follow every rule and still build something you shouldn’t. In 2017, a group of researchers, clinicians and ethicists named four concerns for neurotechnology: privacy and consent, agency and identity, augmentation, and bias.⁠<sup class="cites"><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup> The same year, two others proposed four rights: to cognitive liberty, mental privacy, mental integrity and psychological continuity.⁠<sup class="cites"><a class="cite" href="#ref-17" aria-label="Reference 17">17</a></sup> Practical recommendations followed,⁠<sup class="cites"><a class="cite" href="#ref-18" aria-label="Reference 18">18</a></sup> and in November 2025 the 194 member states of UNESCO adopted a first global standard.⁠<sup class="cites"><a class="cite" href="#ref-19" aria-label="Reference 19">19</a></sup></p>
+<p>Lists are easy to agree with. Cases aren’t.</p>
+
+<figure class="bench" id="sim-ethics" data-sim="ethics" aria-labelledby="sim-ethics-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 10.3</span>
+<h3 id="sim-ethics-t">Five hard cases</h3><div class="bench-tools"></div>
+<p class="bench-intro">Read the case, then decide what you’d do. You’ll see what your choice leans on, what it puts at risk, and a question it leaves open. These are best argued about with someone.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="one">Take a position on one case, and read what it leaves open.</li>
+<li data-task="all">Go through all five. Did you use the same rule each time?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The cases are invented, except that the second follows what happened to people with a real implant.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup> The six values are our own shorthand for the frameworks cited above. Which ones a choice “leans on” is our judgment, and you’re welcome to disagree.</p></div></details>
+</figure>
+
+<h2 id="law"><span class="sec-n">10.7</span>Brain data and the law</h2>
+<p>Laws have started to name brain data, and they don’t agree on what it is. By mid-2025, four US states had added it to their privacy laws.⁠<sup class="cites"><a class="cite" href="#ref-20" aria-label="Reference 20">20</a></sup></p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">State</th><th scope="col">In force</th><th scope="col">What counts</th></tr></thead>
+<tbody>
+<tr><td>Colorado</td><td>August 2024</td><td>Signals from brain, spinal cord or nerves, but only if used to identify someone⁠<sup class="cites"><a class="cite" href="#ref-21" aria-label="Reference 21">21</a><a class="cite" href="#ref-20" aria-label="Reference 20">20</a></sup></td></tr>
+<tr><td>California</td><td>January 2025</td><td>Signals from brain, spinal cord or nerves. The strict rules apply when they’re used to infer something about a person⁠<sup class="cites"><a class="cite" href="#ref-20" aria-label="Reference 20">20</a></sup></td></tr>
+<tr><td>Montana</td><td>Signed in 2025</td><td>A broader “neurotechnology data”, added to a law on genetic privacy⁠<sup class="cites"><a class="cite" href="#ref-20" aria-label="Reference 20">20</a></sup></td></tr>
+<tr><td>Connecticut</td><td>Mostly July 2026</td><td>Only signals from the central nervous system⁠<sup class="cites"><a class="cite" href="#ref-22" aria-label="Reference 22">22</a><a class="cite" href="#ref-20" aria-label="Reference 20">20</a></sup></td></tr>
+</tbody></table></div>
+<p>Think about what falls between the definitions. Signals from the nerves in your arm are covered in some of these states and not in others. And a law can only do so much once you’ve clicked “I agree” without reading. This changes quickly, so check the date: we read these sources on 22 December 2026.</p>
+
+<h2 id="after"><span class="sec-n">10.8</span>When the company disappears</h2>
+<p>Back to the headache implant. The people who had it hadn’t done anything wrong. Neither had their doctors. Some went back to severe pain they thought they’d left behind.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup></p>
+<p>If you ever build something that stays with a person, plan its end while you plan its launch. Who can service it if you’re gone? Is the software in someone else’s hands? Who pays to take it out? And did the consent form say any of that?</p>
+
+<h2 id="power"><span class="sec-n">10.9<span class="deep-flag">Deep end</span></span>How likely is a significant result to be true?</h2>
+<p>A p-value answers an odd question: how surprising is this, if nothing is going on? What you want to know is the reverse. For that you need two more numbers: the power <span class="nb"><math alttext="1-\beta"><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></math>,</span> which is the chance of detecting an effect that’s there, and the share <math alttext="\pi"><mrow><mi>π</mi></mrow></math> of the ideas you test that are true.</p>
+<p>Out of many studies, a fraction <math alttext="\pi(1-\beta)"><mrow><mi>π</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false">)</mo></mrow></math> are true and detected. A fraction <math alttext="(1-\pi)\alpha"><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>π</mi><mo stretchy="false">)</mo><mi>α</mi></mrow></math> are false and look detected anyway. So among the significant ones, the share that’s true is</p>
+<div class="eq"><math display="block" alttext="\text{PPV} = \frac{\pi\,(1-\beta)}{\pi\,(1-\beta) + (1-\pi)\,\alpha}"><mrow><mtext>PPV</mtext><mo>=</mo><mfrac><mrow><mi>π</mi><mspace width="0.167em"/><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false">)</mo></mrow><mrow><mi>π</mi><mspace width="0.167em"/><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>π</mi><mo stretchy="false">)</mo><mspace width="0.167em"/><mi>α</mi></mrow></mfrac></mrow></math><p class="where">with <span class="nb"><math alttext="\alpha = 0.05"><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math>,</span> the usual threshold</p></div>
+<p>Say one idea in ten is right. With 80% power, 64% of significant results are true. With 20% power, it’s 31%. Nothing about the individual p-value has changed. This is the argument in the power paper above,⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> and it’s why a small study can’t rescue itself with a good p-value.</p>
+<p>How many people do you need? For two groups, 80% power and an effect of <math alttext="d"><mrow><mi>d</mi></mrow></math> standard deviations, a good approximation is</p>
+<div class="eq"><math display="block" alttext="n \approx \frac{2\,(1.96 + 0.84)^2}{d^2} \approx \frac{16}{d^2} \quad \text{per group}"><mrow><mi>n</mi><mo>≈</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em"/><mo stretchy="false">(</mo><mn>1.96</mn><mo>+</mo><mn>0.84</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac><mo>≈</mo><mfrac><mn>16</mn><msup><mi>d</mi><mn>2</mn></msup></mfrac><mspace width="1em"/><mtext>per group</mtext></mrow></math></div>
+<p>For <span class="nb"><math alttext="d = 0.5"><mrow><mi>d</mi><mo>=</mo><mn>0.5</mn></mrow></math>,</span> that’s 64 people in each group. For <span class="nb"><math alttext="d = 0.2"><mrow><mi>d</mi><mo>=</mo><mn>0.2</mn></mrow></math>,</span> it’s 400. This is why within-person designs are so popular: everyone is their own control, and much of the variation drops out.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Ask, explain, let people stop. When unsure whether it’s research, ask the review board before you start.</li>
+<li>Decide on the question, the measure and the number of people before you look at data.</li>
+<li>Small studies miss real effects and exaggerate the ones they find.</li>
+<li>“Cleared”, “approved” and “wellness” mean very different amounts of evidence.</li>
+<li>Plan for the day your device, or your company, is gone.</li>
+</ol>
+</section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>You test ten different EEG features for a link with mood, and one gives p = .04. What’s the best next step?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>Report it, since it’s below .05</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>Test that one feature again in new data</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>Collect data until the others are significant too</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>With ten tries, a p-value of .04 somewhere is close to what chance alone delivers. A fresh test of a single, fixed question tells you much more.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">2</span>Two studies of the same training find effects of 0.9 and 0.3 SD. The first had 12 people per group, the second 150. Which estimate do you trust?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>The first, since the effect is larger</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>Neither, since they disagree</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>The second. A small study only reaches significance when it overestimates</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>With 12 per group, an effect has to look like about 0.85 SD or more to be significant at all. So the ones you hear about are inflated.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">3</span>A startup’s website says its headset is “FDA cleared”. What does that tell you?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>The FDA tested it and found that it works</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>It was judged substantially equivalent to a device already on the market</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>It was approved for treating patients</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Clearance through 510(k) is a comparison with an existing device. Look up what it was cleared for: it may be recording EEG, not improving your sleep.</div></fieldset>
+<fieldset class="q" data-a="a"><legend><span class="q-n">4</span>A classmate agrees to be recorded, then says halfway through that they’d like to stop. The dataset would be ruined. What now?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>Stop, thank them, and ask what they’d like done with the data</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>Ask them to finish, since they already consented</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>Stop, but keep the data, since they signed</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Consent can be withdrawn at any time and for any reason. A dataset is replaceable.</div></fieldset>
+</section>
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Drew L. <cite>Abandoned: the human cost of neurotechnology failure.</cite> <i>Nature</i> (2022). <a href="https://doi.org/10.1038/d41586-022-03810-5" target="_blank" rel="noopener">doi:10.1038/d41586-022-03810-5</a><span class="ref-note">What happens to people when neurotech companies fail. Read this one first.</span></li>
+<li id="ref-2" data-n="2">National Commission for the Protection of Human Subjects. <cite>The Belmont Report.</cite> (1979). <a href="https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html" target="_blank" rel="noopener">hhs.gov/ohrp/regulations-and-policy/belmont-report/read…</a><span class="ref-note">Short, clear, and the root of US research ethics.</span></li>
+<li id="ref-3" data-n="3">US Department of Health and Human Services. <cite>45 CFR 46.102: Definitions for purposes of this policy.</cite> (2018). <a href="https://www.ecfr.gov/current/title-45/section-46.102" target="_blank" rel="noopener">ecfr.gov/current/title-45/section-46.102</a><span class="ref-note">The definitions that decide whether your project is research.</span></li>
+<li id="ref-4" data-n="4">Simmons JP, Nelson LD, Simonsohn U. <cite>False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant.</cite> <i>Psychological Science</i> 22:1359–⁠1366 (2011). <a href="https://doi.org/10.1177/0956797611417632" target="_blank" rel="noopener">doi:10.1177/0956797611417632</a><span class="ref-note">How small freedoms create false findings, and a simple fix. Very readable.</span></li>
+<li id="ref-5" data-n="5">Button KS, Ioannidis JPA, Mokrysz C, et al. <cite>Power failure: why small sample size undermines the reliability of neuroscience.</cite> <i>Nature Reviews Neuroscience</i> 14:365–⁠376 (2013). <a href="https://doi.org/10.1038/nrn3475" target="_blank" rel="noopener">doi:10.1038/nrn3475</a><span class="ref-note">Why small studies mislead in both directions.</span></li>
+<li id="ref-6" data-n="6">Eklund A, Nichols TE, Knutsson H. <cite>Cluster failure: Why fMRI inferences for spatial extent have inflated false-positive rates.</cite> <i>Proceedings of the National Academy of Sciences</i> 113:7900–⁠7905 (2016). <a href="https://doi.org/10.1073/pnas.1602413113" target="_blank" rel="noopener">doi:10.1073/pnas.1602413113</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4948312/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Three million analyses of nothing. Free to read.</span></li>
+<li id="ref-7" data-n="7">Huggins JE, Wren PA, Gruis KL. <cite>What would brain-computer interface users want? Opinions and priorities of potential users with amyotrophic lateral sclerosis.</cite> <i>Amyotrophic Lateral Sclerosis</i> 12:318–⁠324 (2011). <a href="https://doi.org/10.3109/17482968.2011.572978" target="_blank" rel="noopener">doi:10.3109/17482968.2011.572978</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3286341/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What people with ALS want from a brain–computer interface. Free to read.</span></li>
+<li id="ref-8" data-n="8">Anderson KD. <cite>Targeting Recovery: Priorities of the Spinal Cord-Injured Population.</cite> <i>Journal of Neurotrauma</i> 21:1371–⁠1383 (2004). <a href="https://doi.org/10.1089/neu.2004.21.1371" target="_blank" rel="noopener">doi:10.1089/neu.2004.21.1371</a><span class="ref-note">What people with spinal cord injuries want back.</span></li>
+<li id="ref-9" data-n="9">US Food and Drug Administration. <cite>Classify your medical device.</cite> <a href="https://www.fda.gov/medical-devices/overview-device-regulation/classify-your-medical-device" target="_blank" rel="noopener">fda.gov/medical-devices/overview-device-regulation/clas…</a><span class="ref-note">The FDA on how devices are sorted by risk.</span></li>
+<li id="ref-10" data-n="10">US Food and Drug Administration. <cite>General wellness: policy for low risk devices.</cite> <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-wellness-policy-low-risk-devices" target="_blank" rel="noopener">fda.gov/regulatory-information/search-fda-guidance-docu…</a><span class="ref-note">The FDA’s policy on wellness products.</span></li>
+<li id="ref-11" data-n="11">US Food and Drug Administration. <cite>Premarket notification 510(k).</cite> <a href="https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/premarket-notification-510k" target="_blank" rel="noopener">fda.gov/medical-devices/premarket-submissions-selecting…</a><span class="ref-note">The FDA on proving that something is like something else.</span></li>
+<li id="ref-12" data-n="12">US Food and Drug Administration. <cite>De Novo classification request.</cite> <a href="https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/de-novo-classification-request" target="_blank" rel="noopener">fda.gov/medical-devices/premarket-submissions-selecting…</a><span class="ref-note">The FDA on devices with nothing to compare to.</span></li>
+<li id="ref-13" data-n="13">US Food and Drug Administration. <cite>Premarket approval (PMA).</cite> <a href="https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/premarket-approval-pma" target="_blank" rel="noopener">fda.gov/medical-devices/premarket-submissions-selecting…</a><span class="ref-note">The FDA on the strictest route.</span></li>
+<li id="ref-14" data-n="14">US Food and Drug Administration. <cite>Investigational device exemption (IDE).</cite> <a href="https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/investigational-device-exemption-ide" target="_blank" rel="noopener">fda.gov/medical-devices/premarket-submissions-selecting…</a><span class="ref-note">The FDA on using unapproved devices in studies.</span></li>
+<li id="ref-15" data-n="15">Patrick-Krueger KM, Burkhart I, Contreras-Vidal JL. <cite>The state of clinical trials of implantable brain–computer interfaces.</cite> <i>Nature Reviews Bioengineering</i> 3:50–⁠67 (2024). <a href="https://doi.org/10.1038/s44222-024-00239-5" target="_blank" rel="noopener">doi:10.1038/s44222-024-00239-5</a><span class="ref-note">Every implanted brain–computer interface trial up to 2023, counted.</span></li>
+<li id="ref-16" data-n="16">Yuste R, Goering S, Arcas BAy, et al. <cite>Four ethical priorities for neurotechnologies and AI.</cite> <i>Nature</i> 551:159–⁠163 (2017). <a href="https://doi.org/10.1038/551159a" target="_blank" rel="noopener">doi:10.1038/551159a</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8021272/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Four concerns, stated early. Free to read.</span></li>
+<li id="ref-17" data-n="17">Ienca M, Andorno R. <cite>Towards new human rights in the age of neuroscience and neurotechnology.</cite> <i>Life Sciences, Society and Policy</i> 13:5 (2017). <a href="https://doi.org/10.1186/s40504-017-0050-1" target="_blank" rel="noopener">doi:10.1186/s40504-017-0050-1</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5447561/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The case for new rights. Free to read.</span></li>
+<li id="ref-18" data-n="18">Goering S, Klein E, Specker Sullivan L, et al. <cite>Recommendations for Responsible Development and Application of Neurotechnologies.</cite> <i>Neuroethics</i> 14:365–⁠386 (2021). <a href="https://doi.org/10.1007/s12152-021-09468-6" target="_blank" rel="noopener">doi:10.1007/s12152-021-09468-6</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8081770/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">From concerns to recommendations. Free to read.</span></li>
+<li id="ref-19" data-n="19">Canadian, German and UK National Commissions for UNESCO. <cite>The UNESCO Recommendation on the Ethics of Neurotechnology (brochure).</cite> <i>UNESCO</i> (2026). <a href="https://unesco.org.uk/resources/the-ethics-of-neurotechnology-technological-change-serving-humanity" target="_blank" rel="noopener">unesco.org.uk/resources/the-ethics-of-neurotechnology-t…</a><span class="ref-note">The global standard in brief.</span></li>
+<li id="ref-20" data-n="20">Spivack J, Future of Privacy Forum. <cite>The neural data Goldilocks problem: defining neural data in U.S. state privacy laws.</cite> (2025). <a href="https://fpf.org/blog/the-neural-data-goldilocks-problem-defining-neural-data-in-u-s-state-privacy-laws/" target="_blank" rel="noopener">fpf.org/blog/the-neural-data-goldilocks-problem-definin…</a><span class="ref-note">How four states define brain data, compared by privacy lawyers. Free to read.</span></li>
+<li id="ref-21" data-n="21">Colorado General Assembly. <cite>HB24-1058: Protect privacy of biological data.</cite> (2024). <a href="https://leg.colorado.gov/bills/hb24-1058" target="_blank" rel="noopener">leg.colorado.gov/bills/hb24-1058</a><span class="ref-note">The Colorado law on the legislature’s own site.</span></li>
+<li id="ref-22" data-n="22">Connecticut General Assembly. <cite>Public Act 25-113 (SB 1295).</cite> (2025). <a href="https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&amp;bill_num=SB01295&amp;which_year=2025" target="_blank" rel="noopener">cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillT…</a><span class="ref-note">The Connecticut law on the legislature’s own site.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="stimulation.html"><span class="mono">← Chapter 9</span><b>Stimulation</b></a>
+<a class="ch-fwd" href="toolkit.html" data-part="ground"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="toolkit"></canvas></div><span><span class="mono">Next · Chapter 11</span><b>Your first <em>build.</em></b><small>Software, hardware and open data, a working Python pipeline, and a capstone where you run the whole system.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"informed-consent": {"t": "Informed consent", "d": "Agreement to take part after hearing what will happen, what could go wrong and what your rights are. It can be withdrawn at any time."}, "irb": {"t": "Institutional review board (IRB)", "d": "The committee that reviews research with people before it starts, and can require changes or stop it."}, "preregistration": {"t": "Preregistration", "d": "Writing down your question, measures and analysis in public before you see any data."}, "blinding": {"t": "Blinding", "d": "Keeping participants, or the people scoring the data, from knowing who got which condition."}, "statistical-power": {"t": "Statistical power", "d": "The chance that a study detects an effect of a given size if the effect is real. 80% is a common target."}, "co-design": {"t": "Co-design", "d": "Developing something together with the people who will use it, from the first idea on."}, "510k": {"t": "510(k) clearance", "d": "A US route to market for devices that are substantially equivalent to one already legally sold."}, "de-novo": {"t": "De Novo classification", "d": "A US route to market for new kinds of low- to moderate-risk devices that have nothing to be compared to."}, "fda-pma": {"t": "Premarket approval (PMA)", "d": "The strictest US review, for devices that support life or carry serious risk."}, "ide": {"t": "Investigational device exemption (IDE)", "d": "Permission to use an unapproved device in a clinical study in the US."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/people.js"></script>
+</body>
+</html>

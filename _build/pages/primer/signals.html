@@ -1,0 +1,210 @@
+lede: An electrode gives you a list of numbers. This chapter is about what those numbers can honestly tell you, and the half-dozen tools everyone uses to find out.
+description: Signal processing for neurotech, hands on: sampling and aliasing, the Fourier transform, filters and their side effects, spectrograms, ICA, and spike sorting, each with a real simulation.
+---
+<p class="lead">Researchers once gave the same recording to six modern spike-sorting programs. The programs were supposed to say how many neurons were in it. The answers ran from 187 to 628. Of all the neurons they reported, 2,031 in total, all six agreed on 33.[[c:buccino2020]]</p>
+
+<p>None of those programs was broken. They made different reasonable choices, and the choices mattered more than anyone would like. Signal processing is full of moments like this: a default setting, a slider somebody nudged, a filter copied from an old script. You can’t avoid making choices. You can know what each one does.</p>
+
+<h2 id="sampling">Sampling, or how to invent a rhythm</h2>
+<aside class="side"><b>Nyquist</b> Half the sampling rate is called the Nyquist frequency. In practice people sample at least three or four times faster than the fastest thing they care about, because real filters need room to work.</aside>
+<p>Voltage is continuous. Your computer stores it as a list of values, taken at regular moments. If a signal contains nothing at or above half the [[t:sampling-rate|sampling rate]], the list captures it completely, and you could redraw every wiggle between the samples.[[c:shannon1949]] That’s a surprisingly strong promise. It also has a condition attached.</p>
+<p>Break the condition and fast waves don’t just disappear. They come back disguised as slow ones. This is [[t:aliasing|aliasing]], and you can compute the disguise:</p>
+<div class="eq">$$f_{\text{seen}} = \left|\, f - f_s \cdot \operatorname{round}\!\left(\frac{f}{f_s}\right)\, \right|$$<p class="where">where $f$ is the real frequency and $f_s$ is how many samples you take per second</p></div>
+
+<figure class="bench" data-sim="alias" data-title="Catch a ghost" data-tag="Sampling, aliasing, and why the filter has to come first">
+<p class="intro">Blue is the wave that’s really there. The computer only gets the yellow dots, so orange is what it believes.</p>
+<ol class="try">
+<li data-task="fake">Make the 60 Hz hum from a wall socket look like a 10 Hz alpha rhythm.</li>
+<li data-task="two">Find the lowest sampling rate that gets a 40 Hz wave right. Is it exactly twice?</li>
+<li data-task="filter">Bring back a ghost, then switch on the analog filter and watch it go.</li>
+</ol>
+<div class="model">
+<p>A pure sine wave, sampled perfectly. The orange line is the slowest sine that passes through every sample, from the formula above. The filter is an eighth-order Butterworth low-pass set to 40% of the sampling rate. Real converters add noise and rounding, which we’ve left out.</p>
+</div>
+</figure>
+
+<p>Once a ghost is in the data, no software can remove it, because it’s made of the same numbers a real rhythm would be. The filter has to be made of parts, on the circuit board, in front of the converter. Good amplifier chips include one. Cheap sensor boards sometimes don’t.</p>
+<div class="call call--trap"><b class="call-t">Trap: downsampling by skipping</b><p>Keeping every fifth sample to shrink a file is sampling all over again, with the same risk. Low-pass filter first, then skip. Library functions called <code>decimate</code> or <code>resample</code> do both. <code>x[::5]</code> doesn’t.</p></div>
+
+<h2 id="fourier">Every squiggle is a chord</h2>
+<p>Any recording can be written as a sum of sine waves. The [[t:fourier-transform|Fourier transform]] finds how much of each frequency you need, and the picture of the result is a [[t:spectrum|spectrum]]. A fast way to compute it, the FFT, was popularized in 1965,[[c:cooleytukey1965]] and it’s the reason your laptop can do this many times a second.</p>
+<p>The rule to remember is about time. To tell two frequencies apart you have to listen for long enough:</p>
+<div class="eq">$$\Delta f \approx \frac{1}{T}$$<p class="where">record for $T = 2$ seconds, and the finest detail in your spectrum is about half a hertz</p></div>
+
+<figure class="bench" data-sim="fourier" data-title="Build a chord" data-tag="Mix three sines, and read them back out of the spectrum">
+<p class="intro">Mix a signal with the sliders. The spectrum tries to recover your recipe from the recording alone.</p>
+<ol class="try">
+<li data-task="split">Set two equal sines to 10 and 11 Hz and turn the third all the way down. How long must you record before two peaks appear? Check a length where it fails, too.</li>
+<li data-task="leak">Keep only one sine, at 10.5 Hz, with a 1-second recording and little noise. Its energy smears across the spectrum. Now try the Hann window.</li>
+<li data-task="square">Give the second sine three times the frequency and a third of the size, and the third sine five times and a fifth. What shape are you building?</li>
+</ol>
+<div class="model">
+<p>Three sines plus white noise at 256 samples a second. The spectrum is a real FFT, scaled so that a sine of size 1 gives a peak of height 1. Orange points are the frequencies an FFT of this recording actually computes, and the yellow curve fills in between them. That makes a nicer picture and adds no information.</p>
+</div>
+</figure>
+
+<p>The smear has a name, leakage. The FFT treats your recording as if it repeats forever, and a sudden jump where the end meets the beginning needs lots of frequencies to describe. A [[t:window|window]] fades both ends to zero. The peaks get a little fatter and the smear mostly vanishes. There are dozens of windows with different trade-offs,[[c:harris1978]] and Hann is a fine default.</p>
+<p>A single spectrum of a noisy recording is noisy itself, and recording for longer doesn’t fix that. It only gives you more frequencies, each as jittery as before. The usual cure is Welch’s method: cut the recording into overlapping pieces, take a spectrum of each, and average them.[[c:welch1967]] You trade fine detail for an estimate you can trust. The result is called a [[t:psd|power spectral density]], and it’s the first plot to make of any new recording.</p>
+
+<h2 id="filters">Filters, and what they do behind your back</h2>
+<p>A [[t:filter|filter]] keeps some frequencies and reduces others. A high-pass removes slow drift. A low-pass removes fast noise. Use both and you have a band-pass. A [[t:notch-filter|notch]] cuts out one narrow slice, usually the mains hum at 50 or 60 Hz.</p>
+<p>So far, so harmless. But a filter works by mixing each moment with its neighbors, so everything it touches spreads out in time. The orange curve in the next bench shows how far. Watch it while you try the tasks.</p>
+
+<figure class="bench" data-sim="filter" data-title="Filter with care" data-tag="Clean a recording, then see how filters invent things">
+<p class="intro">Clean up a messy recording. Then switch to signals where you know the truth, and see what the same filters do to it.</p>
+<ol class="try">
+<li data-task="clean">Get rid of the drift and the hum, and keep at least 90% of the alpha.</li>
+<li data-task="delay">Switch to “Real time” and build a filter that delays the signal by more than 50 ms.</li>
+<li data-task="ghost">Choose the averaged ERP. Raise the high-pass until a dip shows up <em>before</em> the real wave.</li>
+<li data-task="fake">Choose pure noise and turn it into a convincing alpha rhythm.</li>
+</ol>
+<div class="model">
+<p>Real Butterworth filters, run sample by sample at 250 Hz. “Zero-phase” runs the filter forward and then backward, which cancels the delay and applies the filter twice. The raw EEG is synthetic: 1/f background, a 10 Hz rhythm that comes and goes, drift, hum and three blinks. The ERP is one smooth 6 µV bump.</p>
+</div>
+</figure>
+
+<p>Three things to take away from that bench.</p>
+<ul>
+<li><strong>Real-time filters are always late.</strong> Offline, you can run a filter forward and backward so the delays cancel. That’s called [[t:zero-phase|zero-phase]] filtering, and it needs samples from the future. A BCI doesn’t have those. Remember from [[ch:loop]] what delay does to a closed loop. How to forecast your way around it is part of [[ch:timing]].</li>
+<li><strong>High-pass filters can move an effect in time.</strong> In a study of brain responses to language, high-passing at 0.3 Hz or above produced effects that weren’t in the unfiltered data, pointing the other way and arriving <em>before</em> the true one.[[c:tanner2015]] Cutoffs of 0.1 Hz and below did little harm.</li>
+<li><strong>Narrow filters make rhythms.</strong> Push anything through an 8 to 12 Hz filter, and out comes something that waxes and wanes at 10 Hz. Before you believe in a rhythm, look for a peak in the unfiltered spectrum.</li>
+</ul>
+<p>Report what you did: the filter type, cutoffs, order, and direction.[[c:widmann2015]] One review of these problems asks for a small plot of the filter’s response to go with every paper.[[c:decheveigne2019]] It also asks a better question than “which filter?”, namely whether you need one.</p>
+<div class="call call--bench"><b class="call-t">On the bench</b><p>Always save the raw, unfiltered recording. Filter in software, in a script, where you can change your mind. For band power and motor imagery, a high-pass around 1 Hz is common and fine. For slow brain responses such as the P300, stay at 0.1 Hz or lower.</p></div>
+
+<h2 id="spectrogram">When did it happen?</h2>
+<p>A spectrum tells you which frequencies were present, but not when. For that, slide a short window along the recording and take a spectrum at each stop. Stack them side by side and you get a [[t:spectrogram|spectrogram]].</p>
+<p>How long should the window be? You already know half of the answer: a short window blurs frequency. The other half is that a long window blurs time. You can choose where to stand between the two, but the product has a floor that no window gets under.</p>
+<div class="eq">$$\Delta t \cdot \Delta f \ge \frac{1}{4\pi}$$<p class="where">with both blurs measured as standard deviations</p></div>
+
+<figure class="bench" data-sim="spectro" data-title="Two tones and two bursts" data-tag="A spectrogram, and the trade between time and frequency">
+<p class="intro">Two things are hidden in these 20 seconds: a pair of close tones and a pair of quick bursts. Choose the window that reveals each. (The rising streak is there for free.)</p>
+<ol class="try">
+<li data-task="tones">Between 2 and 8 seconds there’s a band near 10 Hz. Show that it’s two tones.</li>
+<li data-task="bursts">Show that the event at 11 seconds is two events.</li>
+<li data-task="both">Look for a window that shows both pairs. What do you get in the middle?</li>
+</ol>
+<div class="model">
+<p>A short-time Fourier transform with a Hann window, moved along in steps of a tenth of its length. Colors span 30 dB, a factor of 1,000 in power. The tones are at 9 and 10.5 Hz, and the bursts are 0.35 seconds apart at 30 Hz. Hann comes within 3% of the theoretical floor, so a cleverer window wouldn’t rescue you.</p>
+</div>
+</figure>
+
+<p>Wavelets make the trade differently at each frequency: short windows for fast rhythms, long ones for slow. They’re popular for good reason. They still obey the same floor.</p>
+
+<h2 id="space">Combining electrodes</h2>
+<p>Everything so far treats each electrode alone. But every EEG electrode hears a blend of the whole brain, along with the eyes, the heart and the jaw. A [[t:spatial-filter|spatial filter]] combines channels so that the thing you want adds up and the rest cancels. Four are worth knowing by name:</p>
+<ul>
+<li><strong>Common average reference.</strong> Subtract the mean of all electrodes from each one. Noise that everyone shares goes away. One broken electrode pollutes them all, so find the bad ones first.[[c:bigdely2015]]</li>
+<li><strong>Laplacian.</strong> Subtract the average of an electrode’s neighbors, and you’re left with what is local.</li>
+<li><strong>CSP.</strong> [[t:csp|Common spatial patterns]] learns, from labeled examples, the combination whose power differs most between two conditions. It’s the workhorse of motor imagery.[[c:blankertz2008]] You’ll build one in [[ch:machine-learning]].</li>
+<li><strong>ICA.</strong> [[t:ica|Independent component analysis]] gets no labels at all. It searches for a set of sources that are as statistically independent as possible.[[c:hyvarinen2000]]</li>
+</ul>
+<p>It matters which you pick. When people trained to move a cursor with their mu rhythm, a common average or a wide Laplacian told “up” from “down” significantly better than the standard ear reference. Same people, same recordings, and only the subtraction changed.[[c:mcfarland1997]] The choice also decides which places seem to talk to each other, which is where [[ch:connections]] starts.</p>
+<p>ICA sounds like magic, so do it by hand once.</p>
+
+<figure class="bench" data-sim="ica" data-title="Unmix the room" data-tag="Independent component analysis, first by hand, then on three electrodes">
+<p class="intro">Two electrodes record two mixtures of a blink and a rhythm. Each dot is one moment in time. Turn the axes until each output is a single thing.</p>
+<ol class="try">
+<li data-task="turn">Find the angle that separates the sources, using the outputs or the curve below them.</li>
+<li data-task="gauss">Make both sources bell-curved noise, then turn the axes again. What happened to the peak?</li>
+<li data-task="blink">Switch to three electrodes, work out which component is the blinks, and remove only that one.</li>
+</ol>
+<div class="model">
+<p>The sources are simulated: an alpha rhythm, blinks, and a heartbeat. The channels are first “whitened”, meaning rescaled so they’re uncorrelated and equally large, and after that only a rotation is left to find. The hand version scores each angle by how far the outputs are from a bell curve (excess kurtosis). The automatic version is FastICA with a tanh contrast. Real EEG has more sources than electrodes, and sources that aren’t fully independent, so real separations are never this clean.</p>
+</div>
+</figure>
+
+<p>The trick is that mixtures look more bell-curved than their ingredients. So ICA looks for the <em>least</em> bell-curved outputs it can make. This was shown to work on blinks, eye movements, muscle, heartbeat and line noise in real EEG,[[c:jung2000]] and it means you can keep the seconds when someone blinked. Look at each component before you delete it, though. A component can hold a blink and some frontal brain activity.</p>
+
+<h2 id="spikes">Whose spike was that?</h2>
+<p>Inside the brain the problem changes. An electrode tip hears the spikes of several nearby neurons. First you have to detect the spikes, then work out who fired which. The second step is [[t:spike-sorting|spike sorting]], and at heart it’s a clustering problem: spikes with the same shape probably come from the same cell.[[c:rey2015]]</p>
+<p>Detection is a threshold, usually a few times the noise. But how do you measure noise in a trace that’s full of spikes? The standard deviation is a bad idea, because spikes inflate it. The median hardly notices them:[[c:rey2015]]</p>
+<div class="eq">$$\hat\sigma = \frac{\operatorname{median}(|x|)}{0.6745}$$<p class="where">for pure bell-curve noise, half of all samples lie within 0.6745 standard deviations of zero</p></div>
+
+<figure class="bench" data-sim="spikes" data-title="Sort the spikes" data-tag="Threshold, shapes and clusters for three neurons on one electrode">
+<p class="intro">Three neurons, one electrode. Because we made the recording, we know the truth and can grade you.</p>
+<ol class="try">
+<li data-task="sweet">Find a threshold that catches over 90% of the spikes with under 5% false alarms.</li>
+<li data-task="sd">Make the neurons busy, at 80 spikes a second or more. Compare the two ways to measure noise at the same threshold.</li>
+<li data-task="merge">Keep a good threshold and make two of the neurons look alike. When does sorting fail?</li>
+</ol>
+<div class="model">
+<p>Noise is filtered to 300–5,000 Hz, and three fixed spike shapes are added at random times with a short pause after each spike. Sorting uses the first three principal components of each shape and then k-means. Real sorters use many electrodes at once, follow neurons that drift, and untangle spikes that overlap. Real recordings also have dozens of faint neurons in the background.</p>
+</div>
+</figure>
+
+<p>Now the story at the top makes sense. Every sorter picks its own threshold, features and rule for when two clusters are one neuron. Probes with hundreds of closely spaced contacts help, since a neuron leaves a different footprint on each. The six-program comparison was made with a tool that runs many sorters behind one interface, and it also hints at a remedy: in simulated data, nearly all the false neurons were found by one program only.[[c:buccino2020]] If your result depends on which sorter you used, say so.</p>
+<p>For decoding you may not need to sort at all. Counting threshold crossings on each electrode, whoever they came from, is often enough. More in [[ch:bci]].</p>
+
+<h2 id="pipeline">A pipeline, in order</h2>
+<p>The steps affect each other, so the order matters. Here is a reasonable one for EEG.</p>
+<ol>
+<li><strong>Look at the raw data.</strong> Scroll through it. Plot the spectrum of every channel. This catches more problems than all the other steps together.</li>
+<li><strong>Remove hum and slow drift.</strong> Filter the continuous recording rather than short snippets, whose edges cause trouble.[[c:tanner2015]]</li>
+<li><strong>Find the bad channels</strong> and set them aside, or rebuild them from their neighbors.</li>
+<li><strong>Re-reference.</strong> Averages are fine once the bad channels are out. Which channels look bad depends on the reference, and the reference depends on the bad channels, so a careful pipeline goes around more than once.[[c:bigdely2015]]</li>
+<li><strong>Remove blinks and heartbeats</strong> with ICA, if you have enough channels.</li>
+<li><strong>Cut into trials</strong>, and drop the hopeless ones by a rule you wrote down in advance.</li>
+</ol>
+<p>Then write a script that does all of it, from raw file to figure, with nothing clicked by hand. Your teammates will want to run it, and so will you, in a month.</p>
+
+<h2 id="convolution" data-deep>One operation behind it all</h2>
+<p>Filters, windows, wavelets and the first layer of a neural network are the same operation. Take a short list of weights $h$, slide it along the signal, and at each stop multiply and add:</p>
+<div class="eq">$$y[n] = \sum_k h[k]\, x[n-k]$$<p class="where">this is [[t:convolution|convolution]], and $h$ is the filter’s response to a single click</p></div>
+<p>The Fourier transform turns this sliding sum into plain multiplication, one frequency at a time:</p>
+<div class="eq">$$Y(f) = H(f)\, X(f)$$</div>
+<p>That one line explains most of this chapter. A filter scales each frequency by $H(f)$, and can’t create a frequency that wasn’t there. Noise contains every frequency, so a narrow $H$ leaves you a rhythm. Cutting out $T$ seconds of a signal multiplies it in time, which spreads it in frequency by about $1/T$. And a sharp edge in $H$ needs a long $h$, so a steeper filter rings for longer.</p>
+<p>The delay has a formula as well. Write $H(f) = |H(f)|\,e^{i\varphi(f)}$. A bump of activity near frequency $f$ comes out late by the group delay:</p>
+<div class="eq">$$\tau(f) = -\frac{1}{2\pi}\frac{d\varphi}{df}$$</div>
+<p>Running the filter forward and backward multiplies $H$ by its mirror image. The phases cancel, the delay becomes zero, and the gain becomes $|H|^2$. Your “4th-order” filter just acted like an 8th-order one, and it’s worth saying that in your methods section.</p>
+<p>A convolutional network does the same sliding sum, except that it learns $h$ from data. When people look inside networks trained on EEG, they often find band-pass filters and spatial patterns that look familiar.[[c:lawhern2018,schirrmeister2017]]</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Sample faster than twice the highest frequency that reaches the converter, and put an analog filter in front to guarantee it.</li>
+<li>Frequency detail costs time. $T$ seconds of recording separates frequencies about $1/T$ apart.</li>
+<li>Every filter spreads things in time. Real-time filters add delay, and careless high-pass filters create effects.</li>
+<li>Combining electrodes well is worth as much as a better decoder.</li>
+<li>Spike sorting is an estimate. So is everything else on this page.</li>
+</ol>
+</section>
+
+[[quiz]]
+? Your board samples at 100 samples a second and has no analog filter. The room has strong 60 Hz hum. Where does the hum show up in your spectrum?
+- At 60 Hz
+* At 40 Hz
+- Nowhere, because it’s above the limit of 50 Hz
+= The nearest multiple of the sampling rate is 100, and 100 − 60 is 40. It looks exactly like a real 40 Hz rhythm, and a digital 60 Hz notch won’t touch it.
+? You want to show that two rhythms, at 10 Hz and 10.5 Hz, are separate. What do you need above all?
+- A higher sampling rate
+* A longer recording
+- A steeper filter
+= Separating frequencies half a hertz apart takes about two seconds of signal at the very least. Sampling faster adds higher frequencies, not finer detail.
+? A classmate finds a brain response 100 ms after the stimulus. It disappears when you analyze the data without their 1 Hz high-pass filter. What’s most likely?
+- Your analysis let too much slow drift through and hid it
+* The filter made it, as an echo of a later, slower response
+- The response is real but only visible at high frequencies
+= Zero-phase high-pass filters push a mirror-image dip out ahead of slow waves. Drift adds noise, but it wouldn’t hide a consistent early peak. Check with a cutoff of 0.1 Hz.
+? Why does ICA fail on two sources that both follow a bell curve?
+- Bell-curved signals are too noisy
+- There aren’t enough electrodes
+* After whitening, every rotation of the data looks the same, so there’s no best angle
+= ICA finds sources by looking for the least bell-curved directions. With bell-curved sources, no direction stands out.
+[[/quiz]]
+=== refs ===
+buccino2020: Six spike sorters on one recording. Also introduces SpikeInterface, which is what to use if you need to sort spikes.
+shannon1949: The sampling theorem, in ten readable pages.
+cooleytukey1965: Four and a half pages that made digital signal processing practical.
+harris1978: The classic catalog of window functions and their trade-offs.
+welch1967: Averaging the spectra of short pieces. Still the default in most software.
+tanner2015: The best demonstration of what a high-pass filter can do to your conclusions. Free to read.
+widmann2015: How to choose, check and report a filter, with EEG examples.
+decheveigne2019: Read this before your next analysis. Also covers alternatives to filtering.
+bigdely2015: The PREP pipeline, tested on more than 600 datasets. Good on bad channels and references.
+blankertz2008: The standard tutorial on common spatial patterns.
+hyvarinen2000: A clear tutorial on ICA by two of the people who built it.
+mcfarland1997: Four references compared on the same cursor-control recordings.
+jung2000: ICA for cleaning EEG, with real examples of every common artifact.
+rey2015: A friendly review of spike sorting, including why the median beats the standard deviation. Free to read.
+lawhern2018: EEGNet, a small network built from temporal and spatial filters.
+schirrmeister2017: Convolutional networks for EEG, with a careful look at what they learned.

@@ -1,0 +1,87 @@
+ok   quiz starts empty 0 of 4 answered correctly
+ok   a wrong answer says so and hides the explanation Not quite. Have another go.
+ok   all right answers complete the chapter 4 of 4 answered correctly
+ok   still there after a reload 4 of 4 answered correctly
+ok   the course map marks the chapter {'done': 2, 'ids': ['loop']}
+ok   the button takes it back 
+ok   no errors 
+ok   quiz works with the arrow keys ['Not quite. Have another go.', 'Right.', 'Not quite. Have another go.', {'tag': 'INPUT', 'outline': 'solid 2px solid'}]
+ok   a source opens under the mouse 1Farwell LA, Donchin E. Talking off the top of your head: toward a men
+ok   Escape closes it 
+ok   a glossary term opens Brain–computer interfaceA system that measures brain activity and turn
+ok   moving away closes it 
+ok   the Tab key opens them too cite: 3Zander TO, Kothe C. Towards passive brain–computer interfaces: applyi
+ok   and Escape closes them 
+ok   on a phone, the first tap opens a source 1Farwell LA, Donchin E. Talking off the top of your head: toward a men
+ok   a tap elsewhere closes it 
+ok   the first tap on a term opens it, the second goes to the glossary /primer/glossary.html#bci
+ok   contents open on a phone {'open': True, 'exp': 'true', 'links': 10}
+ok   Escape closes them 
+ok   a link jumps there and the heading isn't covered {'open': False, 'top': 90, 'hash': '#spectrogram'}
+ok   primer/bci.html speller 2 sliders, 1 switches, 0 option rows
+ok   primer/bci.html ssvep 2 sliders, 0 switches, 1 option rows
+ok   primer/bci.html cortex 3 sliders, 1 switches, 0 option rows
+ok   primer/bci.html itr 3 sliders, 0 switches, 0 option rows
+ok   primer/brain.html atlas 0 sliders, 0 switches, 2 option rows
+ok   primer/brain.html popvec 2 sliders, 1 switches, 1 option rows
+ok   primer/brain.html sync 2 sliders, 0 switches, 0 option rows
+ok   primer/chips.html quiet 1 sliders, 1 switches, 1 option rows
+ok   primer/chips.html heat 3 sliders, 0 switches, 2 option rows
+ok   primer/chips.html throwaway 3 sliders, 0 switches, 2 option rows
+ok   primer/colearning.html rotate 1 sliders, 2 switches, 1 option rows
+ok   primer/colearning.html chase 3 sliders, 1 switches, 1 option rows
+ok   primer/colearning.html offmanifold 2 sliders, 0 switches, 1 option rows
+ok   primer/connections.html ghostlink 1 sliders, 1 switches, 1 option rows
+ok   primer/connections.html hairball 1 sliders, 0 switches, 3 option rows
+ok   primer/connections.html wiring 0 sliders, 1 switches, 0 option rows
+ok   primer/electronics.html bode 2 sliders, 0 switches, 1 option rows
+ok   primer/electronics.html hum 4 sliders, 4 switches, 0 option rows
+ok   primer/electronics.html adc 3 sliders, 0 switches, 0 option rows
+ok   primer/light.html movie 3 sliders, 0 switches, 1 option rows
+ok   primer/light.html unglow 4 sliders, 0 switches, 2 option rows
+ok   primer/light.html whose 2 sliders, 0 switches, 1 option rows
+ok   primer/loop.html follow 0 sliders, 0 switches, 1 option rows
+ok   primer/loop.html closeloop 3 sliders, 1 switches, 1 option rows
+ok   primer/machine-learning.html classify 1 sliders, 1 switches, 1 option rows
+ok   primer/machine-learning.html leak 2 sliders, 1 switches, 0 option rows
+ok   primer/machine-learning.html kalman 3 sliders, 2 switches, 0 option rows
+ok   primer/machine-learning.html manifold 3 sliders, 0 switches, 0 option rows
+ok   primer/mechatronics.html emg 3 sliders, 0 switches, 0 option rows
+ok   primer/mechatronics.html gears 2 sliders, 1 switches, 0 option rows
+ok   primer/mechatronics.html pid 4 sliders, 1 switches, 0 option rows
+ok   primer/mechatronics.html grip 1 sliders, 2 switches, 0 option rows
+ok   primer/mechatronics.html arm 0 sliders, 2 switches, 0 option rows
+ok   primer/neurons.html ghk 3 sliders, 0 switches, 0 option rows
+ok   primer/neurons.html hh 3 sliders, 2 switches, 0 option rows
+ok   primer/neurons.html axon 2 sliders, 0 switches, 0 option rows
+ok   primer/neurons.html lif 2 sliders, 0 switches, 0 option rows
+ok   primer/neurons.html stdp 0 sliders, 0 switches, 0 option rows
+ok   primer/people.html studies 2 sliders, 3 switches, 0 option rows
+ok   primer/people.html fda 0 sliders, 0 switches, 3 option rows
+ok   primer/people.html ethics 0 sliders, 0 switches, 0 option rows
+ok   primer/recording.html dipole 4 sliders, 0 switches, 2 option rows
+ok   primer/recording.html artifacts 0 sliders, 0 switches, 0 option rows
+ok   primer/recording.html alpha 0 sliders, 2 switches, 0 option rows
+ok   primer/recording.html erp 2 sliders, 2 switches, 1 option rows
+ok   primer/signals.html alias 2 sliders, 1 switches, 0 option rows
+ok   primer/signals.html fourier 7 sliders, 0 switches, 2 option rows
+ok   primer/signals.html filter 2 sliders, 1 switches, 3 option rows
+ok   primer/signals.html spectro 1 sliders, 0 switches, 0 option rows
+ok   primer/signals.html ica 1 sliders, 1 switches, 1 option rows
+ok   primer/signals.html spikes 3 sliders, 0 switches, 2 option rows
+ok   primer/speech.html phones 1 sliders, 0 switches, 1 option rows
+ok   primer/speech.html invent 2 sliders, 1 switches, 0 option rows
+ok   primer/speech.html lag 2 sliders, 1 switches, 0 option rows
+ok   primer/states.html ramp 1 sliders, 0 switches, 2 option rows
+ok   primer/states.html hmm 2 sliders, 1 switches, 1 option rows
+ok   primer/states.html flow 3 sliders, 0 switches, 1 option rows
+ok   primer/stimulation.html strength 3 sliders, 1 switches, 1 option rows
+ok   primer/stimulation.html shannon 3 sliders, 1 switches, 0 option rows
+ok   primer/stimulation.html vocoder 2 sliders, 0 switches, 1 option rows
+ok   primer/stimulation.html adbs 2 sliders, 0 switches, 1 option rows
+ok   primer/timing.html swing 1 sliders, 1 switches, 2 option rows
+ok   primer/timing.html predict 1 sliders, 2 switches, 1 option rows
+ok   primer/timing.html pairing 2 sliders, 0 switches, 1 option rows
+ok   primer/toolkit.html pipeline 2 sliders, 0 switches, 7 option rows
+ok   primer/toolkit.html late 1 sliders, 0 switches, 1 option rows
+all fine

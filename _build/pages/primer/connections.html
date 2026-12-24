@@ -1,0 +1,184 @@
+lede: Two parts of the brain rise and fall together. Are they connected, or did you record the same thing twice? How false connections are made, how to catch them, and why it sometimes takes a poke.
+description: Functional connectivity in depth, hands on: coherence, volume conduction, imaginary coherency, phase lag index, Granger causality, hidden common drivers, multiple comparisons, head motion, cortico-cortical evoked potentials, and a lab with real EEG.
+---
+<p class="lead">As children grow up, short connections in the brain seem to weaken and long ones seem to get stronger. Several groups had seen this in brain scans taken at rest. In 2012, one of them went back to its own scans and found that a moving head leaves the same pattern. And the younger the child, the more it moves.[[c:satterthwaite2012]] Once the worst moments were cut out, a third of the differences between children and adults were gone: 401 were left of 608.[[c:power2012]]</p>
+
+<p>Nobody had cheated. Two signals that rise and fall together look like two places that talk to each other, and there are at least four other ways to get there. One source reaches both sensors. Something about the measurement reaches all of them. Something you didn’t record drives both. Or you were lucky, because you looked at two thousand pairs. In this chapter you make each of these yourself, find out which measure catches which, and end with the one test that settles most arguments. It builds on [[ch:recording]] and [[ch:signals]].</p>
+
+<h2 id="voice">One voice, two electrodes</h2>
+<aside class="side"><p>Papers use three kinds of connectivity. <i>Structural</i>: there are fibers. <i>Functional</i>: the signals agree. <i>Effective</i>: one changes the other. Check which one was measured, and which one the headline is about.</p></aside>
+<p>On its way to the scalp, the signal of a small patch of cortex spreads over several centimeters, so neighboring electrodes hear many of the same cells. This is called [[t:volconduction|volume conduction]], and simple measures of agreement take it for a connection.</p>
+<p>The usual measure works at one frequency. Cut the recording into $K$ pieces, say of one second each. For every piece, the Fourier transform turns the wave at the first electrode into one complex number $X_k$ that holds its size and its timing, and the wave at the second into $Y_k$. Then compare them:</p>
+<div class="eq">$$C = \frac{\sum_k X_k\, Y_k^{*}}{\sqrt{\,\sum_k |X_k|^2 \;\, \sum_k |Y_k|^2\,}}$$<p class="where">$X_k Y_k^{*}$ multiplies the two sizes and subtracts the two timings. If the difference in timing is the same in every piece, the terms add up. If it changes from piece to piece, they cancel</p></div>
+<p>The length of this number, $|C|$, is the [[t:coherence|coherence]]. It runs from 0 to 1. (SciPy’s <code>coherence</code> returns its square, so check before you compare numbers with anyone.) In the bench, $C$ is an arrow, and every second of the recording is a dot.</p>
+
+<figure class="bench" data-sim="ghostlink" data-title="One source, two electrodes" data-tag="How one voice becomes a connection">
+<p class="intro">A head, cut from ear to ear. Drag the electrodes along the scalp and watch the arrow. The dots are single seconds, and the arrow is their average.</p>
+<ol class="try">
+<li data-task="near">With one source, slide both electrodes toward it until the coherence is above 0.7. How many connections are in this head?</li>
+<li data-task="ref">Move them to opposite sides again and switch on the noisy reference. Where does the arrow go?</li>
+<li data-task="see">Switch the reference off and the link on. Find a place where the delayed part notices it.</li>
+<li data-task="blind">Now change only the delay until the delayed part goes blind again.</li>
+</ol>
+<div class="model">
+<p>The head from [[ch:recording]]: four nested spheres for brain, fluid, skull and scalp. Each source lies 2 cm below the surface, points outward, and hums at about 10 Hz. Right above it, an electrode records it at almost four times the size of its own noise. Two linked sources share 90% of their power, and one runs behind the other. The dots are the 10 Hz part of 60 seconds. They were drawn once and stay, so whatever moves on the screen, you moved it.</p>
+<p>Left out: the folds of the cortex, and the thousands of other sources that a real electrode hears.</p>
+</div>
+</figure>
+
+<p>One source is enough for a coherence of 0.9. And the reference manages 0.8 across the whole head, because every channel is a difference between two electrodes. If the second one is noisy, its noise is in every channel you have. Neither problem is new.[[c:nunez1997]] A tutorial from 2016 still puts both at the top of its list.[[c:bastos2016]]</p>
+
+<h2 id="delay">What a delay can prove</h2>
+<p>There’s a way out, and you’ve seen it. When one source reached both electrodes, the arrow got long, but it stayed on the flat line. Leakage is instant: both electrodes hear the source at the same moment, one louder than the other. Say the electrodes hear source $i$ with the strengths $a_i$ and $b_i$, and the sources ignore each other. Then the products of different sources cancel, and this is left:</p>
+<div class="eq">$$\sum_k X_k\, Y_k^{*} \;\approx\; \sum_i a_i\, b_i \sum_k \left| S_{ik} \right|^2$$<p class="where">$S_{ik}$ is source $i$ in piece $k$. Everything on the right is an ordinary real number, so there’s nothing that could lift the arrow off the line</p></div>
+<p>So whatever does lift it, the imaginary part of $C$, can’t be leakage alone.[[c:nolte2004]] That’s the “delayed part” in the bench. The paper that introduced it looked at people moving a finger. In their EEG, the two motor areas were linked at 20 Hz, and which side came first changed after the movement.[[c:nolte2004]] A popular relative, the [[t:pli|phase lag index]], only asks how consistently one signal is ahead of the other.[[c:stam2007]] A weighted version of it copes better with noise.[[c:vinck2011]]</p>
+<p>It’s a strong argument, and it works in one direction only.</p>
+<ul>
+<li><b>It misses real links.</b> With no delay, or with half a cycle, a true connection looks exactly like leakage. At 10 Hz, half a cycle is 50 ms. You found that spot in the bench.</li>
+<li><b>It draws ghosts.</b> Real links leak, too. A dozen electrodes hear each end, so one true connection comes with a crowd of false ones around it.[[c:palva2018]]</li>
+<li><b>It’s shaky.</b> What’s left after everything instant is gone is small, and small things drown in noise. The paper at the end of this chapter shows what that costs.</li>
+</ul>
+
+<h2 id="luck">Two thousand chances to be wrong</h2>
+<p>Even signals that have nothing to do with each other never cancel perfectly. With $K$ independent pieces, luck gives you a coherence above $c$ this often:</p>
+<div class="eq">$$P(|C| > c) = (1 - c^2)^{K-1}$$</div>
+<p>With 30 pieces, one pair in twenty gets to 0.31. That’s the usual $p < 0.05$. Now count the pairs. Sixty-four electrodes make 64 × 63 / 2 = 2,016 of them, and one in twenty of those is about 100. This is the problem of [[t:multcomp|multiple comparisons]], and it draws beautiful networks.</p>
+
+<figure class="bench" data-sim="hairball" data-title="A network made of nothing" data-tag="Sixty-four electrodes, 2,016 pairs">
+<p class="intro">You look down on a head with 64 electrodes. A line joins every pair that passes the test. At first, there’s nothing in the recording but noise.</p>
+<ol class="try">
+<li data-task="luck">Record the noise for five minutes or more. Do the false lines go away?</li>
+<li data-task="fix">Be strict, and correct for the number of pairs. How many are left?</li>
+<li data-task="leak">Stay strict and record a brain without links for at least five minutes. Count again.</li>
+<li data-task="ghost">Give the brain three real links and draw the delayed part. How many lines do three links make?</li>
+</ol>
+<div class="model">
+<p>“Nothing” gives every electrode its own random numbers, one per second. “A brain without links” has 200 sources in random places that ignore each other, seen through the head of the first bench, plus a little noise at every electrode. “Three links” adds three pairs of stronger sources, where the second follows the first by 20 to 30 ms. A line is in the right place if both of its ends are within 4 cm of the two ends of one link. The correction divides 0.05 by 2,016, which is called Bonferroni’s. Gentler ones exist.</p>
+<p>Left out: blinks, muscles, heartbeats and the reference. All of them add lines.</p>
+</div>
+</figure>
+
+<p>A longer recording doesn’t help against luck, but the correction does. Against leakage, neither helps. In five minutes of a brain without a single link, 1,126 of the 2,016 pairs pass the strictest test. That’s no failure of the statistics. A small p&#8209;value says that an agreement is real. It doesn’t say what it’s made of.</p>
+<div class="call call--trap"><b class="call-t">Trap: the difference between two groups</b><p>“Leakage is the same for everybody, so we only compare patients with controls.” That helps until something else differs between the groups. If one group has a stronger rhythm, it stands out better from the noise, and coherence goes up although no connection has changed.[[c:bastos2016]] If one group moves more, you get the story at the top of this page. And small groups add luck of their own. The median brain imaging study has about 25 people, while links between brain scans and behavior only began to replicate with thousands.[[c:marek2022]]</p></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>In the same year as the study at the top, a team from Penn and the Children’s Hospital of Philadelphia looked at 456 children and adolescents. The younger ones moved more, and motion changed the result of every connectivity analysis they tried. With motion accounted for, connections within networks still grew stronger with age, but much less than it had seemed.[[c:satterthwaite2012]]</p></div>
+
+<h2 id="arrow">Who started it?</h2>
+<p>Suppose the delay is real and A is ahead. Does A drive B? The standard tool comes from economics.[[c:granger1969]] It asks whether the past of A helps you predict B when you already know the past of B. Fit both models and compare how far off they are:</p>
+<div class="eq">$$F_{A \to B} = \ln \frac{\class{k}{\text{error without A}}}{\class{lm}{\text{error with A}}}$$<p class="where">Each error is the variance of what the model couldn’t predict. Zero means that A’s past adds nothing</p></div>
+<p>This is [[t:granger|Granger causality]], and the second word has caused a lot of trouble. The number is about prediction, and there are two easy ways to get one without any cause.</p>
+<p>The first is leakage again. Let one source reach two electrodes, one clean and one noisy. The clean one knows more about the source’s past, so it helps to predict the noisy one, and out comes an arrow. In simulated EEG, the usual tests were full of such arrows, and it follows straight from the definition. The remedy is lovely: play the recording backward.[[c:haufe2013]] A real delay turns around. An arrow that points the same way in both directions was never about time.</p>
+<p>The second is worse. Something you didn’t record, a [[t:commondriver|hidden driver]], reaches A first and B a little later. Now A’s past really does predict B, the delay is real, and backward the arrow turns around like it should.</p>
+
+<figure class="bench" data-sim="wiring" data-title="Guess the wiring, then poke it" data-tag="Four wirings that look alike">
+<p class="intro">Somebody recorded two areas for a minute. Four things could connect them. You get the measures from this chapter, one guess per brain, and as many pokes as you like.</p>
+<ol class="try">
+<li data-task="commit">Commit to a guess for the first brain. Then poke both areas and see who answers.</li>
+<li data-task="leaky">Find a brain with one source under both electrodes, and name it without poking.</li>
+<li data-task="three">Get three brains right in a row.</li>
+</ol>
+<div class="model">
+<p>Each area rings at about 10 Hz whenever something pushes it. An arrow passes activity on after 10 to 30 ms. Both electrodes add noise, and a little of each area leaks into the other’s electrode. The hidden driver reaches one area first, which simply repeats it. That makes the recording statistically identical to one with a real arrow. The two lower bars are Granger’s measure, with 80 ms of the past. Luck passes the white marks one time in a thousand. A poke is a short push, once a second, averaged over 60 of them. The first six brains are fixed. After that, one in five is a single source, two in five have a real arrow, and two in five a hidden driver.</p>
+<p>Left out: areas that drive each other in both directions, and pokes that spread.</p>
+</div>
+</figure>
+
+<p>Without a poke, the best you can hope for here is 60%. You can spot the single source every time, since nothing about it is delayed. Between a real arrow and a hidden driver, you’re tossing a coin, and a better measure wouldn’t change that, because in this bench the two recordings have exactly the same statistics.</p>
+<p>Would more electrodes help? Less than you’d think. Even with unlimited data from every cell of a circuit, algorithms connect cells that fire together without being connected.[[c:das2020]] And nobody records every cell. “The countless unobserved variables likely have more influence than the few observed ones,” as two authors put it, one of them from Penn.[[c:mehler2018]] They’d like us to use plainer words, such as “improvement in predictive power”.</p>
+
+<h2 id="poke">Poke it</h2>
+<p>If A drives B, then changing A changes B. So change A. People with epilepsy sometimes live with electrodes on or in the brain for days, so that doctors can find where seizures start. Some of them agree to a second experiment. A short pulse goes through two neighboring electrodes, 10 to 50 times, and all the others listen. Where the pulse arrives, the average shows an early wave after 10 to 30 ms and a slow one after 80 to 250 ms. These are [[t:ccep|cortico-cortical evoked potentials]],[[c:keller2014]] and they have a direction, because you chose where the pulse went in.</p>
+<p>A poke has its own fine print. Part of the answer may have traveled backward along a fiber. It may have taken a detour through a third area. All of these brains have epilepsy, and you only hear from places that have an electrode.[[c:keller2014]] But a hidden driver can’t fake it, because you decided when the pulse came. When the pulse comes also matters for what it does to the brain, and that’s the subject of [[ch:timing]].</p>
+<p>Here’s who falls for what:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Measure</th><th scope="col">One source, two sensors</th><th scope="col">Hidden driver</th><th scope="col">What it can’t see</th></tr></thead>
+<tbody>
+<tr><td>Correlation, coherence</td><td>fooled</td><td>fooled</td><td>who is ahead</td></tr>
+<tr><td>Delayed part, phase lag index</td><td>safe, except for ghosts</td><td>fooled</td><td>links without a delay</td></tr>
+<tr><td>Granger</td><td>fooled if one sensor is noisier</td><td>fooled</td><td>links without a delay</td></tr>
+<tr><td>Granger, checked backward</td><td>safe</td><td>fooled</td><td>links without a delay</td></tr>
+<tr><td>Poke and listen</td><td>safe, if you watch the timing</td><td>safe</td><td>places you can’t poke</td></tr>
+</tbody></table></div>
+<div class="call call--bench"><b class="call-t">Before you draw a network</b><p>Four plots, one evening. Coherence against distance: if all it does is fall, you’ve mapped the head. The same network with another reference. The same network with one of the two signals a few seconds late, which shows you what luck looks like. And the power of the rhythm in both conditions, because if that changed, coherence changes with it. (If you only want features for a decoder, use whatever predicts new data. Just don’t call it a connection.)</p></div>
+
+<h2 id="paper">One paper, closely</h2>
+[[paper:colclough2016]]
+<p>Nobody knows the true network of a resting brain, so nobody can grade these measures. The authors asked something they could answer: does a measure say the same thing twice? In public MEG data, 61 people had rested in the scanner three times in a row, six minutes each. The team compared 12 measures between 39 regions.[[c:colclough2016]] It’s free to read.</p>
+<ol class="look">
+<li><b>The leaky ones win.</b> Compare a person’s network from one session with the next. For coherence and its relatives, the typical correlation is between 0.7 and 0.9 (Figure 2B).</li>
+<li><b>Then the leak is fixed.</b> The authors remove everything that two regions share without a delay. For coherence, the repeatability is “destroyed”. What had come back so faithfully was mostly the leak.</li>
+<li><b>The careful ones wobble.</b> Networks from the imaginary part and the phase lag index agreed with themselves at about 0.3.</li>
+<li><b>What held up best.</b> Something simpler: remove the leak, then compare how the strength of a rhythm slowly swells and fades in two regions.</li>
+<li><b>What it can’t tell you.</b> Repeatable isn’t the same as true. And a resting brain may really be doing something else six minutes later. The authors suspect that some measures would need 15 minutes or more.</li>
+</ol>
+
+<h2 id="lab">Lab: one minute with closed eyes</h2>
+<p>Our script loads one minute of EEG from someone who is just sitting there with closed eyes. It has 64 electrodes and comes from a public collection of 109 people.[[c:eegmmidb]] The script draws the network that a hasty paper would draw, and then asks it four uncomfortable questions.</p>
+<p><a class="get" href="../assets/labs/connections.py" download>connections.py <small>Python with NumPy, downloads 1.3 MB per person</small></a></p>
+<p>We ran it for the first 20 people:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Question</th><th scope="col">Coherence</th><th scope="col">Delayed part</th></tr></thead>
+<tbody>
+<tr><td>Pairs that pass the strict test for luck</td><td>52% to 96%, typically 79%</td><td>none in ten people, up to 50% in one</td></tr>
+<tr><td>The same with one of the two signals 7 to 29 seconds late</td><td>none</td><td>none</td></tr>
+<tr><td>Typical value under 4 cm, and over 12 cm</td><td>0.96, then 0.47</td><td>0.05, then 0.11</td></tr>
+<tr><td>Does the second half minute look like the first?</td><td>yes, correlation 0.89</td><td>so-so, correlation 0.40</td></tr>
+<tr><td>Does another reference change the best connected electrode?</td><td>yes, in all 20</td><td>yes, in 19</td></tr>
+</tbody></table></div>
+<p>Look at the middle column again. This network passes the strictest test, comes back half a minute later, and has a center. With just those three facts, you could write a paper. The other two rows are the warning. The network fades with distance, as leakage does, and its center moves when you change what you call zero. How much of it is brain? From this column alone, nobody can say.</p>
+<p>Then run <code>python connections.py 4</code>. Half of this person’s pairs have a delay that luck and leakage can’t explain, and it comes back in the second half minute. We don’t know what it is. Map who comes first, and find out whether you’re looking at many links or at one wave that travels.</p>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>Build a head whose connections you know. Start with the lab’s recordings, destroy every true relation by shifting the electrodes against each other, let known sources leak in, and hide a few links with delays that only you know. Then grade the measures in the table above: how many of your links does each one find, and how many does it make up? If you like hardware, do it again with a head made of gelatin. It’s cheap, and the amount of salt sets how it conducts.[[c:hairston2016]] Put two pairs of wires inside, drive them from a battery-powered player with a delay between left and right, check with a scope what really comes out, and let another team find the link. Nobody’s own head goes anywhere near those wires.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>Agreement isn’t connection. A leak, a shared reference, a hidden driver or luck is enough.</li>
+<li>Leakage is instant. A delay beyond luck rules it out, and a missing delay proves nothing.</li>
+<li>Significant means “not luck”, and repeatable means “the same again”. Leakage is both.</li>
+<li>An arrow from a recording is a prediction. To find out who drives whom, poke.</li>
+</ol>
+</section>
+
+[[quiz]]
+? Two electrodes 3 cm apart have a coherence of 0.95 at 10 Hz, and the imaginary part is close to zero. What’s the best explanation?
+- The two areas below are strongly connected
+* Both electrodes hear the same sources
+- The recording is too short to say anything
+= Neighbors share much of what they record, and leakage has no delay. A connection could still be hiding in there, but nothing here points to one.
+? You switch from a reference near the ear to the average of all electrodes. The “hub” of your network moves from the middle of the head to the front. What did you learn?
+* The hub came at least partly from the reference
+- The brain reorganized between the two analyses
+- The average reference is wrong
+= It’s the same recording. If a result depends on what you call zero, it’s a result about zero. In our lab this happened with all 20 people.
+? Granger says that A drives B. You play the recording backward, and it still says that A drives B. What’s most likely?
+- A really drives B
+- A hidden driver reaches A before B
+* Both hear one source, and A is the cleaner electrode
+= A true arrow and a hidden driver both involve a delay, and a delay turns around with time. Only instant mixing looks the same in both directions.
+? You correct for all 2,016 comparisons, and 1,100 pairs are still significant. What do you know now?
+- That about 1,100 pairs of places are connected
+* That these agreements aren’t luck
+- That the correction was too weak
+= The test compares your data with pure chance. Leakage isn’t chance. It passes every such test, and passes better the longer you record.
+? The delay is real, the arrow turns around when you play it backward, and A’s past predicts B. What could still fool you?
+- Volume conduction
+- Too many comparisons
+* An area you didn’t record that reaches A first and B later
+= That’s the case no measure can solve from these two signals. Record the third area if you can guess where it is, or poke A and see whether B answers.
+[[/quiz]]
+=== refs ===
+power2012: How a moving head makes false networks, by a group that corrected itself. Free to read.
+satterthwaite2012: The same warning from Penn, with 456 young people. Free to read.
+nunez1997: An early, thorough account of how reference and volume conduction create coherence.
+bastos2016: The tutorial to read before your own analysis. Simulated examples with code. Free to read.
+nolte2004: Why the imaginary part of coherency can’t be leakage alone.
+stam2007: Where the phase lag index comes from.
+vinck2011: Weighs the phase lag index and corrects it for short recordings.
+palva2018: Real links leak as well: ghosts around true connections. Simulations.
+marek2022: What sample size does to links between brain scans and behavior. About 50,000 people. Free to read.
+granger1969: The original, about economies.
+haufe2013: Tests popular measures on simulated EEG and explains the trick with reversed time.
+das2020: Why more cells and more data don’t fix it. Theory and simulations.
+mehler2018: An opinion paper on the words we use, one author at Penn. Free to read.
+keller2014: A review of what single pulses can tell about human brain networks. Free to read.
+colclough2016: The paper to read. Resting MEG from 61 people. Free to read.
+eegmmidb: The recordings in the lab, from 109 people.
+hairston2016: One page on gelatin as a stand-in for a head. Free to read.

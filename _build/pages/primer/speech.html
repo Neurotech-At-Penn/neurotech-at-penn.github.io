@@ -1,0 +1,178 @@
+lede: Electrodes in speech cortex read a mouth, not words. Here is how its movements become sentences, how much of each sentence a language model wrote, and how to find out.
+description: Speech neuroprostheses in depth, hands on: articulators and phonemes, CTC, Viterbi search, language model weight, word error rate, noise controls, streaming, inner speech, and a lab that decodes a play.
+---
+<p class="lead">In 2021, a man who hadn’t been able to speak for more than 15 years tried to say short sentences while a computer read his speech cortex. It had 50 words to choose from. Going by the brain signals alone, it got about six words in ten wrong. With a language model helping, it was about one in four.[[c:moses2021]]</p>
+
+<p>Nothing in his brain had changed between those two numbers. Some words were on the screen because his cortex said so, and some because a model of English expected them there. Could you tell which? In this chapter you take a speech decoder apart until you can, word by word. Then you feed it pure noise and watch it write sentences anyway. It builds on [[ch:machine-learning]] and [[ch:bci]].</p>
+
+<h2 id="mouth">It reads a mouth</h2>
+<p>The strip of cortex under these implants doesn’t hold words. It moves a mouth. Lips, jaw, tongue and larynx each have their own region there, the regions overlap, and different speech sounds show up as different patterns across all of them.[[c:bouchard2013]] Single electrodes follow whole movements, such as the tongue going up to close the mouth and coming back, and each movement is colored by the ones before and after it.[[c:chartier2018]] You can see that last part in a mirror. Say “stay”, then “stew”. In “stew”, your lips probably start to round during the s.</p>
+<p>So a sound is a combination. Close your lips and stop the air, and that’s a p. Do the same with your voice on, and it’s a b. Let the air out through your nose as well, and it’s an m. Sounds like these, the ones that tell words apart, are called [[t:phoneme|phonemes]]. The dictionary we use below spells American English with 39 of them.</p>
+<p>Write the mouth position for sound $s$ as a list of numbers, $f_s$. The electrodes give you a noisy version $x$ of whatever the person is attempting. How well does each sound explain it?</p>
+<div class="eq">$$\log p(x \mid s) = -\frac{N}{2\sigma^2}\,\left\| x - f_s \right\|^2 + \text{const}$$<p class="where">$N$ is the number of electrodes, $\sigma$ the noise of a single one, and $\left\| x - f_s \right\|$ the distance between what you measured and what sound $s$ should look like</p></div>
+<p>Two things follow. Sounds made with nearly the same mouth get mixed up, whichever decoder you use. And every electrode you add pushes all the sounds further apart.</p>
+
+<figure class="bench" data-sim="phones" data-title="A mouth, read from cortex" data-tag="Thirty-nine sounds from thirteen movements">
+<p class="intro">You see what the mouth would do if it could, what the electrodes pick up, and, in the lower picture, how likely the decoder finds each sound at each moment. Drag there to stop time.</p>
+<ol class="try">
+<li data-task="pair">Drag to a moment when the decoder hesitates between two sounds. What do they have in common?</li>
+<li data-task="few">Take electrodes away until half of the sounds are wrong. What kind of mistakes are left?</li>
+<li data-task="twin">Choose “good day” and let them say it again. How many d’s does the decoder report?</li>
+</ol>
+<div class="model">
+<p>Each of the 39 sounds is a set of 13 numbers that we wrote down by hand from how the sound is made: lips closed, tongue tip up, voice on, and so on. Gliding vowels such as “eye” get one blurred position. A sound lasts two to five steps of 80 ms. Every electrode hears its own random mixture of the 13 numbers, plus noise that lingers for a few steps. The decoder compares each step with its neighbors (the forward–backward algorithm) and knows nothing about words. The noise is set so that 128 electrodes get about one sound in five wrong, as in the study further down.[[c:willett2023]]</p>
+<p>Left out: how a network learns all this from examples, how one sound bends the next, and how signals drift from day to day.</p>
+</div>
+</figure>
+
+<p>The mistakes that remain aren’t random. A t turns into a d, an “ee” into a y. The decoder of the study below fails in the same way: sounds that are made alike are the ones it confuses.[[c:willett2023]] That’s a good sign, by the way. It’s what you’d expect if the signal really comes from a mouth, and it’s hard to get by accident.</p>
+
+<h2 id="time">Letters without timestamps</h2>
+<p>In the bench, we knew when each sound began. With someone who can’t speak, nobody does. You know which sentence was on the screen and roughly when they started, and there’s no voice to line it up with. How do you train a network if you can’t tell it when it should have said what?</p>
+<p>Speech recognition solved this in 2006 with [[t:ctc|connectionist temporal classification]], or CTC.[[c:graves2006]] The network gets one extra output, a blank, which means “nothing new here”. At every step it picks a sound or the blank. To read the result, merge neighbors that are equal, then drop the blanks.</p>
+<figure class="fig ctc" role="img" aria-label="Thirteen steps: blank, g, g, blank, oo, oo, d, blank, d, d, ay, ay, blank. After merging equal neighbors and dropping blanks: g, oo, d, d, ay, good day.">
+<p>one output per step</p>
+<div class="ctc-r"><i></i><b>g</b><b>g</b><i></i><b>oo</b><b>oo</b><b>d</b><i class="on"></i><b>d</b><b>d</b><b>ay</b><b>ay</b><i></i></div>
+<p>merge equal neighbors</p>
+<div class="ctc-r"><i></i><b style="grid-column:span 2">g</b><i></i><b style="grid-column:span 2">oo</b><b>d</b><i class="on"></i><b style="grid-column:span 2">d</b><b style="grid-column:span 2">ay</b><i></i></div>
+<p>drop the blanks</p>
+<div class="ctc-r"><b style="grid-column:2/span 2">g</b><b style="grid-column:5/span 2">oo</b><b style="grid-column:7">d</b><b style="grid-column:9/span 2">d</b><b style="grid-column:11/span 2">ay</b></div>
+<figcaption>Blanks are the empty boxes. The lavender one keeps the two d’s of “good day” apart. Our bench has no blanks, so its two d’s melted into one.</figcaption>
+</figure>
+<p>Many different outputs read “good day”, and training doesn’t care which one the network uses. It adds up the probability of all of them and pushes that sum up:</p>
+<div class="eq">$$p(\ell \mid x) = \sum_{\pi \to \ell}\; \prod_{t} p(\pi_t \mid x)$$<p class="where">$\ell$ is the list of sounds in the sentence, $\pi$ one possible output with a choice $\pi_t$ for every step $t$, and $\pi \to \ell$ means that it reads $\ell$ once merged and cleaned up</p></div>
+<p>The network is free to choose its own timing, and it does. It typically answers in short spikes with long blanks in between.[[c:graves2006]] So don’t read the moment of a spike as the moment a lip moved.</p>
+
+<h2 id="prior">The other author</h2>
+<p>Now from sounds to words. A decoder like the one in 2021 looks for the sentence $W$ that does best on two counts at once:</p>
+<div class="eq">$$\hat W = \argmax_{W}\, \left[\, \class{k}{\log p(x \mid W)} + \lambda\, \class{lm}{\log P(W)} \,\right]$$<p class="where">The <span class="c-k">first part</span> says how well the sentence explains the signals, the <span class="c-lm">second</span> how likely anyone is to say it. $\lambda$ sets how much the second one counts</p></div>
+<p>The first part comes from the brain. The second comes from a [[t:langmodel|language model]] that has never met the person. It has read a lot of text and knows that “very” is often followed by “good” and hardly ever by “the”. This is Bayes’ rule with a volume knob on the prior. If both parts were exactly right, $\lambda = 1$ would be best. They never are, so people tune it, on sentences they don’t use for anything else.</p>
+<p>The usual score is the [[t:wer|word error rate]]. Count the words you’d have to replace, remove or add to repair the output, and divide by the number of words in the real sentence. A decoder that talks too much can score above 100%.</p>
+
+<figure class="bench" data-sim="invent" data-title="Who wrote this sentence?" data-tag="A brain and a language model, writing together">
+<p class="intro">The same kind of signals, now with a dictionary of 120 words. The two bars under a word show who argued for it, measured against its strongest rival.</p>
+<ol class="try">
+<li data-task="best">Turn up the language model step by step. Where are the fewest words wrong?</li>
+<li data-task="rescue">Find a word that was a tie, or worse, for the electrodes, and click on it.</li>
+<li data-task="noise">Replace the brain with noise, set the weight to ×2, and read five sentences. Would you have noticed?</li>
+<li data-task="salad">Keep the noise and turn the language model off. What gives it away now?</li>
+</ol>
+<div class="model">
+<p>The dictionary has 120 everyday words with pronunciations from the CMU Pronouncing Dictionary (© Carnegie Mellon University, <a href="../assets/js/primer/cmudict-LICENSE.txt">license</a>). The language model counted which word follows which in 274 sentences we made up, mixed with how common each word is. The scores come from 40 other sentences with 206 words, so differences of a few points mean nothing. The search is a [[t:viterbi|Viterbi search]], which finds the best of all possible chains of words. For the bars, each word competes against the best alternative for the same stretch of time. Blue is the difference in $\log p(x \mid W)$, lavender the difference in $\lambda \log P(W)$, and both are cut off at 12. The noise is as lively as real speech and has the same average.</p>
+<p>Left out: size. The big systems know a thousand times as many words and look further back than one word, which makes them better at sentences, including sentences nobody said.</p>
+</div>
+</figure>
+
+<p>In our 40 sentences, the language model takes the errors from 40% down to 17%. Turn it up further and it starts to talk over the brain. And some words only ever had one author. “Right” and “write” are the same mouth, so the electrodes’ bar is exactly zero, and whichever one you see, the person had no say in it.</p>
+
+<h2 id="noise">Feed it nothing</h2>
+<p>At ×2, noise gave us “It was a good morning” and “Can you bring my book?” That isn’t a bug in a small model. The search returns the best sentence, and there’s always a best sentence.</p>
+<p>In 2024, a group went back to earlier studies that had turned the EEG of people reading into text. They trained and tested the same models on EEG and on random noise. Noise did about as well, sometimes better. Two habits had hidden this. During testing, the models were often handed the correct previous words before they had to guess the next one, which is called [[t:teacherforcing|teacher forcing]]. And no one had reported a score for noise.[[c:jo2024]]</p>
+<div class="call call--trap"><b class="call-t">The trap: fluent means decoded</b><p>A fluent sentence tells you that a language model works. It tells you nothing about the brain. Before you believe a speech decoder, your own included, ask for three numbers:</p>
+<ul><li>the errors with the language model turned off</li><li>the errors when noise, or recordings paired with the wrong sentences, goes through the whole pipeline</li><li>the errors with a vocabulary as large as the one people actually need</li></ul>
+<p>The 2021 team printed the first two. Sentences drawn at random from their language model got 92% of the words wrong, and their decoder got 26% wrong.[[c:moses2021]] The gap between those two numbers is the evidence.</p></div>
+
+<h2 id="now">Now, or right</h2>
+<p>Conversation is fast. Between one person finishing and the next one starting, there are often less than 0.3 seconds,[[c:meyer2023]] and in ten languages from around the world the average stayed within a quarter of a second of the overall mean.[[c:stivers2009]] A decoder that waits for the end of the sentence misses that moment every time.</p>
+<p>So why not say each word right away? Because later sounds change what the earlier ones probably were. The best chain of words so far may not be part of the best chain two sounds later, and what has been said out loud can’t be taken back. The usual way out is a short wait: say a word once it has been over for a while and is still in the best chain.</p>
+
+<figure class="bench" data-sim="lag" data-title="Say it now, or say it right" data-tag="What a little patience buys">
+<p class="intro">Above, the words as the person tries to say them. Below, the words as they come out. The slanted lines are the wait.</p>
+<ol class="try">
+<li data-task="zero">Set the wait to zero. Which words go wrong first, the short ones or the long ones?</li>
+<li data-task="knee">With 48 electrodes, find the shortest wait that costs at most two words in a hundred.</li>
+<li data-task="buy">Now use 128 electrodes. How short can the wait be?</li>
+</ol>
+<div class="model">
+<p>The decoder from the second bench, with its language model at ×1.5. At every 80 ms step it looks at the best chain of words so far and says every word that ended at least one waiting time ago. Nothing is ever taken back. The curve comes from 40 sentences, so it wobbles by a few points.</p>
+<p>Left out: the time a computer needs to think and a loudspeaker needs to make a sound, and all the cues a listener gets from a face that is clearly about to speak.</p>
+</div>
+</figure>
+
+<p>Real systems have picked different spots on this curve. In 2025, one team decoded surface recordings in steps of 80 ms. In offline tests, its voice reached 47 words a minute, against 25 for a version that waited for the whole sentence.[[c:littlejohn2025]] Another team went all the way to zero and skipped words altogether. Their decoder turns activity straight into sound within 10 ms, with no vocabulary and no language model.[[c:wairagkar2025]]</p>
+<p>Who fixes the mistakes then? The listener. Given six written sentences, people picked the one they had just heard 94% of the time. Asked to write down what they heard with no help, they got a median of 44% of the words wrong. For what is left of the man’s own voice, it was 96%.[[c:wairagkar2025]] The language model hadn’t gone away. It had moved into the listener’s head.</p>
+
+<h2 id="inner">The voice you didn’t mean to use</h2>
+<p>All of this asks people to try to speak, which is tiring. Could they just think the words? In a 2025 study with four participants, inner speech looked like a weaker copy of attempted speech in motor cortex. Three of them had sentences decoded that way, with 14% to 33% of the words wrong from a list of 50.[[c:kunz2025]]</p>
+<p>If you can use inner speech, you can also leak it. The same team checked. While people counted shapes on a screen or kept a sequence in mind, without being told to talk to themselves, some of what went through their heads could be decoded. Free thoughts mostly came out as gibberish.[[c:kunz2025]] So they tested two locks. A decoder for attempted speech can be trained to treat inner speech as silence. And a decoder for inner speech can stay off until it hears a password that nobody thinks by accident. Theirs was “chittychittybangbang”, and in tests with one participant it was recognized correctly 98.75% of the time.[[c:kunz2025]] Both exist because somebody asked early enough. [[ch:people]] has more questions of that kind.</p>
+
+<h2 id="paper">One paper, closely</h2>
+[[paper:willett2023]]
+<p>One participant with ALS, called T12, 125,000 words to choose from, and 62 words a minute.[[c:willett2023]] It’s free to read. Go through it with the three benches in mind:</p>
+<ol class="look">
+<li><b>One electrode, the whole mouth.</b> Figure 1f shows that jaw, larynx, lips and tongue are mixed within single electrodes. All of it was there in patches of 3.2 × 3.2 mm. Compare that with the neat map you’d draw after reading a textbook.</li>
+<li><b>Before the language model.</b> Figure 2d prints the raw sounds. Read them aloud before you look at the finished sentences.</li>
+<li><b>Same brain, two dictionaries.</b> Table 1 has 9.1% of words wrong with 50 words to choose from and 23.8% with 125,000. Look at the sounds, too: about one in five is wrong. Which part of the system earned the 9.1%?</li>
+<li><b>Two ways to improve, offline.</b> A better language model took 23.8% to 17.4%. Adding training data recorded closer in time took it to 11.8%. Only one of the two says anything about the brain.</li>
+<li><b>The price.</b> One participant, and 140 minutes of recording and training on each test day before the decoder was ready. Ask yourself who has that kind of time, and who helps them.</li>
+</ol>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>The sentences T12 practiced were picked at random from Switchboard,[[c:willett2023]] a collection of 2,438 American phone calls recorded in 1990.[[c:graff2000]] Penn’s Linguistic Data Consortium looks after it, along with many other collections. It was founded in 1992 to end what it calls a “critical data shortage” in research on language technology.[[c:ldc]] If you need speech or text for a project, ask there first.</p></div>
+
+<h2 id="lab">Lab: decode a play</h2>
+<p>Our script does what the second bench does, at a more serious size. Someone tries to say lines from <i>The Importance of Being Earnest</i>. The dictionary holds the 800 most common words of the play. The language model has read the rest of it, about 2,100 lines, but not the 40 lines it’s tested on. The brain is simulated. The text and the pronunciations are real.</p>
+<p><a class="get" href="../assets/labs/speech.py" download>speech.py <small>Python with NumPy, downloads 4 MB of text and pronunciations</small></a></p>
+<p>Words wrong, averaged over three runs with different random numbers:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Signals</th><th scope="col">Dictionary only</th><th scope="col">Language model from the play</th><th scope="col">Language model from <i>Alice in Wonderland</i></th></tr></thead>
+<tbody>
+<tr><td>32 electrodes</td><td class="num">74%</td><td class="num">55%</td><td class="num">70%</td></tr>
+<tr><td>64 electrodes</td><td class="num">34%</td><td class="num">18%</td><td class="num">28%</td></tr>
+<tr><td>128 electrodes</td><td class="num">9%</td><td class="num">4%</td><td class="num">6%</td></tr>
+<tr><td>Pure noise</td><td class="num">102%</td><td class="num">104%</td><td class="num">not run</td></tr>
+</tbody></table></div>
+<p>The last column is the one to think about. A model that grew up on another book still knows English, so it helps. But at 64 electrodes it repairs less than half of what the right one does. Real users get a model that grew up on other people’s sentences. The further their own words are from that, their names, their dialect, their second language, the more often it will overrule them. A prior always belongs to somebody.</p>
+<p>Two things to try. Change <code>VOCABULARY</code> and see where the errors stop rising. With T12’s recordings, that was at around 1,000 words.[[c:willett2023]] Then replace <i>Alice</i> with a few thousand lines you wrote yourself, test on your own sentences, and see how much a decoder gains from knowing you.</p>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>T12’s recordings are public: 12,100 sentences, 80 GB in all, so start with the part prepared for the competition.[[c:willettdata]] The benchmark built on them is still open. Its baseline gets 9.7% of the words wrong on 1,200 hidden sentences, and the best entry of 2024 got 5.8%.[[c:willett2024]] Don’t aim for the top of that list. Aim for the plot from the second bench, with real recordings: errors against language model weight, once with the right recordings, once with recordings swapped between sentences, once with noise. Then write one paragraph about what the brain contributed. You’ll need PyTorch, patience, and [[ch:machine-learning]].</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>Speech cortex moves a mouth. Sounds that are made alike get confused, whatever the decoder.</li>
+<li>Every decoded sentence has two authors. The weight of the language model decides who wins an argument.</li>
+<li>Fluent output proves nothing about the brain. Send noise through the whole pipeline and report the score.</li>
+<li>Waiting buys accuracy, and conversation gives you about 0.3 seconds. Better signals buy both.</li>
+</ol>
+</section>
+
+[[quiz]]
+? A network trained with CTC puts out: g, blank, oo, d, d, d, ay, blank. What does it say?
+- “good day”
+* “goo day”
+- Nothing, since it needs a blank after every sound
+= The three d’s are neighbors with no blank between them, so they merge into one. What’s left is g, oo, d, ay.
+? You raise the language model’s weight. The sentences read more naturally, and the word error rate goes up. What happened?
+- The electrodes got noisier
+- The score is broken, since better sentences should score better
+* The language model now overrules what the electrodes say, even when they’re right
+= The output drifts toward what people usually say. That reads well, and it’s often not what this person said.
+? A headset “writes” fluent sentences while people read. The authors report scores far above zero. What do you ask for first?
+- A test with more people
+* The score of the same pipeline when it’s fed noise
+- A larger language model
+= Part of any such score comes from the language model alone. Only the distance to the noise score says something about the EEG.
+? “Hear” and “here” come up in a decoded sentence. How can the system get them right?
+* Only through the words around them
+- With more electrodes on the lip area
+- With a longer wait before each sound
+= They’re made with the same mouth, so no electrode can tell them apart. The neighbors can.
+? Your decoder waits 0.6 seconds before each word, and users complain about the pauses. Without the wait, too many words are wrong. What improves both at once?
+- A higher weight for the language model
+- A larger vocabulary
+* Better signals, for example from more electrodes
+= With clear signals, a word is settled soon after it ends, and there’s little left to wait for.
+[[/quiz]]
+=== refs ===
+moses2021: The first sentences decoded from someone who couldn’t speak, with and without the language model. Free to read.
+bouchard2013: The map: lips, jaw, tongue and larynx on speech cortex. Free to read.
+chartier2018: What single electrodes follow while people talk: whole movements. Free to read.
+willett2023: The paper to read. Free to read, with the data.
+graves2006: How to train on a sequence when nobody knows the timing. Free on the first author’s page.
+jo2024: EEG-to-text models, tested on noise. Short and free to read.
+meyer2023: A short review of how fast we take turns. Free to read.
+stivers2009: The same question in ten languages. Free to read.
+littlejohn2025: Streaming speech from the brain’s surface. One participant.
+wairagkar2025: From brain to sound without words in between. One participant. Free as an author manuscript.
+kunz2025: What inner speech looks like in motor cortex, and how to keep it private. Four participants. Free to read.
+graff2000: Two people from Penn’s data consortium on what happens to a collection once everybody uses it. Free to read.
+ldc: Where to ask for speech and text.
+willettdata: Everything recorded for the 2023 paper, free to use.
+willett2024: What a competition on these recordings taught the teams that entered. Free to read.

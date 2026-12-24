@@ -1,0 +1,146 @@
+lede: An electrode, an amplifier and a converter stand between a brain and your code. Here is what each of them does to the signal, and how to find out which one is ruining it.
+description: Electrode impedance, amplifiers, common-mode rejection, mains hum, analog-to-digital conversion, safety and implant lifetimes, with simulations you can break.
+---
+<p class="lead">The outlet in your wall carries 120 volts. When the people in our Chapter 3 recordings closed their eyes, the alpha waves on their scalps measured about 18 millionths of one. If that wave were as high as a sheet of paper is thick, the outlet would be almost 700 meters tall. And you’re sitting between the two.</p>
+
+<aside class="side"><p>Root mean square from 7.5 to 12.5 Hz, averaged over three electrodes at the back of the head. Median of 30 people, computed from public recordings.[[c:eegmmidb]] It ranged from a few microvolts to 52.</p></aside>
+<p>Getting the small signal past the big one takes three parts: an electrode, an amplifier and a converter. They’re simple, and each has one classic way of failing. By the end of this chapter you should be able to look at a bad trace and say where it went wrong.</p>
+
+<h2 id="electrode">An electrode is a chemical device</h2>
+<p>In a wire, electrons carry the current. In your body, ions do. Neither can cross over, so at the surface of the metal they line up on both sides and push and pull on each other, like the plates of a capacitor. A little charge also leaks across through chemical reactions. Which reactions, and how much charge is safe, depends on the metal.[[c:cogan2008]]</p>
+<p>So an [[t:electrode-interface|electrode]] behaves like a small circuit: a capacitor, a large resistor beside it for the leak, and a small resistor in front for the salt water. Engineers have fitted this model to platinum and titanium nitride electrodes from one square centimeter down to 900 square micrometers, and it holds.[[c:franks2005]]</p>
+<div class="eq">$$Z_e(f) = R_s + \frac{R_{ct}}{1 + j\,2\pi f R_{ct} C_{dl}}$$<p class="where">$R_s$: salt water, $R_{ct}$: leak, $C_{dl}$: capacitor at the surface</p></div>
+<p>The result is the electrode’s [[t:impedance]], its resistance to alternating current. It falls with frequency and it falls with area. And it matters because the amplifier has an impedance too, and the two share the signal:</p>
+<div class="eq">$$V_\text{in} = V_\text{signal}\,\frac{Z_\text{in}}{Z_\text{in} + Z_e}$$</div>
+<p>You want the amplifier’s side to be much larger. Nobody draws this divider on the schematic, but it’s there every time.</p>
+
+<figure class="bench" data-sim="bode" data-title="What the electrode keeps" data-tag="Electrode and amplifier input, at every frequency">
+<p class="intro">The yellow line is the electrode, the purple one is the amplifier. As long as they’re far apart, you’re fine. Where they meet, you lose half.</p>
+<ol class="try">
+<li data-task="lost">Lose at least half of a spike between the brain and the amplifier.</li>
+<li data-task="coat">Coat the metal tip. By how much does its impedance at 1 kHz drop?</li>
+<li data-task="save">Keep at least 2 m of cable and still get 90% of the spike.</li>
+</ol>
+<div class="model">
+<p>The circuit in the text. The metal tip is a disc 30 µm wide in salt water, with 30 µF of capacitance per square centimeter. The coating gives it 40 times the working surface. Values for skin contacts are round numbers for the whole contact, chosen to match the under 10 kΩ and 40 kΩ that were compared on real people.[[c:ferree2001]] The amplifier input is 1,000 MΩ and 20 pF, from the data sheet of a chip made for EEG,[[c:ads1299]] and each meter of cable adds 100 pF.</p>
+</div>
+</figure>
+
+<p>On the scalp, the divider hardly matters. In the brain, it decides whether you get spikes at all. That’s why a modern probe amplifies the signal right on its own base, before any cable,[[c:jun2017]] and why people put so much work into coatings.</p>
+
+<h2 id="contact">How good does the contact have to be?</h2>
+<p>Traditionally, EEG researchers scrubbed the skin until the impedance was low.[[c:kappenman2010]] Then amplifiers improved. When researchers compared scrubbed skin (under 10 kΩ) with untouched skin (around 40 kΩ), they found no significant difference in the size of any EEG band.[[c:ferree2001]] Not scrubbing is also kinder, and it avoids the risk of infection that comes with broken skin.</p>
+<p>That isn’t the whole story, though. Another team recorded both kinds of contact at the same time. The high-impedance sites had more slow noise, above all in a warm and humid room, and so it took more trials to show the same effect.[[c:kappenman2010]] The skin makes a voltage of its own that changes as you sweat, and no amplifier can fix that.</p>
+<p>So the honest answer is: check the impedance of every electrode, get them all similar, and keep the room cool. Dry electrodes start with a much higher impedance, and the signal still gets through, as you’ve just seen. What they’re worse at is staying put.</p>
+
+<h2 id="hum">Subtracting the room</h2>
+<p>You are a large, salty conductor near a lot of wiring, so mains voltage leaks into you through the air. The current is tiny, typically under a microamp. It still lifts your whole body by millivolts to tens of millivolts, 60 times a second.[[c:twoecg2020]]</p>
+<p>The rescue is that this voltage is almost the same everywhere on you. An EEG amplifier measures the <em>difference</em> between two electrodes, so whatever they share cancels out. How well it cancels is the [[t:cmrr|common-mode rejection ratio]], CMRR. A chip with 110 dB[[c:ads1299]] lets through one part in about 300,000.</p>
+<p>That’s good enough, if the hum really is the same at both inputs. Usually it isn’t, and that’s where nearly all hum comes from.</p>
+
+<figure class="bench" data-sim="hum" data-title="Hunt the hum" data-tag="A person, a cable, two electrodes and a ground">
+<p class="intro">Don’t reach for the filter. Look at the three bars, find the largest one, and take away its reason.</p>
+<ol class="try">
+<li data-task="equal">Make both electrodes bad, 50 kΩ or more, and still get less than a third of the hum that you’d have with one good one.</li>
+<li data-task="drl">Plug in the charger (never with a real person) and use a cheap 70 dB amplifier. Match and shield the electrodes, then find the switch that cuts what’s left at least five times.</li>
+<li data-task="clean">Get below 1 µV without the notch filter.</li>
+</ol>
+<div class="model">
+<p>A circuit with four nodes, solved exactly at 60 Hz. The outlet reaches the body through 3 pF at 1 m, and the body reaches the ground through 300 pF, typical values from the literature.[[c:twoecg2020]] The shield cuts what the cables catch by 19 dB, as measured there. The ground electrode has 20 kΩ. We assumed that a bare cable has 0.04 pF to the outlet, that the second one catches 10% less than the first, and that a battery-powered headset has 10 pF to the ground. The driven ground feeds back 39 times the shared voltage. Real rooms have more than one cable, and hum that also contains 120 and 180 Hz.</p>
+</div>
+</figure>
+
+<p>Here’s the surprise that makes this worth knowing: <em>two equally bad electrodes can beat one good and one bad.</em> What matters is that both inputs see the same thing. Scrub just one electrode in a bad cap, and the hum gets worse.</p>
+<p>How much this matters depends on your setup. In the scrubbing study above, with an isolated amplifier made for high impedances, hum hardly depended on the mismatch at all.[[c:ferree2001]] On a homemade board at a messy desk, it’s one of the first things to check.</p>
+<p>The last trick on the list is the [[t:driven-ground|driven ground]], also called driven right leg, after where it was attached for heart recordings. It measures the voltage that the whole body shares and pushes the body the opposite way.[[c:winterwebster1983,vanrijn1990]] It works on everything that comes in through the body, and does nothing about what the cables catch by themselves.</p>
+<div class="call call--bench"><b class="call-t">On the bench: a hum checklist</b><p>1. Is anything plugged in? 2. Is one electrode much worse than the others? 3. Is the ground electrode on? 4. Are the cables long, loose or next to a power strip? Hold them together and move them. 5. Walk to another corner of the room. Only then, use the notch.</p></div>
+
+<h2 id="adc">Volts to numbers</h2>
+<p>The last part is the [[t:adc|analog-to-digital converter]]. It measures the voltage hundreds of times a second and writes down the nearest number it knows. The gap between two neighboring numbers is one step:[[c:ads1299]]</p>
+<div class="eq">$$\text{step} = \frac{2\,V_\text{ref}}{\text{gain} \times 2^{\text{bits}}}$$<p class="where">$V_\text{ref}$: reference voltage, 4.5 V in the simulation</p></div>
+<p>It looks as if you only need enough gain. But remember that an electrode is a chemical device. It makes a constant voltage of its own, and that gets amplified as well. Amplifiers may have to cope with up to 300 millivolts of it,[[c:usakli2010]] thousands of times more than the brain’s signal.</p>
+
+<figure class="bench" data-sim="adc" data-title="Why 24 bits?" data-tag="A 20 µV wave on top of a large offset">
+<p class="intro">On the left, everything the converter can measure. On the right, the same signal, magnified until you can see the wave.</p>
+<ol class="try">
+<li data-task="steps">Turn the wave into a staircase with steps of 4 µV or more.</li>
+<li data-task="clip">Add gain until the signal gets stuck at the end of the range.</li>
+<li data-task="why24">With an offset of 200 mV or more, get steps below 0.1 µV and clip nothing.</li>
+</ol>
+<div class="model">
+<p>An ideal converter that rounds to the nearest step and stops at the ends of its range, at 500 samples per second. The offsets are examples. A real converter adds noise of its own. For the chip we used as a model, it’s about 1 µV from peak to peak at its highest gain.[[c:ads1299]]</p>
+</div>
+</figure>
+
+<p>With all 24 bits and the highest gain of that chip, a step is 0.02 µV, far below the chip’s own noise of 1 µV. The last few bits only record that noise. So the 24 bits aren’t there for finer detail. They’re there so that a huge offset and a tiny wave fit into the same number. The older solution is a filter that removes the offset before the gain, and it’s still a good one.</p>
+<p>And remember what [[ch:signals]] said about sampling: anything faster than half the sampling rate must be filtered out <em>before</em> the converter. Afterward it’s too late.</p>
+
+<h2 id="safety">Keeping people safe</h2>
+<p>An electrode is made to connect well. That’s useful for you, and it’s also why ordinary caution isn’t enough. Skin is a good part of what protects you from electricity, and you’ve just worked your way around it.</p>
+<ul>
+<li><b>Batteries only.</b> Everything that touches a person, and everything wired to it, runs on battery.</li>
+<li><b>Go wireless, or isolate.</b> A radio link is the simplest way to make sure that no wire leads from the person to the wall.</li>
+<li><b>Never homemade stimulation.</b> Recording takes signals out. Putting current in is a medical matter ([[ch:stimulation]]).</li>
+</ul>
+<div class="call call--trap"><b class="call-t">Trap: the laptop charger</b><p>Your board runs on USB power, so it feels safe. But if the laptop is plugged in to charge, there’s now a path from the person through the board, the cable, the laptop and the charger to the wall. Unplug the charger before anyone puts on an electrode. The hum gets better too, which is a nice reminder that it was there.</p></div>
+
+<h2 id="implants">Hardware that lives in the brain</h2>
+<p>Everything gets harder inside. The brain is soft, wet and salty, and it treats an electrode as an injury. Its reaction to the implant is thought to be a major reason why recordings fade.[[c:polikov2005]]</p>
+<p>How long do they last? One group went through more than 6,000 recordings from 55 Utah arrays, the little beds of needles from [[ch:recording]], in 17 monkeys and two people. On average, an array gave usable signals for 622 days. Some passed 1,000 days, and one lasted up to nine years. Tips coated with iridium oxide did better than platinum.[[c:sponheim2021]]</p>
+<p>In one person who was followed for 1,500 days, the recordings slowly got worse. But electrodes that were used to create a sense of touch got <em>better</em>: the current needed to feel something fell from a median of 31.5 to 10.4 µA.[[c:hughes2021]] We don’t fully know why. Materials, stiffness and size are all being worked on, and it’s one of the places where a chemist or a mechanical engineer can change this field.</p>
+<p>Then there’s heat. Whatever the amplifiers and the radio of an implant use ends up as warmth in the tissue around them. [[ch:chips]] works out how little a thousand electrodes may spend, and what they can leave out.</p>
+
+<h2 id="noise" data-deep>The noise you can’t remove</h2>
+<p>Even a perfect amplifier in a perfect room sees noise, because the charges in any resistor jiggle with heat. The size of this [[t:thermal-noise|thermal noise]] is</p>
+<div class="eq">$$v_n = \sqrt{4 k T R\,\Delta f}$$<p class="where">$k = 1.38 \times 10^{-23}$ J/K, $T$: temperature in kelvin, $\Delta f$: bandwidth</p></div>
+<p>For a 10 kΩ contact at body temperature (310 K) and 100 Hz of bandwidth, that’s 0.13 µV. You’ll never see it under the brain’s own activity. For 500 kΩ of dry contact, it’s 0.9 µV, which is as much as the converter’s own noise. For spikes, you need about 5 kHz of bandwidth, and a resistance of 1 MΩ would give you 9 µV. A spike of 50 µV is still visible above that. A smaller one isn’t.</p>
+<p>Only the resistive part of an impedance makes noise. The capacitor doesn’t. That’s a second reason to like coatings: more surface gives more capacitance, and less resistance along with it. It’s also a good test for your setup. Connect the inputs together, or put a 10 kΩ resistor between them, and record. If you see much more than the data sheet promises, the problem isn’t the brain.</p>
+<p>Decibels, in case you skipped them: $\text{dB} = 20\log_{10}(V/V_0)$. Every 20 dB is a factor of ten. The outlet and the alpha wave from the start of this chapter are 137 dB apart.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>The electrode and the amplifier share the signal. Keep the amplifier’s impedance far higher, and the cable short.</li>
+<li>Equal electrodes matter more than good electrodes.</li>
+<li>Find out how the hum gets in before you filter it.</li>
+<li>Bits are for range. The offset needs them, not the brain wave.</li>
+<li>Battery power, no wire to the wall, no exceptions.</li>
+</ol>
+</section>
+
+[[quiz]]
+? Your cap reads 45 kΩ on every electrode. You scrub one until it’s at 5 kΩ. What happens to the hum on that channel?
+- It drops, since the contact is better
+* It may well go up, since the two inputs no longer match
+- Nothing, since the amplifier removes hum
+= Subtraction only removes what’s the same on both sides. Improve all of them, or leave them alone.
+? You want to see smaller signals, so you set the gain from 12 to 1,000, and the trace turns into a flat line. Why?
+- The amplifier broke
+- The wave is now too large
+* The electrode’s own constant voltage hit the end of the range
+= At a gain of 1,000 and a 4.5 V reference, the range is only ±4.5 mV. Electrode offsets can be much larger than that.
+? A spike electrode works fine on the bench. In the experiment, the signal is half as large. The only change is a longer cable. What’s going on?
+* The cable’s capacitance pulls down the impedance at the amplifier’s end
+- The cable’s copper has too much resistance
+- The longer cable makes the spike arrive late
+= A few hundred picofarads don’t matter for a gel electrode, but they do for a tip with an impedance near 1 MΩ. Put the amplifier next to the electrode.
+? You switch on the notch filter and the hum disappears from the screen. Are you done?
+- Yes, since the data are clean now
+* No. Whatever let the hum in is still there, and it’s telling you something
+- No, since the notch also removes alpha waves
+= Hum is a free warning sign. It shows up when an electrode comes loose, a ground falls off, or somebody plugs something in.
+[[/quiz]]
+=== refs ===
+cogan2008: The standard review of electrode materials, for recording and stimulation.
+franks2005: The circuit in this chapter, fitted to real electrodes.
+ferree2001: Scrubbed against untouched skin, measured on real EEG.
+kappenman2010: The case for low impedance, with a statistics argument. Free to read.
+ads1299: The data sheet of a chip built for EEG. Worth reading once from end to end.
+twoecg2020: Where hum comes from, with typical values. Written for heart recordings, and the same circuit. Free to read.
+winterwebster1983: The classic paper on the driven right leg.
+vanrijn1990: How interference gets in, and what to do about it.
+usakli2010: What an EEG amplifier has to cope with. Free to read.
+jun2017: Neuropixels, a probe with its amplifiers built in. Free to read.
+polikov2005: What brain tissue does to an electrode, and the other way around.
+eegmmidb: The recordings behind the number in the first paragraph.
+sponheim2021: How long Utah arrays last. The largest count so far. Free to read.
+hughes2021: One person, 1,500 days. Free to read.

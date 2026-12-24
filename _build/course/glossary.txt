@@ -1,0 +1,212 @@
+# id | Term | chapter | definition      ([[ch:signals]] links and $math$ work in definitions)
+# ---- 1 Neurons
+neuron | Neuron | neurons | A cell specialized for electrical signaling. It collects input on its dendrites, adds it up near the cell body, and sends spikes down its axon.
+glia | Glia | neurons | The non-neuronal cells of the nervous system. They insulate axons, manage the fluid around neurons, clear up transmitter and handle immune defence.
+dendrite | Dendrite | neurons | A branching input fiber of a neuron. Most synapses land here.
+axon | Axon | neurons | A neuron’s output cable. Anything from a fraction of a millimeter to about a meter long.
+axon-hillock | Axon hillock | neurons | Where the axon leaves the cell body. It is packed with voltage-gated sodium channels, so spikes usually start here.
+membrane-potential | Membrane potential | neurons | The voltage inside a cell measured against the fluid outside it. Around −65 mV in a resting neuron.
+ion-channel | Ion channel | neurons | A protein pore through the cell membrane that lets particular ions through. Many open and close with voltage or when a chemical binds.
+equilibrium-potential | Equilibrium potential | neurons | The voltage at which the electrical pull on an ion exactly cancels its tendency to diffuse, so there is no net flow. Also called the Nernst or reversal potential.
+depolarize | Depolarize | neurons | To make the membrane voltage less negative, moving it toward the point where a neuron fires. The opposite is hyperpolarize.
+action-potential | Action potential | neurons | A spike: a brief, all-or-nothing swing in membrane voltage, about a millisecond long, that travels down an axon.
+refractory-period | Refractory period | neurons | The short time after a spike when a neuron can’t fire again (absolute) or needs a stronger push to do so (relative).
+myelin | Myelin | neurons | Fatty insulation wrapped around many axons. It makes spikes travel much faster.
+node-of-ranvier | Node of Ranvier | neurons | A small gap in the myelin, full of sodium channels, where the spike is refreshed on its way down the axon.
+synapse | Synapse | neurons | The junction where one neuron passes a signal to another, usually by releasing a chemical across a tiny gap.
+neurotransmitter | Neurotransmitter | neurons | A chemical a neuron releases at a synapse. Glutamate usually excites the receiving cell; GABA usually inhibits it.
+epsp | EPSP | neurons | Excitatory postsynaptic potential: the small depolarization one excitatory synapse causes in the receiving neuron. Its inhibitory counterpart is the IPSP.
+integrate-and-fire | Integrate-and-fire model | neurons | A stripped-down neuron model. Input charges a leaky bucket; when it reaches a threshold the model spikes and resets.
+plasticity | Plasticity | neurons | Lasting change in the strength of connections between neurons. Long-term potentiation (LTP) strengthens them, long-term depression (LTD) weakens them.
+firing-rate | Firing rate | neurons | How many spikes a neuron produces per second, in hertz.
+# ---- 0 The loop
+neurotechnology | Neurotechnology | loop | Any device, system or procedure that connects with a nervous system, to measure it, change its activity, or both.
+bci | Brain–computer interface | loop | A system that measures brain activity and turns it into commands for a device in real time. Also called a BCI, BMI (brain–machine interface) or neuroprosthesis.
+closed-loop | Closed loop | loop | A system whose output changes its next input. In a BCI the user sees the result and adjusts. In an adaptive stimulator the device measures the effect of its own stimulation.
+latency | Latency | loop | The delay between something happening and the system responding to it.
+decoder | Decoder | loop | The algorithm that turns recorded activity into an estimate of what the person intends, feels or perceives.
+# ---- 9 Stimulation
+dbs | Deep brain stimulation | stimulation | DBS: continuous electrical pulses from a lead implanted deep in the brain, powered by a stimulator under the skin. Used mainly for Parkinson’s disease and tremor.
+# ---- 2 The brain
+cortex | Cortex | brain | The folded outer sheet of the brain. In people it holds about 16 billion neurons.
+population-vector | Population vector | brain | A way to decode direction from many neurons. Each votes for its preferred direction, weighted by how much its firing changed, and the votes are summed.
+tuning-curve | Tuning curve | brain | How a neuron’s average firing rate depends on some variable, such as the direction of a reach.
+oscillation | Neural oscillation | brain | Rhythmic activity shared by many neurons. Named by frequency band: delta, theta, alpha, beta, gamma.
+alpha | Alpha rhythm | brain | An oscillation around 10 Hz, strongest at the back of the head and larger with the eyes closed.
+mu | Mu rhythm | brain | An alpha-like rhythm over the motor and touch areas that fades when you move, or imagine moving.
+aperiodic | Aperiodic activity | brain | The smooth downhill slope of a brain spectrum, also called 1/f. It isn’t a rhythm, though it adds power to every band.
+manifold | Neural manifold | brain | The low-dimensional surface that the joint activity of many neurons tends to stay close to.
+reverse-inference | Reverse inference | brain | Concluding what someone is thinking or feeling from which region is active. Weak evidence, because regions do many jobs.
+contralateral | Contralateral | brain | On the opposite side of the body. The left motor cortex mostly controls the right hand.
+sampling-rate | Sampling rate | signals | How many times per second a signal is measured. Research EEG often uses 250 to 1,000, spike recordings 20,000 to 30,000.
+nyquist | Nyquist frequency | signals | Half the sampling rate. Anything faster than this gets misread as something slower.
+aliasing | Aliasing | signals | A fast signal disguised as a slow one because it was sampled too rarely. Can’t be undone afterward.
+fourier-transform | Fourier transform | signals | Splits a signal into the sine waves it’s made of. The fast algorithm for computing it is called the FFT.
+spectrum | Spectrum | signals | A plot of how much of each frequency a signal contains.
+psd | Power spectral density (PSD) | signals | A spectrum scaled as power per hertz, usually averaged over many short windows so it’s steady enough to trust.
+filter | Filter | signals | Anything that keeps some frequencies and reduces others. High-pass removes slow drift, low-pass removes fast noise, band-pass does both.
+notch-filter | Notch filter | signals | A filter that removes one narrow band, usually mains hum at 50 or 60 Hz.
+zero-phase | Zero-phase filter | signals | A filter run forward and backward so nothing is delayed. It needs samples from the future, so it only works on recordings.
+window | Window | signals | A curve that fades the ends of a snippet to zero before a Fourier transform, to reduce smearing between frequencies.
+spectrogram | Spectrogram | signals | A picture of how the frequencies in a signal change over time.
+spatial-filter | Spatial filter | signals | A weighted sum of electrodes, chosen so the source you want gets stronger and the rest cancels.
+car | Common average reference (CAR) | signals | Subtracting the mean of all electrodes from each one, to remove noise they share.
+csp | Common spatial patterns (CSP) | signals | A way to learn the electrode weights whose output differs most in power between two conditions. Popular for motor imagery.
+ica | Independent component analysis (ICA) | signals | Separates mixed channels into sources that are as independent as possible. Used to take blinks and heartbeats out of EEG.
+spike-sorting | Spike sorting | signals | Deciding which neuron produced each recorded spike, mostly from its shape.
+convolution | Convolution | signals | Sliding a short list of weights along a signal, multiplying and adding at each step. Filters, wavelets and convolutional networks all do this.
+# ---- 6 Machine learning
+feature | Feature | machine-learning | A number computed from the data and handed to a decoder, such as the strength of a rhythm on one channel.
+classifier | Classifier | machine-learning | A decoder whose output is a choice: left or right, target or not. It divides the space of possible features into regions.
+lda | Linear discriminant analysis (LDA) | machine-learning | A classifier that draws a straight boundary between two clouds of points, leaning away from directions where the noise is large.
+covariance | Covariance | machine-learning | A measure of how two signals vary together. A covariance matrix holds it for every pair of channels, with each channel’s own variance on the diagonal.
+overfitting | Overfitting | machine-learning | Learning the noise in the training data along with the pattern, so that the score is good on old data and worse on new.
+regularization | Regularization | machine-learning | Holding a model back on purpose so it can’t chase noise. Shrinkage is the version used with LDA.
+cross-validation | Cross-validation | machine-learning | Taking turns: train on most of the data, test on the rest, and rotate until everything has been tested once.
+leakage | Data leakage | machine-learning | When information about the test data finds its way into training. The score goes up and stops meaning anything.
+chance-level | Chance level | machine-learning | The score you’d expect from guessing. With few trials, lucky guessing can land far above it.
+kalman-filter | Kalman filter | machine-learning | Tracks something that moves by predicting where it should be, then correcting the prediction with new measurements, weighted by how reliable each one is.
+neural-network | Neural network | machine-learning | Layers of simple weighted sums with a bend after each, trained together from examples. Loosely inspired by neurons, and not a model of the brain.
+transfer-learning | Transfer learning | machine-learning | Training on other people, tasks or recordings first, then adapting to the case you care about with only a little data.
+pca | Principal component analysis (PCA) | machine-learning | Finds the few directions along which many signals vary most, so the rest can be dropped.
+calibration | Calibration | machine-learning | Collecting labeled examples from a user to train or update their decoder before they can use it.
+# ---- 3 Recording
+eeg | EEG | recording | Electroencephalography: voltages recorded from the scalp. Fast, cheap and portable, and blurry in space.
+ecog | ECoG | recording | Electrocorticography: electrodes laid directly on the surface of the brain, under the skull. Needs surgery.
+lfp | Local field potential (LFP) | recording | The slow part of the voltage recorded inside the brain, mostly from synaptic currents near the electrode.
+meg | MEG | recording | Magnetoencephalography: the magnetic fields of the currents EEG measures. Less blurred by the skull, and needs a shielded room.
+fmri | fMRI | recording | Functional magnetic resonance imaging: maps changes in blood oxygen that follow neural activity by seconds.
+fnirs | fNIRS | recording | Functional near-infrared spectroscopy: measures blood oxygen in the outer brain with light shone through the scalp.
+dipole | Dipole | recording | A matched pair of current source and sink, like a tiny battery. The simplest model of an active patch of cortex.
+ten-twenty | 10–20 system | recording | The standard map of electrode positions, set at fixed percentages of head size. Letters give the lobe, odd numbers the left side, even numbers the right.
+reference-electrode | Reference electrode | recording | The electrode, or average of electrodes, that every other channel is measured against. Whatever it picks up appears in all of them.
+artifact | Artifact | recording | Anything in a recording that didn’t come from the brain: blinks, muscle, heartbeat, sweat, loose wires, mains hum.
+erp | Event-related potential (ERP) | recording | The brain’s average response to a repeated event, usually a few microvolts, brought out by averaging many trials.
+p300 | P300 | recording | A positive bump roughly 300 ms or more after something rare or awaited turns up and is noticed.
+epoch | Epoch | recording | A short stretch of recording cut out around an event. Also called a trial.
+inverse-problem | Inverse problem | recording | Working out which sources inside the head made the voltages outside it. It has many possible answers, so it needs assumptions.
+utah-array | Utah array | recording | A small silicon bed of needle electrodes pushed into the cortex. Used in many implanted BCIs.
+# ---- 7 Brain–computer interfaces
+ssvep | SSVEP | bci | Steady-state visual evoked potential: the rhythm visual cortex produces when you look at something flickering at a steady rate.
+cca | Canonical correlation analysis (CCA) | bci | Finds the mixture of one set of signals that best matches a mixture of another set. In SSVEP systems it matches electrodes to sine waves.
+motor-imagery | Motor imagery | bci | Imagining a movement without making it. It changes rhythms over motor cortex in ways a decoder can learn.
+erd | Event-related desynchronization (ERD) | bci | A drop in the strength of a rhythm around an event, such as mu fading when you move or imagine moving.
+itr | Information transfer rate (ITR) | bci | How many bits of choice a system delivers per minute, given the number of options, the accuracy and the speed.
+passive-bci | Passive BCI | bci | A system that reads a state, such as workload, in the background, without the user sending commands.
+neuroprosthesis | Neuroprosthesis | bci | A device that replaces a lost function by connecting to the nervous system, for example a decoded arm, voice or ear.
+intracortical | Intracortical | bci | Inside the cortex. Intracortical electrodes sit among the neurons they record.
+# ---- 9 Stimulation
+rheobase | Rheobase | stimulation | The smallest current that can fire a neuron or fiber if the pulse is allowed to be very long.
+chronaxie | Chronaxie | stimulation | The pulse width at which a neuron or fiber needs twice its rheobase to fire. Short for insulated fibers, longer for cell bodies.
+charge-density | Charge density | stimulation | Charge per pulse phase divided by the electrode’s area. Together with the charge itself, it’s the usual way to judge whether stimulation is likely to do damage.
+charge-balance | Charge balance | stimulation | Following each stimulation pulse with an opposite one, so that no charge is left on the electrode.
+cochlear-implant | Cochlear implant | stimulation | A device that turns sound into currents along the inner ear, so that people who are deaf or severely hard of hearing can perceive it.
+adaptive-stimulation | Adaptive stimulation | stimulation | Stimulation that changes from moment to moment according to a signal the device records.
+responsive-neurostimulation | Responsive neurostimulation | stimulation | Stimulation given only when a device detects the start of a seizure.
+epidural-stimulation | Epidural stimulation | stimulation | Stimulating the spinal cord from electrodes placed just outside its outer covering.
+tms | Transcranial magnetic stimulation (TMS) | stimulation | A brief magnetic pulse outside the head that sets up a current in the cortex below, strong enough to make neurons fire.
+tdcs | Transcranial direct current stimulation (tDCS) | stimulation | A weak steady current through the scalp that slightly shifts how readily neurons fire, without making them fire.
+focused-ultrasound | Focused ultrasound | stimulation | Sound waves from many directions that meet at one point in the body, able to change how neurons there behave.
+optogenetics | Optogenetics | stimulation | Making chosen neurons sensitive to light by giving them a gene for a light-sensitive protein.
+sham | Sham | stimulation | Fake treatment that looks and feels like the real one, used to find out how much of an effect comes from expectation.
+# ---- 10 People
+irb | Institutional review board (IRB) | people | The committee that reviews research with people before it starts, and can require changes or stop it.
+informed-consent | Informed consent | people | Agreement to take part after hearing what will happen, what could go wrong and what your rights are. It can be withdrawn at any time.
+p-value | P-value | people | How often a result at least this extreme would turn up if there were no effect at all. It is not the chance that the finding is wrong.
+effect-size | Effect size | people | How large a difference is, often in standard deviations, as opposed to how surprising it is.
+statistical-power | Statistical power | people | The chance that a study detects an effect of a given size if the effect is real. 80% is a common target.
+preregistration | Preregistration | people | Writing down your question, measures and analysis in public before you see any data.
+blinding | Blinding | people | Keeping participants, or the people scoring the data, from knowing who got which condition.
+510k | 510(k) clearance | people | A US route to market for devices that are substantially equivalent to one already legally sold.
+de-novo | De Novo classification | people | A US route to market for new kinds of low- to moderate-risk devices that have nothing to be compared to.
+fda-pma | Premarket approval (PMA) | people | The strictest US review, for devices that support life or carry serious risk.
+ide | Investigational device exemption (IDE) | people | Permission to use an unapproved device in a clinical study in the US.
+neurorights | Neurorights | people | Proposed rights that protect the mind and brain data, such as mental privacy and cognitive liberty.
+neural-data | Neural data | people | Data generated by measuring nervous system activity. Legal definitions differ from place to place.
+co-design | Co-design | people | Developing something together with the people who will use it, from the first idea on.
+# ---- 11 Toolkit
+open-data | Open data | toolkit | Recordings that anyone may download and use, under a license that says how.
+bids | BIDS | toolkit | Brain Imaging Data Structure. A standard for naming folders and files and describing what is in them, for MRI, EEG and more.
+nwb | NWB | toolkit | Neurodata Without Borders. A standard file format for recordings from neurons.
+lsl | Lab Streaming Layer (LSL) | toolkit | Software that lets devices on one network share their data with a common clock.
+time-stamp | Time stamp | toolkit | The moment a sample was measured, stored with the sample.
+jitter | Jitter | toolkit | Delay that varies from one packet or trial to the next. Harder to deal with than a delay that is always the same.
+buffer | Buffer | toolkit | A short waiting line for incoming data. It hides uneven arrival and adds delay.
+# ---- 4 Electronics
+electrode-interface | Electrode interface | electronics | The surface where metal meets the body. Electrons carry the current on one side, ions on the other, and the two meet like the plates of a capacitor.
+impedance | Impedance | electronics | Resistance to alternating current. It depends on frequency, because capacitors let fast signals through more easily than slow ones.
+input-impedance | Input impedance | electronics | How strongly an amplifier’s input resists current. It should be far higher than the electrode’s impedance.
+amplifier | Amplifier | electronics | A circuit that makes a voltage larger. In EEG it amplifies the difference between two electrodes.
+gain | Gain | electronics | How many times larger the output of an amplifier is than its input.
+common-mode | Common mode | electronics | The part of a signal that is the same at both inputs of an amplifier, such as mains voltage on the whole body.
+cmrr | Common-mode rejection ratio (CMRR) | electronics | How well an amplifier ignores what both inputs share, in decibels. 100 dB means that one part in 100,000 gets through.
+driven-ground | Driven ground (driven right leg) | electronics | A circuit that measures the voltage shared by the whole body and feeds the opposite back through the ground electrode.
+adc | Analog-to-digital converter (ADC) | electronics | The part that turns a voltage into numbers, many times a second.
+lsb | Least significant bit (LSB) | electronics | The smallest step of an analog-to-digital converter.
+electrode-offset | Electrode offset | electronics | A constant voltage that forms where metal meets skin or fluid. It is far larger than any brain signal.
+thermal-noise | Thermal noise | electronics | Random voltage in every resistor, caused by heat. It grows with resistance and bandwidth.
+isolation | Isolation | electronics | Keeping the circuit on a person electrically separate from everything connected to the wall.
+# ---- 8 Mechatronics
+mechatronics | Mechatronics | mechatronics | Mechanics, electronics and software designed together, as in a robotic hand.
+motor-unit | Motor unit | mechatronics | One motor neuron and all the muscle fibers it controls. They always fire together.
+emg | Electromyogram (EMG) | mechatronics | The electrical activity of muscles, recorded on the skin or with a needle.
+envelope | Envelope | mechatronics | A smooth curve that follows the size of a fast signal.
+hysteresis | Hysteresis | mechatronics | Using a higher level to switch on than to switch off, so that small wobbles don’t cause switching.
+torque | Torque | mechatronics | Turning force: force times the length of the lever.
+gear-ratio | Gear ratio | mechatronics | How many turns of the motor make one turn at the output. It multiplies torque and divides speed.
+actuator | Actuator | mechatronics | Anything that turns a command into movement, such as a motor.
+pid | PID controller | mechatronics | A recipe for corrections with three parts: the present error (P), the error added up over time (I) and how fast it changes (D).
+setpoint | Setpoint | mechatronics | The value that a controller tries to reach and hold.
+degrees-of-freedom | Degrees of freedom | mechatronics | The number of independent ways a mechanism can move. The two-joint arm in Chapter 8 has two.
+kinematics | Kinematics | mechatronics | The geometry of movement. Forward: from joint angles to the position of the hand. Inverse: the other way around.
+jacobian | Jacobian | mechatronics | A matrix that turns joint speeds into the speed of the hand.
+osseointegration | Osseointegration | mechatronics | Bone growing firmly onto an implant, so that a prosthesis can be attached to the skeleton.
+servo | Servo | mechatronics | A motor with a sensor and a controller built in. You give it an angle, and it goes there.
+prosthesis | Prosthesis | mechatronics | An artificial replacement for a part of the body.
+proprioception | Proprioception | mechatronics | The sense of where your body parts are and how they move, without looking.
+# ---- D1 Two learners
+coadaptation | Co-adaptation | colearning | Person and decoder learning at the same time, each reacting to what the other just changed.
+aftereffect | Aftereffect | colearning | The miss in the opposite direction right after a distortion is taken away. It shows that a correction was learned and is still running.
+clda | Closed-loop decoder adaptation (CLDA) | colearning | Updating a decoder while the person is using it, from a guess about what they were trying to do.
+# ---- D2 Decoding speech
+phoneme | Phoneme | speech | One of the sounds that tell words apart, like the p and b in “pat” and “bat”. The dictionary we use counts 39 of them in American English.
+ctc | Connectionist temporal classification (CTC) | speech | A way to train a network on sequences when nobody knows the timing. It adds a blank to the possible answers, and every output counts that reads correctly once repeats are merged and blanks dropped.
+langmodel | Language model | speech | A program that says how likely a word is, given the words around it. It learned that from text, not from the person who is speaking.
+wer | Word error rate | speech | The number of words to replace, remove or add until the output is right, divided by the number of words in the true sentence. It can go above 100%.
+viterbi | Viterbi search | speech | A way to find the single best path through a chain of hidden steps without trying all of them. At each step it only keeps the best way to get to every state.
+teacherforcing | Teacher forcing | speech | Giving a model the correct previous words while it predicts the next one. That’s fine in training. In a test, it hides how badly the model does by itself.
+
+# ---- D3 False connections
+coherence | Coherence | connections | How steadily two signals keep the same difference in timing at one frequency, from 0 to 1. Some programs report its square.
+volconduction | Volume conduction | connections | The spread of electric fields through brain, skull and scalp. It lets many electrodes hear the same source at the same instant.
+pli | Phase lag index | connections | How consistently one signal runs ahead of another. It ignores agreement without a delay, and so most of the leakage.
+granger | Granger causality | connections | How much the past of one signal improves the prediction of another beyond what the other’s own past can do. A statement about prediction, despite its name.
+commondriver | Hidden driver | connections | Something you didn’t record that drives two places you did. It makes them look connected, often with a convincing delay. Also called a common driver or confounder.
+multcomp | Multiple comparisons | connections | Test many pairs, and some will look significant by luck alone. Corrections make each single test stricter to make up for it.
+ccep | Cortico-cortical evoked potential | connections | The average answer of one place in the cortex to short electrical pulses at another. Measured in people who have electrodes implanted for medical reasons.
+
+# ---- D4 The right moment
+prc | Phase response curve | timing | How far a push moves a rhythm forward or back, depending on where in the cycle it arrives. The same plot for the rhythm’s size is called the amplitude response curve.
+phaselocked | Phase-locked stimulation | timing | Stimulation that follows a rhythm and fires at one chosen point of every cycle.
+entrainment | Entrainment | timing | A rhythm falling into step with another one from outside, such as pulses on a clock.
+autoregressive | Autoregressive model | timing | Describes each sample of a signal as a weighted sum of the last few. Used to forecast a rhythm and to estimate spectra from short recordings.
+stdp | Spike-timing-dependent plasticity | timing | STDP: a connection gets stronger if the receiving cell fires shortly after a spike arrives, and weaker if it fires shortly before.
+spiketriggered | Spike-triggered stimulation | timing | A device that waits for a spike of one cell and then pulses another place after a fixed time. Done for hours or days, it can change the connection between them.
+
+# ---- D5 Hidden states
+hmm | Hidden Markov model | states | HMM: explains a recording as a series of hidden states that switch with fixed chances, each with its own typical activity. Used to find out when something changed in a single trial.
+em | Expectation maximization | states | EM: a way to fit a model with hidden parts. Work out the hidden parts with the current guess, improve the guess with the hidden parts, and repeat. It can get stuck, so start it several times.
+eigenvalue | Eigenvalue | states | The number by which a rule stretches, shrinks or turns activity in one of its natural directions at every step. It says how fast a state turns and how long it lasts.
+attractor | Attractor | states | A state, or a line of states, that activity moves toward and stays at by itself. On a line attractor, a push along the line is remembered, and a push away from it fades.
+
+# ---- D6 Reading with light
+calciumindicator | Calcium indicator | light | A protein or dye that glows brighter when it holds calcium. Give neurons the gene for one, and you can film their activity. GCaMP6s and jGCaMP8s are two of them.
+twophoton | Two-photon microscopy | light | A microscope whose laser makes things glow only where two photons arrive at once, which is one tiny point. Moving that point through the tissue gives a sharp picture from inside it.
+deconvolution | Deconvolution | light | Working backward from a slow response to the short events that caused it, for example from glow to spikes.
+neuropil | Neuropil | light | The dense web of thin branches between the bodies of nerve cells. In a film of glowing cells, some of its light ends up in every cell.
+
+# ---- D7 Chips in the skull
+nef | Noise efficiency factor | chips | NEF: how noisy an amplifier is for the current it uses, compared with one ideal transistor that gets the same current. The lower, the better the design. A well-known amplifier for neurons has a value of 4.
+thresholdcrossing | Threshold crossing | chips | A moment when the voltage of an electrode passes a fixed level, for example 4.5 times the noise. It’s counted as a spike without asking which cell it came from.
+spikingbandpower | Spiking band power | chips | How strong an electrode’s signal is between 300 and 1,000 Hz. It rises with the firing of nearby cells, and it takes far fewer samples than catching each spike.
+telemetry | Telemetry | chips | Sending measurements to a receiver without a wire, for example from an implant through the skin.

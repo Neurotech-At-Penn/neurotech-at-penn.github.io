@@ -1,0 +1,11 @@
+ok   sphere, dipole at [0, 0, 74], moment [0, 0, 100], skull 1/15 (relative): 6.2e-05
+ok   sphere, dipole at [30, 0, 60], moment [100, 0, 0], skull 1/15 (relative): 4.8e-05
+ok   sphere, dipole at [-40, 0, 20], moment [30, 0, 80], skull 1/80 (relative): 3.5e-06
+ok   sphere, dipole at [20, 10, 30], moment [10, 50, -20], skull 1/1 (relative): 5.7e-06
+ok   sphere, dipole at [0, 0, 40], moment [100, 0, 0], skull 1/80 (relative): 2.4e-06
+     MNE 1.8.0, dipole at [0, 0, 74]: largest difference 0.10% of the peak, correlation 0.999997
+     MNE 1.8.0, dipole at [30, 0, 60]: largest difference 0.15% of the peak, correlation 0.999997
+     MNE 1.8.0, dipole at [-40, 0, 20]: largest difference 0.17% of the peak, correlation 0.999998
+ok   averaging 10 trials leaves 3.69 µV; times √N = 11.7
+ok   averaging 40 trials leaves 1.91 µV; times √N = 12.1
+ok   averaging 160 trials leaves 0.94 µV; times √N = 11.9

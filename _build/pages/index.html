@@ -1,0 +1,203 @@
+title: Neurotech@Penn · Brain–computer interfaces at the University of Pennsylvania
+description: Neurotech@Penn is a student community at the University of Pennsylvania building brain–computer interfaces and neurotechnology through projects, hackathons and talks.
+header: dark
+scripts: assets/js/globe.js, assets/js/projects/posters.js, assets/js/newsletters.js, assets/js/newsletter.js
+---
+<section class="hero" aria-label="Introduction">
+  <canvas id="eeg" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <span class="rec"><i></i> Live · 10 ch · <span data-rec-clock>00:00:00</span></span>
+    <h1 data-split>We build things that <em>listen</em> to the&nbsp;brain.</h1>
+    <div class="hero-bottom">
+      <p>Neurotech@Penn is a student community of engineers, neuroscientists, coders and the stubbornly curious, building brain–computer interfaces at the University of Pennsylvania. From your first EEG recording to a hackathon in San Francisco.</p>
+      <div class="btn-row">
+        <a class="btn btn--aqua" href="join.html">Join the club <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="projects.html">See what we build</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span class="hint-fine">Move your cursor over the signal · <b>click</b> to evoke a response</span><span class="hint-touch"><b>Tap</b> the signal to evoke a response</span>
+      <span>Next up: <b data-next-event>see the events page</b></span>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" data-banner><div class="tick-set"><span class="tick">EEG</span><span class="tick">Spike sorting</span><span class="tick">EMG</span><span class="tick">Deep brain stimulation</span><span class="tick">Neural decoding</span><span class="tick">Prosthetics</span></div></div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split--wide">
+      <div>
+        <span class="kicker">What this is</span>
+        <h2 class="u-mt reveal" style="max-width:18ch">A place to <em>learn</em> neurotech by building it.</h2>
+      </div>
+      <div class="prose reveal" style="padding-top:44px">
+        <p class="lede" style="color:var(--text)">Brain–computer interfaces used to live only in labs with seven-figure budgets. Now a student can record their own brainwaves with a few hundred dollars of hardware and an afternoon.</p>
+        <p class="muted">We started in fall 2025 because Penn has world-class neuroscience and world-class engineering, but no place where undergrads and grad students could simply get their hands on the hardware and build together. Bring a background in anything. We'll teach you the rest.</p>
+        <p class="u-mt"><a class="link-arrow" href="about.html">Our story and team <span>↗</span></a></p>
+      </div>
+    </div>
+    <div class="stats u-mt-xl" data-render="stats">
+      <div class="stat"><div class="stat-num">90<sup>+</sup></div><p class="stat-label">students registered on Penn Clubs</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper2">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">What we do</span>
+        <h2>Four ways in.</h2>
+      </div>
+      <p class="lede">Most members do a bit of everything. Pick a door, or walk through all of them.</p>
+    </div>
+    <div class="rows reveal-stagger">
+      <a class="row" href="projects.html" style="text-decoration:none">
+        <span class="row-num">01 / Build</span>
+        <h3>Project teams</h3>
+        <p>A small team, one semester, one thing that has to run at the end. So far: music that follows your focus, a game you play through a neural decoder, and a program that works out which finger is moving.</p>
+        <span class="row-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 22 22 6M10 6h12v12"/></svg></span>
+      </a>
+      <a class="row" href="primer/index.html" style="text-decoration:none">
+        <span class="row-num">02 / Learn</span>
+        <h3>The Primer</h3>
+        <p>A free course we wrote ourselves. It starts with a single neuron and ends at a robotic hand, with {{primer:nsims}} simulations to play with on the way. You don't need to know anything first.</p>
+        <span class="row-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 22 22 6M10 6h12v12"/></svg></span>
+      </a>
+      <a class="row" href="events.html#neurohack" style="text-decoration:none">
+        <span class="row-num">03 / Compete</span>
+        <h3>Global NeuroHack</h3>
+        <p>48 hours in San Francisco, with student teams from around the world. We help organize it, and we send people from Penn every year. The next one is in April 2027.</p>
+        <span class="row-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 22 22 6M10 6h12v12"/></svg></span>
+      </a>
+      <a class="row" href="events.html" style="text-decoration:none">
+        <span class="row-num">04 / Listen</span>
+        <h3>Talks &amp; papers</h3>
+        <p>Researchers and people from industry tell us what they're working on. Some weeks we pick one paper and read it together. Everyone's welcome, and nobody checks whether you did the reading.</p>
+        <span class="row-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 22 22 6M10 6h12v12"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep" id="primer">
+  <div class="wrap">
+    <div class="split" style="align-items:center">
+      <div>
+        <span class="kicker">The Neurotech Primer</span>
+        <h2 class="u-mt" style="max-width:13ch">From one neuron to a <em>robotic hand.</em></h2>
+        <p class="lede u-mt">Our free course for new members, and for anyone else. {{primer:nch_word}} chapters follow a signal from the cell that makes it to the machine that uses it. {{primer:ndeep_word}} more go deeper, with real recordings to work on. You get {{primer:nsims}} simulations to play with and break, and a list of sources at the end of every chapter.</p>
+        <div class="btn-row u-mt-l">
+          <a class="btn btn--aqua" href="primer/loop.html">Start with Chapter 0 <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="primer/index.html">See the whole course</a>
+        </div>
+      </div>
+      <div class="reveal">
+{{primer:map}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Finished projects</span>
+        <h2>Three things that work.</h2>
+      </div>
+      <a class="btn btn--ghost" href="projects.html">All projects and ideas <span class="arr">→</span></a>
+    </div>
+    <div class="grid grid-3 reveal-stagger" data-render="finished"></div>
+  </div>
+</section>
+
+{{neurohack}}
+
+<section class="section section--ink">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="kicker">Coming up</span>
+        <h2 class="u-mt">Come to a thing.</h2>
+        <p class="lede u-mt">Our events are open to every Penn student. You don't need to be a member, and you definitely don't need to know what an electrode is.</p>
+        <div class="btn-row u-mt-l">
+          <a class="btn btn--aqua" href="events.html">Full calendar <span class="arr">→</span></a>
+          <a class="btn btn--ghost" data-link="discord" href="join.html">Join the Discord</a>
+        </div>
+      </div>
+      <div data-render="events" data-when="upcoming" data-limit="3"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split--wide">
+      <div>
+        <span class="kicker">Neuro at Penn</span>
+        <h2 class="u-mt" style="max-width:15ch">You're standing in one of the best places on earth to study the brain.</h2>
+        <p class="lede u-mt">Penn has neuroengineering, computational neuroscience, brain stimulation, cognitive science and neurodegeneration research, often a short walk apart. We mapped it so you don't have to.</p>
+        <p class="u-mt-l"><a class="btn" href="penn.html">Explore the map <span class="arr">→</span></a></p>
+      </div>
+      <div class="reveal">
+        <svg class="eco-mini" viewBox="0 0 420 420" role="img" aria-label="Diagram: Penn's neuroscience landscape grouped into six themes around Neurotech@Penn" style="width:100%;max-width:460px;margin-left:auto">
+          <g fill="none" stroke="rgba(1,31,91,.18)">
+            <circle cx="210" cy="210" r="80"/><circle cx="210" cy="210" r="150"/><circle cx="210" cy="210" r="196" stroke-dasharray="2 5"/>
+          </g>
+          <g stroke="#011f5b" stroke-width="1" opacity=".5">
+            <line x1="210" y1="210" x2="210" y2="60"/><line x1="210" y1="210" x2="340" y2="135"/><line x1="210" y1="210" x2="340" y2="285"/><line x1="210" y1="210" x2="210" y2="360"/><line x1="210" y1="210" x2="80" y2="285"/><line x1="210" y1="210" x2="80" y2="135"/>
+          </g>
+          <circle cx="210" cy="210" r="46" fill="#011f5b"/>
+          <text x="210" y="206" text-anchor="middle" fill="#f0eee9" font-family="Fraunces, serif" font-size="15">Neurotech</text>
+          <text x="210" y="224" text-anchor="middle" fill="#85ced1" font-family="Fraunces, serif" font-style="italic" font-size="15">@Penn</text>
+          <g class="eco-nodes" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".08em" fill="#011f5b" text-anchor="middle">
+            <a href="penn.html?theme=interfaces#directory" class="eco-node"><circle cx="210" cy="60" r="10" fill="#85ced1" stroke="#011f5b" stroke-opacity="0"/><text x="210" y="36">INTERFACES</text></a>
+            <a href="penn.html?theme=computation#directory" class="eco-node"><circle cx="340" cy="135" r="10" fill="#85ced1" stroke="#011f5b" stroke-opacity="0"/><text x="352" y="112">COMPUTATION</text></a>
+            <a href="penn.html?theme=modulation#directory" class="eco-node"><circle cx="340" cy="285" r="10" fill="#c6e8e9" stroke="#011f5b" stroke-opacity="0"/><text x="352" y="316">MODULATION</text></a>
+            <a href="penn.html?theme=cognition#directory" class="eco-node"><circle cx="210" cy="360" r="10" fill="#c6e8e9" stroke="#011f5b" stroke-opacity="0"/><text x="210" y="392">MIND &amp; BEHAVIOR</text></a>
+            <a href="penn.html?theme=disease#directory" class="eco-node"><circle cx="80" cy="285" r="10" fill="#dad5c9" stroke="#011f5b" stroke-opacity="0"/><text x="70" y="316">DISEASE &amp; REPAIR</text></a>
+            <a href="penn.html?theme=training#directory" class="eco-node"><circle cx="80" cy="135" r="10" fill="#dad5c9" stroke="#011f5b" stroke-opacity="0"/><text x="70" y="112">TRAINING</text></a>
+          </g>
+          <circle cx="340" cy="135" r="4" fill="#990000"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper2 section--tight">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="kicker">Neurotech Weekly</span>
+        <h2 class="u-mt">Recently.</h2>
+        <p class="lede u-mt">Our newsletter: what's on at Penn, what we're up to, and what happened in the field.</p>
+        <div class="btn-row u-mt-l">
+          <a class="btn" href="newsletter.html">Read past issues <span class="arr">→</span></a>
+          <a class="btn btn--ghost" data-link="newsletter" href="newsletter.html">Subscribe</a>
+        </div>
+      </div>
+      <div data-render="newsletters" data-limit="4"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <svg class="cta-trace" data-trace="cta" data-color="#011f5b" aria-hidden="true"></svg>
+      <span class="kicker" style="color:var(--ink)">Open to every Penn student</span>
+      <h2 class="u-mt">No experience. Just curiosity.</h2>
+      <p>Say hi on Discord, come to the next meeting, and pick something to build. Undergrad or grad, any school, any major.</p>
+      <div class="btn-row">
+        <a class="btn" href="join.html">How to join <span class="arr">→</span></a>
+        <a class="btn btn--ghost" data-link="discord" href="join.html">Join the Discord</a>
+        <a class="btn btn--ghost" href="join.html#partner">Partner with us</a>
+      </div>
+    </div>
+  </div>
+</section>

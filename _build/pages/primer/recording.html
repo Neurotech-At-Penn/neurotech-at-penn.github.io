@@ -1,0 +1,182 @@
+lede: Every way of listening to the brain measures something slightly different from what you wanted. This chapter is about knowing what, so you can pick the right one and recognize junk.
+description: How brain recording works, hands on: why EEG sees some sources and not others, reference electrodes, averaging, artifacts, real alpha rhythms, and how fMRI, fNIRS, MEG and implants compare.
+---
+<p class="lead">In a study published in 2007, two volunteers let doctors paralyze every muscle in their bodies except one arm, while they were awake and wearing EEG electrodes. With the muscles silent, the fast part of the EEG almost disappeared. Above 20 Hz, the power dropped by a factor of 10 to 200.[[c:whitham2007]]</p>
+
+<p>Earlier studies had read that fast activity as thinking. Most of it was muscle. This is the central problem of recording from the outside: an electrode reports voltage, and it has no idea where the voltage came from. That part is your job.</p>
+
+<h2 id="hears">What the electrode hears</h2>
+<aside class="side"><b>Why not spikes?</b> The strong part of a spike’s field lasts under 2 milliseconds, and neighboring neurons rarely fire within the same 2 milliseconds.[[c:buzsaki2012]] Their fields don’t line up in time, so they don’t add up.</aside>
+<p>When current flows into a neuron at a synapse, it has to flow out somewhere else. For a moment the cell is a tiny battery, with a plus end and a minus end: a [[t:dipole|dipole]]. One of them is far too weak to notice. But the big pyramidal cells of the cortex stand side by side like trees in a forest, all pointing the same way, and synaptic currents are slow enough to overlap. Thousands of small batteries in a row make one you can measure from a distance. Synaptic current, not spikes, is the main source of these signals.[[c:buzsaki2012]]</p>
+<p>In a uniform block of tissue with conductivity $\sigma$, the voltage at distance $r$ from a dipole $\mathbf{p}$ is</p>
+<div class="eq">$$V = \frac{\mathbf{p}\cdot\hat{\mathbf{r}}}{4\pi\sigma r^2}$$<p class="where">twice as far means a quarter of the voltage, and off to the side of the arrow ($\mathbf{p}\cdot\hat{\mathbf{r}} = 0$) there’s no voltage at all</p></div>
+<p>Two lessons are hiding in there. Distance hurts, and <em>direction</em> matters as much as distance. A real head adds a third: layers. The current has to get through the skull, which conducts roughly 15 times worse than brain or scalp.[[c:oostendorp2000]] It takes the easy way around and spreads out sideways as it goes.</p>
+
+<figure class="bench" data-sim="dipole" data-title="A battery in your head" data-tag="One patch of cortex, four layers of head, and the voltage that comes out on top">
+<p class="intro">The yellow arrow is one active patch of cortex. Drag it around, or grab its tip and turn it. The map shows what an EEG cap would see.</p>
+<ol class="try">
+<li data-task="deep">Start just under the skull, with the arrow pointing out. Then push the source below 45 mm. How much is left?</li>
+<li data-task="turn">Hide a shallow source from the electrode directly above it, without making it any deeper.</li>
+<li data-task="ref">Leave the source alone and try all three references. Watch the whole map change.</li>
+<li data-task="skull">Older head models assumed a skull five times more resistive. See what that does to the picture.</li>
+</ol>
+<div class="model">
+<p>A real head model, though a simple one: four nested spheres for brain, fluid, skull and scalp with radii of 80, 81, 85 and 92 mm, solved exactly.[[c:zhang1995]] It agrees with the sphere model in MNE-Python to within 0.2%. The patch carries 0.2 nAm of current per square millimeter, near the low end of what’s been measured in human cortex, 0.16 to 0.77.[[c:murakami2015]] It’s treated as a single point, which exaggerates the peak for large patches. Heads aren’t spheres, cortex is folded, and real activity is never one clean arrow.</p>
+</div>
+</figure>
+
+<p>So a patch on the crown of a fold, facing the scalp, shows up right below the electrode. The same patch on the wall of a fold lies sideways, and its peaks appear somewhere else entirely. The brightest spot on an EEG map is not where the activity is. It’s where the voltage came out.</p>
+<p>Size matters too. When doctors recorded from the scalp and from inside at the same time, in people with epilepsy, 90% of the bursts covering more than 10 cm² of cortex made it to the scalp. Few of the smaller ones did.[[c:tao2005]] That’s a patch more than 3 cm on a side, and an awful lot of neurons agreeing with each other.</p>
+
+<h2 id="where">Where the electrodes go</h2>
+<p>To compare heads, everyone uses the same map. In the [[t:ten-twenty|10–20 system]] you measure the head and place electrodes at fixed percentages along the way. Letters tell you the lobe: F for frontal, C central, T temporal, P parietal, O occipital. Odd numbers are on the left, even on the right, and z marks the midline. The scheme has been extended to 345 positions.[[c:oostenveld2001]] For motor imagery you’ll live around C3 and C4. For vision, O1, Oz and O2.</p>
+<p>There’s no such thing as the voltage at C3. There is only the voltage <em>between</em> C3 and something else, the [[t:reference-electrode|reference]]. You saw in the bench what that does. If your reference sits over active brain, that activity gets subtracted from every other channel, and it appears everywhere, upside down. Averaging all electrodes is a common choice, as long as you have plenty of them and none is broken.</p>
+<div class="call call--trap"><b class="call-t">Trap: comparing maps with different references</b><p>Two papers can show opposite-looking maps from the same brain activity because one used the ear and the other the average. Check the reference before you compare a picture, and always write yours down.</p></div>
+
+<h2 id="artifacts">Everything that isn’t brain</h2>
+<p>An EEG electrode is a voltmeter glued to a person, and a person is full of voltages. Eyes, jaw, heart and sweat all make signals, often larger than the brain’s.[[c:uriguen2015]] They’re called [[t:artifact|artifacts]], and you’ll meet all of them in your first ten minutes of recording. The best defense is to know them by sight.</p>
+
+<figure class="bench" data-sim="artifacts" data-title="Name that squiggle" data-tag="Seven recordings, one of which is actually brain">
+<p class="intro">Each recording has one thing going on. Use the four channels as clues: where is it strongest?</p>
+<ol class="try">
+<li data-task="six">Correctly name six different ones.</li>
+<li data-task="alpha">Find the recording that is really brain.</li>
+</ol>
+<div class="model">
+<p>These are synthetic, built to look like textbook examples: a noisy background plus one artifact, with sizes that differ between channels the way they do on a real head. Real recordings mix several at once, and the background is livelier. To see your own, wear a cap for a minute and blink, clench your jaw, and close your eyes, in that order.</p>
+</div>
+</figure>
+
+<p>Two of these deserve extra suspicion. Muscle lives exactly where people look for “gamma” rhythms, as the paralyzed volunteers showed. And blinks often come right after something happens on the screen, so they can fake a brain response. You can filter some artifacts and take others out with [[t:ica|ICA]] ([[ch:signals]]). It’s better not to record them. Comfortable chair, relaxed jaw, cool room, and a cue that tells people when to blink.</p>
+
+<h2 id="alpha">Proof of life</h2>
+<p>Then there’s the one signal everybody should look for first. When people close their eyes, a strong rhythm near 10 Hz appears at the back of the head. Hans Berger described it in 1929.[[c:berger1929]] It was met with doubt until Adrian and Matthews confirmed it in 1934.[[c:adrian1934]] It’s still the quickest test that a recording works.</p>
+<p>Here it is in 30 real people. These are the first 30 volunteers of a public dataset, one minute with eyes open and one with eyes closed.[[c:schalk2004,goldberger2000]]</p>
+
+<figure class="bench" data-sim="alpha" data-title="Thirty people close their eyes" data-tag="Real EEG: power at the back of the head, eyes open and closed">
+<p class="intro">Nothing simulated here. Pick a person by dragging along the dots, or with the arrow keys.</p>
+<ol class="try">
+<li data-task="least">Find the person whose alpha changed the least.</li>
+<li data-task="fast">Alpha isn’t always at 10 Hz. Find somebody with the fastest rhythm in the group.</li>
+<li data-task="slope">Switch to a logarithmic scale. What is the bump sitting on?</li>
+</ol>
+<div class="model">
+<p>Data: EEG Motor Movement/Imagery Dataset on PhysioNet, participants 1 to 30, runs 1 and 2. We averaged all electrodes as the reference and computed Welch spectra over 2-second windows, then took the mean of O1, Oz and O2. “Alpha” is the average between 7.5 and 12.5 Hz. No artifacts were removed, so the big slow power in some eyes-open curves is probably blinks. The script is in our repository.</p>
+</div>
+</figure>
+
+<p>Across the group, alpha grew by a median factor of 6 and went up in 30 of 30 people. The factor ranged from barely above 1 to 43. Keep that spread in mind when you read that a feature “works”. It works on average, and your next volunteer isn’t the average.</p>
+
+<h2 id="averaging">Pulling a whisper out of a crowd</h2>
+<p>Alpha is loud. Most of what you’ll want to see isn’t. The brain’s response to a single event, an [[t:erp|event-related potential]], is a few microvolts, buried under a background several times larger. The trick is to repeat the event and average. The response is the same every time and stays. The rest is different every time and cancels, though slowly:</p>
+<div class="eq">$$\text{noise left} = \frac{\sigma}{\sqrt{N}}$$<p class="where">four times as many trials for half the noise</p></div>
+
+<figure class="bench" data-sim="erp" data-title="Average out the noise" data-tag="A 5 microvolt response under a 12 microvolt crowd">
+<p class="intro">Something happens at time zero, and the brain answers a third of a second later. Can you see it? Record more trials.</p>
+<ol class="try">
+<li data-task="see">Keep recording until the bump near 380 ms clearly beats the noise.</li>
+<li data-task="half">Note the noise at 25 trials. How many does it take to halve it?</li>
+<li data-task="jitter">Let the timing vary by 100 ms or more. Every trial still has a full-sized response, so where did it go?</li>
+<li data-task="blink">Add blinks, collect 40 trials, and compare the mean with the median.</li>
+</ol>
+<div class="model">
+<p>The hidden response is three smooth bumps, the largest 5 µV at 380 ms, much like a [[t:p300|P300]]. The background is 1/f noise with the size on the slider. Each trial is shifted so its average before time zero is zero. The yellow band is one standard error. Real background isn’t independent from trial to trial, real responses change as people tire, and both make averaging a little worse than this.</p>
+</div>
+</figure>
+
+<p>The large bump in the bench is modeled on the P300, which appears when something you’ve been waiting for turns up and gets noticed.[[c:polich2007]] It’s the engine of a classic speller, and you’ll build one in [[ch:bci]]. How many trials do you need? There’s no universal number. It depends on the size of the effect and also on the number of participants, so be wary of any rule that mentions only trials.[[c:boudewyn2018]]</p>
+
+<h2 id="others">Blood, light and magnets</h2>
+<p>EEG is one way to listen from outside. The others make different trades.</p>
+<p><strong>MEG</strong> picks up the magnetic fields of the same currents. Magnetic fields care much less than voltage does about what they pass through,[[c:buzsaki2012]] so the skull blurs them less. The signals are absurdly small, which used to mean sensors cooled by liquid helium, in a rigid helmet, in a shielded room. Newer sensors work without the deep cold, and with them people have been recorded while nodding, drinking and playing a ball game.[[c:boto2018]] You still need the room.</p>
+<p><strong>fMRI</strong> doesn’t measure neurons at all. It measures blood oxygen, which peaks 3 to 10 seconds after a brief event.[[c:taylor2022]] In monkeys, the signal follows local synaptic activity better than it follows spikes,[[c:logothetis2001]] so a bright area may be one that’s receiving messages rather than sending them. Faster scanners don’t fix the delay, because the slow part is the blood.[[c:logothetis2008]]</p>
+<p><strong>fNIRS</strong> watches the same blood changes with near-infrared light shone through the scalp. It’s portable and forgives movement better than a scanner does. It only reaches the outer layer of the brain.[[c:ferrari2012]]</p>
+
+<h2 id="inside">Going inside</h2>
+<p>If you need single neurons, you have to get close. Each step inward buys detail and costs something, usually surgery.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Method</th><th scope="col">Where it sits</th><th scope="col">What has been shown</th></tr></thead>
+<tbody>
+<tr><td>Stentrode</td><td>In a vein next to motor cortex, delivered through the neck</td><td>190 days in sheep.[[c:oxley2016]] In four people, 12 months with no serious adverse events and a signal up to about 230 Hz[[c:mitchell2023]]</td></tr>
+<tr><td>ECoG</td><td>On the surface of the brain, under the skull</td><td>Skips the skull’s blur. Dense grids resolve less than 5 mm²[[c:buzsaki2012]]</td></tr>
+<tr><td>Utah array</td><td>A small bed of needles pushed into the cortex</td><td>Small groups of neurons at a signal-to-noise ratio around 6[[c:maynard1997]]</td></tr>
+<tr><td>Neuropixels</td><td>A single thin shank, deep into the brain</td><td>960 sites on a shank 70 µm wide, 384 read at once.[[c:jun2017]] Version 2 has over 5,000 sites.[[c:steinmetz2021]] In people, during surgery, more than 200 neurons at a time[[c:paulk2022]]</td></tr>
+</tbody></table></div>
+<p>Notice what’s missing: a winner. A speller for someone who won’t have surgery, a map of language before an operation, and a cursor for someone who can’t move all need different instruments. Start from the question and the person, and the list gets short quickly.</p>
+<p>In animals there’s one more way in, without any electrode: give the cells a protein that glows when they’re active, and film them by the thousand. What that shows, and what it hides, is the subject of [[ch:light]].</p>
+<p>And look at the Neuropixels row again: 960 sites, but only 384 at once. Every channel needs its own amplifier, some power, and a way out of the head. [[ch:chips]] adds up that bill.</p>
+
+<h2 id="hair">Whose brain gets recorded</h2>
+<p>EEG needs contact with the scalp, and most caps were designed around straight, thin hair. With coarse, curly or braided hair, contact is poor and the data can end up thrown out. Studies then recruit and keep fewer Black participants, and findings built on everyone else get called universal.[[c:choy2022]]</p>
+<p>This is a design failure, so it has a design solution. One team braided hair into cornrows that leave the electrode sites open, and built electrodes that hold on to the braids. The impedance came out ten times lower than with existing systems.[[c:etienne2020]] If you’re building a headset, test it on many kinds of hair from the first prototype. If you’re running a study, learn to do this, plan the extra time, and pay for it.</p>
+
+<div class="call call--bench"><b class="call-t">On the bench: before you press record</b><p>Clean the skin and check every contact. Write down the reference, the ground and the sampling rate. Look at the raw signal and name what you see. Ask for ten blinks, a jaw clench, and a minute with eyes closed, and save that minute with the data. If alpha doesn’t show up in someone who usually has it, stop and find out why. Then change nothing halfway through.</p></div>
+
+<h2 id="inverse" data-deep>Running it backward</h2>
+<p>The bench goes from a source to a map. What you’d like is the reverse, from the map to the source. Put numbers on it. Divide the cortex into $m$ small patches, say 5,000, and use $n$ electrodes, say 64. The physics is linear:</p>
+<div class="eq">$$\mathbf{v} = L\,\mathbf{j} + \mathbf{e}$$<p class="where">$\mathbf{v}$ holds the $n$ voltages, $\mathbf{j}$ the $m$ source strengths, and $L$ is the “lead field”: column $k$ is the map you’d get from patch $k$ alone</p></div>
+<p>That is 64 equations for 5,000 unknowns, so there are infinitely many exact answers. Some patterns of activity produce no scalp voltage whatsoever, and you can add them to any solution without changing the data. More electrodes help less than you’d hope, because neighbors record nearly the same thing. This is the [[t:inverse-problem|inverse problem]]. (That also makes neighbors look connected when they aren’t. [[ch:connections]] is about telling the difference.)</p>
+<p>To pick one answer you need an assumption. The simplest is to take the solution with the least total activity:</p>
+<div class="eq">$$\hat{\mathbf{j}} = L^{\text{T}}\left(L L^{\text{T}} + \lambda I\right)^{-1}\mathbf{v}$$<p class="where">$\lambda$ says how noisy the data are, and stops the solution from explaining noise</p></div>
+<p>Weak sources close to the electrodes can explain the data with little activity, so this method pulls everything toward the surface unless you correct for it. Assume instead that only a few spots are active, and you’ll get a few spots. Both fit the data equally well. When a paper shows a glowing patch computed from EEG, the glow is data <em>plus</em> assumption, and you’re entitled to ask which one put it there.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>EEG hears large patches of cortex working in step, mostly their synaptic currents. Depth, direction and the skull decide how much gets out.</li>
+<li>Every voltage is a difference. Know your reference.</li>
+<li>Above 20 Hz on the scalp, suspect muscle until proven otherwise.</li>
+<li>Averaging $N$ trials shrinks the noise by $\sqrt{N}$, if the response arrives on time.</li>
+<li>Look for alpha first. If the eyes-closed test fails, nothing after it can be trusted.</li>
+</ol>
+</section>
+
+[[quiz]]
+? An EEG map shows its strongest voltage at C3. What can you conclude?
+- The active neurons are directly under C3
+* Something is active, and C3 is where its voltage comes out strongest against this reference
+- The left motor cortex is active
+= A sideways source peaks away from its true position, and a different reference can move the peak again. C3 over a motor source is plausible, but the map alone doesn’t prove it.
+? You average 50 trials and the noise is 2 µV. You’d like 1 µV. How many trials do you need in total?
+- 100
+* 200
+- 71
+= Noise falls with the square root of the number of trials, so half the noise takes four times the data. This is why better electrodes often beat more trials.
+? In your data, a burst at 30 to 80 Hz appears at the temples whenever a task gets hard. What’s your first guess?
+- Gamma rhythms from working memory
+* People are tensing their jaw or forehead
+- Interference from the lights
+= Concentrating people clench. Muscle is broad, fast and strongest near the muscles, and it follows the task, so averaging won’t remove it. Mains interference would sit at exactly 50 or 60 Hz.
+? Why can’t a faster fMRI scanner tell you which of two areas was active 50 ms earlier?
+* The blood response takes seconds and differs from place to place
+- The magnets aren’t strong enough
+- fMRI only sees white matter
+= The scanner is reading blood oxygen, which smears events over several seconds. Sampling a slow signal quickly gives you more points on the same slow curve. EEG and MEG are the tools for that question.
+[[/quiz]]
+=== refs ===
+whitham2007: Two volunteers, fully awake. The reason to be careful with fast EEG.
+buzsaki2012: The best single review of where these voltages come from. Free to read.
+oostendorp2000: Skull conductivity measured in samples and in living heads.
+zhang1995: The formula behind the head model on this page.
+murakami2015: How much current a patch of cortex can produce, across species. Free to read.
+tao2005: Scalp and intracranial EEG recorded together in 16 people with epilepsy.
+oostenveld2001: Electrode positions and names, up to 345 of them.
+uriguen2015: A review of artifacts and how to remove them, with recommendations.
+berger1929: The first report of human EEG (in German).
+adrian1934: The paper that convinced the skeptics.
+schalk2004: BCI2000, the software used to record the dataset in the alpha bench.
+goldberger2000: PhysioNet, which hosts the dataset for free.
+polich2007: The standard review of the P300. Free to read.
+boudewyn2018: Simulations of how trials, participants and effect size trade off. Free to read.
+boto2018: Wearable MEG, tested on people in motion. Free to read.
+logothetis2001: Electrodes and fMRI at the same time, in monkeys.
+taylor2022: The blood response measured across the cortex in 20 people, four times each. Free to read.
+logothetis2008: What fMRI can and can’t tell you, by someone who measured it.
+ferrari2012: A short history of fNIRS and its uses.
+oxley2016: The first stentrode study, in sheep.
+mitchell2023: The stentrode’s first safety study in people, four of them. Free to read.
+maynard1997: An early case for the Utah array as a brain–computer interface.
+jun2017: The first Neuropixels probe. Free to read.
+steinmetz2021: Neuropixels 2.0, in mice and rats. Free to read.
+paulk2022: Neuropixels in people, during operations they needed anyway.
+choy2022: How EEG practice excludes Black participants, and what to do about it. Free to read.
+etienne2020: Electrodes designed for braided hair.

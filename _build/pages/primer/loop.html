@@ -1,0 +1,151 @@
+lede: Neurotechnology looks like a dozen separate fields until you see that they’re all standing around the same loop. This chapter draws the loop. Every other chapter stands on one part of it.
+description: What neurotechnology is, how it got here, and the closed loop behind every device: sense, amplify, decode, act, and feed back. With two interactive simulations and a sourced timeline.
+---
+<p class="lead">In 2011 a 58-year-old woman picked up a bottle of coffee and took a drink. A brainstem stroke had left her unable to use her limbs nearly 15 years before. The arm that lifted the bottle was a robot’s, and its instructions came from a sensor 4 mm across that had been sitting in her motor cortex for more than five years.[[c:hochberg2012]]</p>
+
+<p>She tried it six times that day and it worked four times. Both numbers matter. Four out of six is astonishing if you compare it with nothing, and frustrating if you’re thirsty. Most of neurotechnology lives somewhere between those two reactions, and this course is about the engineering, biology and judgment that move it from one toward the other.</p>
+
+<h2 id="what">What counts as neurotechnology?</h2>
+<p>Broadly, anything that connects a device to a nervous system. UNESCO’s 2025 recommendation, the first global standard on the subject, takes in all kinds of devices, systems and procedures that interact with the human nervous system.[[c:unescobrochure]] That covers a lot of ground, but every example does one of two jobs, or both.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th>Job</th><th>What it does</th><th>Examples</th><th>Where we cover it</th></tr></thead>
+<tbody>
+<tr><td>Listen</td><td>Measures nervous system activity</td><td>EEG caps, muscle sensors, fMRI, implanted electrode arrays</td><td>[[ch:recording]]</td></tr>
+<tr><td>Write</td><td>Makes neurons more or less active</td><td>Cochlear implants, deep brain stimulation, magnetic stimulation</td><td>[[ch:stimulation]]</td></tr>
+<tr><td>Both</td><td>Listens, decides, then acts</td><td>Brain-controlled robot arms, seizure-stopping implants, adaptive stimulators</td><td>[[ch:bci|Chapters 7]] and [[ch:stimulation|9]]</td></tr>
+</tbody></table></div>
+<p>The famous examples aren’t the common ones. By the end of 2019, about 736,900 cochlear implants had been implanted worldwide,[[c:nidcd]] and one manufacturer of [[t:dbs|deep brain stimulators]] says it has treated more than 185,000 people since 1987.[[c:medtronic2025]] Against that, a careful count found 67 people who had received an implanted [[t:bci|brain–computer interface]] in a clinical trial by the end of 2023, and no such device approved for sale.[[c:patrick2024]]</p>
+
+<h2 id="stages">One thought, eight disguises</h2>
+<p>Suppose you want a robotic hand to close when you imagine closing your own. That intention has to survive a strange journey: from cells, to currents, through bone, down a wire, into numbers, through some math, and out to a motor. At every step it changes form, and at every step you can lose it.</p>
+<p>The simulation below follows a single nine-second trial the whole way. It’s the entire course in one figure.</p>
+
+<figure class="bench" data-sim="follow" data-title="Follow one thought" data-tag="One imagined movement, seen at every stage from neuron to robot hand">
+<p class="intro">Someone rests for three seconds, imagines closing their right hand for four, then rests again. Step through the stages and watch the same event change shape.</p>
+<ol class="try">
+<li data-task="all">Visit all eight stages.</li>
+<li data-task="spot">Look at stage 3 and try to spot the imagined movement by eye. Then look at stage 6.</li>
+</ol>
+<div class="model">
+<p>One synthetic trial, with each stage computed from the one before. An 11 Hz rhythm drops to 20% of its size during imagery. The scalp signal is the cortical signal scaled to 5%, plus unrelated background activity of similar size. The electrode adds 60 Hz hum, slow drift, a little noise and two blinks. The converter samples at 250 Hz in 0.5 µV steps. Then come a 60 Hz notch filter, an 8–14 Hz band-pass, the log of the power over the last second, a logistic decision rule and a slow motor.</p>
+<p>The sizes are typical orders of magnitude, not measurements. A real cap has many electrodes, the rhythm is rarely this tidy, and a real decoder is trained on many trials instead of being handed a good threshold. The fading rhythm itself is real and well studied. It’s called event-related desynchronization, and you’ll meet it in [[ch:bci]].[[c:pfurtscheller1999]]</p>
+</div>
+</figure>
+
+<p>Two things are worth noticing. The signal gets <em>worse</em> before it gets better: by the time it reaches the amplifier it’s buried under noise that has nothing to do with the brain. And nothing after that point can restore information that was lost on the way. Good decoding starts with a good electrode.</p>
+
+<h2 id="closing">Closing the loop</h2>
+<p>The last step is the one people forget. When the hand moves, you see it move, and you react. If it’s heading the wrong way, you push harder the other way. That return path turns a chain into a [[t:closed-loop|closed loop]], and it changes what counts as a good system.</p>
+<p>With feedback, a decoder doesn’t have to be perfect. The person using it will correct small errors without thinking, the way you steer a car with loose steering. But feedback only helps if it’s quick. Add enough delay and your corrections arrive too late, then overshoot, and the cure becomes the problem. When researchers redesigned a cursor decoder around the fact that its user was watching and correcting, monkeys reached their targets in half the time.[[c:gilja2012]]</p>
+
+<figure class="bench" data-sim="closeloop" data-title="Close the loop" data-tag="Noise, delay, smoothing and feedback in a brain-controlled cursor">
+<p class="intro">A cursor is chasing a target, driven by a noisy decoder. An autopilot plays the part of the user and corrects every error it can see. Change the system around it, or take over and steer.</p>
+<ol class="try">
+<li data-task="drift">Hide the cursor from the user. The decoder is no worse than before, so why does the cursor wander off?</li>
+<li data-task="osc">With feedback on and the noise at 40% or less, add delay until the cursor swings back and forth past the target.</li>
+<li data-task="smooth">Set noise to 80% or more and note the average miss with no smoothing. Then cut it by more than a third using smoothing.</li>
+<li data-task="you">Switch to “You” and keep the cursor on target for 15 seconds. Try it again with 400 ms of delay.</li>
+</ol>
+<div class="model">
+<p>The autopilot moves its aim point to follow the target and to cancel the error it sees, closing 3.5 times that error every second. The decoder adds random noise plus a slow drift. The system then delays the result and smooths it with an exponential filter. Everything runs at 60 steps per second.</p>
+<p>A loop like this becomes unstable when correction rate times delay passes about 1.6, which here means a bit under half a second, less with smoothing. Real users are smarter than our autopilot. They learn to correct more gently when a system is slow, which is why delay feels sluggish before it feels unstable.</p>
+</div>
+</figure>
+
+<aside class="side"><b>Three knobs, one triangle</b> Fast, smooth, accurate: a decoder that improves one usually pays with another. You’ll meet the same trade-off again as filter design, as window length, and as the tuning of a motor controller.</aside>
+<p>If you play with the third task for a while you’ll find a sweet spot. No smoothing leaves the cursor jittering, and too much makes it lag and swing. Every real system in this field has a setting like that, and somebody had to find it.</p>
+
+<h2 id="history">How we got here</h2>
+<p>The history of neurotechnology is mostly people with one half of the loop looking for the other half. The colored dots show which half each one added.</p>
+<p class="hist-key"><span><i style="background:#2f8f96"></i>listening</span><span><i style="background:#ff7a58"></i>writing</span><span><i style="background:linear-gradient(90deg,#2f8f96 50%,#ff7a58 50%)"></i>both</span></p>
+<ol class="hist">
+<li data-k="write"><b>1790s</b><div><strong>Frogs’ legs.</strong> Luigi Galvani’s experiments convince him that nerves and muscles run on electricity of their own. It takes the rest of the world a while to agree.[[c:piccolino1998]]</div></li>
+<li data-k="listen"><b>1929</b><div><strong>Brain waves.</strong> Hans Berger publishes the first report on the human electroencephalogram, better known as EEG.[[c:berger1929]]</div></li>
+<li data-k="write"><b>1957</b><div><strong>Sound without ears.</strong> In Paris, André Djourno and Charles Eyriès stimulate a deaf patient’s auditory nerve directly. A patient brings the news to William House in Los Angeles, who helps implant the first cochlear implants there in 1961.[[c:eshraghi2012]]</div></li>
+<li data-k="both"><b>1969</b><div><strong>A neuron on a payroll.</strong> Eberhard Fetz pays monkeys in food pellets for making single motor cortex cells fire faster, with sounds or a display to show them how they’re doing. They learn to raise the rate by 50 to 500 percent.[[c:fetz1969]]</div></li>
+<li data-k="listen"><b>1973</b><div><strong>The name.</strong> Jacques Vidal at UCLA proposes using EEG to talk to a computer, and coins “brain–computer interface”.[[c:vidal1973,ucla]]</div></li>
+<li data-k="write"><b>1987</b><div><strong>Stopping a tremor.</strong> Alim-Louis Benabid’s team in Grenoble reports that continuous stimulation deep in the thalamus, at 100 pulses a second or more, strongly reduces tremor.[[c:benabid1987]]</div></li>
+<li data-k="listen"><b>1988</b><div><strong>The first speller.</strong> Farwell and Donchin let people pick letters from a flashing grid using nothing but their EEG. You’ll build a copy in [[ch:bci]].[[c:farwell1988]]</div></li>
+<li data-k="both"><b>1999</b><div><strong>Rats skip the lever.</strong> Rats learn to move a robot arm for water using motor cortex activity. With practice, some stop pressing the lever altogether.[[c:chapin1999]]</div></li>
+<li data-k="both"><b>2006</b><div><strong>People.</strong> A man paralyzed for three years opens simulated e-mail and controls a TV with a 96-electrode implant, while holding a conversation.[[c:hochberg2006]]</div></li>
+<li data-k="both"><b>2021</b><div><strong>Imagined handwriting.</strong> Decoding attempted pen strokes gives 90 characters per minute.[[c:willett2021]]</div></li>
+<li data-k="both"><b>2023–24</b><div><strong>Speech.</strong> Two implanted systems turn attempted speech into text at 62 and 78 words per minute.[[c:willett2023,metzger2023]] A third reaches 97.5% accuracy with a 125,000-word vocabulary, and its user talks through it for more than 248 hours.[[c:card2024]]</div></li>
+<li data-k="both"><b>2025</b><div><strong>The loop goes on sale.</strong> The FDA approves a deep brain stimulator that listens to the brain and adjusts itself, for people with Parkinson’s disease.[[c:medtronic2025]] That November, UNESCO’s member states adopt the first global standard on neurotechnology ethics.[[c:unescobrochure]]</div></li>
+</ol>
+
+<h2 id="limits">What it can’t do yet</h2>
+<p>You will be asked about this at parties, so here are some honest answers.</p>
+<ul>
+<li><strong>It can’t read your mind.</strong> The best decoder of meaning from outside the skull needs an fMRI scanner, and its authors tested whether it works on someone who resists. It doesn’t: the person has to cooperate both to train it and to use it.[[c:tang2023]]</li>
+<li><strong>It isn’t as fast as talking.</strong> The fast implanted speech systems in the timeline reach 60 to 80 words per minute. Ordinary conversation runs at about 160.[[c:willett2023]]</li>
+<li><strong>It isn’t one-size-fits-all.</strong> Decoders are usually trained for one person, and often retrained as signals drift. We get into why in [[ch:machine-learning]].</li>
+<li><strong>The best signals need surgery.</strong> Outside the head you’re safe, but you hear a blurred average of millions of cells. Inside, you hear single neurons and accept the risks of an operation. [[ch:recording]] is about that trade.</li>
+</ul>
+<p>None of this is a reason to be gloomy. It’s a to-do list, and most items on it are within reach of a motivated undergraduate with a soldering iron or a laptop.</p>
+
+<h2 id="use">How to use this course</h2>
+<p>Read in order if you’re new, or pick a route on the <a href="index.html">course map</a>. Each chapter says what it builds on. A few conventions:</p>
+<ul>
+<li><strong>Dark panels are simulations.</strong> They’re real models, solved live in your browser. Every one has a short list of things to try, and the list ticks itself off. Open the drawer at the bottom to see what the model leaves out.</li>
+<li><strong>Dotted words</strong> have a definition attached, and they all live in the <a href="glossary.html">glossary</a>.</li>
+<li><strong>Small numbers are sources.</strong> We link free full text where it exists.</li>
+<li><strong>Sections marked “Deep end”</strong> use more math. You can skip them and still follow everything after.</li>
+</ul>
+<div class="call call--penn"><b class="call-t">At the club</b><p>Every one of our <a href="../projects.html">projects</a> is a loop, or a piece of one. <a href="../projects/neurorave.html">NeuroRave</a> is a whole one: a cap listens to your brain, the music changes, and you hear it. Pick another and try to name its stages: what does it sense, how does it decide, what does it do, and how does the user find out? If you can answer those four questions, you’re ready for your first team meeting. If one of the answers is “it doesn’t”, you may have found your first contribution.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>Every neurotech system is a loop: sense, amplify, decode, act, and feed the result back to the person.</li>
+<li>Information lost early can’t be recovered later. The electrode matters more than the algorithm.</li>
+<li>Feedback lets people correct an imperfect decoder, as long as it arrives quickly.</li>
+<li>Devices that write to the nervous system already help hundreds of thousands of people. Devices that read intentions are still mostly in trials.</li>
+</ol></section>
+
+[[quiz]]
+? A decoder drifts slowly to the left over several minutes. In which situation will the user notice and fix it without help?
+- When the decoder runs with the user’s eyes closed
+* When the user can see the cursor and correct as they go
+- When the output is smoothed more heavily
+= With feedback, the user sees the error build up and aims a little to the right. Smoothing removes fast jitter, not slow drift, and without feedback nobody knows anything is wrong.
+? Your cursor system has 600 ms of delay, and users complain that it swings past every target. What should you try first?
+- Turn the smoothing up to calm it down
+- Ask users to correct more forcefully
+* Find and remove delay
+= Smoothing adds more lag, and stronger corrections make the overshoot worse. Delay is the root problem, and it hides everywhere: in buffers, long analysis windows, wireless links and slow screens.
+? Which of these has helped the most people so far?
+* Cochlear implants
+- Implanted brain–computer interfaces
+- Brain-controlled robot arms
+= Cochlear implants passed 700,000 devices by the end of 2019. Implanted BCIs had reached 67 trial participants by the end of 2023.
+? In [[sim:follow]], where does the information about the imagined movement become hardest to see?
+- In the cortex
+* At the electrode, before filtering
+- After the band-pass filter
+= The rhythm is still in the electrode voltage, but hum, drift and blinks are larger than it is. Filtering doesn’t add information. It removes the parts that aren’t about the movement.
+[[/quiz]]
+=== refs ===
+hochberg2012: The coffee bottle, from the paper itself, including the four successes in six attempts. The video is worth finding.
+unescobrochure: A plain-language guide to the recommendation, which was adopted on 11 November 2025.
+nidcd: Worldwide count of cochlear implants as of December 2019.
+medtronic2025: Company announcement. We use it for the FDA approval and for the company’s own count of people treated.
+patrick2024: Went through every implanted BCI trial from 1998 to 2023: 21 groups, 67 participants.
+pfurtscheller1999: The fading rhythm that [[sim:follow]] is built around.
+gilja2012: A cursor decoder designed for closed-loop control. It halved the time to reach a target.
+piccolino1998: What Galvani really showed, and why his ideas were sidelined.
+berger1929: The first published human EEG (in German).
+eshraghi2012: The early history of cochlear implants.
+fetz1969: Monkeys controlling single neurons for food.
+vidal1973: The paper that named the field.
+ucla: UCLA’s account of Vidal’s work.
+benabid1987: Early report of deep brain stimulation for tremor.
+farwell1988: The original P300 speller.
+chapin1999: Rats, a robot arm and a drink of water. Four of six animals managed it.
+hochberg2006: The first participant in the BrainGate trial.
+willett2021: 90 characters per minute with 94.1% raw accuracy.
+willett2023: 62 words per minute, and the 160 words per minute figure for natural conversation.
+metzger2023: 78 words per minute, plus a synthetic voice and a facial avatar.
+card2024: 97.5% accuracy sustained over 8.4 months.
+tang2023: Reconstructing the gist of heard and imagined stories from fMRI, with a test of mental privacy.
+=== more ===
+wolpaw2002: The review that organized the field. Older, but the framework still holds.
+haas2003: One page on Berger and on Richard Caton, who recorded brain waves in animals decades earlier.

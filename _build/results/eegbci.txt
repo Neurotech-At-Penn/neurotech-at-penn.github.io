@@ -1,0 +1,5 @@
+30 people, MNE 1.8.0
+honest   mean 57.7%  median 53.3%  best 100%  worst 42%  at or above 29/45 (64%, p = .036 for one person, exact binomial): 6
+leaky    mean 86.1%
+shuffled labels, leaky mean 80.2%; honest mean 49.6%
+alpha power, eyes closed / open at O1 Oz O2: median 6.01x, grew in 30 of 30

@@ -1,0 +1,4821 @@
+{
+ "adrian1934": {
+  "authors": [
+   "Adrian ED",
+   "Matthews BHC"
+  ],
+  "doi": "10.1093/brain/57.4.355",
+  "pages": "355–385",
+  "title": "The Berger rhythm: potential changes from the occipital lobes in man",
+  "venue": "Brain",
+  "volume": "57",
+  "year": 1934
+ },
+ "ads1299": {
+  "authors": [
+   "Texas Instruments"
+  ],
+  "title": "ADS1299: low-noise, 8-channel, 24-bit analog-to-digital converter for EEG and biopotential measurements (data sheet, revision C)",
+  "url": "https://www.ti.com/lit/ds/symlink/ads1299.pdf",
+  "year": 2017
+ },
+ "aflalo2015": {
+  "authors": [
+   "Aflalo T",
+   "Kellis S",
+   "Klaes C",
+   "Lee B"
+  ],
+  "doi": "10.1126/science.aaa5417",
+  "pages": "906–910",
+  "pmcid": "PMC4896830",
+  "title": "Decoding motor imagery from the posterior parietal cortex of a tetraplegic human",
+  "venue": "Science",
+  "volume": "348",
+  "year": 2015
+ },
+ "an2022": {
+  "authors": [
+   "An H",
+   "Nason-Tomaszewski SR",
+   "Lim J",
+   "Kwon K"
+  ],
+  "doi": "10.1109/tbcas.2022.3175926",
+  "pages": "395–408",
+  "pmcid": "PMC9375520",
+  "title": "A Power-Efficient Brain-Machine Interface System With a Sub-mw Feature Extraction and Decoding ASIC Demonstrated in Nonhuman Primates",
+  "venue": "IEEE Transactions on Biomedical Circuits and Systems",
+  "volume": "16",
+  "year": 2022
+ },
+ "anderson2004": {
+  "authors": [
+   "Anderson KD"
+  ],
+  "doi": "10.1089/neu.2004.21.1371",
+  "pages": "1371–1383",
+  "title": "Targeting Recovery: Priorities of the Spinal Cord-Injured Population",
+  "venue": "Journal of Neurotrauma",
+  "volume": "21",
+  "year": 2004
+ },
+ "ashwood2022": {
+  "authors": [
+   "Ashwood ZC",
+   "Roy NA",
+   "Stone IR",
+   "The International Brain Laboratory"
+  ],
+  "doi": "10.1038/s41593-021-01007-z",
+  "pages": "201–212",
+  "pmcid": "PMC8890994",
+  "title": "Mice alternate between discrete strategies during perceptual decision-making",
+  "venue": "Nature Neuroscience",
+  "volume": "25",
+  "year": 2022
+ },
+ "azevedo2009": {
+  "authors": [
+   "Azevedo FAC",
+   "Carvalho LRB",
+   "Grinberg LT",
+   "Farfel JM"
+  ],
+  "doi": "10.1002/cne.21974",
+  "pages": "532–541",
+  "title": "Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled‐up primate brain",
+  "venue": "Journal of Comparative Neurology",
+  "volume": "513",
+  "year": 2009
+ },
+ "baker2023": {
+  "authors": [
+   "Baker KB",
+   "Plow EB",
+   "Nagel S",
+   "Rosenfeldt AB"
+  ],
+  "doi": "10.1038/s41591-023-02507-0",
+  "pages": "2366–2374",
+  "pmcid": "PMC10504081",
+  "title": "Cerebellar deep brain stimulation for chronic post-stroke motor rehabilitation: a phase I trial",
+  "venue": "Nature Medicine",
+  "volume": "29",
+  "year": 2023
+ },
+ "baldassarri2026": {
+  "authors": [
+   "Baldassarri A",
+   "Bergamo D",
+   "Salfi F",
+   "Corigliano D"
+  ],
+  "doi": "10.1111/jsr.70247",
+  "pages": "e70247",
+  "pmcid": "PMC13193352",
+  "title": "The Effect of Closed‐Loop Auditory Stimulation on Memory Consolidation and Sleep Physiology in an Ecological Setting",
+  "venue": "Journal of Sleep Research",
+  "volume": "35",
+  "year": 2026
+ },
+ "barachant2012": {
+  "authors": [
+   "Barachant A",
+   "Bonnet S",
+   "Congedo M",
+   "Jutten C"
+  ],
+  "doi": "10.1109/TBME.2011.2172210",
+  "pages": "920–928",
+  "title": "Multiclass Brain–Computer Interface Classification by Riemannian Geometry",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "59",
+  "year": 2012
+ },
+ "barker1985": {
+  "authors": [
+   "Barker AT",
+   "Jalinous R",
+   "Freeston IL"
+  ],
+  "doi": "10.1016/S0140-6736(85)92413-4",
+  "pages": "1106–1107",
+  "title": "Non-invasive magnetic stimulation of human motor cortex",
+  "venue": "The Lancet",
+  "volume": "325",
+  "year": 1985
+ },
+ "bastos2016": {
+  "authors": [
+   "Bastos AM",
+   "Schoffelen JM"
+  ],
+  "doi": "10.3389/fnsys.2015.00175",
+  "pages": "175",
+  "pmcid": "PMC4705224",
+  "title": "A Tutorial Review of Functional Connectivity Analysis Methods and Their Interpretational Pitfalls",
+  "venue": "Frontiers in Systems Neuroscience",
+  "volume": "9",
+  "year": 2016
+ },
+ "belmont": {
+  "authors": [
+   "National Commission for the Protection of Human Subjects"
+  ],
+  "title": "The Belmont Report",
+  "url": "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html",
+  "year": 1979
+ },
+ "belter2013": {
+  "authors": [
+   "Belter JT",
+   "Segil JL",
+   "Dollar AM",
+   "Weir RF"
+  ],
+  "doi": "10.1682/JRRD.2011.10.0188",
+  "pages": "599",
+  "title": "Mechanical design and performance specifications of anthropomorphic prosthetic hands: A review",
+  "venue": "The Journal of Rehabilitation Research and Development",
+  "volume": "50",
+  "year": 2013
+ },
+ "benabid1987": {
+  "authors": [
+   "Benabid AL",
+   "Pollak P",
+   "Louveau A",
+   "Henry S"
+  ],
+  "doi": "10.1159/000100803",
+  "pages": "344–346",
+  "title": "Combined (Thalamotomy and Stimulation) Stereotactic Surgery of the VIM Thalamic Nucleus for Bilateral Parkinson Disease",
+  "venue": "Stereotactic and Functional Neurosurgery",
+  "volume": "50",
+  "year": 1987
+ },
+ "berens2018": {
+  "authors": [
+   "Berens P",
+   "Freeman J",
+   "Deneux T",
+   "Chenkov N"
+  ],
+  "doi": "10.1371/journal.pcbi.1006157",
+  "pages": "e1006157",
+  "pmcid": "PMC5997358",
+  "title": "Community-based benchmarking improves spike rate inference from two-photon calcium imaging data",
+  "venue": "PLOS Computational Biology",
+  "volume": "14",
+  "year": 2018
+ },
+ "berger1929": {
+  "authors": [
+   "Berger H"
+  ],
+  "doi": "10.1007/BF01797193",
+  "pages": "527–570",
+  "title": "Über das Elektrenkephalogramm des Menschen",
+  "venue": "Archiv für Psychiatrie und Nervenkrankheiten",
+  "volume": "87",
+  "year": 1929
+ },
+ "biddiss2007": {
+  "authors": [
+   "Biddiss EA",
+   "Chau TT"
+  ],
+  "doi": "10.1080/03093640600994581",
+  "pages": "236–257",
+  "title": "Upper limb prosthesis use and abandonment: a survey of the last 25 years",
+  "venue": "Prosthetics &amp; Orthotics International",
+  "volume": "31",
+  "year": 2007
+ },
+ "bigdely2015": {
+  "authors": [
+   "Bigdely-Shamlo N",
+   "Mullen T",
+   "Kothe C",
+   "Su KM"
+  ],
+  "doi": "10.3389/fninf.2015.00016",
+  "pages": "16",
+  "pmcid": "PMC4471356",
+  "title": "The PREP pipeline: standardized preprocessing for large-scale EEG analysis",
+  "venue": "Frontiers in Neuroinformatics",
+  "volume": "9",
+  "year": 2015
+ },
+ "biopot2021": {
+  "authors": [
+   "Palumbo A",
+   "Vizza P",
+   "Calabrese B",
+   "Ielpo N"
+  ],
+  "doi": "10.3390/s21217172",
+  "pages": "7172",
+  "pmcid": "PMC8587479",
+  "title": "Biopotential Signal Monitoring Systems in Rehabilitation: A Review",
+  "venue": "Sensors",
+  "volume": "21",
+  "year": 2021
+ },
+ "bipoo1998": {
+  "authors": [
+   "Bi Gq",
+   "Poo Mm"
+  ],
+  "doi": "10.1523/JNEUROSCI.18-24-10464.1998",
+  "pages": "10464–10472",
+  "pmcid": "PMC6793365",
+  "title": "Synaptic Modifications in Cultured Hippocampal Neurons: Dependence on Spike Timing, Synaptic Strength, and Postsynaptic Cell Type",
+  "venue": "The Journal of Neuroscience",
+  "volume": "18",
+  "year": 1998
+ },
+ "bisc2025": {
+  "authors": [
+   "Jung T",
+   "Zeng N",
+   "Fabbri JD",
+   "Eichler G"
+  ],
+  "doi": "10.1038/s41928-025-01509-9",
+  "pages": "1272–1288",
+  "pmcid": "PMC13327737",
+  "title": "A wireless subdural-contained brain–computer interface with 65,536 electrodes and 1,024 channels",
+  "venue": "Nature Electronics",
+  "volume": "8",
+  "year": 2025
+ },
+ "blankertz2008": {
+  "authors": [
+   "Blankertz B",
+   "Tomioka R",
+   "Lemm S",
+   "Kawanabe M"
+  ],
+  "doi": "10.1109/MSP.2008.4408441",
+  "pages": "41–56",
+  "title": "Optimizing Spatial filters for Robust EEG Single-Trial Analysis",
+  "venue": "IEEE Signal Processing Magazine",
+  "volume": "25",
+  "year": 2008
+ },
+ "blankertz2011": {
+  "authors": [
+   "Blankertz B",
+   "Lemm S",
+   "Treder M",
+   "Haufe S"
+  ],
+  "doi": "10.1016/j.neuroimage.2010.06.048",
+  "pages": "814–825",
+  "title": "Single-trial analysis and classification of ERP components — A tutorial",
+  "venue": "NeuroImage",
+  "volume": "56",
+  "year": 2011
+ },
+ "blisslomo1973": {
+  "authors": [
+   "Bliss TVP",
+   "Lømo T"
+  ],
+  "doi": "10.1113/jphysiol.1973.sp010273",
+  "pages": "331–356",
+  "title": "Long‐lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path",
+  "venue": "The Journal of Physiology",
+  "volume": "232",
+  "year": 1973
+ },
+ "boto2018": {
+  "authors": [
+   "Boto E",
+   "Holmes N",
+   "Leggett J",
+   "Roberts G"
+  ],
+  "doi": "10.1038/nature26147",
+  "pages": "657–661",
+  "pmcid": "PMC6063354",
+  "title": "Moving magnetoencephalography towards real-world applications with a wearable system",
+  "venue": "Nature",
+  "volume": "555",
+  "year": 2018
+ },
+ "bouchard2013": {
+  "authors": [
+   "Bouchard KE",
+   "Mesgarani N",
+   "Johnson K",
+   "Chang EF"
+  ],
+  "doi": "10.1038/nature11911",
+  "pages": "327–332",
+  "pmcid": "PMC3606666",
+  "title": "Functional organization of human sensorimotor cortex for speech articulation",
+  "venue": "Nature",
+  "volume": "495",
+  "year": 2013
+ },
+ "boudewyn2018": {
+  "authors": [
+   "Boudewyn MA",
+   "Luck SJ",
+   "Farrens JL",
+   "Kappenman ES"
+  ],
+  "doi": "10.1111/psyp.13049",
+  "pages": "e13049",
+  "pmcid": "PMC5940511",
+  "title": "How many trials does it take to get a significant ERP effect? It depends",
+  "venue": "Psychophysiology",
+  "volume": "55",
+  "year": 2018
+ },
+ "boyden2005": {
+  "authors": [
+   "Boyden ES",
+   "Zhang F",
+   "Bamberg E",
+   "Nagel G"
+  ],
+  "doi": "10.1038/nn1525",
+  "pages": "1263–1268",
+  "title": "Millisecond-timescale, genetically targeted optical control of neural activity",
+  "venue": "Nature Neuroscience",
+  "volume": "8",
+  "year": 2005
+ },
+ "braindecode": {
+  "authors": [
+   "Braindecode developers"
+  ],
+  "title": "Braindecode: deep learning for EEG, iEEG, MEG and fNIRS",
+  "url": "https://braindecode.org/stable/index.html"
+ },
+ "breakspear2010": {
+  "authors": [
+   "Breakspear M",
+   "Heitmann S",
+   "Daffertshofer A"
+  ],
+  "doi": "10.3389/fnhum.2010.00190",
+  "pages": "190",
+  "pmcid": "PMC2995481",
+  "title": "Generative Models of Cortical Oscillations: Neurobiological Implications of the Kuramoto Model",
+  "venue": "Frontiers in Human Neuroscience",
+  "volume": "4",
+  "year": 2010
+ },
+ "buccino2020": {
+  "authors": [
+   "Buccino AP",
+   "Hurwitz CL",
+   "Garcia S",
+   "Magland J"
+  ],
+  "doi": "10.7554/eLife.61834",
+  "pages": "e61834",
+  "pmcid": "PMC7704107",
+  "title": "SpikeInterface, a unified framework for spike sorting",
+  "venue": "eLife",
+  "volume": "9",
+  "year": 2020
+ },
+ "budd2012": {
+  "authors": [
+   "Budd JML",
+   "Kisvárday ZF"
+  ],
+  "doi": "10.3389/fnana.2012.00042",
+  "pages": "42",
+  "pmcid": "PMC3472565",
+  "title": "Communication and wiring in the cortical connectome",
+  "venue": "Frontiers in Neuroanatomy",
+  "volume": "6",
+  "year": 2012
+ },
+ "button2013": {
+  "authors": [
+   "Button KS",
+   "Ioannidis JPA",
+   "Mokrysz C",
+   "Nosek BA"
+  ],
+  "doi": "10.1038/nrn3475",
+  "pages": "365–376",
+  "title": "Power failure: why small sample size undermines the reliability of neuroscience",
+  "venue": "Nature Reviews Neuroscience",
+  "volume": "14",
+  "year": 2013
+ },
+ "buzsaki2012": {
+  "authors": [
+   "Buzsáki G",
+   "Anastassiou CA",
+   "Koch C"
+  ],
+  "doi": "10.1038/nrn3241",
+  "pages": "407–420",
+  "pmcid": "PMC4907333",
+  "title": "The origin of extracellular fields and currents — EEG, ECoG, LFP and spikes",
+  "venue": "Nature Reviews Neuroscience",
+  "volume": "13",
+  "year": 2012
+ },
+ "buzsakidraguhn2004": {
+  "authors": [
+   "Buzsáki G",
+   "Draguhn A"
+  ],
+  "doi": "10.1126/science.1099745",
+  "pages": "1926–1929",
+  "title": "Neuronal Oscillations in Cortical Networks",
+  "venue": "Science",
+  "volume": "304",
+  "year": 2004
+ },
+ "byrne": {
+  "authors": [
+   "Byrne JH (ed.)"
+  ],
+  "title": "Neuroscience Online: An Electronic Textbook for the Neurosciences",
+  "url": "https://nba.uth.tmc.edu/neuroscience/",
+  "venue": "McGovern Medical School at UTHealth Houston"
+ },
+ "cagnan2013": {
+  "authors": [
+   "Cagnan H",
+   "Brittain JS",
+   "Little S",
+   "Foltynie T"
+  ],
+  "doi": "10.1093/brain/awt239",
+  "pages": "3062–3075",
+  "pmcid": "PMC3784287",
+  "title": "Phase dependent modulation of tremor amplitude in essential tremor through thalamic stimulation",
+  "venue": "Brain",
+  "volume": "136",
+  "year": 2013
+ },
+ "cagnan2017": {
+  "authors": [
+   "Cagnan H",
+   "Pedrosa D",
+   "Little S",
+   "Pogosyan A"
+  ],
+  "doi": "10.1093/brain/aww286",
+  "pages": "132–145",
+  "pmcid": "PMC5226063",
+  "title": "Stimulating at the right time: phase-specific deep brain stimulation",
+  "venue": "Brain",
+  "volume": "140",
+  "year": 2017
+ },
+ "card2024": {
+  "authors": [
+   "Card NS",
+   "Wairagkar M",
+   "Iacobacci C",
+   "Hou X"
+  ],
+  "doi": "10.1056/NEJMoa2314132",
+  "pages": "609–618",
+  "pmcid": "PMC11328962",
+  "title": "An Accurate and Rapidly Calibrating Speech Neuroprosthesis",
+  "venue": "New England Journal of Medicine",
+  "volume": "391",
+  "year": 2024
+ },
+ "chapin1999": {
+  "authors": [
+   "Chapin JK",
+   "Moxon KA",
+   "Markowitz RS",
+   "Nicolelis MAL"
+  ],
+  "doi": "10.1038/10223",
+  "pages": "664–670",
+  "title": "Real-time control of a robot arm using simultaneously recorded neurons in the motor cortex",
+  "venue": "Nature Neuroscience",
+  "volume": "2",
+  "year": 1999
+ },
+ "chartier2018": {
+  "authors": [
+   "Chartier J",
+   "Anumanchipalli GK",
+   "Johnson K",
+   "Chang EF"
+  ],
+  "doi": "10.1016/j.neuron.2018.04.031",
+  "pages": "1042–1054.e4",
+  "pmcid": "PMC5992088",
+  "title": "Encoding of Articulatory Kinematic Trajectories in Human Speech Sensorimotor Cortex",
+  "venue": "Neuron",
+  "volume": "98",
+  "year": 2018
+ },
+ "chen2013": {
+  "authors": [
+   "Chen LL",
+   "Madhavan R",
+   "Rapoport BI",
+   "Anderson WS"
+  ],
+  "doi": "10.1109/tbme.2011.2109715",
+  "pages": "753–762",
+  "pmcid": "PMC3371105",
+  "title": "Real-Time Brain Oscillation Detection and Phase-Locked Stimulation Using Autoregressive Spectral Estimation and Time-Series Forward Prediction",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "60",
+  "year": 2013
+ },
+ "chen2015": {
+  "authors": [
+   "Chen X",
+   "Wang Y",
+   "Nakanishi M",
+   "Gao X"
+  ],
+  "doi": "10.1073/pnas.1508080112",
+  "pages": "E6058–67",
+  "pmcid": "PMC4640776",
+  "title": "High-speed spelling with a noninvasive brain–computer interface",
+  "venue": "Proceedings of the National Academy of Sciences",
+  "volume": "112",
+  "year": 2015
+ },
+ "choy2022": {
+  "authors": [
+   "Choy T",
+   "Baker E",
+   "Stavropoulos K"
+  ],
+  "doi": "10.1007/s42761-021-00050-0",
+  "pages": "14–20",
+  "pmcid": "PMC9383002",
+  "title": "Systemic Racism in EEG Research: Considerations and Potential Solutions",
+  "venue": "Affective Science",
+  "volume": "3",
+  "year": 2022
+ },
+ "churchland2012": {
+  "authors": [
+   "Churchland MM",
+   "Cunningham JP",
+   "Kaufman MT",
+   "Foster JD"
+  ],
+  "doi": "10.1038/nature11129",
+  "pages": "51–56",
+  "pmcid": "PMC3393826",
+  "title": "Neural population dynamics during reaching",
+  "venue": "Nature",
+  "volume": "487",
+  "year": 2012
+ },
+ "cogan2008": {
+  "authors": [
+   "Cogan SF"
+  ],
+  "doi": "10.1146/annurev.bioeng.10.061807.160518",
+  "pages": "275–309",
+  "title": "Neural Stimulation and Recording Electrodes",
+  "venue": "Annual Review of Biomedical Engineering",
+  "volume": "10",
+  "year": 2008
+ },
+ "cogan2016": {
+  "authors": [
+   "Cogan SF",
+   "Ludwig KA",
+   "Welle CG",
+   "Takmakov P"
+  ],
+  "doi": "10.1088/1741-2560/13/2/021001",
+  "pages": "021001",
+  "pmcid": "PMC5386002",
+  "title": "Tissue damage thresholds during therapeutic electrical stimulation",
+  "venue": "Journal of Neural Engineering",
+  "volume": "13",
+  "year": 2016
+ },
+ "cohb1058": {
+  "authors": [
+   "Colorado General Assembly"
+  ],
+  "title": "HB24-1058: Protect privacy of biological data",
+  "url": "https://leg.colorado.gov/bills/hb24-1058",
+  "year": 2024
+ },
+ "colclough2016": {
+  "authors": [
+   "Colclough GL",
+   "Woolrich MW",
+   "Tewarie PK",
+   "Brookes MJ"
+  ],
+  "doi": "10.1016/j.neuroimage.2016.05.070",
+  "pages": "284–293",
+  "pmcid": "PMC5056955",
+  "title": "How reliable are MEG resting-state connectivity metrics?",
+  "venue": "NeuroImage",
+  "volume": "138",
+  "year": 2016
+ },
+ "cole2022": {
+  "authors": [
+   "Cole EJ",
+   "Phillips AL",
+   "Bentzley BS",
+   "Stimpson KH"
+  ],
+  "doi": "10.1176/appi.ajp.2021.20101429",
+  "pages": "132–141",
+  "title": "Stanford Neuromodulation Therapy (SNT): A Double-Blind Randomized Controlled Trial",
+  "venue": "American Journal of Psychiatry",
+  "volume": "179",
+  "year": 2022
+ },
+ "collinger2013": {
+  "authors": [
+   "Collinger JL",
+   "Wodlinger B",
+   "Downey JE",
+   "Wang W"
+  ],
+  "doi": "10.1016/S0140-6736(12)61816-9",
+  "pages": "557–564",
+  "pmcid": "PMC3641862",
+  "title": "High-performance neuroprosthetic control by an individual with tetraplegia",
+  "venue": "The Lancet",
+  "volume": "381",
+  "year": 2013
+ },
+ "combrisson2015": {
+  "authors": [
+   "Combrisson E",
+   "Jerbi K"
+  ],
+  "doi": "10.1016/j.jneumeth.2015.01.010",
+  "pages": "126–136",
+  "title": "Exceeding chance level by chance: The caveat of theoretical chance levels in brain signal classification and statistical assessment of decoding accuracy",
+  "venue": "Journal of Neuroscience Methods",
+  "volume": "250",
+  "year": 2015
+ },
+ "commonrule": {
+  "authors": [
+   "US Department of Health and Human Services"
+  ],
+  "title": "45 CFR 46.102: Definitions for purposes of this policy",
+  "url": "https://www.ecfr.gov/current/title-45/section-46.102",
+  "year": 2018
+ },
+ "cooleytukey1965": {
+  "authors": [
+   "Cooley JW",
+   "Tukey JW"
+  ],
+  "doi": "10.1090/S0025-5718-1965-0178586-1",
+  "pages": "297–301",
+  "title": "An algorithm for the machine calculation of complex Fourier series",
+  "venue": "Mathematics of Computation",
+  "volume": "19",
+  "year": 1965
+ },
+ "ctrllabs2025": {
+  "authors": [
+   "Kaifosh P",
+   "Reardon TR",
+   "CTRL-labs at Reality Labs"
+  ],
+  "doi": "10.1038/s41586-025-09255-w",
+  "pages": "702–711",
+  "pmcid": "PMC12443603",
+  "title": "A generic non-invasive neuromotor interface for human-computer interaction",
+  "venue": "Nature",
+  "volume": "645",
+  "year": 2025
+ },
+ "ctsb1295": {
+  "authors": [
+   "Connecticut General Assembly"
+  ],
+  "title": "Public Act 25-113 (SB 1295)",
+  "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB01295&which_year=2025",
+  "year": 2025
+ },
+ "cunningham2014": {
+  "authors": [
+   "Cunningham JP",
+   "Yu BM"
+  ],
+  "doi": "10.1038/nn.3776",
+  "pages": "1500–1509",
+  "pmcid": "PMC4433019",
+  "title": "Dimensionality reduction for large-scale neural recordings",
+  "venue": "Nature Neuroscience",
+  "volume": "17",
+  "year": 2014
+ },
+ "dandi": {
+  "authors": [
+   "DANDI Archive"
+  ],
+  "title": "What is DANDI?",
+  "url": "https://docs.dandiarchive.org/introduction/"
+ },
+ "das2020": {
+  "authors": [
+   "Das A",
+   "Fiete IR"
+  ],
+  "doi": "10.1038/s41593-020-0699-2",
+  "pages": "1286–1296",
+  "title": "Systematic errors in connectivity inferred from activity in strongly recurrent networks",
+  "venue": "Nature Neuroscience",
+  "volume": "23",
+  "year": 2020
+ },
+ "decheveigne2019": {
+  "authors": [
+   "de Cheveigné A",
+   "Nelken I"
+  ],
+  "doi": "10.1016/j.neuron.2019.02.039",
+  "pages": "280–293",
+  "title": "Filters: When, Why, and How (Not) to Use Them",
+  "venue": "Neuron",
+  "volume": "102",
+  "year": 2019
+ },
+ "defossez2023": {
+  "authors": [
+   "Défossez A",
+   "Caucheteux C",
+   "Rapin J",
+   "Kabeli O"
+  ],
+  "doi": "10.1038/s42256-023-00714-5",
+  "pages": "1097–1107",
+  "title": "Decoding speech perception from non-invasive brain recordings",
+  "venue": "Nature Machine Intelligence",
+  "volume": "5",
+  "year": 2023
+ },
+ "degenhart2020": {
+  "authors": [
+   "Degenhart AD",
+   "Bishop WE",
+   "Oby ER",
+   "Tyler-Kabara EC"
+  ],
+  "doi": "10.1038/s41551-020-0542-9",
+  "pages": "672–685",
+  "pmcid": "PMC7822646",
+  "title": "Stabilization of a brain–computer interface via the alignment of low-dimensional spaces of neural activity",
+  "venue": "Nature Biomedical Engineering",
+  "volume": "4",
+  "year": 2020
+ },
+ "demas2021": {
+  "authors": [
+   "Demas J",
+   "Manley J",
+   "Tejera F",
+   "Barber K"
+  ],
+  "doi": "10.1038/s41592-021-01239-8",
+  "pages": "1103–1111",
+  "pmcid": "PMC8958902",
+  "title": "High-speed, cortex-wide volumetric recording of neuroactivity at cellular resolution using light beads microscopy",
+  "venue": "Nature Methods",
+  "volume": "18",
+  "year": 2021
+ },
+ "denk1990": {
+  "authors": [
+   "Denk W",
+   "Strickler JH",
+   "Webb WW"
+  ],
+  "doi": "10.1126/science.2321027",
+  "pages": "73–76",
+  "title": "Two-Photon Laser Scanning Fluorescence Microscopy",
+  "venue": "Science",
+  "volume": "248",
+  "year": 1990
+ },
+ "deuschl2006": {
+  "authors": [
+   "Deuschl G",
+   "Schade-Brittinger C",
+   "Krack P",
+   "Volkmann J"
+  ],
+  "doi": "10.1056/NEJMoa060281",
+  "pages": "896–908",
+  "title": "A Randomized Trial of Deep-Brain Stimulation for Parkinson's Disease",
+  "venue": "New England Journal of Medicine",
+  "volume": "355",
+  "year": 2006
+ },
+ "donoghue2020": {
+  "authors": [
+   "Donoghue T",
+   "Haller M",
+   "Peterson EJ",
+   "Varma P"
+  ],
+  "doi": "10.1038/s41593-020-00744-x",
+  "pages": "1655–1665",
+  "pmcid": "PMC8106550",
+  "title": "Parameterizing neural power spectra into periodic and aperiodic components",
+  "venue": "Nature Neuroscience",
+  "volume": "23",
+  "year": 2020
+ },
+ "dossani2015": {
+  "authors": [
+   "Dossani RH",
+   "Missios S",
+   "Nanda A"
+  ],
+  "doi": "10.1016/j.wneu.2015.04.031",
+  "pages": "1127–1135",
+  "title": "The Legacy of Henry Molaison (1926–2008) and the Impact of His Bilateral Mesial Temporal Lobe Surgery on the Study of Human Memory",
+  "venue": "World Neurosurgery",
+  "volume": "84",
+  "year": 2015
+ },
+ "drew2022": {
+  "authors": [
+   "Drew L"
+  ],
+  "doi": "10.1038/d41586-022-03810-5",
+  "title": "Abandoned: the human cost of neurotechnology failure",
+  "venue": "Nature",
+  "year": 2022
+ },
+ "eegmmidb": {
+  "authors": [
+   "Schalk G, PhysioNet"
+  ],
+  "title": "EEG Motor Movement/Imagery Dataset, version 1.0.0",
+  "url": "https://physionet.org/content/eegmmidb/1.0.0/",
+  "year": 2009
+ },
+ "eklund2016": {
+  "authors": [
+   "Eklund A",
+   "Nichols TE",
+   "Knutsson H"
+  ],
+  "doi": "10.1073/pnas.1602413113",
+  "pages": "7900–7905",
+  "pmcid": "PMC4948312",
+  "title": "Cluster failure: Why fMRI inferences for spatial extent have inflated false-positive rates",
+  "venue": "Proceedings of the National Academy of Sciences",
+  "volume": "113",
+  "year": 2016
+ },
+ "elsayed2017": {
+  "authors": [
+   "Elsayed GF",
+   "Cunningham JP"
+  ],
+  "doi": "10.1038/nn.4617",
+  "pages": "1310–1318",
+  "pmcid": "PMC5577566",
+  "title": "Structure in neural population recordings: an expected byproduct of simpler phenomena?",
+  "venue": "Nature Neuroscience",
+  "volume": "20",
+  "year": 2017
+ },
+ "eshraghi2012": {
+  "authors": [
+   "Eshraghi AA",
+   "Nazarian R",
+   "Telischi FF",
+   "Rajguru SM"
+  ],
+  "doi": "10.1002/ar.22580",
+  "pages": "1967–1980",
+  "pmcid": "PMC4921065",
+  "title": "The Cochlear Implant: Historical Aspects and Future Prospects",
+  "venue": "The Anatomical Record",
+  "volume": "295",
+  "year": 2012
+ },
+ "etienne2020": {
+  "authors": [
+   "Etienne A",
+   "Laroia T",
+   "Weigle H",
+   "Afelin A"
+  ],
+  "doi": "10.1109/EMBC44109.2020.9176067",
+  "pages": "6151–6154",
+  "title": "Novel Electrodes for Reliable EEG Recordings on Coarse and Curly Hair",
+  "venue": "2020 42nd Annual International Conference of the IEEE Engineering in Medicine &amp; Biology Society (EMBC)",
+  "volume": "2020",
+  "year": 2020
+ },
+ "evenchen2020": {
+  "authors": [
+   "Even-Chen N",
+   "Muratore DG",
+   "Stavisky SD",
+   "Hochberg LR"
+  ],
+  "doi": "10.1038/s41551-020-0595-9",
+  "pages": "984–996",
+  "pmcid": "PMC8286886",
+  "title": "Power-saving design opportunities for wireless intracortical brain–computer interfaces",
+  "venue": "Nature Biomedical Engineering",
+  "volume": "4",
+  "year": 2020
+ },
+ "ezzyat2018": {
+  "authors": [
+   "Ezzyat Y",
+   "Wanda PA",
+   "Levy DF",
+   "Kadel A"
+  ],
+  "doi": "10.1038/s41467-017-02753-0",
+  "pages": "365",
+  "pmcid": "PMC5802791",
+  "title": "Closed-loop stimulation of temporal cortex rescues functional networks and improves memory",
+  "venue": "Nature Communications",
+  "volume": "9",
+  "year": 2018
+ },
+ "farina2024": {
+  "authors": [
+   "Farina D",
+   "Gandevia S"
+  ],
+  "doi": "10.1113/jp285319",
+  "pages": "281–295",
+  "pmcid": "PMC10952757",
+  "title": "The neural control of movement: a century of in vivo motor unit recordings is the legacy of Adrian and Bronk",
+  "venue": "The Journal of Physiology",
+  "volume": "602",
+  "year": 2024
+ },
+ "farrell2007": {
+  "authors": [
+   "Farrell TR",
+   "Weir RF"
+  ],
+  "doi": "10.1109/TNSRE.2007.891391",
+  "pages": "111–118",
+  "pmcid": "PMC8173529",
+  "title": "The Optimal Controller Delay for Myoelectric Prostheses",
+  "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+  "volume": "15",
+  "year": 2007
+ },
+ "farwell1988": {
+  "authors": [
+   "Farwell LA",
+   "Donchin E"
+  ],
+  "doi": "10.1016/0013-4694(88)90149-6",
+  "pages": "510–523",
+  "title": "Talking off the top of your head: toward a mental prosthesis utilizing event-related brain potentials",
+  "venue": "Electroencephalography and Clinical Neurophysiology",
+  "volume": "70",
+  "year": 1988
+ },
+ "fda510k": {
+  "authors": [
+   "US Food and Drug Administration"
+  ],
+  "title": "Premarket notification 510(k)",
+  "url": "https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/premarket-notification-510k"
+ },
+ "fdaclass": {
+  "authors": [
+   "US Food and Drug Administration"
+  ],
+  "title": "Classify your medical device",
+  "url": "https://www.fda.gov/medical-devices/overview-device-regulation/classify-your-medical-device"
+ },
+ "fdadenovo": {
+  "authors": [
+   "US Food and Drug Administration"
+  ],
+  "title": "De Novo classification request",
+  "url": "https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/de-novo-classification-request"
+ },
+ "fdaide": {
+  "authors": [
+   "US Food and Drug Administration"
+  ],
+  "title": "Investigational device exemption (IDE)",
+  "url": "https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/investigational-device-exemption-ide"
+ },
+ "fdapma": {
+  "authors": [
+   "US Food and Drug Administration"
+  ],
+  "title": "Premarket approval (PMA)",
+  "url": "https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/premarket-approval-pma"
+ },
+ "fdawellness": {
+  "authors": [
+   "US Food and Drug Administration"
+  ],
+  "title": "General wellness: policy for low risk devices",
+  "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-wellness-policy-low-risk-devices"
+ },
+ "fernandez2021": {
+  "authors": [
+   "Fernández E",
+   "Alfaro A",
+   "Soto-Sánchez C",
+   "Gonzalez-Lopez P"
+  ],
+  "doi": "10.1172/JCI151331",
+  "pages": "e151331",
+  "pmcid": "PMC8631600",
+  "title": "Visual percepts evoked with an intracortical 96-channel microelectrode array inserted in human occipital cortex",
+  "venue": "Journal of Clinical Investigation",
+  "volume": "131",
+  "year": 2021
+ },
+ "ferrari2012": {
+  "authors": [
+   "Ferrari M",
+   "Quaresima V"
+  ],
+  "doi": "10.1016/j.neuroimage.2012.03.049",
+  "pages": "921–935",
+  "title": "A brief review on the history of human functional near-infrared spectroscopy (fNIRS) development and fields of application",
+  "venue": "NeuroImage",
+  "volume": "63",
+  "year": 2012
+ },
+ "ferree2001": {
+  "authors": [
+   "Ferree TC",
+   "Luu P",
+   "Russell GS",
+   "Tucker DM"
+  ],
+  "doi": "10.1016/S1388-2457(00)00533-2",
+  "pages": "536–544",
+  "title": "Scalp electrode impedance, infection risk, and EEG data quality",
+  "venue": "Clinical Neurophysiology",
+  "volume": "112",
+  "year": 2001
+ },
+ "fetz1969": {
+  "authors": [
+   "Fetz EE"
+  ],
+  "doi": "10.1126/science.163.3870.955",
+  "pages": "955–958",
+  "title": "Operant Conditioning of Cortical Unit Activity",
+  "venue": "Science",
+  "volume": "163",
+  "year": 1969
+ },
+ "firmin2014": {
+  "authors": [
+   "Firmin L",
+   "Field P",
+   "Maier MA",
+   "Kraskov A"
+  ],
+  "doi": "10.1152/jn.00720.2013",
+  "pages": "1229–1240",
+  "pmcid": "PMC4137254",
+  "title": "Axon diameters and conduction velocities in the macaque pyramidal tract",
+  "venue": "Journal of Neurophysiology",
+  "volume": "112",
+  "year": 2014
+ },
+ "fisher1936": {
+  "authors": [
+   "Fisher RA"
+  ],
+  "doi": "10.1111/j.1469-1809.1936.tb02137.x",
+  "pages": "179–188",
+  "title": "The use of multiple measurements in taxonomic problems",
+  "venue": "Annals of Eugenics",
+  "volume": "7",
+  "year": 1936
+ },
+ "fisher2022": {
+  "authors": [
+   "Fisher RS",
+   "Acharya JN",
+   "Baumer FM",
+   "French JA"
+  ],
+  "doi": "10.1111/epi.17175",
+  "pages": "739–768",
+  "title": "Visually sensitive seizures: An updated review by the Epilepsy Foundation",
+  "venue": "Epilepsia",
+  "volume": "63",
+  "year": 2022
+ },
+ "fisherr2010": {
+  "authors": [
+   "Fisher R",
+   "Salanova V",
+   "Witt T",
+   "Worth R"
+  ],
+  "doi": "10.1111/j.1528-1167.2010.02536.x",
+  "pages": "899–908",
+  "title": "Electrical stimulation of the anterior nucleus of thalamus for treatment of refractory epilepsy",
+  "venue": "Epilepsia",
+  "volume": "51",
+  "year": 2010
+ },
+ "flesher2021": {
+  "authors": [
+   "Flesher SN",
+   "Downey JE",
+   "Weiss JM",
+   "Hughes CL"
+  ],
+  "doi": "10.1126/science.abd0380",
+  "pages": "831–836",
+  "pmcid": "PMC8715714",
+  "title": "A brain-computer interface that evokes tactile sensations improves robotic arm control",
+  "venue": "Science",
+  "volume": "372",
+  "year": 2021
+ },
+ "fpf2025": {
+  "authors": [
+   "Spivack J, Future of Privacy Forum"
+  ],
+  "title": "The neural data Goldilocks problem: defining neural data in U.S. state privacy laws",
+  "url": "https://fpf.org/blog/the-neural-data-goldilocks-problem-defining-neural-data-in-u-s-state-privacy-laws/",
+  "year": 2025
+ },
+ "franks2005": {
+  "authors": [
+   "Franks W",
+   "Schenker I",
+   "Schmutz P",
+   "Hierlemann A"
+  ],
+  "doi": "10.1109/TBME.2005.847523",
+  "pages": "1295–1302",
+  "title": "Impedance Characterization and Modeling of Electrodes for Biomedical Applications",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "52",
+  "year": 2005
+ },
+ "friedrich2017": {
+  "authors": [
+   "Friedrich J",
+   "Zhou P",
+   "Paninski L"
+  ],
+  "doi": "10.1371/journal.pcbi.1005423",
+  "pages": "e1005423",
+  "pmcid": "PMC5370160",
+  "title": "Fast online deconvolution of calcium imaging data",
+  "venue": "PLOS Computational Biology",
+  "volume": "13",
+  "year": 2017
+ },
+ "galgali2023": {
+  "authors": [
+   "Galgali AR",
+   "Sahani M",
+   "Mante V"
+  ],
+  "doi": "10.1038/s41593-022-01230-2",
+  "pages": "326–338",
+  "title": "Residual dynamics resolves recurrent contributions to neural computation",
+  "venue": "Nature Neuroscience",
+  "volume": "26",
+  "year": 2023
+ },
+ "gallego2017": {
+  "authors": [
+   "Gallego JA",
+   "Perich MG",
+   "Miller LE",
+   "Solla SA"
+  ],
+  "doi": "10.1016/j.neuron.2017.05.025",
+  "pages": "978–984",
+  "pmcid": "PMC6122849",
+  "title": "Neural Manifolds for the Control of Movement",
+  "venue": "Neuron",
+  "volume": "94",
+  "year": 2017
+ },
+ "ganguly2009": {
+  "authors": [
+   "Ganguly K",
+   "Carmena JM"
+  ],
+  "doi": "10.1371/journal.pbio.1000153",
+  "pages": "e1000153",
+  "pmcid": "PMC2702684",
+  "title": "Emergence of a Stable Cortical Map for Neuroprosthetic Control",
+  "venue": "PLoS Biology",
+  "volume": "7",
+  "year": 2009
+ },
+ "gasser1950": {
+  "authors": [
+   "Gasser HS"
+  ],
+  "doi": "10.1085/jgp.33.6.651",
+  "pages": "651–690",
+  "pmcid": "PMC2147237",
+  "title": "Unmedullated fibers originating in dorsal root ganglia",
+  "venue": "Journal of General Physiology",
+  "volume": "33",
+  "year": 1950
+ },
+ "gcamp6": {
+  "authors": [
+   "Chen TW",
+   "Wardill TJ",
+   "Sun Y",
+   "Pulver SR"
+  ],
+  "doi": "10.1038/nature12354",
+  "pages": "295–300",
+  "pmcid": "PMC3777791",
+  "title": "Ultrasensitive fluorescent proteins for imaging neuronal activity",
+  "venue": "Nature",
+  "volume": "499",
+  "year": 2013
+ },
+ "genkin2025": {
+  "authors": [
+   "Genkin M",
+   "Shenoy KV",
+   "Chandrasekaran C",
+   "Engel TA"
+  ],
+  "doi": "10.1038/s41586-025-09199-1",
+  "pages": "168–176",
+  "pmcid": "PMC12408350",
+  "title": "The dynamics and geometry of choice in the premotor cortex",
+  "venue": "Nature",
+  "volume": "645",
+  "year": 2025
+ },
+ "georgopoulos1982": {
+  "authors": [
+   "Georgopoulos A",
+   "Kalaska J",
+   "Caminiti R",
+   "Massey J"
+  ],
+  "doi": "10.1523/JNEUROSCI.02-11-01527.1982",
+  "pages": "1527–1537",
+  "pmcid": "PMC6564361",
+  "title": "On the relations between the direction of two-dimensional arm movements and cell discharge in primate motor cortex",
+  "venue": "The Journal of Neuroscience",
+  "volume": "2",
+  "year": 1982
+ },
+ "georgopoulos1986": {
+  "authors": [
+   "Georgopoulos AP",
+   "Schwartz AB",
+   "Kettner RE"
+  ],
+  "doi": "10.1126/science.3749885",
+  "pages": "1416–1419",
+  "title": "Neuronal Population Coding of Movement Direction",
+  "venue": "Science",
+  "volume": "233",
+  "year": 1986
+ },
+ "gerstner": {
+  "authors": [
+   "Gerstner W",
+   "Kistler WM",
+   "Naud R",
+   "Paninski L"
+  ],
+  "title": "Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition",
+  "url": "https://neuronaldynamics.epfl.ch/",
+  "venue": "Cambridge University Press; free online edition"
+ },
+ "ghosh2011": {
+  "authors": [
+   "Ghosh KK",
+   "Burns LD",
+   "Cocker ED",
+   "Nimmerjahn A"
+  ],
+  "doi": "10.1038/nmeth.1694",
+  "pages": "871–878",
+  "pmcid": "PMC3810311",
+  "title": "Miniaturized integration of a fluorescence microscope",
+  "venue": "Nature Methods",
+  "volume": "8",
+  "year": 2011
+ },
+ "gilja2012": {
+  "authors": [
+   "Gilja V",
+   "Nuyujukian P",
+   "Chestek CA",
+   "Cunningham JP"
+  ],
+  "doi": "10.1038/nn.3265",
+  "pages": "1752–1757",
+  "pmcid": "PMC3638087",
+  "title": "A high-performance neural prosthesis enabled by control algorithm design",
+  "venue": "Nature Neuroscience",
+  "volume": "15",
+  "year": 2012
+ },
+ "glaser2020": {
+  "authors": [
+   "Glaser JI",
+   "Benjamin AS",
+   "Chowdhury RH",
+   "Perich MG"
+  ],
+  "doi": "10.1523/ENEURO.0506-19.2020",
+  "pages": "ENEURO.0506–19.2020",
+  "pmcid": "PMC7470933",
+  "title": "Machine Learning for Neural Decoding",
+  "venue": "eneuro",
+  "volume": "7",
+  "year": 2020
+ },
+ "glasser2016": {
+  "authors": [
+   "Glasser MF",
+   "Coalson TS",
+   "Robinson EC",
+   "Hacker CD"
+  ],
+  "doi": "10.1038/nature18933",
+  "pages": "171–178",
+  "pmcid": "PMC4990127",
+  "title": "A multi-modal parcellation of human cerebral cortex",
+  "venue": "Nature",
+  "volume": "536",
+  "year": 2016
+ },
+ "goering2021": {
+  "authors": [
+   "Goering S",
+   "Klein E",
+   "Specker Sullivan L",
+   "Wexler A"
+  ],
+  "doi": "10.1007/s12152-021-09468-6",
+  "pages": "365–386",
+  "pmcid": "PMC8081770",
+  "title": "Recommendations for Responsible Development and Application of Neurotechnologies",
+  "venue": "Neuroethics",
+  "volume": "14",
+  "year": 2021
+ },
+ "goldberger2000": {
+  "authors": [
+   "Goldberger AL",
+   "Amaral LAN",
+   "Glass L",
+   "Hausdorff JM"
+  ],
+  "doi": "10.1161/01.CIR.101.23.e215",
+  "pages": "E215–20",
+  "title": "PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals",
+  "venue": "Circulation",
+  "volume": "101",
+  "year": 2000
+ },
+ "goldman1943": {
+  "authors": [
+   "Goldman DE"
+  ],
+  "doi": "10.1085/jgp.27.1.37",
+  "pages": "37–60",
+  "pmcid": "PMC2142582",
+  "title": "Potential, impedance, and rectification in membranes",
+  "venue": "Journal of General Physiology",
+  "volume": "27",
+  "year": 1943
+ },
+ "golub2015": {
+  "authors": [
+   "Golub MD",
+   "Yu BM",
+   "Chase SM"
+  ],
+  "doi": "10.7554/eLife.10015",
+  "pages": "e10015",
+  "pmcid": "PMC4874779",
+  "title": "Internal models for interpreting neural population activity during sensorimotor control",
+  "venue": "eLife",
+  "volume": "4",
+  "year": 2015
+ },
+ "golub2018": {
+  "authors": [
+   "Golub MD",
+   "Sadtler PT",
+   "Oby ER",
+   "Quick KM"
+  ],
+  "doi": "10.1038/s41593-018-0095-3",
+  "pages": "607–616",
+  "pmcid": "PMC5876156",
+  "title": "Learning by neural reassociation",
+  "venue": "Nature Neuroscience",
+  "volume": "21",
+  "year": 2018
+ },
+ "gordon2023": {
+  "authors": [
+   "Gordon EM",
+   "Chauvin RJ",
+   "Van AN",
+   "Rajesh A"
+  ],
+  "doi": "10.1038/s41586-023-05964-2",
+  "pages": "351–359",
+  "pmcid": "PMC10172144",
+  "title": "A somato-cognitive action network alternates with effector regions in motor cortex",
+  "venue": "Nature",
+  "volume": "617",
+  "year": 2023
+ },
+ "gorgolewski2016": {
+  "authors": [
+   "Gorgolewski KJ",
+   "Auer T",
+   "Calhoun VD",
+   "Craddock RC"
+  ],
+  "doi": "10.1038/sdata.2016.44",
+  "pages": "160044",
+  "pmcid": "PMC4978148",
+  "title": "The brain imaging data structure, a format for organizing and describing outputs of neuroimaging experiments",
+  "venue": "Scientific Data",
+  "volume": "3",
+  "year": 2016
+ },
+ "graff2000": {
+  "authors": [
+   "Graff D",
+   "Bird S"
+  ],
+  "title": "Many Uses, Many Annotations for Large Speech Corpora: Switchboard and TDT as Case Studies",
+  "url": "https://arxiv.org/abs/cs/0007024",
+  "venue": "arXiv",
+  "year": 2000
+ },
+ "gramfort2013": {
+  "authors": [
+   "Gramfort A",
+   "Luessi M",
+   "Larson E",
+   "Engemann DA"
+  ],
+  "doi": "10.3389/fnins.2013.00267",
+  "pages": "267",
+  "pmcid": "PMC3872725",
+  "title": "MEG and EEG data analysis with MNE-Python",
+  "venue": "Frontiers in Neuroscience",
+  "volume": "7",
+  "year": 2013
+ },
+ "granger1969": {
+  "authors": [
+   "Granger CWJ"
+  ],
+  "doi": "10.2307/1912791",
+  "pages": "424",
+  "title": "Investigating Causal Relations by Econometric Models and Cross-spectral Methods",
+  "venue": "Econometrica",
+  "volume": "37",
+  "year": 1969
+ },
+ "graves2006": {
+  "authors": [
+   "Graves A",
+   "Fernández S",
+   "Gomez F",
+   "Schmidhuber J"
+  ],
+  "doi": "10.1145/1143844.1143891",
+  "pages": "369–376",
+  "title": "Connectionist temporal classification",
+  "venue": "Proceedings of the 23rd international conference on Machine learning - ICML '06",
+  "year": 2006
+ },
+ "grossman2017": {
+  "authors": [
+   "Grossman N",
+   "Bono D",
+   "Dedic N",
+   "Kodandaramaiah SB"
+  ],
+  "doi": "10.1016/j.cell.2017.05.024",
+  "pages": "1029–1041.e16",
+  "pmcid": "PMC5520675",
+  "title": "Noninvasive Deep Brain Stimulation via Temporally Interfering Electric Fields",
+  "venue": "Cell",
+  "volume": "169",
+  "year": 2017
+ },
+ "haas2003": {
+  "authors": [
+   "Haas LF"
+  ],
+  "doi": "10.1136/jnnp.74.1.9",
+  "pages": "9–9",
+  "pmcid": "PMC1738204",
+  "title": "Hans Berger (1873-1941), Richard Caton (1842-1926), and electroencephalography",
+  "venue": "Journal of Neurology, Neurosurgery &amp; Psychiatry",
+  "volume": "74",
+  "year": 2003
+ },
+ "hairston2016": {
+  "authors": [
+   "Hairston WD",
+   "Slipher GA",
+   "Yu AB"
+  ],
+  "title": "Ballistic gelatin as a putative substrate for EEG phantom devices",
+  "url": "https://arxiv.org/abs/1609.07691",
+  "venue": "arXiv",
+  "year": "2016"
+ },
+ "harlow2023": {
+  "authors": [
+   "Harlow TJ",
+   "Jané MB",
+   "Read HL",
+   "Chrobak JJ"
+  ],
+  "doi": "10.3389/frsle.2023.1082253",
+  "pages": "1082253",
+  "pmcid": "PMC12713896",
+  "title": "Memory retention following acoustic stimulation in slow-wave sleep: a meta-analytic review of replicability and measurement quality",
+  "venue": "Frontiers in Sleep",
+  "volume": "2",
+  "year": 2023
+ },
+ "harris1978": {
+  "authors": [
+   "Harris FJ"
+  ],
+  "doi": "10.1109/PROC.1978.10837",
+  "pages": "51–83",
+  "title": "On the use of windows for harmonic analysis with the discrete Fourier transform",
+  "venue": "Proceedings of the IEEE",
+  "volume": "66",
+  "year": 1978
+ },
+ "harris2016": {
+  "authors": [
+   "Harris KD",
+   "Quiroga RQ",
+   "Freeman J",
+   "Smith SL"
+  ],
+  "doi": "10.1038/nn.4365",
+  "pages": "1165–1174",
+  "pmcid": "PMC5244825",
+  "title": "Improving data quality in neuronal population recordings",
+  "venue": "Nature Neuroscience",
+  "volume": "19",
+  "year": 2016
+ },
+ "harrison2009": {
+  "authors": [
+   "Harrison RR",
+   "Kier RJ",
+   "Chestek CA",
+   "Gilja V"
+  ],
+  "doi": "10.1109/tnsre.2009.2023298",
+  "pages": "322–329",
+  "pmcid": "PMC2941647",
+  "title": "Wireless Neural Recording With Single Low-Power Integrated Circuit",
+  "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+  "volume": "17",
+  "year": 2009
+ },
+ "hartline1967": {
+  "authors": [
+   "Hartline HK"
+  ],
+  "title": "Biographical",
+  "url": "https://www.nobelprize.org/prizes/medicine/1967/hartline/biographical/",
+  "venue": "NobelPrize.org, The Nobel Prize in Physiology or Medicine 1967"
+ },
+ "haufe2013": {
+  "authors": [
+   "Haufe S",
+   "Nikulin VV",
+   "Müller KR",
+   "Nolte G"
+  ],
+  "doi": "10.1016/j.neuroimage.2012.09.036",
+  "pages": "120–133",
+  "title": "A critical assessment of connectivity measures for EEG data: A simulation study",
+  "venue": "NeuroImage",
+  "volume": "64",
+  "year": 2013
+ },
+ "henin2019": {
+  "authors": [
+   "Henin S",
+   "Borges H",
+   "Shankar A",
+   "Sarac C"
+  ],
+  "doi": "10.1523/eneuro.0306-19.2019",
+  "pages": "ENEURO.0306–19.2019",
+  "pmcid": "PMC6831893",
+  "title": "Closed-Loop Acoustic Stimulation Enhances Sleep Oscillations But Not Memory Performance",
+  "venue": "eneuro",
+  "volume": "6",
+  "year": 2019
+ },
+ "henley": {
+  "authors": [
+   "Henley C"
+  ],
+  "title": "Foundations of Neuroscience (open edition)",
+  "url": "https://openbooks.lib.msu.edu/neuroscience/",
+  "venue": "Michigan State University Libraries",
+  "year": 2021
+ },
+ "henneman1965": {
+  "authors": [
+   "Henneman E",
+   "Somjen G",
+   "Carpenter DO"
+  ],
+  "doi": "10.1152/jn.1965.28.3.560",
+  "pages": "560–580",
+  "title": "Functional significance of cell size in spinal motoneurons",
+  "venue": "Journal of Neurophysiology",
+  "volume": "28",
+  "year": 1965
+ },
+ "herculano2009": {
+  "authors": [
+   "Herculano-Houzel S"
+  ],
+  "doi": "10.3389/neuro.09.031.2009",
+  "pages": "31",
+  "pmcid": "PMC2776484",
+  "title": "The human brain in numbers: a linearly scaled-up primate brain",
+  "venue": "Frontiers in Human Neuroscience",
+  "volume": "3",
+  "year": 2009
+ },
+ "herculano2011": {
+  "authors": [
+   "Herculano-Houzel S"
+  ],
+  "doi": "10.1371/journal.pone.0017514",
+  "pages": "e17514",
+  "pmcid": "PMC3046985",
+  "title": "Scaling of Brain Metabolism with a Fixed Energy Budget per Neuron: Implications for Neuronal Activity, Plasticity and Evolution",
+  "venue": "PLoS ONE",
+  "volume": "6",
+  "year": 2011
+ },
+ "hermens2000": {
+  "authors": [
+   "Hermens HJ",
+   "Freriks B",
+   "Disselhorst-Klug C",
+   "Rau G"
+  ],
+  "doi": "10.1016/S1050-6411(00)00027-4",
+  "pages": "361–374",
+  "title": "Development of recommendations for SEMG sensors and sensor placement procedures",
+  "venue": "Journal of Electromyography and Kinesiology",
+  "volume": "10",
+  "year": 2000
+ },
+ "hh1952": {
+  "authors": [
+   "Hodgkin AL",
+   "Huxley AF"
+  ],
+  "doi": "10.1113/jphysiol.1952.sp004764",
+  "pages": "500–544",
+  "title": "A quantitative description of membrane current and its application to conduction and excitation in nerve",
+  "venue": "The Journal of Physiology",
+  "volume": "117",
+  "year": 1952
+ },
+ "hickok2007": {
+  "authors": [
+   "Hickok G",
+   "Poeppel D"
+  ],
+  "doi": "10.1038/nrn2113",
+  "pages": "393–402",
+  "title": "The cortical organization of speech processing",
+  "venue": "Nature Reviews Neuroscience",
+  "volume": "8",
+  "year": 2007
+ },
+ "hochberg2006": {
+  "authors": [
+   "Hochberg LR",
+   "Serruya MD",
+   "Friehs GM",
+   "Mukand JA"
+  ],
+  "doi": "10.1038/nature04970",
+  "pages": "164–171",
+  "title": "Neuronal ensemble control of prosthetic devices by a human with tetraplegia",
+  "venue": "Nature",
+  "volume": "442",
+  "year": 2006
+ },
+ "hochberg2012": {
+  "authors": [
+   "Hochberg LR",
+   "Bacher D",
+   "Jarosiewicz B",
+   "Masse NY"
+  ],
+  "doi": "10.1038/nature11076",
+  "pages": "372–375",
+  "pmcid": "PMC3640850",
+  "title": "Reach and grasp by people with tetraplegia using a neurally controlled robotic arm",
+  "venue": "Nature",
+  "volume": "485",
+  "year": 2012
+ },
+ "hodgkinkatz1949": {
+  "authors": [
+   "Hodgkin AL",
+   "Katz B"
+  ],
+  "doi": "10.1113/jphysiol.1949.sp004310",
+  "pages": "37–77",
+  "title": "The effect of sodium ions on the electrical activity of the giant axon of the squid",
+  "venue": "The Journal of Physiology",
+  "volume": "108",
+  "year": 1949
+ },
+ "holt2019": {
+  "authors": [
+   "Holt AB",
+   "Kormann E",
+   "Gulberti A",
+   "Pötter-Nerger M"
+  ],
+  "doi": "10.1523/jneurosci.1913-18.2018",
+  "pages": "1119–1134",
+  "pmcid": "PMC6363933",
+  "title": "Phase-Dependent Suppression of Beta Oscillations in Parkinson's Disease Patients",
+  "venue": "The Journal of Neuroscience",
+  "volume": "39",
+  "year": 2019
+ },
+ "hougland2025": {
+  "authors": [
+   "Hougland JR",
+   "Kirchhoff M",
+   "Vetter DE",
+   "Ahola O"
+  ],
+  "doi": "10.1016/j.brs.2025.09.019",
+  "pages": "1843–1851",
+  "title": "Fluctuations in the optimal sensorimotor mu-rhythm phase associated with high corticospinal excitability during TMS-EEG",
+  "venue": "Brain Stimulation",
+  "volume": "18",
+  "year": 2025
+ },
+ "howarth2012": {
+  "authors": [
+   "Howarth C",
+   "Gleeson P",
+   "Attwell D"
+  ],
+  "doi": "10.1038/jcbfm.2012.35",
+  "pages": "1222–1232",
+  "pmcid": "PMC3390818",
+  "title": "Updated Energy Budgets for Neural Computation in the Neocortex and Cerebellum",
+  "venue": "Journal of Cerebral Blood Flow &amp; Metabolism",
+  "volume": "32",
+  "year": 2012
+ },
+ "huang2017": {
+  "authors": [
+   "Huang Y",
+   "Liu AA",
+   "Lafon B",
+   "Friedman D"
+  ],
+  "doi": "10.7554/eLife.18834",
+  "pages": "e18834",
+  "pmcid": "PMC5370189",
+  "title": "Measurements and models of electric fields in the in vivo human brain during transcranial electric stimulation",
+  "venue": "eLife",
+  "volume": "6",
+  "year": 2017
+ },
+ "huang2021": {
+  "authors": [
+   "Huang L",
+   "Ledochowitsch P",
+   "Knoblich U",
+   "Lecoq J"
+  ],
+  "doi": "10.7554/elife.51675",
+  "pages": "e51675",
+  "pmcid": "PMC8060029",
+  "title": "Relationship between simultaneously recorded spiking activity and fluorescence signal in GCaMP6 transgenic mice",
+  "venue": "eLife",
+  "volume": "10",
+  "year": 2021
+ },
+ "hubelwiesel1962": {
+  "authors": [
+   "Hubel DH",
+   "Wiesel TN"
+  ],
+  "doi": "10.1113/jphysiol.1962.sp006837",
+  "pages": "106–154",
+  "title": "Receptive fields, binocular interaction and functional architecture in the cat's visual cortex",
+  "venue": "The Journal of Physiology",
+  "volume": "160",
+  "year": 1962
+ },
+ "huggins2011": {
+  "authors": [
+   "Huggins JE",
+   "Wren PA",
+   "Gruis KL"
+  ],
+  "doi": "10.3109/17482968.2011.572978",
+  "pages": "318–324",
+  "pmcid": "PMC3286341",
+  "title": "What would brain-computer interface users want? Opinions and priorities of potential users with amyotrophic lateral sclerosis",
+  "venue": "Amyotrophic Lateral Sclerosis",
+  "volume": "12",
+  "year": 2011
+ },
+ "hughes2021": {
+  "authors": [
+   "Hughes CL",
+   "Flesher SN",
+   "Weiss JM",
+   "Downey JE"
+  ],
+  "doi": "10.1088/1741-2552/ac18ad",
+  "pages": "045012",
+  "pmcid": "PMC8500669",
+  "title": "Neural stimulation and recording performance in human sensorimotor cortex over 1500 days",
+  "venue": "Journal of Neural Engineering",
+  "volume": "18",
+  "year": 2021
+ },
+ "hursh1939": {
+  "authors": [
+   "Hursh JB"
+  ],
+  "doi": "10.1152/ajplegacy.1939.127.1.131",
+  "pages": "131–139",
+  "title": "Conduction velocity and diameter of nerve fibers",
+  "venue": "American Journal of Physiology-Legacy Content",
+  "volume": "127",
+  "year": 1939
+ },
+ "hyvarinen2000": {
+  "authors": [
+   "Hyvärinen A",
+   "Oja E"
+  ],
+  "doi": "10.1016/S0893-6080(00)00026-5",
+  "pages": "411–430",
+  "title": "Independent component analysis: algorithms and applications",
+  "venue": "Neural Networks",
+  "volume": "13",
+  "year": 2000
+ },
+ "ienca2017": {
+  "authors": [
+   "Ienca M",
+   "Andorno R"
+  ],
+  "doi": "10.1186/s40504-017-0050-1",
+  "pages": "5",
+  "pmcid": "PMC5447561",
+  "title": "Towards new human rights in the age of neuroscience and neurotechnology",
+  "venue": "Life Sciences, Society and Policy",
+  "volume": "13",
+  "year": 2017
+ },
+ "ingram2024": {
+  "authors": [
+   "Ingram BT",
+   "Mayhew SD",
+   "Bagshaw AP"
+  ],
+  "doi": "10.1002/hbm.26746",
+  "pages": "e26746",
+  "pmcid": "PMC11237880",
+  "title": "Brain state dynamics differ between eyes open and eyes closed rest",
+  "venue": "Human Brain Mapping",
+  "volume": "45",
+  "year": 2024
+ },
+ "izhikevich2003": {
+  "authors": [
+   "Izhikevich EM"
+  ],
+  "doi": "10.1109/TNN.2003.820440",
+  "pages": "1569–1572",
+  "title": "Simple model of spiking neurons",
+  "venue": "IEEE Transactions on Neural Networks",
+  "volume": "14",
+  "year": 2003
+ },
+ "jackson2006": {
+  "authors": [
+   "Jackson A",
+   "Mavoori J",
+   "Fetz EE"
+  ],
+  "doi": "10.1038/nature05226",
+  "pages": "56–60",
+  "title": "Long-term motor cortex plasticity induced by an electronic neural implant",
+  "venue": "Nature",
+  "volume": "444",
+  "year": 2006
+ },
+ "jarosiewicz2015": {
+  "authors": [
+   "Jarosiewicz B",
+   "Sarma AA",
+   "Bacher D",
+   "Masse NY"
+  ],
+  "doi": "10.1126/scitranslmed.aac7328",
+  "pages": "313ra179",
+  "pmcid": "PMC4765319",
+  "title": "Virtual typing by people with tetraplegia using a self-calibrating intracortical brain-computer interface",
+  "venue": "Science Translational Medicine",
+  "volume": "7",
+  "year": 2015
+ },
+ "jayaram2018": {
+  "authors": [
+   "Jayaram V",
+   "Barachant A"
+  ],
+  "doi": "10.1088/1741-2552/aadea0",
+  "pages": "066011",
+  "title": "MOABB: trustworthy algorithm benchmarking for BCIs",
+  "venue": "Journal of Neural Engineering",
+  "volume": "15",
+  "year": 2018
+ },
+ "jo2024": {
+  "authors": [
+   "Jo H",
+   "Yang Y",
+   "Han J",
+   "Duan Y"
+  ],
+  "title": "Are EEG-to-Text Models Working?",
+  "url": "https://arxiv.org/abs/2405.06459",
+  "venue": "arXiv",
+  "year": 2024
+ },
+ "johansson2009": {
+  "authors": [
+   "Johansson RS",
+   "Flanagan JR"
+  ],
+  "doi": "10.1038/nrn2621",
+  "pages": "345–359",
+  "title": "Coding and use of tactile signals from the fingertips in object manipulation tasks",
+  "venue": "Nature Reviews Neuroscience",
+  "volume": "10",
+  "year": 2009
+ },
+ "jonas2017": {
+  "authors": [
+   "Jonas E",
+   "Kording KP"
+  ],
+  "doi": "10.1371/journal.pcbi.1005268",
+  "pages": "e1005268",
+  "pmcid": "PMC5230747",
+  "title": "Could a Neuroscientist Understand a Microprocessor?",
+  "venue": "PLOS Computational Biology",
+  "volume": "13",
+  "year": 2017
+ },
+ "jones2007": {
+  "authors": [
+   "Jones LM",
+   "Fontanini A",
+   "Sadacca BF",
+   "Miller P"
+  ],
+  "doi": "10.1073/pnas.0705546104",
+  "pages": "18772–18777",
+  "pmcid": "PMC2141852",
+  "title": "Natural stimuli evoke dynamic sequences of states in sensory cortical ensembles",
+  "venue": "Proceedings of the National Academy of Sciences",
+  "volume": "104",
+  "year": 2007
+ },
+ "jun2017": {
+  "authors": [
+   "Jun JJ",
+   "Steinmetz NA",
+   "Siegle JH",
+   "Denman DJ"
+  ],
+  "doi": "10.1038/nature24636",
+  "pages": "232–236",
+  "pmcid": "PMC5955206",
+  "title": "Fully integrated silicon probes for high-density recording of neural activity",
+  "venue": "Nature",
+  "volume": "551",
+  "year": 2017
+ },
+ "jung2000": {
+  "authors": [
+   "Jung T",
+   "Makeig S",
+   "Humphries C",
+   "Lee T"
+  ],
+  "doi": "10.1111/1469-8986.3720163",
+  "pages": "163–178",
+  "title": "Removing electroencephalographic artifacts by blind source separation",
+  "venue": "Psychophysiology",
+  "volume": "37",
+  "year": 2000
+ },
+ "kalman1960": {
+  "authors": [
+   "Kalman RE"
+  ],
+  "doi": "10.1115/1.3662552",
+  "pages": "35–45",
+  "title": "A New Approach to Linear Filtering and Prediction Problems",
+  "venue": "Journal of Basic Engineering",
+  "volume": "82",
+  "year": 1960
+ },
+ "kapoor2023": {
+  "authors": [
+   "Kapoor S",
+   "Narayanan A"
+  ],
+  "doi": "10.1016/j.patter.2023.100804",
+  "pages": "100804",
+  "pmcid": "PMC10499856",
+  "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+  "venue": "Patterns",
+  "volume": "4",
+  "year": 2023
+ },
+ "kappenman2010": {
+  "authors": [
+   "Kappenman ES",
+   "Luck SJ"
+  ],
+  "doi": "10.1111/j.1469-8986.2010.01009.x",
+  "pages": "888–904",
+  "pmcid": "PMC2902592",
+  "title": "The effects of electrode impedance on data quality and statistical significance in ERP recordings",
+  "venue": "Psychophysiology",
+  "volume": "47",
+  "year": 2010
+ },
+ "katz2016": {
+  "authors": [
+   "Katz LN",
+   "Yates JL",
+   "Pillow JW",
+   "Huk AC"
+  ],
+  "doi": "10.1038/nature18617",
+  "pages": "285–288",
+  "pmcid": "PMC4966283",
+  "title": "Dissociated functional significance of decision-related activity in the primate dorsal stream",
+  "venue": "Nature",
+  "volume": "535",
+  "year": 2016
+ },
+ "keller2014": {
+  "authors": [
+   "Keller CJ",
+   "Honey CJ",
+   "Mégevand P",
+   "Entz L"
+  ],
+  "doi": "10.1098/rstb.2013.0528",
+  "pages": "20130528",
+  "pmcid": "PMC4150303",
+  "title": "Mapping human brain networks with cortico-cortical evoked potentials",
+  "venue": "Philosophical Transactions of the Royal Society B: Biological Sciences",
+  "volume": "369",
+  "year": 2014
+ },
+ "kemere2008": {
+  "authors": [
+   "Kemere C",
+   "Santhanam G",
+   "Yu BM",
+   "Afshar A"
+  ],
+  "doi": "10.1152/jn.00924.2007",
+  "pages": "2441–2452",
+  "pmcid": "PMC2576226",
+  "title": "Detecting Neural-State Transitions Using Hidden Markov Models for Motor Cortical Prostheses",
+  "venue": "Journal of Neurophysiology",
+  "volume": "100",
+  "year": 2008
+ },
+ "keshav2007": {
+  "authors": [
+   "Keshav S"
+  ],
+  "doi": "10.1145/1273445.1273458",
+  "pages": "83–84",
+  "title": "How to read a paper",
+  "venue": "ACM SIGCOMM Computer Communication Review",
+  "volume": "37",
+  "year": 2007
+ },
+ "khan2020": {
+  "authors": [
+   "Khan SR",
+   "Pavuluri SK",
+   "Cummins G",
+   "Desmulliez MPY"
+  ],
+  "doi": "10.3390/s20123487",
+  "pages": "3487",
+  "pmcid": "PMC7349694",
+  "title": "Wireless Power Transfer Techniques for Implantable Medical Devices: A Review",
+  "venue": "Sensors",
+  "volume": "20",
+  "year": 2020
+ },
+ "kim2007": {
+  "authors": [
+   "Kim S",
+   "Tathireddy P",
+   "Normann RA",
+   "Solzbacher F"
+  ],
+  "doi": "10.1109/TNSRE.2007.908429",
+  "pages": "493–501",
+  "title": "Thermal Impact of an Active 3-D Microelectrode Array Implanted in the Brain",
+  "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+  "volume": "15",
+  "year": 2007
+ },
+ "kostas2021": {
+  "authors": [
+   "Kostas D",
+   "Aroca-Ouellette S",
+   "Rudzicz F"
+  ],
+  "doi": "10.3389/fnhum.2021.653659",
+  "pages": "653659",
+  "pmcid": "PMC8261053",
+  "title": "BENDR: Using Transformers and a Contrastive Self-Supervised Learning Task to Learn From Massive Amounts of EEG Data",
+  "venue": "Frontiers in Human Neuroscience",
+  "volume": "15",
+  "year": 2021
+ },
+ "kothe2025": {
+  "authors": [
+   "Kothe C",
+   "Shirazi SY",
+   "Stenner T",
+   "Medine D"
+  ],
+  "doi": "10.1162/IMAG.a.136",
+  "pages": "IMAG.a.136",
+  "pmcid": "PMC12434378",
+  "title": "The lab streaming layer for synchronized multimodal recording",
+  "venue": "Imaging Neuroscience",
+  "volume": "3",
+  "year": 2025
+ },
+ "krakauer2000": {
+  "authors": [
+   "Krakauer JW",
+   "Pine ZM",
+   "Ghilardi MF",
+   "Ghez C"
+  ],
+  "doi": "10.1523/JNEUROSCI.20-23-08916.2000",
+  "pages": "8916–8924",
+  "pmcid": "PMC6773094",
+  "title": "Learning of Visuomotor Transformations for Vectorial Planning of Reaching Trajectories",
+  "venue": "The Journal of Neuroscience",
+  "volume": "20",
+  "year": 2000
+ },
+ "kriegeskorte2009": {
+  "authors": [
+   "Kriegeskorte N",
+   "Simmons WK",
+   "Bellgowan PSF",
+   "Baker CI"
+  ],
+  "doi": "10.1038/nn.2303",
+  "pages": "535–540",
+  "pmcid": "PMC2841687",
+  "title": "Circular analysis in systems neuroscience: the dangers of double dipping",
+  "venue": "Nature Neuroscience",
+  "volume": "12",
+  "year": 2009
+ },
+ "kuiken2009": {
+  "authors": [
+   "Kuiken TA",
+   "Li G",
+   "Lock BA",
+   "Lipschutz RD"
+  ],
+  "doi": "10.1001/jama.2009.116",
+  "pages": "619",
+  "pmcid": "PMC3036162",
+  "title": "Targeted Muscle Reinnervation for Real-time Myoelectric Control of Multifunction Artificial Arms",
+  "venue": "JAMA",
+  "volume": "301",
+  "year": 2009
+ },
+ "kunz2025": {
+  "authors": [
+   "Kunz EM",
+   "Abramovich Krasa B",
+   "Kamdar F",
+   "Avansino DT"
+  ],
+  "doi": "10.1016/j.cell.2025.06.015",
+  "pages": "4658–4673.e17",
+  "pmcid": "PMC12360486",
+  "title": "Inner speech in motor cortex and implications for speech neuroprostheses",
+  "venue": "Cell",
+  "volume": "188",
+  "year": 2025
+ },
+ "kuzum2014": {
+  "authors": [
+   "Kuzum D",
+   "Takano H",
+   "Shim E",
+   "Reed JC"
+  ],
+  "doi": "10.1038/ncomms6259",
+  "pages": "5259",
+  "pmcid": "PMC4331185",
+  "title": "Transparent and flexible low noise graphene electrodes for simultaneous electrophysiology and neuroimaging",
+  "venue": "Nature Communications",
+  "volume": "5",
+  "year": 2014
+ },
+ "latimer2015": {
+  "authors": [
+   "Latimer KW",
+   "Yates JL",
+   "Meister MLR",
+   "Huk AC"
+  ],
+  "doi": "10.1126/science.aaa4056",
+  "pages": "184–187",
+  "pmcid": "PMC4799998",
+  "title": "Single-trial spike trains in parietal cortex reveal discrete steps during decision-making",
+  "venue": "Science",
+  "volume": "349",
+  "year": 2015
+ },
+ "lawhern2018": {
+  "authors": [
+   "Lawhern VJ",
+   "Solon AJ",
+   "Waytowich NR",
+   "Gordon SM"
+  ],
+  "doi": "10.1088/1741-2552/aace8c",
+  "pages": "056013",
+  "title": "EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces",
+  "venue": "Journal of Neural Engineering",
+  "volume": "15",
+  "year": 2018
+ },
+ "ldc": {
+  "authors": [
+   "Linguistic Data Consortium"
+  ],
+  "title": "About LDC",
+  "url": "https://www.ldc.upenn.edu/about"
+ },
+ "lebedev2019": {
+  "authors": [
+   "Lebedev MA",
+   "Ossadtchi A",
+   "Mill NA",
+   "Urpí NA"
+  ],
+  "doi": "10.1038/s41598-019-54760-4",
+  "pages": "18978",
+  "pmcid": "PMC6908571",
+  "title": "Analysis of neuronal ensemble activity reveals the pitfalls and shortcomings of rotation dynamics",
+  "venue": "Scientific Reports",
+  "volume": "9",
+  "year": 2019
+ },
+ "legon2014": {
+  "authors": [
+   "Legon W",
+   "Sato TF",
+   "Opitz A",
+   "Mueller J"
+  ],
+  "doi": "10.1038/nn.3620",
+  "pages": "322–329",
+  "title": "Transcranial focused ultrasound modulates the activity of primary somatosensory cortex in humans",
+  "venue": "Nature Neuroscience",
+  "volume": "17",
+  "year": 2014
+ },
+ "li2021": {
+  "authors": [
+   "Li R",
+   "Johansen JS",
+   "Ahmed H",
+   "Ilyevsky TV"
+  ],
+  "doi": "10.1109/TPAMI.2020.2973153",
+  "pages": "1–1",
+  "title": "The Perils and Pitfalls of Block Design for EEG Classification Experiments",
+  "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "volume": "PP",
+  "year": 2020
+ },
+ "lieb2026": {
+  "authors": [
+   "Lieb A",
+   "Zrenner B",
+   "Becker-Sadzio J",
+   "Gordon PC"
+  ],
+  "doi": "10.1007/s00406-025-02176-9",
+  "pages": "1381–1398",
+  "pmcid": "PMC13233643",
+  "title": "Brain oscillation-synchronized stimulation for major depression: a randomized controlled trial comparing EEG-triggered repetitive TMS with standard iTBS (Acronym: BOSSFRONT2)",
+  "venue": "European Archives of Psychiatry and Clinical Neuroscience",
+  "volume": "276",
+  "year": 2026
+ },
+ "lin2006": {
+  "authors": [
+   "Lin Z",
+   "Zhang C",
+   "Wu W",
+   "Gao X"
+  ],
+  "doi": "10.1109/TBME.2006.886577",
+  "pages": "2610–2614",
+  "title": "Frequency Recognition Based on Canonical Correlation Analysis for SSVEP-Based BCIs",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "53",
+  "year": 2006
+ },
+ "little2013": {
+  "authors": [
+   "Little S",
+   "Pogosyan A",
+   "Neal S",
+   "Zavala B"
+  ],
+  "doi": "10.1002/ana.23951",
+  "pages": "449–457",
+  "pmcid": "PMC3886292",
+  "title": "Adaptive deep brain stimulation in advanced Parkinson disease",
+  "venue": "Annals of Neurology",
+  "volume": "74",
+  "year": 2013
+ },
+ "littlejohn2025": {
+  "authors": [
+   "Littlejohn KT",
+   "Cho CJ",
+   "Liu JR",
+   "Silva AB"
+  ],
+  "doi": "10.1038/s41593-025-01905-6",
+  "pages": "902–912",
+  "title": "A streaming brain-to-voice neuroprosthesis to restore naturalistic communication",
+  "venue": "Nature Neuroscience",
+  "volume": "28",
+  "year": 2025
+ },
+ "logothetis2001": {
+  "authors": [
+   "Logothetis NK",
+   "Pauls J",
+   "Augath M",
+   "Trinath T"
+  ],
+  "doi": "10.1038/35084005",
+  "pages": "150–157",
+  "title": "Neurophysiological investigation of the basis of the fMRI signal",
+  "venue": "Nature",
+  "volume": "412",
+  "year": 2001
+ },
+ "logothetis2008": {
+  "authors": [
+   "Logothetis NK"
+  ],
+  "doi": "10.1038/nature06976",
+  "pages": "869–878",
+  "title": "What we can do and what we cannot do with fMRI",
+  "venue": "Nature",
+  "volume": "453",
+  "year": 2008
+ },
+ "lorach2023": {
+  "authors": [
+   "Lorach H",
+   "Galvez A",
+   "Spagnolo V",
+   "Martel F"
+  ],
+  "doi": "10.1038/s41586-023-06094-5",
+  "pages": "126–133",
+  "pmcid": "PMC10232367",
+  "title": "Walking naturally after spinal cord injury using a brain–spine interface",
+  "venue": "Nature",
+  "volume": "618",
+  "year": 2023
+ },
+ "lotte2018": {
+  "authors": [
+   "Lotte F",
+   "Bougrain L",
+   "Cichocki A",
+   "Clerc M"
+  ],
+  "doi": "10.1088/1741-2552/aab2f2",
+  "pages": "031005",
+  "title": "A review of classification algorithms for EEG-based brain–computer interfaces: a 10 year update",
+  "venue": "Journal of Neural Engineering",
+  "volume": "15",
+  "year": 2018
+ },
+ "madduri2024": {
+  "authors": [
+   "Madduri MM",
+   "Yamagami M",
+   "Li SJ",
+   "Burckhardt S"
+  ],
+  "doi": "10.1101/2024.05.23.595598",
+  "title": "Computational Framework to Predict and Shape Human-Machine Interactions in Closed-loop, Co-adaptive Neural Interfaces",
+  "year": 2024
+ },
+ "madsen2019": {
+  "authors": [
+   "Madsen KH",
+   "Karabanov AN",
+   "Krohne LG",
+   "Safeldt MG"
+  ],
+  "doi": "10.1016/j.brs.2019.05.005",
+  "pages": "1261–1270",
+  "title": "No trace of phase: Corticomotor excitability is not tuned by phase of pericentral mu-rhythm",
+  "venue": "Brain Stimulation",
+  "volume": "12",
+  "year": 2019
+ },
+ "mao2024": {
+  "authors": [
+   "Mao X",
+   "Staiger JF"
+  ],
+  "doi": "10.1007/s00424-024-02923-2",
+  "pages": "721–733",
+  "pmcid": "PMC11033238",
+  "title": "Multimodal cortical neuronal cell type classification",
+  "venue": "Pflügers Archiv - European Journal of Physiology",
+  "volume": "476",
+  "year": 2024
+ },
+ "marblestone2013": {
+  "authors": [
+   "Marblestone AH",
+   "Zamft BM",
+   "Maguire YG",
+   "Shapiro MG"
+  ],
+  "doi": "10.3389/fncom.2013.00137",
+  "pages": "137",
+  "pmcid": "PMC3807567",
+  "title": "Physical principles for scalable neural recording",
+  "venue": "Frontiers in Computational Neuroscience",
+  "volume": "7",
+  "year": 2013
+ },
+ "marek2022": {
+  "authors": [
+   "Marek S",
+   "Tervo-Clemmens B",
+   "Calabro FJ",
+   "Montez DF"
+  ],
+  "doi": "10.1038/s41586-022-04492-9",
+  "pages": "654–660",
+  "pmcid": "PMC8991999",
+  "title": "Reproducible brain-wide association studies require thousands of individuals",
+  "venue": "Nature",
+  "volume": "603",
+  "year": 2022
+ },
+ "maynard1997": {
+  "authors": [
+   "Maynard EM",
+   "Nordhausen CT",
+   "Normann RA"
+  ],
+  "doi": "10.1016/S0013-4694(96)95176-0",
+  "pages": "228–239",
+  "title": "The Utah Intracortical Electrode Array: A recording structure for potential brain-computer interfaces",
+  "venue": "Electroencephalography and Clinical Neurophysiology",
+  "volume": "102",
+  "year": 1997
+ },
+ "mazedata": {
+  "authors": [
+   "Churchland M, Kaufman M"
+  ],
+  "title": "MC_Maze_Small: macaque primary motor and dorsal premotor cortex spiking activity during delayed reaching",
+  "url": "https://dandiarchive.org/dandiset/000140",
+  "year": 2022
+ },
+ "mazzoni2006": {
+  "authors": [
+   "Mazzoni P",
+   "Krakauer JW"
+  ],
+  "doi": "10.1523/JNEUROSCI.5317-05.2006",
+  "pages": "3642–3645",
+  "pmcid": "PMC6674132",
+  "title": "An Implicit Plan Overrides an Explicit Strategy during Visuomotor Adaptation",
+  "venue": "The Journal of Neuroscience",
+  "volume": "26",
+  "year": 2006
+ },
+ "mcfarland1997": {
+  "authors": [
+   "McFarland DJ",
+   "McCane LM",
+   "David SV",
+   "Wolpaw JR"
+  ],
+  "doi": "10.1016/S0013-4694(97)00022-2",
+  "pages": "386–394",
+  "title": "Spatial filter selection for EEG-based communication",
+  "venue": "Electroencephalography and Clinical Neurophysiology",
+  "volume": "103",
+  "year": 1997
+ },
+ "mcneal1976": {
+  "authors": [
+   "McNeal DR"
+  ],
+  "doi": "10.1109/TBME.1976.324593",
+  "pages": "329–337",
+  "title": "Analysis of a Model for Excitation of Myelinated Nerve",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "BME-23",
+  "year": 1976
+ },
+ "medtronic2025": {
+  "authors": [
+   "Medtronic"
+  ],
+  "title": "Medtronic earns U.S. FDA approval for the world’s first Adaptive deep brain stimulation system for people with Parkinson’s",
+  "url": "https://news.medtronic.com/2025-02-24-Medtronic-earns-U-S-FDA-approval-for-the-worlds-first-Adaptive-deep-brain-stimulation-system-for-people-with-Parkinsons",
+  "venue": "Company press release, 24 February 2025"
+ },
+ "mehler2018": {
+  "authors": [
+   "Mehler DMA",
+   "Kording KP"
+  ],
+  "title": "The lure of misleading causal statements in functional connectivity research",
+  "url": "https://arxiv.org/abs/1812.03363",
+  "venue": "arXiv",
+  "year": "2018"
+ },
+ "merrill2005": {
+  "authors": [
+   "Merrill DR",
+   "Bikson M",
+   "Jefferys JGR"
+  ],
+  "doi": "10.1016/j.jneumeth.2004.10.020",
+  "pages": "171–198",
+  "title": "Electrical stimulation of excitable tissue: design of efficacious and safe protocols",
+  "venue": "Journal of Neuroscience Methods",
+  "volume": "141",
+  "year": 2005
+ },
+ "metzger2023": {
+  "authors": [
+   "Metzger SL",
+   "Littlejohn KT",
+   "Silva AB",
+   "Moses DA"
+  ],
+  "doi": "10.1038/s41586-023-06443-4",
+  "pages": "1037–1046",
+  "pmcid": "PMC10826467",
+  "title": "A high-performance neuroprosthesis for speech decoding and avatar control",
+  "venue": "Nature",
+  "volume": "620",
+  "year": 2023
+ },
+ "meyer2023": {
+  "authors": [
+   "Meyer AS"
+  ],
+  "doi": "10.5334/joc.268",
+  "pages": "20",
+  "pmcid": "PMC10077995",
+  "title": "Timing in Conversation",
+  "venue": "Journal of Cognition",
+  "volume": "6",
+  "year": 2023
+ },
+ "mitchell2023": {
+  "authors": [
+   "Mitchell P",
+   "Lee SCM",
+   "Yoo PE",
+   "Morokoff A"
+  ],
+  "doi": "10.1001/jamaneurol.2022.4847",
+  "pages": "270",
+  "pmcid": "PMC9857731",
+  "title": "Assessment of Safety of a Fully Implanted Endovascular Brain-Computer Interface for Severe Paralysis in 4 Patients",
+  "venue": "JAMA Neurology",
+  "volume": "80",
+  "year": 2023
+ },
+ "moses2021": {
+  "authors": [
+   "Moses DA",
+   "Metzger SL",
+   "Liu JR",
+   "Anumanchipalli GK"
+  ],
+  "doi": "10.1056/NEJMoa2027540",
+  "pages": "217–227",
+  "pmcid": "PMC8972947",
+  "title": "Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria",
+  "venue": "New England Journal of Medicine",
+  "volume": "385",
+  "year": 2021
+ },
+ "mukherjee2019": {
+  "authors": [
+   "Mukherjee N",
+   "Wachutka J",
+   "Katz DB"
+  ],
+  "doi": "10.7554/elife.45968",
+  "pages": "e45968",
+  "pmcid": "PMC6625792",
+  "title": "Impact of precisely-timed inhibition of gustatory cortex on taste behavior depends on single-trial ensemble dynamics",
+  "venue": "eLife",
+  "volume": "8",
+  "year": 2019
+ },
+ "muller2017": {
+  "authors": [
+   "Müller JS",
+   "Vidaurre C",
+   "Schreuder M",
+   "Meinecke FC"
+  ],
+  "doi": "10.1088/1741-2552/aa620b",
+  "pages": "036005",
+  "title": "A mathematical model for the two-learners problem",
+  "venue": "Journal of Neural Engineering",
+  "volume": "14",
+  "year": 2017
+ },
+ "murakami2015": {
+  "authors": [
+   "Murakami S",
+   "Okada Y"
+  ],
+  "doi": "10.1016/j.neuroimage.2015.02.003",
+  "pages": "49–58",
+  "pmcid": "PMC4415154",
+  "title": "Invariance in current dipole moment density across brain structures and species: Physiological constraint for neuroimaging",
+  "venue": "NeuroImage",
+  "volume": "111",
+  "year": 2015
+ },
+ "musk2019": {
+  "authors": [
+   "Musk E",
+   "Neuralink"
+  ],
+  "doi": "10.2196/16194",
+  "pages": "e16194",
+  "pmcid": "PMC6914248",
+  "title": "An Integrated Brain-Machine Interface Platform With Thousands of Channels",
+  "venue": "Journal of Medical Internet Research",
+  "volume": "21",
+  "year": 2019
+ },
+ "nair2020": {
+  "authors": [
+   "Nair DR",
+   "Laxer KD",
+   "Weber PB",
+   "Murro AM"
+  ],
+  "doi": "10.1212/WNL.0000000000010154",
+  "pages": "e1244–e1256",
+  "pmcid": "PMC7538230",
+  "title": "Nine-year prospective efficacy and safety of brain-responsive neurostimulation for focal epilepsy",
+  "venue": "Neurology",
+  "volume": "95",
+  "year": 2020
+ },
+ "nair2023": {
+  "authors": [
+   "Nair A",
+   "Karigo T",
+   "Yang B",
+   "Ganguli S"
+  ],
+  "doi": "10.1016/j.cell.2022.11.027",
+  "pages": "178–193.e15",
+  "pmcid": "PMC9990527",
+  "title": "An approximate line attractor in the hypothalamus encodes an aggressive state",
+  "venue": "Cell",
+  "volume": "186",
+  "year": 2023
+ },
+ "nakanishi2018": {
+  "authors": [
+   "Nakanishi M",
+   "Wang Y",
+   "Chen X",
+   "Wang YT"
+  ],
+  "doi": "10.1109/TBME.2017.2694818",
+  "pages": "104–112",
+  "pmcid": "PMC5783827",
+  "title": "Enhancing Detection of SSVEPs for a High-Speed Brain Speller Using Task-Related Component Analysis",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "65",
+  "year": 2018
+ },
+ "nason2020": {
+  "authors": [
+   "Nason SR",
+   "Vaskov AK",
+   "Willsey MS",
+   "Welle EJ"
+  ],
+  "doi": "10.1038/s41551-020-0591-0",
+  "pages": "973–983",
+  "pmcid": "PMC7982996",
+  "title": "A low-power band of neuronal spiking activity dominated by local single units improves the performance of brain–machine interfaces",
+  "venue": "Nature Biomedical Engineering",
+  "volume": "4",
+  "year": 2020
+ },
+ "nbdc2024": {
+  "authors": [
+   "Liu Y",
+   "Luo Y",
+   "Xiao T",
+   "Liang J"
+  ],
+  "doi": "10.3389/fbioe.2024.1385076",
+  "pages": "1385076",
+  "pmcid": "PMC11169929",
+  "title": "Non-back-drivable clutch based self-locking mechanism of prosthetic joint to improve manipulation stability",
+  "venue": "Frontiers in Bioengineering and Biotechnology",
+  "volume": "12",
+  "year": 2024
+ },
+ "neuron": {
+  "authors": [
+   "NEURON developers"
+  ],
+  "title": "hh.mod: the original Hodgkin–Huxley squid axon channels, as shipped with the NEURON simulator",
+  "url": "https://github.com/neuronsimulator/nrn/blob/master/src/nrnoc/hh.mod",
+  "venue": "GitHub"
+ },
+ "newson2019": {
+  "authors": [
+   "Newson JJ",
+   "Thiagarajan TC"
+  ],
+  "doi": "10.3389/fnhum.2018.00521",
+  "pages": "521",
+  "pmcid": "PMC6333694",
+  "title": "EEG Frequency Bands in Psychiatric Disorders: A Review of Resting State Studies",
+  "venue": "Frontiers in Human Neuroscience",
+  "volume": "12",
+  "year": 2019
+ },
+ "ngo2013": {
+  "authors": [
+   "Ngo HV",
+   "Martinetz T",
+   "Born J",
+   "Mölle M"
+  ],
+  "doi": "10.1016/j.neuron.2013.03.006",
+  "pages": "545–553",
+  "title": "Auditory Closed-Loop Stimulation of the Sleep Slow Oscillation Enhances Memory",
+  "venue": "Neuron",
+  "volume": "78",
+  "year": 2013
+ },
+ "nidcd": {
+  "authors": [
+   "National Institute on Deafness and Other Communication Disorders"
+  ],
+  "title": "Cochlear Implants",
+  "url": "https://www.nidcd.nih.gov/health/cochlear-implants",
+  "venue": "NIDCD fact sheet"
+ },
+ "nishimura2013": {
+  "authors": [
+   "Nishimura Y",
+   "Perlmutter S",
+   "Eaton R",
+   "Fetz E"
+  ],
+  "doi": "10.1016/j.neuron.2013.08.028",
+  "pages": "1301–1309",
+  "pmcid": "PMC4079851",
+  "title": "Spike-Timing-Dependent Plasticity in Primate Corticospinal Connections Induced during Free Behavior",
+  "venue": "Neuron",
+  "volume": "80",
+  "year": 2013
+ },
+ "nitsche2000": {
+  "authors": [
+   "Nitsche MA",
+   "Paulus W"
+  ],
+  "doi": "10.1111/j.1469-7793.2000.t01-1-00633.x",
+  "pages": "633–639",
+  "title": "Excitability changes induced in the human motor cortex by weak transcranial direct current stimulation",
+  "venue": "The Journal of Physiology",
+  "volume": "527",
+  "year": 2000
+ },
+ "nobel1963": {
+  "authors": [
+   "Nobel Prize Outreach"
+  ],
+  "title": "The Nobel Prize in Physiology or Medicine 1963",
+  "url": "https://www.nobelprize.org/prizes/medicine/1963/summary/",
+  "venue": "NobelPrize.org"
+ },
+ "nolte2004": {
+  "authors": [
+   "Nolte G",
+   "Bai O",
+   "Wheaton L",
+   "Mari Z"
+  ],
+  "doi": "10.1016/j.clinph.2004.04.029",
+  "pages": "2292–2307",
+  "title": "Identifying true brain interaction from EEG data using the imaginary part of coherency",
+  "venue": "Clinical Neurophysiology",
+  "volume": "115",
+  "year": 2004
+ },
+ "norcia2015": {
+  "authors": [
+   "Norcia AM",
+   "Appelbaum LG",
+   "Ales JM",
+   "Cottereau BR"
+  ],
+  "doi": "10.1167/15.6.4",
+  "pages": "4",
+  "pmcid": "PMC4581566",
+  "title": "The steady-state visual evoked potential in vision research: A review",
+  "venue": "Journal of Vision",
+  "volume": "15",
+  "year": 2015
+ },
+ "nunez1997": {
+  "authors": [
+   "Nunez PL",
+   "Srinivasan R",
+   "Westdorp AF",
+   "Wijesinghe RS"
+  ],
+  "doi": "10.1016/S0013-4694(97)00066-7",
+  "pages": "499–515",
+  "title": "EEG coherency",
+  "venue": "Electroencephalography and Clinical Neurophysiology",
+  "volume": "103",
+  "year": 1997
+ },
+ "oby2019": {
+  "authors": [
+   "Oby ER",
+   "Golub MD",
+   "Hennig JA",
+   "Degenhart AD"
+  ],
+  "doi": "10.1073/pnas.1820296116",
+  "pages": "15210–15215",
+  "pmcid": "PMC6660765",
+  "title": "New neural activity patterns emerge with long-term learning",
+  "venue": "Proceedings of the National Academy of Sciences",
+  "volume": "116",
+  "year": 2019
+ },
+ "odoherty2020": {
+  "authors": [
+   "O'Doherty JE, Cardoso MMB, Makin JG, Sabes PN"
+  ],
+  "title": "Nonhuman Primate Reaching with Multichannel Sensorimotor Cortex Electrophysiology (data set)",
+  "url": "https://zenodo.org/records/3854034",
+  "year": 2020
+ },
+ "oehrn2024": {
+  "authors": [
+   "Oehrn CR",
+   "Cernera S",
+   "Hammer LH",
+   "Shcherbakova M"
+  ],
+  "doi": "10.1038/s41591-024-03196-z",
+  "pages": "3345–3356",
+  "pmcid": "PMC11826929",
+  "title": "Chronic adaptive deep brain stimulation versus conventional stimulation in Parkinson’s disease: a blinded randomized feasibility trial",
+  "venue": "Nature Medicine",
+  "volume": "30",
+  "year": 2024
+ },
+ "oostendorp2000": {
+  "authors": [
+   "Oostendorp TF",
+   "Delbeke J",
+   "Stegeman DF"
+  ],
+  "doi": "10.1109/TBME.2000.880100",
+  "pages": "1487–1492",
+  "title": "The conductivity of the human skull: results of in vivo and in vitro measurements",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "47",
+  "year": 2000
+ },
+ "oostenveld2001": {
+  "authors": [
+   "Oostenveld R",
+   "Praamstra P"
+  ],
+  "doi": "10.1016/S1388-2457(00)00527-7",
+  "pages": "713–719",
+  "title": "The five percent electrode system for high-resolution EEG and ERP measurements",
+  "venue": "Clinical Neurophysiology",
+  "volume": "112",
+  "year": 2001
+ },
+ "openneuro": {
+  "authors": [
+   "OpenNeuro"
+  ],
+  "title": "OpenNeuro documentation",
+  "url": "https://docs.openneuro.org/"
+ },
+ "openstax": {
+  "authors": [
+   "Betts JG",
+   "Young KA",
+   "Wise JA",
+   "Johnson E"
+  ],
+  "title": "Anatomy and Physiology 2e, chapter 12: The Nervous System and Nervous Tissue",
+  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-introduction",
+  "venue": "OpenStax",
+  "year": 2022
+ },
+ "orsborn2012": {
+  "authors": [
+   "Orsborn AL",
+   "Dangi S",
+   "Moorman HG",
+   "Carmena JM"
+  ],
+  "doi": "10.1109/TNSRE.2012.2185066",
+  "pages": "468–477",
+  "title": "Closed-Loop Decoder Adaptation on Intermediate Time-Scales Facilitates Rapid BMI Performance Improvements Independent of Decoder Initialization Conditions",
+  "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+  "volume": "20",
+  "year": 2012
+ },
+ "orsborn2014": {
+  "authors": [
+   "Orsborn A",
+   "Moorman H",
+   "Overduin S",
+   "Shanechi M"
+  ],
+  "doi": "10.1016/j.neuron.2014.04.048",
+  "pages": "1380–1393",
+  "title": "Closed-Loop Decoder Adaptation Shapes Neural Plasticity for Skillful Neuroprosthetic Control",
+  "venue": "Neuron",
+  "volume": "82",
+  "year": 2014
+ },
+ "ortizcatalan2020": {
+  "authors": [
+   "Ortiz-Catalan M",
+   "Mastinu E",
+   "Sassu P",
+   "Aszmann O"
+  ],
+  "doi": "10.1056/NEJMoa1917537",
+  "pages": "1732–1738",
+  "title": "Self-Contained Neuromusculoskeletal Arm Prostheses",
+  "venue": "New England Journal of Medicine",
+  "volume": "382",
+  "year": 2020
+ },
+ "osullivan2015": {
+  "authors": [
+   "O'Sullivan JA",
+   "Power AJ",
+   "Mesgarani N",
+   "Rajaram S"
+  ],
+  "doi": "10.1093/cercor/bht355",
+  "pages": "1697–1706",
+  "pmcid": "PMC4481604",
+  "title": "Attentional Selection in a Cocktail Party Environment Can Be Decoded from Single-Trial EEG",
+  "venue": "Cerebral Cortex",
+  "volume": "25",
+  "year": 2015
+ },
+ "ott2008": {
+  "authors": [
+   "Ott E",
+   "Antonsen TM"
+  ],
+  "doi": "10.1063/1.2930766",
+  "pages": "037113",
+  "title": "Low dimensional behavior of large systems of globally coupled oscillators",
+  "venue": "Chaos: An Interdisciplinary Journal of Nonlinear Science",
+  "volume": "18",
+  "year": 2008
+ },
+ "oxley2016": {
+  "authors": [
+   "Oxley TJ",
+   "Opie NL",
+   "John SE",
+   "Rind GS"
+  ],
+  "doi": "10.1038/nbt.3428",
+  "pages": "320–327",
+  "title": "Minimally invasive endovascular stent-electrode array for high-fidelity, chronic recordings of cortical neural activity",
+  "venue": "Nature Biotechnology",
+  "volume": "34",
+  "year": 2016
+ },
+ "pakkenberg2003": {
+  "authors": [
+   "Pakkenberg B",
+   "Pelvig D",
+   "Marner L",
+   "Bundgaard MJ"
+  ],
+  "doi": "10.1016/S0531-5565(02)00151-1",
+  "pages": "95–99",
+  "title": "Aging and the human neocortex",
+  "venue": "Experimental Gerontology",
+  "volume": "38",
+  "year": 2003
+ },
+ "palva2018": {
+  "authors": [
+   "Palva JM",
+   "Wang SH",
+   "Palva S",
+   "Zhigalov A"
+  ],
+  "doi": "10.1016/j.neuroimage.2018.02.032",
+  "pages": "632–643",
+  "title": "Ghost interactions in MEG/EEG source space: A note of caution on inter-areal coupling measures",
+  "venue": "NeuroImage",
+  "volume": "173",
+  "year": 2018
+ },
+ "pandarinath2018": {
+  "authors": [
+   "Pandarinath C",
+   "O’Shea DJ",
+   "Collins J",
+   "Jozefowicz R"
+  ],
+  "doi": "10.1038/s41592-018-0109-9",
+  "pages": "805–815",
+  "pmcid": "PMC6380887",
+  "title": "Inferring single-trial neural population dynamics using sequential auto-encoders",
+  "venue": "Nature Methods",
+  "volume": "15",
+  "year": 2018
+ },
+ "patrick2024": {
+  "authors": [
+   "Patrick-Krueger KM",
+   "Burkhart I",
+   "Contreras-Vidal JL"
+  ],
+  "doi": "10.1038/s44222-024-00239-5",
+  "pages": "50–67",
+  "title": "The state of clinical trials of implantable brain–computer interfaces",
+  "venue": "Nature Reviews Bioengineering",
+  "volume": "3",
+  "year": 2024
+ },
+ "paulk2022": {
+  "authors": [
+   "Paulk AC",
+   "Kfir Y",
+   "Khanna AR",
+   "Mustroph ML"
+  ],
+  "doi": "10.1038/s41593-021-00997-0",
+  "pages": "252–263",
+  "title": "Large-scale neural recordings with single neuron resolution using Neuropixels probes in human cortex",
+  "venue": "Nature Neuroscience",
+  "volume": "25",
+  "year": 2022
+ },
+ "pei2021": {
+  "authors": [
+   "Pei F, Ye J, Zoltowski D, et al."
+  ],
+  "title": "Neural Latents Benchmark ’21: Evaluating latent variable models of neural population activity",
+  "url": "https://arxiv.org/abs/2109.04463",
+  "year": 2021
+ },
+ "peirce2019": {
+  "authors": [
+   "Peirce J",
+   "Gray JR",
+   "Simpson S",
+   "MacAskill M"
+  ],
+  "doi": "10.3758/s13428-018-01193-y",
+  "pages": "195–203",
+  "pmcid": "PMC6420413",
+  "title": "PsychoPy2: Experiments in behavior made easy",
+  "venue": "Behavior Research Methods",
+  "volume": "51",
+  "year": 2019
+ },
+ "penfield1937": {
+  "authors": [
+   "Penfield W",
+   "Boldrey E"
+  ],
+  "doi": "10.1093/brain/60.4.389",
+  "pages": "389–443",
+  "title": "Somatic motor and sensory representation in the cerebral cortex of man as studied by electrical stimulation",
+  "venue": "Brain",
+  "volume": "60",
+  "year": 1937
+ },
+ "pennbmbi": {
+  "authors": [
+   "Liu X",
+   "Zhang M",
+   "Subei B",
+   "Richardson AG"
+  ],
+  "doi": "10.1109/tbcas.2015.2392555",
+  "pages": "248–258",
+  "title": "The PennBMBI: Design of a General Purpose Wireless Brain-Machine-Brain Interface System",
+  "venue": "IEEE Transactions on Biomedical Circuits and Systems",
+  "volume": "9",
+  "year": 2015
+ },
+ "perdikis2018": {
+  "authors": [
+   "Perdikis S",
+   "Tonin L",
+   "Saeedi S",
+   "Schneider C"
+  ],
+  "doi": "10.1371/journal.pbio.2003787",
+  "pages": "e2003787",
+  "pmcid": "PMC5944920",
+  "title": "The Cybathlon BCI race: Successful longitudinal mutual learning with two tetraplegic users",
+  "venue": "PLOS Biology",
+  "volume": "16",
+  "year": 2018
+ },
+ "perge2013": {
+  "authors": [
+   "Perge JA",
+   "Homer ML",
+   "Malik WQ",
+   "Cash S"
+  ],
+  "doi": "10.1088/1741-2560/10/3/036004",
+  "pages": "036004",
+  "pmcid": "PMC3693851",
+  "title": "Intra-day signal instabilities affect decoding performance in an intracortical neural interface system",
+  "venue": "Journal of Neural Engineering",
+  "volume": "10",
+  "year": 2013
+ },
+ "pernet2019": {
+  "authors": [
+   "Pernet CR",
+   "Appelhoff S",
+   "Gorgolewski KJ",
+   "Flandin G"
+  ],
+  "doi": "10.1038/s41597-019-0104-8",
+  "pages": "103",
+  "pmcid": "PMC6592877",
+  "title": "EEG-BIDS, an extension to the brain imaging data structure for electroencephalography",
+  "venue": "Scientific Data",
+  "volume": "6",
+  "year": 2019
+ },
+ "pfurtscheller1997": {
+  "authors": [
+   "Pfurtscheller G",
+   "Neuper C"
+  ],
+  "doi": "10.1016/S0304-3940(97)00889-6",
+  "pages": "65–68",
+  "title": "Motor imagery activates primary sensorimotor area in humans",
+  "venue": "Neuroscience Letters",
+  "volume": "239",
+  "year": 1997
+ },
+ "pfurtscheller1999": {
+  "authors": [
+   "Pfurtscheller G",
+   "Lopes da Silva FH"
+  ],
+  "doi": "10.1016/S1388-2457(99)00141-8",
+  "pages": "1842–1857",
+  "title": "Event-related EEG/MEG synchronization and desynchronization: basic principles",
+  "venue": "Clinical Neurophysiology",
+  "volume": "110",
+  "year": 1999
+ },
+ "piccolino1998": {
+  "authors": [
+   "Piccolino M"
+  ],
+  "doi": "10.1016/S0361-9230(98)00026-4",
+  "pages": "381–407",
+  "title": "Animal electricity and the birth of electrophysiology: the legacy of Luigi Galvani",
+  "venue": "Brain Research Bulletin",
+  "volume": "46",
+  "year": 1998
+ },
+ "platisa2023": {
+  "authors": [
+   "Platisa J",
+   "Ye X",
+   "Ahrens AM",
+   "Liu C"
+  ],
+  "doi": "10.1038/s41592-023-01820-3",
+  "pages": "1095–1103",
+  "pmcid": "PMC10894646",
+  "title": "High-speed low-light in vivo two-photon voltage imaging of large neuronal populations",
+  "venue": "Nature Methods",
+  "volume": "20",
+  "year": 2023
+ },
+ "podgorski2016": {
+  "authors": [
+   "Podgorski K",
+   "Ranganathan G"
+  ],
+  "doi": "10.1152/jn.00275.2016",
+  "pages": "1012–1023",
+  "pmcid": "PMC5009202",
+  "title": "Brain heating induced by near-infrared lasers during multiphoton microscopy",
+  "venue": "Journal of Neurophysiology",
+  "volume": "116",
+  "year": 2016
+ },
+ "poldrack2006": {
+  "authors": [
+   "Poldrack R"
+  ],
+  "doi": "10.1016/j.tics.2005.12.004",
+  "pages": "59–63",
+  "title": "Can cognitive processes be inferred from neuroimaging data?",
+  "venue": "Trends in Cognitive Sciences",
+  "volume": "10",
+  "year": 2006
+ },
+ "polich2007": {
+  "authors": [
+   "Polich J"
+  ],
+  "doi": "10.1016/j.clinph.2007.04.019",
+  "pages": "2128–2148",
+  "pmcid": "PMC2715154",
+  "title": "Updating P300: An integrative theory of P3a and P3b",
+  "venue": "Clinical Neurophysiology",
+  "volume": "118",
+  "year": 2007
+ },
+ "polikov2005": {
+  "authors": [
+   "Polikov VS",
+   "Tresco PA",
+   "Reichert WM"
+  ],
+  "doi": "10.1016/j.jneumeth.2005.08.015",
+  "pages": "1–18",
+  "title": "Response of brain tissue to chronically implanted neural electrodes",
+  "venue": "Journal of Neuroscience Methods",
+  "volume": "148",
+  "year": 2005
+ },
+ "power2012": {
+  "authors": [
+   "Power JD",
+   "Barnes KA",
+   "Snyder AZ",
+   "Schlaggar BL"
+  ],
+  "doi": "10.1016/j.neuroimage.2011.10.018",
+  "pages": "2142–2154",
+  "pmcid": "PMC3254728",
+  "title": "Spurious but systematic correlations in functional connectivity MRI networks arise from subject motion",
+  "venue": "NeuroImage",
+  "volume": "59",
+  "year": 2012
+ },
+ "pyriemann": {
+  "authors": [
+   "pyRiemann developers"
+  ],
+  "title": "pyRiemann: machine learning for multivariate data through Riemannian geometry",
+  "url": "https://pyriemann.readthedocs.io/en/latest/"
+ },
+ "ranck1975": {
+  "authors": [
+   "Ranck JB"
+  ],
+  "doi": "10.1016/0006-8993(75)90364-9",
+  "pages": "417–440",
+  "title": "Which elements are excited in electrical stimulation of mammalian central nervous system: A review",
+  "venue": "Brain Research",
+  "volume": "98",
+  "year": 1975
+ },
+ "raspopovic2014": {
+  "authors": [
+   "Raspopovic S",
+   "Capogrosso M",
+   "Petrini FM",
+   "Bonizzato M"
+  ],
+  "doi": "10.1126/scitranslmed.3006820",
+  "pages": "222ra19",
+  "title": "Restoring Natural Sensory Feedback in Real-Time Bidirectional Hand Prostheses",
+  "venue": "Science Translational Medicine",
+  "volume": "6",
+  "year": 2014
+ },
+ "rattay1986": {
+  "authors": [
+   "Rattay F"
+  ],
+  "doi": "10.1109/TBME.1986.325670",
+  "pages": "974–977",
+  "title": "Analysis of Models for External Stimulation of Axons",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "BME-33",
+  "year": 1986
+ },
+ "rattay2013": {
+  "authors": [
+   "Rattay F",
+   "Potrusil T",
+   "Wenger C",
+   "Wise AK"
+  ],
+  "doi": "10.1371/journal.pone.0079256",
+  "pages": "e79256",
+  "pmcid": "PMC3832640",
+  "title": "Impact of Morphometry, Myelinization and Synaptic Current Strength on Spike Conduction in Human and Cat Spiral Ganglion Neurons",
+  "venue": "PLoS ONE",
+  "volume": "8",
+  "year": 2013
+ },
+ "rey2015": {
+  "authors": [
+   "Rey HG",
+   "Pedreira C",
+   "Quian Quiroga R"
+  ],
+  "doi": "10.1016/j.brainresbull.2015.04.007",
+  "pages": "106–117",
+  "pmcid": "PMC4674014",
+  "title": "Past, present and future of spike sorting techniques",
+  "venue": "Brain Research Bulletin",
+  "volume": "119",
+  "year": 2015
+ },
+ "rossi2021": {
+  "authors": [
+   "Rossi S",
+   "Antal A",
+   "Bestmann S",
+   "Bikson M"
+  ],
+  "doi": "10.1016/j.clinph.2020.10.003",
+  "pages": "269–306",
+  "pmcid": "PMC9094636",
+  "title": "Safety and recommendations for TMS use in healthy subjects and patient populations, with updates on training, ethical and regulatory issues: Expert Guidelines",
+  "venue": "Clinical Neurophysiology",
+  "volume": "132",
+  "year": 2021
+ },
+ "rowald2022": {
+  "authors": [
+   "Rowald A",
+   "Komi S",
+   "Demesmaeker R",
+   "Baaklini E"
+  ],
+  "doi": "10.1038/s41591-021-01663-5",
+  "pages": "260–271",
+  "title": "Activity-dependent spinal cord neuromodulation rapidly restores trunk and leg motor functions after complete paralysis",
+  "venue": "Nature Medicine",
+  "volume": "28",
+  "year": 2022
+ },
+ "rubel2022": {
+  "authors": [
+   "Rübel O",
+   "Tritt A",
+   "Ly R",
+   "Dichter BK"
+  ],
+  "doi": "10.7554/eLife.78362",
+  "pages": "e78362",
+  "pmcid": "PMC9531949",
+  "title": "The Neurodata Without Borders ecosystem for neurophysiological data science",
+  "venue": "eLife",
+  "volume": "11",
+  "year": 2022
+ },
+ "rupprecht2021": {
+  "authors": [
+   "Rupprecht P",
+   "Carta S",
+   "Hoffmann A",
+   "Echizen M"
+  ],
+  "doi": "10.1038/s41593-021-00895-5",
+  "pages": "1324–1337",
+  "pmcid": "PMC7611618",
+  "title": "A database and deep learning toolbox for noise-optimized, generalized spike inference from calcium imaging",
+  "venue": "Nature Neuroscience",
+  "volume": "24",
+  "year": 2021
+ },
+ "sadacca2016": {
+  "authors": [
+   "Sadacca BF",
+   "Mukherjee N",
+   "Vladusich T",
+   "Li JX"
+  ],
+  "doi": "10.1523/jneurosci.2265-15.2016",
+  "pages": "655–669",
+  "pmcid": "PMC4719008",
+  "title": "The Behavioral Relevance of Cortical Neural Ensemble Responses Emerges Suddenly",
+  "venue": "The Journal of Neuroscience",
+  "volume": "36",
+  "year": 2016
+ },
+ "sadtler2014": {
+  "authors": [
+   "Sadtler PT",
+   "Quick KM",
+   "Golub MD",
+   "Chase SM"
+  ],
+  "doi": "10.1038/nature13665",
+  "pages": "423–426",
+  "pmcid": "PMC4393644",
+  "title": "Neural constraints on learning",
+  "venue": "Nature",
+  "volume": "512",
+  "year": 2014
+ },
+ "sahel2021": {
+  "authors": [
+   "Sahel JA",
+   "Boulanger-Scemama E",
+   "Pagot C",
+   "Arleo A"
+  ],
+  "doi": "10.1038/s41591-021-01351-4",
+  "pages": "1223–1229",
+  "title": "Partial recovery of visual function in a blind patient after optogenetic therapy",
+  "venue": "Nature Medicine",
+  "volume": "27",
+  "year": 2021
+ },
+ "sakellaridi2019": {
+  "authors": [
+   "Sakellaridi S",
+   "Christopoulos VN",
+   "Aflalo T",
+   "Pejsa KW"
+  ],
+  "doi": "10.1016/j.neuron.2019.02.012",
+  "pages": "694–705.e3",
+  "pmcid": "PMC6922088",
+  "title": "Intrinsic Variable Learning for Brain-Machine Interface Control by Human Anterior Intraparietal Cortex",
+  "venue": "Neuron",
+  "volume": "102",
+  "year": 2019
+ },
+ "satterthwaite2012": {
+  "authors": [
+   "Satterthwaite TD",
+   "Wolf DH",
+   "Loughead J",
+   "Ruparel K"
+  ],
+  "doi": "10.1016/j.neuroimage.2011.12.063",
+  "pages": "623–632",
+  "pmcid": "PMC3746318",
+  "title": "Impact of in-scanner head motion on multiple measures of functional connectivity: Relevance for studies of neurodevelopment in youth",
+  "venue": "NeuroImage",
+  "volume": "60",
+  "year": 2012
+ },
+ "scangos2021": {
+  "authors": [
+   "Scangos KW",
+   "Khambhati AN",
+   "Daly PM",
+   "Makhoul GS"
+  ],
+  "doi": "10.1038/s41591-021-01480-w",
+  "pages": "1696–1700",
+  "pmcid": "PMC11219029",
+  "title": "Closed-loop neuromodulation in an individual with treatment-resistant depression",
+  "venue": "Nature Medicine",
+  "volume": "27",
+  "year": 2021
+ },
+ "schalk2004": {
+  "authors": [
+   "Schalk G",
+   "McFarland DJ",
+   "Hinterberger T",
+   "Birbaumer N"
+  ],
+  "doi": "10.1109/TBME.2004.827072",
+  "pages": "1034–1043",
+  "title": "BCI2000: A General-Purpose Brain-Computer Interface (BCI) System",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "51",
+  "year": 2004
+ },
+ "schirrmeister2017": {
+  "authors": [
+   "Schirrmeister RT",
+   "Springenberg JT",
+   "Fiederer LDJ",
+   "Glasstetter M"
+  ],
+  "doi": "10.1002/hbm.23730",
+  "pages": "5391–5420",
+  "pmcid": "PMC5655781",
+  "title": "Deep learning with convolutional neural networks for EEG decoding and visualization",
+  "venue": "Human Brain Mapping",
+  "volume": "38",
+  "year": 2017
+ },
+ "schneider2023": {
+  "authors": [
+   "Schneider S",
+   "Lee JH",
+   "Mathis MW"
+  ],
+  "doi": "10.1038/s41586-023-06031-6",
+  "pages": "360–368",
+  "pmcid": "PMC10172131",
+  "title": "Learnable latent embeddings for joint behavioural and neural analysis",
+  "venue": "Nature",
+  "volume": "617",
+  "year": 2023
+ },
+ "schreglmann2021": {
+  "authors": [
+   "Schreglmann SR",
+   "Wang D",
+   "Peach RL",
+   "Li J"
+  ],
+  "doi": "10.1038/s41467-020-20581-7",
+  "pages": "363",
+  "pmcid": "PMC7806740",
+  "title": "Non-invasive suppression of essential tremor via phase-locked disruption of its temporal coherence",
+  "venue": "Nature Communications",
+  "volume": "12",
+  "year": 2021
+ },
+ "schwiening2012": {
+  "authors": [
+   "Schwiening CJ"
+  ],
+  "doi": "10.1113/jphysiol.2012.230458",
+  "pages": "2571–2575",
+  "title": "A brief historical perspective: Hodgkin and Huxley",
+  "venue": "The Journal of Physiology",
+  "volume": "590",
+  "year": 2012
+ },
+ "scoville1957": {
+  "authors": [
+   "Scoville WB",
+   "Milner B"
+  ],
+  "doi": "10.1136/jnnp.20.1.11",
+  "pages": "11–21",
+  "pmcid": "PMC497229",
+  "title": "Loss of recent memory after bilateral hippocampal lesions",
+  "venue": "Journal of Neurology, Neurosurgery &amp; Psychiatry",
+  "volume": "20",
+  "year": 1957
+ },
+ "serrano2023": {
+  "authors": [
+   "Serrano-Amenos C",
+   "Heydari P",
+   "Liu CY",
+   "Do AH"
+  ],
+  "doi": "10.1109/tnsre.2023.3323916",
+  "pages": "4029–4039",
+  "title": "Power Budget of a Skull Unit in a Fully-Implantable Brain-Computer Interface: Bio-Heat Model",
+  "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+  "volume": "31",
+  "year": 2023
+ },
+ "serrano2024": {
+  "authors": [
+   "Serrano-Amenos C",
+   "Hu F",
+   "Wang PT",
+   "Heydari P"
+  ],
+  "doi": "10.1007/s10439-024-03528-7",
+  "pages": "2269–2281",
+  "title": "Simulation-Informed Power Budget Estimate of a Fully-Implantable Brain–Computer Interface",
+  "venue": "Annals of Biomedical Engineering",
+  "volume": "52",
+  "year": 2024
+ },
+ "shadlen2016": {
+  "authors": [
+   "Shadlen MN",
+   "Kiani R",
+   "Newsome WT",
+   "Gold JI"
+  ],
+  "doi": "10.1126/science.aad3242",
+  "pages": "1406–1406",
+  "pmcid": "PMC6103430",
+  "title": "Comment on “Single-trial spike trains in parietal cortex reveal discrete steps during decision-making”",
+  "venue": "Science",
+  "volume": "351",
+  "year": 2016
+ },
+ "shannon1949": {
+  "authors": [
+   "Shannon CE"
+  ],
+  "doi": "10.1109/JRPROC.1949.232969",
+  "pages": "10–21",
+  "title": "Communication in the Presence of Noise",
+  "venue": "Proceedings of the IRE",
+  "volume": "37",
+  "year": 1949
+ },
+ "shannon1992": {
+  "authors": [
+   "Shannon RV"
+  ],
+  "doi": "10.1109/10.126616",
+  "pages": "424–426",
+  "title": "A model of safe levels for electrical stimulation",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "39",
+  "year": 1992
+ },
+ "shannonrv1995": {
+  "authors": [
+   "Shannon RV",
+   "Zeng FG",
+   "Kamath V",
+   "Wygonski J"
+  ],
+  "doi": "10.1126/science.270.5234.303",
+  "pages": "303–304",
+  "title": "Speech Recognition with Primarily Temporal Cues",
+  "venue": "Science",
+  "volume": "270",
+  "year": 1995
+ },
+ "siegle2021": {
+  "authors": [
+   "Siegle JH",
+   "Ledochowitsch P",
+   "Jia X",
+   "Millman DJ"
+  ],
+  "doi": "10.7554/elife.69068",
+  "pages": "e69068",
+  "pmcid": "PMC8285106",
+  "title": "Reconciling functional differences in populations of neurons recorded with two-photon imaging and electrophysiology",
+  "venue": "eLife",
+  "volume": "10",
+  "year": 2021
+ },
+ "silversmith2021": {
+  "authors": [
+   "Silversmith DB",
+   "Abiri R",
+   "Hardy NF",
+   "Natraj N"
+  ],
+  "doi": "10.1038/s41587-020-0662-5",
+  "pages": "326–335",
+  "title": "Plug-and-play control of a brain–computer interface through neural map stabilization",
+  "venue": "Nature Biotechnology",
+  "volume": "39",
+  "year": 2021
+ },
+ "simeral2011": {
+  "authors": [
+   "Simeral JD",
+   "Kim SP",
+   "Black MJ",
+   "Donoghue JP"
+  ],
+  "doi": "10.1088/1741-2560/8/2/025027",
+  "pages": "025027",
+  "pmcid": "PMC3715131",
+  "title": "Neural control of cursor trajectory and click by a human with tetraplegia 1000 days after implant of an intracortical microelectrode array",
+  "venue": "Journal of Neural Engineering",
+  "volume": "8",
+  "year": 2011
+ },
+ "simeral2021": {
+  "authors": [
+   "Simeral JD",
+   "Hosman T",
+   "Saab J",
+   "Flesher SN"
+  ],
+  "doi": "10.1109/TBME.2021.3069119",
+  "pages": "2313–2325",
+  "pmcid": "PMC8218873",
+  "title": "Home Use of a Percutaneous Wireless Intracortical Brain-Computer Interface by Individuals With Tetraplegia",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "68",
+  "year": 2021
+ },
+ "simmons2011": {
+  "authors": [
+   "Simmons JP",
+   "Nelson LD",
+   "Simonsohn U"
+  ],
+  "doi": "10.1177/0956797611417632",
+  "pages": "1359–1366",
+  "title": "False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant",
+  "venue": "Psychological Science",
+  "volume": "22",
+  "year": 2011
+ },
+ "slip2021": {
+  "authors": [
+   "Zangrandi A",
+   "D’Alonzo M",
+   "Cipriani C",
+   "Di Pino G"
+  ],
+  "doi": "10.1152/jn.00087.2021",
+  "pages": "477–492",
+  "pmcid": "PMC7613203",
+  "title": "Neurophysiology of slip sensation and grip reaction: insights for hand prosthesis control of slippage",
+  "venue": "Journal of Neurophysiology",
+  "volume": "126",
+  "year": 2021
+ },
+ "smith2002": {
+  "authors": [
+   "Smith ZM",
+   "Delgutte B",
+   "Oxenham AJ"
+  ],
+  "doi": "10.1038/416087a",
+  "pages": "87–90",
+  "pmcid": "PMC2268248",
+  "title": "Chimaeric sounds reveal dichotomies in auditory perception",
+  "venue": "Nature",
+  "volume": "416",
+  "year": 2002
+ },
+ "smith2006": {
+  "authors": [
+   "Smith MA",
+   "Ghazizadeh A",
+   "Shadmehr R"
+  ],
+  "doi": "10.1371/journal.pbio.0040179",
+  "pages": "e179",
+  "pmcid": "PMC1463025",
+  "title": "Interacting Adaptive Processes with Different Timescales Underlie Short-Term Motor Learning",
+  "venue": "PLoS Biology",
+  "volume": "4",
+  "year": 2006
+ },
+ "song2000": {
+  "authors": [
+   "Song S",
+   "Miller KD",
+   "Abbott LF"
+  ],
+  "doi": "10.1038/78829",
+  "pages": "919–926",
+  "title": "Competitive Hebbian learning through spike-timing-dependent synaptic plasticity",
+  "venue": "Nature Neuroscience",
+  "volume": "3",
+  "year": 2000
+ },
+ "song2024": {
+  "authors": [
+   "Song H",
+   "Hsieh TH",
+   "Yeon SH",
+   "Shu T"
+  ],
+  "doi": "10.1038/s41591-024-02994-9",
+  "pages": "2010–2019",
+  "pmcid": "PMC11271427",
+  "title": "Continuous neural control of a bionic limb restores biomimetic gait after amputation",
+  "venue": "Nature Medicine",
+  "volume": "30",
+  "year": 2024
+ },
+ "sponheim2021": {
+  "authors": [
+   "Sponheim C",
+   "Papadourakis V",
+   "Collinger JL",
+   "Downey J"
+  ],
+  "doi": "10.1088/1741-2552/ac3eaf",
+  "pages": "066044",
+  "pmcid": "PMC8981395",
+  "title": "Longevity and reliability of chronic unit recordings using the Utah, intracortical multi-electrode arrays",
+  "venue": "Journal of Neural Engineering",
+  "volume": "18",
+  "year": 2021
+ },
+ "squire2009": {
+  "authors": [
+   "Squire LR"
+  ],
+  "doi": "10.1016/j.neuron.2008.12.023",
+  "pages": "6–9",
+  "pmcid": "PMC2649674",
+  "title": "The Legacy of Patient H.M. for Neuroscience",
+  "venue": "Neuron",
+  "volume": "61",
+  "year": 2009
+ },
+ "stam2007": {
+  "authors": [
+   "Stam CJ",
+   "Nolte G",
+   "Daffertshofer A"
+  ],
+  "doi": "10.1002/hbm.20346",
+  "pages": "1178–1193",
+  "pmcid": "PMC6871367",
+  "title": "Phase lag index: Assessment of functional connectivity from multi channel EEG and MEG with diminished bias from common sources",
+  "venue": "Human Brain Mapping",
+  "volume": "28",
+  "year": 2007
+ },
+ "stanyerretraction": {
+  "authors": [
+   "Stanyer EC",
+   "Baniqued PDE",
+   "Awais M",
+   "Kouara L"
+  ],
+  "doi": "10.1111/jsr.70111",
+  "pages": "e70111",
+  "title": "Retraction: The Impact of Acoustic Stimulation During Sleep on Memory and Sleep Architecture: A Meta-Analysis",
+  "venue": "Journal of Sleep Research",
+  "volume": "35",
+  "year": 2026
+ },
+ "steinemann2024": {
+  "authors": [
+   "Steinemann N",
+   "Stine GM",
+   "Trautmann E",
+   "Zylberberg A"
+  ],
+  "doi": "10.7554/elife.90859",
+  "pages": "RP90859",
+  "pmcid": "PMC11488853",
+  "title": "Direct observation of the neural computations underlying a single decision",
+  "venue": "eLife",
+  "volume": "12",
+  "year": 2024
+ },
+ "steinemanndata": {
+  "authors": [
+   "Steinemann NA, Stine GM, Trautmann EM, et al."
+  ],
+  "title": "Data for “Direct observation of the neural computations underlying a single decision”",
+  "url": "https://doi.org/10.5281/zenodo.13207505",
+  "year": 2024
+ },
+ "steinmetz2017": {
+  "authors": [
+   "Steinmetz NA",
+   "Buetfering C",
+   "Lecoq J",
+   "Lee CR"
+  ],
+  "doi": "10.1523/eneuro.0207-17.2017",
+  "pages": "ENEURO.0207–17.2017",
+  "pmcid": "PMC5604087",
+  "title": "Aberrant Cortical Activity in Multiple GCaMP6-Expressing Transgenic Mouse Lines",
+  "venue": "eneuro",
+  "volume": "4",
+  "year": 2017
+ },
+ "steinmetz2021": {
+  "authors": [
+   "Steinmetz NA",
+   "Aydin C",
+   "Lebedeva A",
+   "Okun M"
+  ],
+  "doi": "10.1126/science.abf4588",
+  "pages": "eabf4588",
+  "pmcid": "PMC8244810",
+  "title": "Neuropixels 2.0: A miniaturized high-density probe for stable, long-term brain recordings",
+  "venue": "Science",
+  "volume": "372",
+  "year": 2021
+ },
+ "stevenson2011": {
+  "authors": [
+   "Stevenson IH",
+   "Kording KP"
+  ],
+  "doi": "10.1038/nn.2731",
+  "pages": "139–142",
+  "pmcid": "PMC3410539",
+  "title": "How advances in neural recording affect data analysis",
+  "venue": "Nature Neuroscience",
+  "volume": "14",
+  "year": 2011
+ },
+ "stivers2009": {
+  "authors": [
+   "Stivers T",
+   "Enfield NJ",
+   "Brown P",
+   "Englert C"
+  ],
+  "doi": "10.1073/pnas.0903616106",
+  "pages": "10587–10592",
+  "pmcid": "PMC2705608",
+  "title": "Universals and cultural variation in turn-taking in conversation",
+  "venue": "Proceedings of the National Academy of Sciences",
+  "volume": "106",
+  "year": 2009
+ },
+ "strogatz2000": {
+  "authors": [
+   "Strogatz SH"
+  ],
+  "doi": "10.1016/S0167-2789(00)00094-4",
+  "pages": "1–20",
+  "title": "From Kuramoto to Crawford: exploring the onset of synchronization in populations of coupled oscillators",
+  "venue": "Physica D: Nonlinear Phenomena",
+  "volume": "143",
+  "year": 2000
+ },
+ "tang2023": {
+  "authors": [
+   "Tang J",
+   "LeBel A",
+   "Jain S",
+   "Huth AG"
+  ],
+  "doi": "10.1038/s41593-023-01304-9",
+  "pages": "858–866",
+  "pmcid": "PMC11304553",
+  "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+  "venue": "Nature Neuroscience",
+  "volume": "26",
+  "year": 2023
+ },
+ "tanner2015": {
+  "authors": [
+   "Tanner D",
+   "Morgan‐Short K",
+   "Luck SJ"
+  ],
+  "doi": "10.1111/psyp.12437",
+  "pages": "997–1009",
+  "pmcid": "PMC4506207",
+  "title": "How inappropriate high‐pass filters can produce artifactual effects and incorrect conclusions in ERP studies of language and cognition",
+  "venue": "Psychophysiology",
+  "volume": "52",
+  "year": 2015
+ },
+ "tao2005": {
+  "authors": [
+   "Tao JX",
+   "Ray A",
+   "Hawes‐Ebersole S",
+   "Ebersole JS"
+  ],
+  "doi": "10.1111/j.1528-1167.2005.11404.x",
+  "pages": "669–676",
+  "title": "Intracranial EEG Substrates of Scalp EEG Interictal Spikes",
+  "venue": "Epilepsia",
+  "volume": "46",
+  "year": 2005
+ },
+ "taylor2014": {
+  "authors": [
+   "Taylor JA",
+   "Krakauer JW",
+   "Ivry RB"
+  ],
+  "doi": "10.1523/JNEUROSCI.3619-13.2014",
+  "pages": "3023–3032",
+  "pmcid": "PMC3931506",
+  "title": "Explicit and Implicit Contributions to Learning in a Sensorimotor Adaptation Task",
+  "venue": "The Journal of Neuroscience",
+  "volume": "34",
+  "year": 2014
+ },
+ "taylor2022": {
+  "authors": [
+   "Taylor AJ",
+   "Kim JH",
+   "Ress D"
+  ],
+  "doi": "10.1002/hbm.26047",
+  "pages": "4924–4942",
+  "pmcid": "PMC9582369",
+  "title": "Temporal stability of the hemodynamic response function across the majority of human cerebral cortex",
+  "venue": "Human Brain Mapping",
+  "volume": "43",
+  "year": 2022
+ },
+ "temmar2025": {
+  "authors": [
+   "Temmar H, Wang Y, Gill N, Mellon NB"
+  ],
+  "title": "Long-term Intracortical Neural activity and Kinematics (LINK): An intracortical neural dataset for chronic brain-machine interfaces, neuroscience, and machine learning",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13322217/",
+  "year": 2025
+ },
+ "thompson2019": {
+  "authors": [
+   "Thompson MC"
+  ],
+  "doi": "10.1007/s11948-018-0061-1",
+  "pages": "1217–1233",
+  "title": "Critiquing the Concept of BCI Illiteracy",
+  "venue": "Science and Engineering Ethics",
+  "volume": "25",
+  "year": 2019
+ },
+ "tinkhauser2017": {
+  "authors": [
+   "Tinkhauser G",
+   "Pogosyan A",
+   "Little S",
+   "Beudel M"
+  ],
+  "doi": "10.1093/brain/awx010",
+  "pages": "1053–1067",
+  "pmcid": "PMC5382944",
+  "title": "The modulatory effect of adaptive deep brain stimulation on beta bursts in Parkinson’s disease",
+  "venue": "Brain",
+  "volume": "140",
+  "year": 2017
+ },
+ "trautmann2019": {
+  "authors": [
+   "Trautmann EM",
+   "Stavisky SD",
+   "Lahiri S",
+   "Ames KC"
+  ],
+  "doi": "10.1016/j.neuron.2019.05.003",
+  "pages": "292–308.e4",
+  "pmcid": "PMC7002296",
+  "title": "Accurate Estimation of Neural Population Dynamics without Spike Sorting",
+  "venue": "Neuron",
+  "volume": "103",
+  "year": 2019
+ },
+ "trautmann2021": {
+  "authors": [
+   "Trautmann EM",
+   "O’Shea DJ",
+   "Sun X",
+   "Marshel JH"
+  ],
+  "doi": "10.1038/s41467-021-23884-5",
+  "pages": "3689",
+  "pmcid": "PMC8211867",
+  "title": "Dendritic calcium signals in rhesus macaque motor cortex drive an optical brain-computer interface",
+  "venue": "Nature Communications",
+  "volume": "12",
+  "year": 2021
+ },
+ "tsien1998": {
+  "authors": [
+   "Tsien RY"
+  ],
+  "doi": "10.1146/annurev.biochem.67.1.509",
+  "pages": "509–544",
+  "title": "The green fluorescent protein",
+  "venue": "Annual Review of Biochemistry",
+  "volume": "67",
+  "year": 1998
+ },
+ "twoecg2020": {
+  "authors": [
+   "Babusiak B",
+   "Borik S",
+   "Smondrk M"
+  ],
+  "doi": "10.3390/s20082386",
+  "pages": "2386",
+  "pmcid": "PMC7219345",
+  "title": "Two-Electrode ECG for Ambulatory Monitoring with Minimal Hardware Complexity",
+  "venue": "Sensors",
+  "volume": "20",
+  "year": 2020
+ },
+ "ucla": {
+  "authors": [
+   "UCLA Samueli Newsroom"
+  ],
+  "title": "Cerebral connections: UCLA engineers tap into rich legacy of brain-computer interface technology",
+  "url": "https://samueli.ucla.edu/brain-computer-interface/",
+  "venue": "UCLA Samueli School of Engineering",
+  "year": 2019
+ },
+ "unescobrochure": {
+  "authors": [
+   "Canadian, German and UK National Commissions for UNESCO"
+  ],
+  "title": "The UNESCO Recommendation on the Ethics of Neurotechnology (brochure)",
+  "url": "https://unesco.org.uk/resources/the-ethics-of-neurotechnology-technological-change-serving-humanity",
+  "venue": "UNESCO",
+  "year": 2026
+ },
+ "uriguen2015": {
+  "authors": [
+   "Urigüen JA",
+   "Garcia-Zapirain B"
+  ],
+  "doi": "10.1088/1741-2560/12/3/031001",
+  "pages": "031001",
+  "title": "EEG artifact removal—state-of-the-art and guidelines",
+  "venue": "Journal of Neural Engineering",
+  "volume": "12",
+  "year": 2015
+ },
+ "usakli2010": {
+  "authors": [
+   "Usakli AB"
+  ],
+  "doi": "10.1155/2010/630649",
+  "pages": "1–7",
+  "pmcid": "PMC2817545",
+  "title": "Improvement of EEG Signal Acquisition: An Electrical Aspect for State of the Art of Front End",
+  "venue": "Computational Intelligence and Neuroscience",
+  "volume": "2010",
+  "year": 2010
+ },
+ "vanrijn1990": {
+  "authors": [
+   "Metting van Rijn AC",
+   "Peper A",
+   "Grimbergen CA"
+  ],
+  "doi": "10.1007/BF02441961",
+  "pages": "389–397",
+  "title": "High-quality recording of bioelectric events. Part 1: Interference reduction, theory and practice",
+  "venue": "Medical &amp; Biological Engineering &amp; Computing",
+  "volume": "28",
+  "year": 1990
+ },
+ "varoquaux2018": {
+  "authors": [
+   "Varoquaux G"
+  ],
+  "doi": "10.1016/j.neuroimage.2017.06.061",
+  "pages": "68–77",
+  "title": "Cross-validation failure: Small sample sizes lead to large error bars",
+  "venue": "NeuroImage",
+  "volume": "180",
+  "year": 2018
+ },
+ "vidal1973": {
+  "authors": [
+   "Vidal JJ"
+  ],
+  "doi": "10.1146/annurev.bb.02.060173.001105",
+  "pages": "157–180",
+  "title": "Toward Direct Brain-Computer Communication",
+  "venue": "Annual Review of Biophysics and Bioengineering",
+  "volume": "2",
+  "year": 1973
+ },
+ "vidaurre2010": {
+  "authors": [
+   "Vidaurre C",
+   "Blankertz B"
+  ],
+  "doi": "10.1007/s10548-009-0121-6",
+  "pages": "194–198",
+  "pmcid": "PMC2874052",
+  "title": "Towards a Cure for BCI Illiteracy",
+  "venue": "Brain Topography",
+  "volume": "23",
+  "year": 2010
+ },
+ "vinck2011": {
+  "authors": [
+   "Vinck M",
+   "Oostenveld R",
+   "van Wingerden M",
+   "Battaglia F"
+  ],
+  "doi": "10.1016/j.neuroimage.2011.01.055",
+  "pages": "1548–1565",
+  "title": "An improved index of phase-synchronization for electrophysiological data in the presence of volume-conduction, noise and sample-size bias",
+  "venue": "NeuroImage",
+  "volume": "55",
+  "year": 2011
+ },
+ "vinograd2024": {
+  "authors": [
+   "Vinograd A",
+   "Nair A",
+   "Kim JH",
+   "Linderman SW"
+  ],
+  "doi": "10.1038/s41586-024-07915-x",
+  "pages": "910–918",
+  "pmcid": "PMC11499281",
+  "title": "Causal evidence of a line attractor encoding an affective state",
+  "venue": "Nature",
+  "volume": "634",
+  "year": 2024
+ },
+ "voroslakos2018": {
+  "authors": [
+   "Vöröslakos M",
+   "Takeuchi Y",
+   "Brinyiczki K",
+   "Zombori T"
+  ],
+  "doi": "10.1038/s41467-018-02928-3",
+  "pages": "483",
+  "pmcid": "PMC5797140",
+  "title": "Direct effects of transcranial electric stimulation on brain circuits in rats and humans",
+  "venue": "Nature Communications",
+  "volume": "9",
+  "year": 2018
+ },
+ "wairagkar2025": {
+  "authors": [
+   "Wairagkar M",
+   "Card NS",
+   "Singer-Clark T",
+   "Hou X"
+  ],
+  "doi": "10.1038/s41586-025-09127-3",
+  "pages": "145–152",
+  "pmcid": "PMC12369848",
+  "title": "An instantaneous voice-synthesis neuroprosthesis",
+  "venue": "Nature",
+  "volume": "644",
+  "year": 2025
+ },
+ "wang2010": {
+  "authors": [
+   "Wang XJ"
+  ],
+  "doi": "10.1152/physrev.00035.2008",
+  "pages": "1195–1268",
+  "pmcid": "PMC2923921",
+  "title": "Neurophysiological and Computational Principles of Cortical Rhythms in Cognition",
+  "venue": "Physiological Reviews",
+  "volume": "90",
+  "year": 2010
+ },
+ "waxman1980": {
+  "authors": [
+   "Waxman SG"
+  ],
+  "doi": "10.1002/mus.880030207",
+  "pages": "141–150",
+  "title": "Determinants of conduction velocity in myelinated nerve fibers",
+  "venue": "Muscle &amp; Nerve",
+  "volume": "3",
+  "year": 1980
+ },
+ "weerasinghe2019": {
+  "authors": [
+   "Weerasinghe G",
+   "Duchet B",
+   "Cagnan H",
+   "Brown P"
+  ],
+  "doi": "10.1371/journal.pcbi.1006575",
+  "pages": "e1006575",
+  "pmcid": "PMC6701819",
+  "title": "Predicting the effects of deep brain stimulation using a reduced coupled oscillator model",
+  "venue": "PLOS Computational Biology",
+  "volume": "15",
+  "year": 2019
+ },
+ "welch1967": {
+  "authors": [
+   "Welch P"
+  ],
+  "doi": "10.1109/TAU.1967.1161901",
+  "pages": "70–73",
+  "title": "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms",
+  "venue": "IEEE Transactions on Audio and Electroacoustics",
+  "volume": "15",
+  "year": 1967
+ },
+ "whitham2007": {
+  "authors": [
+   "Whitham EM",
+   "Pope KJ",
+   "Fitzgibbon SP",
+   "Lewis T"
+  ],
+  "doi": "10.1016/j.clinph.2007.04.027",
+  "pages": "1877–1888",
+  "title": "Scalp electrical recording during paralysis: Quantitative evidence that EEG frequencies above 20 Hz are contaminated by EMG",
+  "venue": "Clinical Neurophysiology",
+  "volume": "118",
+  "year": 2007
+ },
+ "widmann2015": {
+  "authors": [
+   "Widmann A",
+   "Schröger E",
+   "Maess B"
+  ],
+  "doi": "10.1016/j.jneumeth.2014.08.002",
+  "pages": "34–46",
+  "title": "Digital filter design for electrophysiological data – a practical approach",
+  "venue": "Journal of Neuroscience Methods",
+  "volume": "250",
+  "year": 2015
+ },
+ "wilkinson2016": {
+  "authors": [
+   "Wilkinson MD",
+   "Dumontier M",
+   "Aalbersberg IJ",
+   "Appleton G"
+  ],
+  "doi": "10.1038/sdata.2016.18",
+  "pages": "160018",
+  "pmcid": "PMC4792175",
+  "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+  "venue": "Scientific Data",
+  "volume": "3",
+  "year": 2016
+ },
+ "willett2020": {
+  "authors": [
+   "Willett FR",
+   "Deo DR",
+   "Avansino DT",
+   "Rezaii P"
+  ],
+  "doi": "10.1016/j.cell.2020.02.043",
+  "pages": "396–409.e26",
+  "pmcid": "PMC7166199",
+  "title": "Hand Knob Area of Premotor Cortex Represents the Whole Body in a Compositional Way",
+  "venue": "Cell",
+  "volume": "181",
+  "year": 2020
+ },
+ "willett2021": {
+  "authors": [
+   "Willett FR",
+   "Avansino DT",
+   "Hochberg LR",
+   "Henderson JM"
+  ],
+  "doi": "10.1038/s41586-021-03506-2",
+  "pages": "249–254",
+  "pmcid": "PMC8163299",
+  "title": "High-performance brain-to-text communication via handwriting",
+  "venue": "Nature",
+  "volume": "593",
+  "year": 2021
+ },
+ "willett2023": {
+  "authors": [
+   "Willett FR",
+   "Kunz EM",
+   "Fan C",
+   "Avansino DT"
+  ],
+  "doi": "10.1038/s41586-023-06377-x",
+  "pages": "1031–1036",
+  "pmcid": "PMC10468393",
+  "title": "A high-performance speech neuroprosthesis",
+  "venue": "Nature",
+  "volume": "620",
+  "year": 2023
+ },
+ "willett2024": {
+  "authors": [
+   "Willett FR",
+   "Li J",
+   "Le T",
+   "Fan C"
+  ],
+  "title": "Brain-to-Text Benchmark ’24: Lessons Learned",
+  "url": "https://arxiv.org/abs/2412.17227",
+  "venue": "arXiv",
+  "year": 2024
+ },
+ "willettdata": {
+  "authors": [
+   "Willett F",
+   "Kunz E",
+   "Fan C"
+  ],
+  "title": "Data for: A high-performance speech neuroprosthesis",
+  "url": "https://datadryad.org/stash/dataset/doi:10.5061/dryad.x69p8czpq",
+  "venue": "Dryad",
+  "year": 2023
+ },
+ "wilson2008": {
+  "authors": [
+   "Wilson BS",
+   "Dorman MF"
+  ],
+  "doi": "10.1016/j.heares.2008.06.005",
+  "pages": "3–21",
+  "pmcid": "PMC3707130",
+  "title": "Cochlear implants: A remarkable past and a brilliant future",
+  "venue": "Hearing Research",
+  "volume": "242",
+  "year": 2008
+ },
+ "wilson2025": {
+  "authors": [
+   "Wilson GH",
+   "Stein EA",
+   "Kamdar F",
+   "Avansino DT"
+  ],
+  "doi": "10.1038/s41551-025-01536-z",
+  "pages": "1466–1484",
+  "pmcid": "PMC13375652",
+  "title": "Long-term unsupervised recalibration of cursor-based intracortical brain–computer interfaces using a hidden Markov model",
+  "venue": "Nature Biomedical Engineering",
+  "volume": "10",
+  "year": 2025
+ },
+ "wilt2013": {
+  "authors": [
+   "Wilt B",
+   "Fitzgerald J",
+   "Schnitzer M"
+  ],
+  "doi": "10.1016/j.bpj.2012.07.058",
+  "pages": "51–62",
+  "pmcid": "PMC3540268",
+  "title": "Photon Shot Noise Limits on Optical Detection of Neuronal Spikes and Estimation of Spike Timing",
+  "venue": "Biophysical Journal",
+  "volume": "104",
+  "year": 2013
+ },
+ "winterwebster1983": {
+  "authors": [
+   "Winter BB",
+   "Webster JG"
+  ],
+  "doi": "10.1109/TBME.1983.325168",
+  "pages": "62–66",
+  "title": "Driven-right-leg circuit design",
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "BME-30",
+  "year": 1983
+ },
+ "wolpaw2002": {
+  "authors": [
+   "Wolpaw JR",
+   "Birbaumer N",
+   "McFarland DJ",
+   "Pfurtscheller G"
+  ],
+  "doi": "10.1016/S1388-2457(02)00057-3",
+  "pages": "767–791",
+  "title": "Brain–computer interfaces for communication and control",
+  "venue": "Clinical Neurophysiology",
+  "volume": "113",
+  "year": 2002
+ },
+ "wu2006": {
+  "authors": [
+   "Wu W",
+   "Gao Y",
+   "Bienenstock E",
+   "Donoghue JP"
+  ],
+  "doi": "10.1162/089976606774841585",
+  "pages": "80–118",
+  "title": "Bayesian Population Decoding of Motor Cortical Activity Using a Kalman Filter",
+  "venue": "Neural Computation",
+  "volume": "18",
+  "year": 2006
+ },
+ "wunderlin2021": {
+  "authors": [
+   "Wunderlin M",
+   "Züst MA",
+   "Hertenstein E",
+   "Fehér KD"
+  ],
+  "doi": "10.1093/sleep/zsaa296",
+  "pages": "zsaa296",
+  "title": "Modulating overnight memory consolidation by acoustic stimulation during slow-wave sleep: a systematic review and meta-analysis",
+  "venue": "Sleep",
+  "volume": "44",
+  "year": 2021
+ },
+ "wurzman2016": {
+  "authors": [
+   "Wurzman R",
+   "Hamilton RH",
+   "Pascual‐Leone A",
+   "Fox MD"
+  ],
+  "doi": "10.1002/ana.24689",
+  "pages": "1–4",
+  "pmcid": "PMC6050584",
+  "title": "An open letter concerning do‐it‐yourself users of transcranial direct current stimulation",
+  "venue": "Annals of Neurology",
+  "volume": "80",
+  "year": 2016
+ },
+ "yuste2017": {
+  "authors": [
+   "Yuste R",
+   "Goering S",
+   "Arcas BAy",
+   "Bi G"
+  ],
+  "doi": "10.1038/551159a",
+  "pages": "159–163",
+  "pmcid": "PMC8021272",
+  "title": "Four ethical priorities for neurotechnologies and AI",
+  "venue": "Nature",
+  "volume": "551",
+  "year": 2017
+ },
+ "zander2011": {
+  "authors": [
+   "Zander TO",
+   "Kothe C"
+  ],
+  "doi": "10.1088/1741-2560/8/2/025005",
+  "pages": "025005",
+  "title": "Towards passive brain–computer interfaces: applying brain–computer interface technology to human–machine systems in general",
+  "venue": "Journal of Neural Engineering",
+  "volume": "8",
+  "year": 2011
+ },
+ "zanos2018": {
+  "authors": [
+   "Zanos S",
+   "Rembado I",
+   "Chen D",
+   "Fetz EE"
+  ],
+  "doi": "10.1016/j.cub.2018.07.009",
+  "pages": "2515–2526.e4",
+  "pmcid": "PMC6108550",
+  "title": "Phase-Locked Stimulation during Cortical Beta Oscillations Produces Bidirectional Synaptic Plasticity in Awake Monkeys",
+  "venue": "Current Biology",
+  "volume": "28",
+  "year": 2018
+ },
+ "zhang1995": {
+  "authors": [
+   "Zhang Z"
+  ],
+  "doi": "10.1088/0031-9155/40/3/001",
+  "pages": "335–349",
+  "title": "A fast method to compute surface potentials generated by dipoles within multilayer anisotropic spheres",
+  "venue": "Physics in Medicine and Biology",
+  "volume": "40",
+  "year": 1995
+ },
+ "zhang2023": {
+  "authors": [
+   "Zhang Y",
+   "Rózsa M",
+   "Liang Y",
+   "Bushey D"
+  ],
+  "doi": "10.1038/s41586-023-05828-9",
+  "pages": "884–891",
+  "pmcid": "PMC10060165",
+  "title": "Fast and sensitive GCaMP calcium indicators for imaging neural populations",
+  "venue": "Nature",
+  "volume": "615",
+  "year": 2023
+ },
+ "zoltowski2019": {
+  "authors": [
+   "Zoltowski DM",
+   "Latimer KW",
+   "Yates JL",
+   "Huk AC"
+  ],
+  "doi": "10.1016/j.neuron.2019.04.031",
+  "pages": "1249–1258.e10",
+  "title": "Discrete Stepping and Nonlinear Ramping Dynamics Underlie Spiking Responses of LIP Neurons during Decision-Making",
+  "venue": "Neuron",
+  "volume": "102",
+  "year": 2019
+ },
+ "zrenner2018": {
+  "authors": [
+   "Zrenner C",
+   "Desideri D",
+   "Belardinelli P",
+   "Ziemann U"
+  ],
+  "doi": "10.1016/j.brs.2017.11.016",
+  "pages": "374–389",
+  "title": "Real-time EEG-defined excitability states determine efficacy of TMS-induced plasticity in human motor cortex",
+  "venue": "Brain Stimulation",
+  "volume": "11",
+  "year": 2018
+ },
+ "zrenner2020truth": {
+  "authors": [
+   "Zrenner C",
+   "Galevska D",
+   "Nieminen JO",
+   "Baur D"
+  ],
+  "doi": "10.1016/j.neuroimage.2020.116761",
+  "pages": "116761",
+  "pmcid": "PMC7284312",
+  "title": "The shaky ground truth of real-time phase estimation",
+  "venue": "NeuroImage",
+  "volume": "214",
+  "year": 2020
+ },
+ "zrenner2023": {
+  "authors": [
+   "Zrenner C",
+   "Kozák G",
+   "Schaworonkow N",
+   "Metsomaa J"
+  ],
+  "doi": "10.1016/j.neuroimage.2022.119805",
+  "pages": "119805",
+  "title": "Corticospinal excitability is highest at the early rising phase of sensorimotor µ-rhythm",
+  "venue": "NeuroImage",
+  "volume": "266",
+  "year": 2023
+ }
+}

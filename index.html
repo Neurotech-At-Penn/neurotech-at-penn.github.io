@@ -1,251 +1,346 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Neurotech @ Penn</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #080f20;
-      color: white;
-      line-height: 1.6;
-    }
-
-    header {
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #101b33;
-      position: sticky;
-      top: 0;
-    }
-
-    .logo {
-      color: #64d9ff;
-      font-size: 23px;
-      font-weight: bold;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: #64d9ff;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 110px 20px;
-      background: linear-gradient(135deg, #101b33, #24205a);
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 7vw, 65px);
-      margin-bottom: 15px;
-    }
-
-    .hero h1 span {
-      color: #64d9ff;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto 28px;
-      color: #c5d3eb;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 28px;
-      background: #43c7f5;
-      color: #081225;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    section {
-      padding: 75px 10%;
-    }
-
-    section h2 {
-      color: #64d9ff;
-      font-size: 32px;
-      margin-bottom: 20px;
-    }
-
-    section p {
-      color: #c5d3eb;
-      max-width: 800px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns:
-        repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-      margin-top: 30px;
-    }
-
-    .card {
-      background: #14213d;
-      border: 1px solid #293b60;
-      padding: 25px;
-      border-radius: 12px;
-    }
-
-    .card h3 {
-      color: #64d9ff;
-      margin-bottom: 12px;
-    }
-
-    #join {
-      text-align: center;
-      background: #101b33;
-    }
-
-    #join p {
-      margin: 0 auto 25px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #9aabc7;
-      font-size: 13px;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      nav a {
-        margin: 0 7px;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neurotech@Penn · Brain–computer interfaces at the University of Pennsylvania</title>
+  <meta name="description" content="Neurotech@Penn is a student community at the University of Pennsylvania building brain–computer interfaces and neurotechnology through projects, hackathons and talks.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/">
+  <link rel="icon" href="favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Neurotech@Penn · Brain–computer interfaces at the University of Pennsylvania">
+  <meta property="og:description" content="Neurotech@Penn is a student community at the University of Pennsylvania building brain–computer interfaces and neurotechnology through projects, hackathons and talks.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  
 </head>
-
-<body>
-
-  <header>
-    <div class="logo">Neurotech @ Penn</div>
-
-    <nav>
-      <a href="#about">About</a>
-      <a href="#activities">Activities</a>
-      <a href="#projects">Projects</a>
-      <a href="#join">Join Us</a>
-    </nav>
-  </header>
-
-  <div class="hero">
-    <h1>Exploring the <span>Future</span><br>
-    of the Human Brain</h1>
-
-    <p>
-      Welcome to Penn's first Neurotech Club!
-      We bring together students interested in
-      neuroscience, engineering, artificial intelligence,
-      and brain-computer interfaces!
-    </p>
-
-    <a href="#join" class="btn">Get Involved</a>
-  </div>
-
-  <section id="about">
-    <h2>About Us</h2>
-
-    <p>
-      We are a community of curious students passionate
-      about understanding the brain and developing
-      technologies that connect neuroscience with
-      engineering and innovation.
-
-      Whether you study biology, computer science,
-      engineering, or psychology, there's a place for you!
-    </p>
-  </section>
-
-  <section id="activities">
-    <h2>What We Do</h2>
-
-    <div class="cards">
-
-      <div class="card">
-        <h3>🧠 Workshops</h3>
-        <p>
-          Learn about EEG, neural signals,
-          neuroscience, and brain-computer interfaces.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>🔬 Research</h3>
-        <p>
-          Explore emerging research in neurotechnology
-          and discover new scientific developments.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>💻 Projects</h3>
-        <p>
-          Collaborate with other students to build
-          exciting neurotechnology projects.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2>Our Projects</h2>
-
-    <p>
-      From EEG experiments to brain-computer interfaces,
-      we aim to turn innovative ideas into reality.
-
-      Check back soon to see what our members are building!
-    </p>
-  </section>
-
-  <section id="join">
-    <h2>Interested in Joining?</h2>
-
-    <p>
-      You don't need previous experience.
-      Just bring your curiosity and enthusiasm!
-    </p>
-
-    <a class="btn"
-       href="https://pennclubs.com/club/neurotechpenn-nap/"
-       target="_blank"
-       rel="noopener noreferrer">
-       Join Neurotech Penn
+<body data-header="dark">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header on-dark">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
     </a>
-  </section>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="penn.html">Neuro at Penn</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="primer/index.html">Primer</a></li>
+        <li><a class="nav-cta" href="join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="hero" aria-label="Introduction">
+  <canvas id="eeg" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <span class="rec"><i></i> Live · 10 ch · <span data-rec-clock>00:00:00</span></span>
+    <h1 data-split>We build things that <em>listen</em> to the&nbsp;brain.</h1>
+    <div class="hero-bottom">
+      <p>Neurotech@Penn is a student community of engineers, neuroscientists, coders and the stubbornly curious, building brain–computer interfaces at the University of Pennsylvania. From your first EEG recording to a hackathon in San Francisco.</p>
+      <div class="btn-row">
+        <a class="btn btn--aqua" href="join.html">Join the club <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="projects.html">See what we build</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span class="hint-fine">Move your cursor over the signal · <b>click</b> to evoke a response</span><span class="hint-touch"><b>Tap</b> the signal to evoke a response</span>
+      <span>Next up: <b data-next-event>see the events page</b></span>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    © 2026 Neurotech @ Penn | All Rights Reserved
-  </footer>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" data-banner><div class="tick-set"><span class="tick">EEG</span><span class="tick">Spike sorting</span><span class="tick">EMG</span><span class="tick">Deep brain stimulation</span><span class="tick">Neural decoding</span><span class="tick">Prosthetics</span></div></div>
+</div>
 
+<section class="section">
+  <div class="wrap">
+    <div class="split split--wide">
+      <div>
+        <span class="kicker">What this is</span>
+        <h2 class="u-mt reveal" style="max-width:18ch">A place to <em>learn</em> neurotech by building it.</h2>
+      </div>
+      <div class="prose reveal" style="padding-top:44px">
+        <p class="lede" style="color:var(--text)">Brain–computer interfaces used to live only in labs with seven-figure budgets. Now a student can record their own brainwaves with a few hundred dollars of hardware and an afternoon.</p>
+        <p class="muted">We started in fall 2025 because Penn has world-class neuroscience and world-class engineering, but no place where undergrads and grad students could simply get their hands on the hardware and build together. Bring a background in anything. We'll teach you the rest.</p>
+        <p class="u-mt"><a class="link-arrow" href="about.html">Our story and team <span>↗</span></a></p>
+      </div>
+    </div>
+    <div class="stats u-mt-xl" data-render="stats">
+      <div class="stat"><div class="stat-num">90<sup>+</sup></div><p class="stat-label">students registered on Penn Clubs</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper2">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">What we do</span>
+        <h2>Four ways in.</h2>
+      </div>
+      <p class="lede">Most members do a bit of everything. Pick a door, or walk through all of them.</p>
+    </div>
+    <div class="rows reveal-stagger">
+      <a class="row" href="projects.html" style="text-decoration:none">
+        <span class="row-num">01 / Build</span>
+        <h3>Project teams</h3>
+        <p>A small team, one semester, one thing that has to run at the end. So far: music that follows your focus, a game you play through a neural decoder, and a program that works out which finger is moving.</p>
+        <span class="row-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 22 22 6M10 6h12v12"/></svg></span>
+      </a>
+      <a class="row" href="primer/index.html" style="text-decoration:none">
+        <span class="row-num">02 / Learn</span>
+        <h3>The Primer</h3>
+        <p>A free course we wrote ourselves. It starts with a single neuron and ends at a robotic hand, with 66 simulations to play with on the way. You don't need to know anything first.</p>
+        <span class="row-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 22 22 6M10 6h12v12"/></svg></span>
+      </a>
+      <a class="row" href="events.html#neurohack" style="text-decoration:none">
+        <span class="row-num">03 / Compete</span>
+        <h3>Global NeuroHack</h3>
+        <p>48 hours in San Francisco, with student teams from around the world. We help organize it, and we send people from Penn every year. The next one is in April 2027.</p>
+        <span class="row-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 22 22 6M10 6h12v12"/></svg></span>
+      </a>
+      <a class="row" href="events.html" style="text-decoration:none">
+        <span class="row-num">04 / Listen</span>
+        <h3>Talks &amp; papers</h3>
+        <p>Researchers and people from industry tell us what they're working on. Some weeks we pick one paper and read it together. Everyone's welcome, and nobody checks whether you did the reading.</p>
+        <span class="row-icon"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 22 22 6M10 6h12v12"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep" id="primer">
+  <div class="wrap">
+    <div class="split" style="align-items:center">
+      <div>
+        <span class="kicker">The Neurotech Primer</span>
+        <h2 class="u-mt" style="max-width:13ch">From one neuron to a <em>robotic hand.</em></h2>
+        <p class="lede u-mt">Our free course for new members, and for anyone else. Twelve chapters follow a signal from the cell that makes it to the machine that uses it. Seven more go deeper, with real recordings to work on. You get 66 simulations to play with and break, and a list of sources at the end of every chapter.</p>
+        <div class="btn-row u-mt-l">
+          <a class="btn btn--aqua" href="primer/loop.html">Start with Chapter 0 <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="primer/index.html">See the whole course</a>
+        </div>
+      </div>
+      <div class="reveal">
+<svg class="cap-map" viewBox="0 0 600 526" role="group" aria-label="Course map">
+<defs><radialGradient id="cap-fill" cx=".5" cy=".62" r=".62"><stop offset="0" stop-color="#0a338c"/><stop offset="1" stop-color="#03153f"/></radialGradient></defs>
+<g fill="none" stroke="rgba(240,238,233,.5)" stroke-width="2.5"><ellipse cx="65" cy="296" rx="30" ry="50"/><ellipse cx="535" cy="296" rx="30" ry="50"/><path d="M268 84L300 40L332 84" stroke-linejoin="round"/></g>
+<circle cx="300" cy="292" r="214" fill="url(#cap-fill)" stroke="rgba(240,238,233,.72)" stroke-width="3"/>
+<g fill="none" stroke="rgba(240,238,233,.09)"><circle cx="300" cy="292" r="51"/><circle cx="300" cy="292" r="98"/><circle cx="300" cy="292" r="197"/></g>
+<path d="M349.0 157.3A143.4 143.4 0 0 1 251.0 426.7A143.4 143.4 0 0 1 349.0 157.3" fill="none" stroke="rgba(240,238,233,.3)" stroke-width="1.5"/><circle class="spark" r="5" fill="#f3d36b"><animateMotion dur="14s" repeatCount="indefinite" path="M349.0 157.3A143.4 143.4 0 0 1 251.0 426.7A143.4 143.4 0 0 1 349.0 157.3"/></circle>
+<a href="primer/loop.html" aria-label="Chapter 0: The loop" style="--c:#f0eee9"><title>The loop</title><circle class="hit" cx="300.0" cy="292.0" r="36"/><circle class="dot" cx="300.0" cy="292.0" r="21"/><text class="n" x="300.0" y="299.0">0</text><text class="l" x="300.0" y="332.0">The loop</text></a>
+<a href="primer/neurons.html" aria-label="Chapter 1: Neurons" style="--c:#85ced1"><title>Neurons</title><circle class="hit" cx="349.0" cy="157.3" r="36"/><circle class="dot" cx="349.0" cy="157.3" r="21"/><text class="n" x="349.0" y="164.3">1</text><text class="l" x="349.0" y="197.3">Neurons</text></a>
+<a href="primer/brain.html" aria-label="Chapter 2: The brain" style="--c:#85ced1"><title>The brain</title><circle class="hit" cx="424.2" cy="220.3" r="36"/><circle class="dot" cx="424.2" cy="220.3" r="21"/><text class="n" x="424.2" y="227.3">2</text><text class="l" x="424.2" y="260.3">Brain</text></a>
+<a href="primer/recording.html" aria-label="Chapter 3: Recording" style="--c:#f3d36b"><title>Recording</title><circle class="hit" cx="441.2" cy="316.9" r="36"/><circle class="dot" cx="441.2" cy="316.9" r="21"/><text class="n" x="441.2" y="323.9">3</text><text class="l" x="441.2" y="356.9">Recording</text></a>
+<a href="primer/electronics.html" aria-label="Chapter 4: Electronics" style="--c:#f3d36b"><title>Electronics</title><circle class="hit" cx="392.2" cy="401.8" r="36"/><circle class="dot" cx="392.2" cy="401.8" r="21"/><text class="n" x="392.2" y="408.8">4</text><text class="l" x="392.2" y="441.8">Electronics</text></a>
+<a href="primer/signals.html" aria-label="Chapter 5: Signals" style="--c:#b9a6ff"><title>Signals</title><circle class="hit" cx="300.0" cy="435.4" r="36"/><circle class="dot" cx="300.0" cy="435.4" r="21"/><text class="n" x="300.0" y="442.4">5</text><text class="l" x="300.0" y="475.4">Signals</text></a>
+<a href="primer/machine-learning.html" aria-label="Chapter 6: Machine learning" style="--c:#b9a6ff"><title>Machine learning</title><circle class="hit" cx="207.8" cy="401.8" r="36"/><circle class="dot" cx="207.8" cy="401.8" r="21"/><text class="n" x="207.8" y="408.8">6</text><text class="l" x="207.8" y="441.8">Machine learning</text></a>
+<a href="primer/bci.html" aria-label="Chapter 7: Brain–computer interfaces" style="--c:#ff8a6b"><title>Brain–computer interfaces</title><circle class="hit" cx="158.8" cy="316.9" r="36"/><circle class="dot" cx="158.8" cy="316.9" r="21"/><text class="n" x="158.8" y="323.9">7</text><text class="l" x="158.8" y="356.9">BCIs</text></a>
+<a href="primer/mechatronics.html" aria-label="Chapter 8: Mechatronics" style="--c:#ff8a6b"><title>Mechatronics</title><circle class="hit" cx="175.8" cy="220.3" r="36"/><circle class="dot" cx="175.8" cy="220.3" r="21"/><text class="n" x="175.8" y="227.3">8</text><text class="l" x="175.8" y="260.3">Mechatronics</text></a>
+<a href="primer/stimulation.html" aria-label="Chapter 9: Stimulation" style="--c:#ff8a6b"><title>Stimulation</title><circle class="hit" cx="251.0" cy="157.3" r="36"/><circle class="dot" cx="251.0" cy="157.3" r="21"/><text class="n" x="251.0" y="164.3">9</text><text class="l" x="251.0" y="197.3">Stimulation</text></a>
+<a href="primer/people.html" aria-label="Chapter 10: People" style="--c:#c6e8e9"><title>People</title><circle class="hit" cx="64.6" cy="296.3" r="36"/><circle class="dot" cx="64.6" cy="296.3" r="21"/><text class="n" x="64.6" y="303.3">10</text><text class="l" x="64.6" y="366.3">People</text></a>
+<a href="primer/toolkit.html" aria-label="Chapter 11: Toolkit" style="--c:#c6e8e9"><title>Toolkit</title><circle class="hit" cx="535.4" cy="296.3" r="36"/><circle class="dot" cx="535.4" cy="296.3" r="21"/><text class="n" x="535.4" y="303.3">11</text><text class="l" x="535.4" y="366.3">Toolkit</text></a></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Finished projects</span>
+        <h2>Three things that work.</h2>
+      </div>
+      <a class="btn btn--ghost" href="projects.html">All projects and ideas <span class="arr">→</span></a>
+    </div>
+    <div class="grid grid-3 reveal-stagger" data-render="finished"><noscript><p class="muted">This list needs JavaScript, which is switched off in your browser.</p></noscript></div>
+  </div>
+</section>
+
+<section class="section section--aqua nh" id="neurohack">
+  <div class="wrap nh-grid">
+    <div class="nh-globe">
+      <canvas data-globe width="600" height="600" role="img" aria-label="A globe. Lines run from Penn, Johns Hopkins, McGill, Berkeley, UC Davis and Imperial College London to San Francisco."></canvas>
+      <a class="nh-poster" href="assets/img/posters/global-neurohack-2026.webp" target="_blank" rel="noopener"><img src="assets/img/posters/global-neurohack-2026.webp" width="496" height="622" alt="Poster of Global NeuroHack 2026, April 10 to 12, Frontier Tower, San Francisco" loading="lazy"></a>
+      <p class="nh-cap">Schools from the 2026 poster</p>
+    </div>
+    <div>
+      <span class="kicker">Global NeuroHack</span>
+      <h2 class="u-mt">48 hours in San Francisco, with teams from <em>all over.</em></h2>
+      <p class="lede u-mt">We help organize it, and every year we send Penn students. Five of us went in 2026 and came home with <a href="projects/neurohack-game.html">a dance game you play through a neural decoder</a>.</p>
+      <div class="nh-next">
+        <p class="nh-date"><b>April 9–11, 2027</b> Frontier Tower, San Francisco</p>
+        <p data-until-link="neurohackApply"><strong>We're sending students again, and the application isn't open yet. Stay tuned.</strong> The newsletter and our Discord will hear about it first.</p>
+        <div class="btn-row">
+          <a class="btn" data-link="neurohackApply" data-hide-empty href="#">Apply now <span class="arr">→</span></a>
+          <a class="btn" data-link="newsletter" data-until-link="neurohackApply" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter <span class="arr">→</span></a>
+          <a class="btn btn--ghost" data-link="discord" data-until-link="neurohackApply" href="https://discord.gg/gyQdZsWyeP">Join the Discord</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="kicker">Coming up</span>
+        <h2 class="u-mt">Come to a thing.</h2>
+        <p class="lede u-mt">Our events are open to every Penn student. You don't need to be a member, and you definitely don't need to know what an electrode is.</p>
+        <div class="btn-row u-mt-l">
+          <a class="btn btn--aqua" href="events.html">Full calendar <span class="arr">→</span></a>
+          <a class="btn btn--ghost" data-link="discord" href="https://discord.gg/gyQdZsWyeP">Join the Discord</a>
+        </div>
+      </div>
+      <div data-render="events" data-when="upcoming" data-limit="3"><noscript><p class="muted">This list needs JavaScript, which is switched off in your browser.</p></noscript></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split--wide">
+      <div>
+        <span class="kicker">Neuro at Penn</span>
+        <h2 class="u-mt" style="max-width:15ch">You're standing in one of the best places on earth to study the brain.</h2>
+        <p class="lede u-mt">Penn has neuroengineering, computational neuroscience, brain stimulation, cognitive science and neurodegeneration research, often a short walk apart. We mapped it so you don't have to.</p>
+        <p class="u-mt-l"><a class="btn" href="penn.html">Explore the map <span class="arr">→</span></a></p>
+      </div>
+      <div class="reveal">
+        <svg class="eco-mini" viewBox="0 0 420 420" role="img" aria-label="Diagram: Penn's neuroscience landscape grouped into six themes around Neurotech@Penn" style="width:100%;max-width:460px;margin-left:auto">
+          <g fill="none" stroke="rgba(1,31,91,.18)">
+            <circle cx="210" cy="210" r="80"/><circle cx="210" cy="210" r="150"/><circle cx="210" cy="210" r="196" stroke-dasharray="2 5"/>
+          </g>
+          <g stroke="#011f5b" stroke-width="1" opacity=".5">
+            <line x1="210" y1="210" x2="210" y2="60"/><line x1="210" y1="210" x2="340" y2="135"/><line x1="210" y1="210" x2="340" y2="285"/><line x1="210" y1="210" x2="210" y2="360"/><line x1="210" y1="210" x2="80" y2="285"/><line x1="210" y1="210" x2="80" y2="135"/>
+          </g>
+          <circle cx="210" cy="210" r="46" fill="#011f5b"/>
+          <text x="210" y="206" text-anchor="middle" fill="#f0eee9" font-family="Fraunces, serif" font-size="15">Neurotech</text>
+          <text x="210" y="224" text-anchor="middle" fill="#85ced1" font-family="Fraunces, serif" font-style="italic" font-size="15">@Penn</text>
+          <g class="eco-nodes" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".08em" fill="#011f5b" text-anchor="middle">
+            <a href="penn.html?theme=interfaces#directory" class="eco-node"><circle cx="210" cy="60" r="10" fill="#85ced1" stroke="#011f5b" stroke-opacity="0"/><text x="210" y="36">INTERFACES</text></a>
+            <a href="penn.html?theme=computation#directory" class="eco-node"><circle cx="340" cy="135" r="10" fill="#85ced1" stroke="#011f5b" stroke-opacity="0"/><text x="352" y="112">COMPUTATION</text></a>
+            <a href="penn.html?theme=modulation#directory" class="eco-node"><circle cx="340" cy="285" r="10" fill="#c6e8e9" stroke="#011f5b" stroke-opacity="0"/><text x="352" y="316">MODULATION</text></a>
+            <a href="penn.html?theme=cognition#directory" class="eco-node"><circle cx="210" cy="360" r="10" fill="#c6e8e9" stroke="#011f5b" stroke-opacity="0"/><text x="210" y="392">MIND &amp; BEHAVIOR</text></a>
+            <a href="penn.html?theme=disease#directory" class="eco-node"><circle cx="80" cy="285" r="10" fill="#dad5c9" stroke="#011f5b" stroke-opacity="0"/><text x="70" y="316">DISEASE &amp; REPAIR</text></a>
+            <a href="penn.html?theme=training#directory" class="eco-node"><circle cx="80" cy="135" r="10" fill="#dad5c9" stroke="#011f5b" stroke-opacity="0"/><text x="70" y="112">TRAINING</text></a>
+          </g>
+          <circle cx="340" cy="135" r="4" fill="#990000"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper2 section--tight">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="kicker">Neurotech Weekly</span>
+        <h2 class="u-mt">Recently.</h2>
+        <p class="lede u-mt">Our newsletter: what's on at Penn, what we're up to, and what happened in the field.</p>
+        <div class="btn-row u-mt-l">
+          <a class="btn" href="newsletter.html">Read past issues <span class="arr">→</span></a>
+          <a class="btn btn--ghost" data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Subscribe</a>
+        </div>
+      </div>
+      <div data-render="newsletters" data-limit="4"><noscript><p class="muted">This list needs JavaScript, which is switched off in your browser.</p></noscript></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <svg class="cta-trace" data-trace="cta" data-color="#011f5b" aria-hidden="true"></svg>
+      <span class="kicker" style="color:var(--ink)">Open to every Penn student</span>
+      <h2 class="u-mt">No experience. Just curiosity.</h2>
+      <p>Say hi on Discord, come to the next meeting, and pick something to build. Undergrad or grad, any school, any major.</p>
+      <div class="btn-row">
+        <a class="btn" href="join.html">How to join <span class="arr">→</span></a>
+        <a class="btn btn--ghost" data-link="discord" href="https://discord.gg/gyQdZsWyeP">Join the Discord</a>
+        <a class="btn btn--ghost" href="join.html#partner">Partner with us</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="index.html" style="color:var(--paper)"><img src="assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About &amp; team</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="newsletter.html">Newsletter</a></li>
+          <li><a href="penn.html">Neuro at Penn</a></li>
+          <li><a href="learn.html">Neurotech 101</a></li>
+          <li><a href="primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/globe.js"></script>
+<script src="assets/js/projects/posters.js"></script>
+<script src="assets/js/newsletters.js"></script>
+<script src="assets/js/newsletter.js"></script>
 </body>
 </html>

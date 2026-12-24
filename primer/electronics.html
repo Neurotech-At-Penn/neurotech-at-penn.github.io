@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronics · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="Electrode impedance, amplifiers, common-mode rejection, mains hum, analog-to-digital conversion, safety and implant lifetimes, with simulations you can break.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/electronics.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Electronics · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="Electrode impedance, amplifiers, common-mode rejection, mains hum, analog-to-digital conversion, safety and implant lifetimes, with simulations you can break.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/electronics.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="electronics" data-part="pickup" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="electronics">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span>Chapter 4<span>/</span>Electronics</p>
+      <h1 data-split>Catching a <em>microvolt.</em></h1>
+      <p class="lede reveal">An electrode, an amplifier and a converter stand between a brain and your code. Here is what each of them does to the signal, and how to find out which one is ruining it.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 25 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-bode">3 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="recording.html">Recording</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">14 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="electronics"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#electrode"><span>4.1</span>An electrode is a chemical device</a></li><li><a href="#contact"><span>4.2</span>How good does the contact have to be?</a></li><li><a href="#hum"><span>4.3</span>Subtracting the room</a></li><li><a href="#adc"><span>4.4</span>Volts to numbers</a></li><li><a href="#safety"><span>4.5</span>Keeping people safe</a></li><li><a href="#implants"><span>4.6</span>Hardware that lives in the brain</a></li><li class=deep><a href="#noise"><span>4.7</span>The noise you can’t remove</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">The outlet in your wall carries 120 volts. When the people in our Chapter 3 recordings closed their eyes, the alpha waves on their scalps measured about 18 millionths of one. If that wave were as high as a sheet of paper is thick, the outlet would be almost 700 meters tall. And you’re sitting between the two.</p>
+
+<aside class="side"><p>Root mean square from 7.5 to 12.5 Hz, averaged over three electrodes at the back of the head. Median of 30 people, computed from public recordings.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup> It ranged from a few microvolts to 52.</p></aside>
+<p>Getting the small signal past the big one takes three parts: an electrode, an amplifier and a converter. They’re simple, and each has one classic way of failing. By the end of this chapter you should be able to look at a bad trace and say where it went wrong.</p>
+
+<h2 id="electrode"><span class="sec-n">4.1</span>An electrode is a chemical device</h2>
+<p>In a wire, electrons carry the current. In your body, ions do. Neither can cross over, so at the surface of the metal they line up on both sides and push and pull on each other, like the plates of a capacitor. A little charge also leaks across through chemical reactions. Which reactions, and how much charge is safe, depends on the metal.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup></p>
+<p>So an <a class="term" href="glossary.html#electrode-interface" data-term="electrode-interface">electrode</a> behaves like a small circuit: a capacitor, a large resistor beside it for the leak, and a small resistor in front for the salt water. Engineers have fitted this model to platinum and titanium nitride electrodes from one square centimeter down to 900 square micrometers, and it holds.⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup></p>
+<div class="eq"><math display="block" alttext="Z_e(f) = R_s + \frac{R_{ct}}{1 + j\,2\pi f R_{ct} C_{dl}}"><mrow><msub><mi>Z</mi><mi>e</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>R</mi><mi>s</mi></msub><mo>+</mo><mfrac><msub><mi>R</mi><mrow><mi>c</mi><mi>t</mi></mrow></msub><mrow><mn>1</mn><mo>+</mo><mi>j</mi><mspace width="0.167em"/><mn>2</mn><mi>π</mi><mi>f</mi><msub><mi>R</mi><mrow><mi>c</mi><mi>t</mi></mrow></msub><msub><mi>C</mi><mrow><mi>d</mi><mi>l</mi></mrow></msub></mrow></mfrac></mrow></math><p class="where"><span class="nb"><math alttext="R_s"><mrow><msub><mi>R</mi><mi>s</mi></msub></mrow></math>:</span> salt water, <span class="nb"><math alttext="R_{ct}"><mrow><msub><mi>R</mi><mrow><mi>c</mi><mi>t</mi></mrow></msub></mrow></math>:</span> leak, <span class="nb"><math alttext="C_{dl}"><mrow><msub><mi>C</mi><mrow><mi>d</mi><mi>l</mi></mrow></msub></mrow></math>:</span> capacitor at the surface</p></div>
+<p>The result is the electrode’s <a class="term" href="glossary.html#impedance" data-term="impedance">impedance</a>, its resistance to alternating current. It falls with frequency and it falls with area. And it matters because the amplifier has an impedance too, and the two share the signal:</p>
+<div class="eq"><math display="block" alttext="V_\text{in} = V_\text{signal}\,\frac{Z_\text{in}}{Z_\text{in} + Z_e}"><mrow><msub><mi>V</mi><mtext>in</mtext></msub><mo>=</mo><msub><mi>V</mi><mtext>signal</mtext></msub><mspace width="0.167em"/><mfrac><msub><mi>Z</mi><mtext>in</mtext></msub><mrow><msub><mi>Z</mi><mtext>in</mtext></msub><mo>+</mo><msub><mi>Z</mi><mi>e</mi></msub></mrow></mfrac></mrow></math></div>
+<p>You want the amplifier’s side to be much larger. Nobody draws this divider on the schematic, but it’s there every time.</p>
+
+<figure class="bench" id="sim-bode" data-sim="bode" aria-labelledby="sim-bode-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 4.1</span>
+<h3 id="sim-bode-t">What the electrode keeps</h3><div class="bench-tools"></div>
+<p class="bench-intro">The yellow line is the electrode, the purple one is the amplifier. As long as they’re far apart, you’re fine. Where they meet, you lose half.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="lost">Lose at least half of a spike between the brain and the amplifier.</li>
+<li data-task="coat">Coat the metal tip. By how much does its impedance at 1 kHz drop?</li>
+<li data-task="save">Keep at least 2 m of cable and still get 90% of the spike.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The circuit in the text. The metal tip is a disc 30 µm wide in salt water, with 30 µF of capacitance per square centimeter. The coating gives it 40 times the working surface. Values for skin contacts are round numbers for the whole contact, chosen to match the under 10 kΩ and 40 kΩ that were compared on real people.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> The amplifier input is 1,000 MΩ and 20 pF, from the data sheet of a chip made for EEG,⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> and each meter of cable adds 100 pF.</p></div></details>
+</figure>
+
+<p>On the scalp, the divider hardly matters. In the brain, it decides whether you get spikes at all. That’s why a modern probe amplifies the signal right on its own base, before any cable,⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup> and why people put so much work into coatings.</p>
+
+<h2 id="contact"><span class="sec-n">4.2</span>How good does the contact have to be?</h2>
+<p>Traditionally, EEG researchers scrubbed the skin until the impedance was low.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> Then amplifiers improved. When researchers compared scrubbed skin (under 10 kΩ) with untouched skin (around 40 kΩ), they found no significant difference in the size of any EEG band.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> Not scrubbing is also kinder, and it avoids the risk of infection that comes with broken skin.</p>
+<p>That isn’t the whole story, though. Another team recorded both kinds of contact at the same time. The high-impedance sites had more slow noise, above all in a warm and humid room, and so it took more trials to show the same effect.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> The skin makes a voltage of its own that changes as you sweat, and no amplifier can fix that.</p>
+<p>So the honest answer is: check the impedance of every electrode, get them all similar, and keep the room cool. Dry electrodes start with a much higher impedance, and the signal still gets through, as you’ve just seen. What they’re worse at is staying put.</p>
+
+<h2 id="hum"><span class="sec-n">4.3</span>Subtracting the room</h2>
+<p>You are a large, salty conductor near a lot of wiring, so mains voltage leaks into you through the air. The current is tiny, typically under a microamp. It still lifts your whole body by millivolts to tens of millivolts, 60 times a second.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup></p>
+<p>The rescue is that this voltage is almost the same everywhere on you. An EEG amplifier measures the <em>difference</em> between two electrodes, so whatever they share cancels out. How well it cancels is the <a class="term" href="glossary.html#cmrr" data-term="cmrr">common-mode rejection ratio</a>, CMRR. A chip with 110 dB⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> lets through one part in about 300,000.</p>
+<p>That’s good enough, if the hum really is the same at both inputs. Usually it isn’t, and that’s where nearly all hum comes from.</p>
+
+<figure class="bench" id="sim-hum" data-sim="hum" aria-labelledby="sim-hum-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 4.2</span>
+<h3 id="sim-hum-t">Hunt the hum</h3><div class="bench-tools"></div>
+<p class="bench-intro">Don’t reach for the filter. Look at the three bars, find the largest one, and take away its reason.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="equal">Make both electrodes bad, 50 kΩ or more, and still get less than a third of the hum that you’d have with one good one.</li>
+<li data-task="drl">Plug in the charger (never with a real person) and use a cheap 70 dB amplifier. Match and shield the electrodes, then find the switch that cuts what’s left at least five times.</li>
+<li data-task="clean">Get below 1 µV without the notch filter.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>A circuit with four nodes, solved exactly at 60 Hz. The outlet reaches the body through 3 pF at 1 m, and the body reaches the ground through 300 pF, typical values from the literature.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup> The shield cuts what the cables catch by 19 dB, as measured there. The ground electrode has 20 kΩ. We assumed that a bare cable has 0.04 pF to the outlet, that the second one catches 10% less than the first, and that a battery-powered headset has 10 pF to the ground. The driven ground feeds back 39 times the shared voltage. Real rooms have more than one cable, and hum that also contains 120 and 180 Hz.</p></div></details>
+</figure>
+
+<p>Here’s the surprise that makes this worth knowing: <em>two equally bad electrodes can beat one good and one bad.</em> What matters is that both inputs see the same thing. Scrub just one electrode in a bad cap, and the hum gets worse.</p>
+<p>How much this matters depends on your setup. In the scrubbing study above, with an isolated amplifier made for high impedances, hum hardly depended on the mismatch at all.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> On a homemade board at a messy desk, it’s one of the first things to check.</p>
+<p>The last trick on the list is the <a class="term" href="glossary.html#driven-ground" data-term="driven-ground">driven ground</a>, also called driven right leg, after where it was attached for heart recordings. It measures the voltage that the whole body shares and pushes the body the opposite way.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> It works on everything that comes in through the body, and does nothing about what the cables catch by themselves.</p>
+<div class="call call--bench"><b class="call-t">On the bench: a hum checklist</b><p>1. Is anything plugged in? 2. Is one electrode much worse than the others? 3. Is the ground electrode on? 4. Are the cables long, loose or next to a power strip? Hold them together and move them. 5. Walk to another corner of the room. Only then, use the notch.</p></div>
+
+<h2 id="adc"><span class="sec-n">4.4</span>Volts to numbers</h2>
+<p>The last part is the <a class="term" href="glossary.html#adc" data-term="adc">analog-to-digital converter</a>. It measures the voltage hundreds of times a second and writes down the nearest number it knows. The gap between two neighboring numbers is one step:⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup></p>
+<div class="eq"><math display="block" alttext="\text{step} = \frac{2\,V_\text{ref}}{\text{gain} \times 2^{\text{bits}}}"><mrow><mtext>step</mtext><mo>=</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em"/><msub><mi>V</mi><mtext>ref</mtext></msub></mrow><mrow><mtext>gain</mtext><mo>×</mo><msup><mn>2</mn><mtext>bits</mtext></msup></mrow></mfrac></mrow></math><p class="where"><span class="nb"><math alttext="V_\text{ref}"><mrow><msub><mi>V</mi><mtext>ref</mtext></msub></mrow></math>:</span> reference voltage, 4.5 V in the simulation</p></div>
+<p>It looks as if you only need enough gain. But remember that an electrode is a chemical device. It makes a constant voltage of its own, and that gets amplified as well. Amplifiers may have to cope with up to 300 millivolts of it,⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> thousands of times more than the brain’s signal.</p>
+
+<figure class="bench" id="sim-adc" data-sim="adc" aria-labelledby="sim-adc-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 4.3</span>
+<h3 id="sim-adc-t">Why 24 bits?</h3><div class="bench-tools"></div>
+<p class="bench-intro">On the left, everything the converter can measure. On the right, the same signal, magnified until you can see the wave.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="steps">Turn the wave into a staircase with steps of 4 µV or more.</li>
+<li data-task="clip">Add gain until the signal gets stuck at the end of the range.</li>
+<li data-task="why24">With an offset of 200 mV or more, get steps below 0.1 µV and clip nothing.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>An ideal converter that rounds to the nearest step and stops at the ends of its range, at 500 samples per second. The offsets are examples. A real converter adds noise of its own. For the chip we used as a model, it’s about 1 µV from peak to peak at its highest gain.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup></p></div></details>
+</figure>
+
+<p>With all 24 bits and the highest gain of that chip, a step is 0.02 µV, far below the chip’s own noise of 1 µV. The last few bits only record that noise. So the 24 bits aren’t there for finer detail. They’re there so that a huge offset and a tiny wave fit into the same number. The older solution is a filter that removes the offset before the gain, and it’s still a good one.</p>
+<p>And remember what <a href="signals.html">Chapter&nbsp;5</a> said about sampling: anything faster than half the sampling rate must be filtered out <em>before</em> the converter. Afterward it’s too late.</p>
+
+<h2 id="safety"><span class="sec-n">4.5</span>Keeping people safe</h2>
+<p>An electrode is made to connect well. That’s useful for you, and it’s also why ordinary caution isn’t enough. Skin is a good part of what protects you from electricity, and you’ve just worked your way around it.</p>
+<ul>
+<li><b>Batteries only.</b> Everything that touches a person, and everything wired to it, runs on battery.</li>
+<li><b>Go wireless, or isolate.</b> A radio link is the simplest way to make sure that no wire leads from the person to the wall.</li>
+<li><b>Never homemade stimulation.</b> Recording takes signals out. Putting current in is a medical matter (<a href="stimulation.html">Chapter&nbsp;9</a>).</li>
+</ul>
+<div class="call call--trap"><b class="call-t">Trap: the laptop charger</b><p>Your board runs on USB power, so it feels safe. But if the laptop is plugged in to charge, there’s now a path from the person through the board, the cable, the laptop and the charger to the wall. Unplug the charger before anyone puts on an electrode. The hum gets better too, which is a nice reminder that it was there.</p></div>
+
+<h2 id="implants"><span class="sec-n">4.6</span>Hardware that lives in the brain</h2>
+<p>Everything gets harder inside. The brain is soft, wet and salty, and it treats an electrode as an injury. Its reaction to the implant is thought to be a major reason why recordings fade.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup></p>
+<p>How long do they last? One group went through more than 6,000 recordings from 55 Utah arrays, the little beds of needles from <a href="recording.html">Chapter&nbsp;3</a>, in 17 monkeys and two people. On average, an array gave usable signals for 622 days. Some passed 1,000 days, and one lasted up to nine years. Tips coated with iridium oxide did better than platinum.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup></p>
+<p>In one person who was followed for 1,500 days, the recordings slowly got worse. But electrodes that were used to create a sense of touch got <em>better</em>: the current needed to feel something fell from a median of 31.5 to 10.4 µA.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup> We don’t fully know why. Materials, stiffness and size are all being worked on, and it’s one of the places where a chemist or a mechanical engineer can change this field.</p>
+<p>Then there’s heat. Whatever the amplifiers and the radio of an implant use ends up as warmth in the tissue around them. <a href="chips.html">Chapter&nbsp;D7</a> works out how little a thousand electrodes may spend, and what they can leave out.</p>
+
+<h2 id="noise"><span class="sec-n">4.7<span class="deep-flag">Deep end</span></span>The noise you can’t remove</h2>
+<p>Even a perfect amplifier in a perfect room sees noise, because the charges in any resistor jiggle with heat. The size of this <a class="term" href="glossary.html#thermal-noise" data-term="thermal-noise">thermal noise</a> is</p>
+<div class="eq"><math display="block" alttext="v_n = \sqrt{4 k T R\,\Delta f}"><mrow><msub><mi>v</mi><mi>n</mi></msub><mo>=</mo><msqrt><mrow><mn>4</mn><mi>k</mi><mi>T</mi><mi>R</mi><mspace width="0.167em"/><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow></msqrt></mrow></math><p class="where"><math alttext="k = 1.38 \times 10^{-23}"><mrow><mi>k</mi><mo>=</mo><mn>1.38</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>23</mn></mrow></msup></mrow></math> J/K, <span class="nb"><math alttext="T"><mrow><mi>T</mi></mrow></math>:</span> temperature in kelvin, <span class="nb"><math alttext="\Delta f"><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow></math>:</span> bandwidth</p></div>
+<p>For a 10 kΩ contact at body temperature (310 K) and 100 Hz of bandwidth, that’s 0.13 µV. You’ll never see it under the brain’s own activity. For 500 kΩ of dry contact, it’s 0.9 µV, which is as much as the converter’s own noise. For spikes, you need about 5 kHz of bandwidth, and a resistance of 1 MΩ would give you 9 µV. A spike of 50 µV is still visible above that. A smaller one isn’t.</p>
+<p>Only the resistive part of an impedance makes noise. The capacitor doesn’t. That’s a second reason to like coatings: more surface gives more capacitance, and less resistance along with it. It’s also a good test for your setup. Connect the inputs together, or put a 10 kΩ resistor between them, and record. If you see much more than the data sheet promises, the problem isn’t the brain.</p>
+<p>Decibels, in case you skipped them: <span class="nb"><math alttext="\text{dB} = 20\log_{10}(V/V_0)"><mrow><mtext>dB</mtext><mo>=</mo><mn>20</mn><mspace width="0.167em"/><msub><mi>log</mi><mn>10</mn></msub><mo stretchy="false">(</mo><mi>V</mi><mo lspace="0.05em" rspace="0.05em">/</mo><msub><mi>V</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></math>.</span> Every 20 dB is a factor of ten. The outlet and the alpha wave from the start of this chapter are 137 dB apart.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>The electrode and the amplifier share the signal. Keep the amplifier’s impedance far higher, and the cable short.</li>
+<li>Equal electrodes matter more than good electrodes.</li>
+<li>Find out how the hum gets in before you filter it.</li>
+<li>Bits are for range. The offset needs them, not the brain wave.</li>
+<li>Battery power, no wire to the wall, no exceptions.</li>
+</ol>
+</section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>Your cap reads 45 kΩ on every electrode. You scrub one until it’s at 5 kΩ. What happens to the hum on that channel?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>It drops, since the contact is better</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>It may well go up, since the two inputs no longer match</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>Nothing, since the amplifier removes hum</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Subtraction only removes what’s the same on both sides. Improve all of them, or leave them alone.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">2</span>You want to see smaller signals, so you set the gain from 12 to 1,000, and the trace turns into a flat line. Why?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>The amplifier broke</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>The wave is now too large</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>The electrode’s own constant voltage hit the end of the range</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>At a gain of 1,000 and a 4.5 V reference, the range is only ±4.5 mV. Electrode offsets can be much larger than that.</div></fieldset>
+<fieldset class="q" data-a="a"><legend><span class="q-n">3</span>A spike electrode works fine on the bench. In the experiment, the signal is half as large. The only change is a longer cable. What’s going on?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>The cable’s capacitance pulls down the impedance at the amplifier’s end</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>The cable’s copper has too much resistance</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>The longer cable makes the spike arrive late</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>A few hundred picofarads don’t matter for a gel electrode, but they do for a tip with an impedance near 1 MΩ. Put the amplifier next to the electrode.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">4</span>You switch on the notch filter and the hum disappears from the screen. Are you done?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>Yes, since the data are clean now</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>No. Whatever let the hum in is still there, and it’s telling you something</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>No, since the notch also removes alpha waves</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Hum is a free warning sign. It shows up when an electrode comes loose, a ground falls off, or somebody plugs something in.</div></fieldset>
+</section>
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Schalk G, PhysioNet. <cite>EEG Motor Movement/Imagery Dataset, version 1.0.0.</cite> (2009). <a href="https://physionet.org/content/eegmmidb/1.0.0/" target="_blank" rel="noopener">physionet.org/content/eegmmidb/1.0.0</a><span class="ref-note">The recordings behind the number in the first paragraph.</span></li>
+<li id="ref-2" data-n="2">Cogan SF. <cite>Neural Stimulation and Recording Electrodes.</cite> <i>Annual Review of Biomedical Engineering</i> 10:275–⁠309 (2008). <a href="https://doi.org/10.1146/annurev.bioeng.10.061807.160518" target="_blank" rel="noopener">doi:10.1146/annurev.bioeng.10.061807.160518</a><span class="ref-note">The standard review of electrode materials, for recording and stimulation.</span></li>
+<li id="ref-3" data-n="3">Franks W, Schenker I, Schmutz P, et al. <cite>Impedance Characterization and Modeling of Electrodes for Biomedical Applications.</cite> <i>IEEE Transactions on Biomedical Engineering</i> 52:1295–⁠1302 (2005). <a href="https://doi.org/10.1109/TBME.2005.847523" target="_blank" rel="noopener">doi:10.1109/TBME.2005.847523</a><span class="ref-note">The circuit in this chapter, fitted to real electrodes.</span></li>
+<li id="ref-4" data-n="4">Ferree TC, Luu P, Russell GS, et al. <cite>Scalp electrode impedance, infection risk, and EEG data quality.</cite> <i>Clinical Neurophysiology</i> 112:536–⁠544 (2001). <a href="https://doi.org/10.1016/S1388-2457(00)00533-2" target="_blank" rel="noopener">doi:10.1016/S1388-2457(00)00533-2</a><span class="ref-note">Scrubbed against untouched skin, measured on real EEG.</span></li>
+<li id="ref-5" data-n="5">Texas Instruments. <cite>ADS1299: low-noise, 8-channel, 24-bit analog-to-digital converter for EEG and biopotential measurements (data sheet, revision C).</cite> (2017). <a href="https://www.ti.com/lit/ds/symlink/ads1299.pdf" target="_blank" rel="noopener">ti.com/lit/ds/symlink/ads1299.pdf</a><span class="ref-note">The data sheet of a chip built for EEG. Worth reading once from end to end.</span></li>
+<li id="ref-6" data-n="6">Jun JJ, Steinmetz NA, Siegle JH, et al. <cite>Fully integrated silicon probes for high-density recording of neural activity.</cite> <i>Nature</i> 551:232–⁠236 (2017). <a href="https://doi.org/10.1038/nature24636" target="_blank" rel="noopener">doi:10.1038/nature24636</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5955206/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Neuropixels, a probe with its amplifiers built in. Free to read.</span></li>
+<li id="ref-7" data-n="7">Kappenman ES, Luck SJ. <cite>The effects of electrode impedance on data quality and statistical significance in ERP recordings.</cite> <i>Psychophysiology</i> 47:888–⁠904 (2010). <a href="https://doi.org/10.1111/j.1469-8986.2010.01009.x" target="_blank" rel="noopener">doi:10.1111/j.1469-8986.2010.01009.x</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2902592/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The case for low impedance, with a statistics argument. Free to read.</span></li>
+<li id="ref-8" data-n="8">Babusiak B, Borik S, Smondrk M. <cite>Two-Electrode ECG for Ambulatory Monitoring with Minimal Hardware Complexity.</cite> <i>Sensors</i> 20:2386 (2020). <a href="https://doi.org/10.3390/s20082386" target="_blank" rel="noopener">doi:10.3390/s20082386</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7219345/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Where hum comes from, with typical values. Written for heart recordings, and the same circuit. Free to read.</span></li>
+<li id="ref-9" data-n="9">Winter BB, Webster JG. <cite>Driven-right-leg circuit design.</cite> <i>IEEE Transactions on Biomedical Engineering</i> BME-30:62–⁠66 (1983). <a href="https://doi.org/10.1109/TBME.1983.325168" target="_blank" rel="noopener">doi:10.1109/TBME.1983.325168</a><span class="ref-note">The classic paper on the driven right leg.</span></li>
+<li id="ref-10" data-n="10">Metting van Rijn AC, Peper A, Grimbergen CA. <cite>High-quality recording of bioelectric events. Part 1: Interference reduction, theory and practice.</cite> <i>Medical &amp; Biological Engineering &amp; Computing</i> 28:389–⁠397 (1990). <a href="https://doi.org/10.1007/BF02441961" target="_blank" rel="noopener">doi:10.1007/BF02441961</a><span class="ref-note">How interference gets in, and what to do about it.</span></li>
+<li id="ref-11" data-n="11">Usakli AB. <cite>Improvement of EEG Signal Acquisition: An Electrical Aspect for State of the Art of Front End.</cite> <i>Computational Intelligence and Neuroscience</i> 2010:1–⁠7 (2010). <a href="https://doi.org/10.1155/2010/630649" target="_blank" rel="noopener">doi:10.1155/2010/630649</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2817545/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What an EEG amplifier has to cope with. Free to read.</span></li>
+<li id="ref-12" data-n="12">Polikov VS, Tresco PA, Reichert WM. <cite>Response of brain tissue to chronically implanted neural electrodes.</cite> <i>Journal of Neuroscience Methods</i> 148:1–⁠18 (2005). <a href="https://doi.org/10.1016/j.jneumeth.2005.08.015" target="_blank" rel="noopener">doi:10.1016/j.jneumeth.2005.08.015</a><span class="ref-note">What brain tissue does to an electrode, and the other way around.</span></li>
+<li id="ref-13" data-n="13">Sponheim C, Papadourakis V, Collinger JL, et al. <cite>Longevity and reliability of chronic unit recordings using the Utah, intracortical multi-electrode arrays.</cite> <i>Journal of Neural Engineering</i> 18:066044 (2021). <a href="https://doi.org/10.1088/1741-2552/ac3eaf" target="_blank" rel="noopener">doi:10.1088/1741-2552/ac3eaf</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8981395/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">How long Utah arrays last. The largest count so far. Free to read.</span></li>
+<li id="ref-14" data-n="14">Hughes CL, Flesher SN, Weiss JM, et al. <cite>Neural stimulation and recording performance in human sensorimotor cortex over 1500 days.</cite> <i>Journal of Neural Engineering</i> 18:045012 (2021). <a href="https://doi.org/10.1088/1741-2552/ac18ad" target="_blank" rel="noopener">doi:10.1088/1741-2552/ac18ad</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8500669/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">One person, 1,500 days. Free to read.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="recording.html"><span class="mono">← Chapter 3</span><b>Recording</b></a>
+<a class="ch-fwd" href="signals.html" data-part="decode"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="signals"></canvas></div><span><span class="mono">Next · Chapter 5</span><b>Squiggles into <em>numbers.</em></b><small>Sampling, Fourier, filters, spectrograms, ICA and spike sorting, with every knob in your hands.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"electrode-interface": {"t": "Electrode interface", "d": "The surface where metal meets the body. Electrons carry the current on one side, ions on the other, and the two meet like the plates of a capacitor."}, "impedance": {"t": "Impedance", "d": "Resistance to alternating current. It depends on frequency, because capacitors let fast signals through more easily than slow ones."}, "cmrr": {"t": "Common-mode rejection ratio (CMRR)", "d": "How well an amplifier ignores what both inputs share, in decibels. 100 dB means that one part in 100,000 gets through."}, "driven-ground": {"t": "Driven ground (driven right leg)", "d": "A circuit that measures the voltage shared by the whole body and feeds the opposite back through the ground electrode."}, "adc": {"t": "Analog-to-digital converter (ADC)", "d": "The part that turns a voltage into numbers, many times a second."}, "thermal-noise": {"t": "Thermal noise", "d": "Random voltage in every resistor, caused by heat. It grows with resistance and bandwidth."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/electronics.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signals · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="Signal processing for neurotech, hands on: sampling and aliasing, the Fourier transform, filters and their side effects, spectrograms, ICA, and spike sorting, each with a real simulation.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/signals.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Signals · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="Signal processing for neurotech, hands on: sampling and aliasing, the Fourier transform, filters and their side effects, spectrograms, ICA, and spike sorting, each with a real simulation.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/signals.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="signals" data-part="decode" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="signals">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span>Chapter 5<span>/</span>Signals</p>
+      <h1 data-split>Squiggles into <em>numbers.</em></h1>
+      <p class="lede reveal">An electrode gives you a list of numbers. This chapter is about what those numbers can honestly tell you, and the half-dozen tools everyone uses to find out.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 40 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-alias">6 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="electronics.html">Electronics</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">16 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="signals"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#sampling"><span>5.1</span>Sampling, or how to invent a rhythm</a></li><li><a href="#fourier"><span>5.2</span>Every squiggle is a chord</a></li><li><a href="#filters"><span>5.3</span>Filters, and what they do behind your back</a></li><li><a href="#spectrogram"><span>5.4</span>When did it happen?</a></li><li><a href="#space"><span>5.5</span>Combining electrodes</a></li><li><a href="#spikes"><span>5.6</span>Whose spike was that?</a></li><li><a href="#pipeline"><span>5.7</span>A pipeline, in order</a></li><li class=deep><a href="#convolution"><span>5.8</span>One operation behind it all</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">Researchers once gave the same recording to six modern spike-sorting programs. The programs were supposed to say how many neurons were in it. The answers ran from 187 to 628. Of all the neurons they reported, 2,031 in total, all six agreed on 33.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup></p>
+
+<p>None of those programs was broken. They made different reasonable choices, and the choices mattered more than anyone would like. Signal processing is full of moments like this: a default setting, a slider somebody nudged, a filter copied from an old script. You can’t avoid making choices. You can know what each one does.</p>
+
+<h2 id="sampling"><span class="sec-n">5.1</span>Sampling, or how to invent a rhythm</h2>
+<aside class="side"><b>Nyquist</b> Half the sampling rate is called the Nyquist frequency. In practice people sample at least three or four times faster than the fastest thing they care about, because real filters need room to work.</aside>
+<p>Voltage is continuous. Your computer stores it as a list of values, taken at regular moments. If a signal contains nothing at or above half the <a class="term" href="glossary.html#sampling-rate" data-term="sampling-rate">sampling rate</a>, the list captures it completely, and you could redraw every wiggle between the samples.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> That’s a surprisingly strong promise. It also has a condition attached.</p>
+<p>Break the condition and fast waves don’t just disappear. They come back disguised as slow ones. This is <a class="term" href="glossary.html#aliasing" data-term="aliasing">aliasing</a>, and you can compute the disguise:</p>
+<div class="eq"><math display="block" alttext="f_{\text{seen}} = \left|\, f - f_s \cdot \operatorname{round}\!\left(\frac{f}{f_s}\right)\, \right|"><mrow><msub><mi>f</mi><mtext>seen</mtext></msub><mo>=</mo><mrow><mo>|</mo><mspace width="0.167em"/><mi>f</mi><mo>−</mo><msub><mi>f</mi><mi>s</mi></msub><mo>⋅</mo><mi>round</mi><mspace width="-0.167em"/><mrow><mo>(</mo><mfrac><mi>f</mi><msub><mi>f</mi><mi>s</mi></msub></mfrac><mo>)</mo></mrow><mspace width="0.167em"/><mo>|</mo></mrow></mrow></math><p class="where">where <math alttext="f"><mrow><mi>f</mi></mrow></math> is the real frequency and <math alttext="f_s"><mrow><msub><mi>f</mi><mi>s</mi></msub></mrow></math> is how many samples you take per second</p></div>
+
+<figure class="bench" id="sim-alias" data-sim="alias" aria-labelledby="sim-alias-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 5.1</span>
+<h3 id="sim-alias-t">Catch a ghost</h3><div class="bench-tools"></div>
+<p class="bench-intro">Blue is the wave that’s really there. The computer only gets the yellow dots, so orange is what it believes.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="fake">Make the 60 Hz hum from a wall socket look like a 10 Hz alpha rhythm.</li>
+<li data-task="two">Find the lowest sampling rate that gets a 40 Hz wave right. Is it exactly twice?</li>
+<li data-task="filter">Bring back a ghost, then switch on the analog filter and watch it go.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>A pure sine wave, sampled perfectly. The orange line is the slowest sine that passes through every sample, from the formula above. The filter is an eighth-order Butterworth low-pass set to 40% of the sampling rate. Real converters add noise and rounding, which we’ve left out.</p></div></details>
+</figure>
+
+<p>Once a ghost is in the data, no software can remove it, because it’s made of the same numbers a real rhythm would be. The filter has to be made of parts, on the circuit board, in front of the converter. Good amplifier chips include one. Cheap sensor boards sometimes don’t.</p>
+<div class="call call--trap"><b class="call-t">Trap: downsampling by skipping</b><p>Keeping every fifth sample to shrink a file is sampling all over again, with the same risk. Low-pass filter first, then skip. Library functions called <code>decimate</code> or <code>resample</code> do both. <code>x[::5]</code> doesn’t.</p></div>
+
+<h2 id="fourier"><span class="sec-n">5.2</span>Every squiggle is a chord</h2>
+<p>Any recording can be written as a sum of sine waves. The <a class="term" href="glossary.html#fourier-transform" data-term="fourier-transform">Fourier transform</a> finds how much of each frequency you need, and the picture of the result is a <a class="term" href="glossary.html#spectrum" data-term="spectrum">spectrum</a>. A fast way to compute it, the FFT, was popularized in 1965,⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> and it’s the reason your laptop can do this many times a second.</p>
+<p>The rule to remember is about time. To tell two frequencies apart you have to listen for long enough:</p>
+<div class="eq"><math display="block" alttext="\Delta f \approx \frac{1}{T}"><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>≈</mo><mfrac><mn>1</mn><mi>T</mi></mfrac></mrow></math><p class="where">record for <math alttext="T = 2"><mrow><mi>T</mi><mo>=</mo><mn>2</mn></mrow></math> seconds, and the finest detail in your spectrum is about half a hertz</p></div>
+
+<figure class="bench" id="sim-fourier" data-sim="fourier" aria-labelledby="sim-fourier-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 5.2</span>
+<h3 id="sim-fourier-t">Build a chord</h3><div class="bench-tools"></div>
+<p class="bench-intro">Mix a signal with the sliders. The spectrum tries to recover your recipe from the recording alone.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="split">Set two equal sines to 10 and 11 Hz and turn the third all the way down. How long must you record before two peaks appear? Check a length where it fails, too.</li>
+<li data-task="leak">Keep only one sine, at 10.5 Hz, with a 1-second recording and little noise. Its energy smears across the spectrum. Now try the Hann window.</li>
+<li data-task="square">Give the second sine three times the frequency and a third of the size, and the third sine five times and a fifth. What shape are you building?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Three sines plus white noise at 256 samples a second. The spectrum is a real FFT, scaled so that a sine of size 1 gives a peak of height 1. Orange points are the frequencies an FFT of this recording actually computes, and the yellow curve fills in between them. That makes a nicer picture and adds no information.</p></div></details>
+</figure>
+
+<p>The smear has a name, leakage. The FFT treats your recording as if it repeats forever, and a sudden jump where the end meets the beginning needs lots of frequencies to describe. A <a class="term" href="glossary.html#window" data-term="window">window</a> fades both ends to zero. The peaks get a little fatter and the smear mostly vanishes. There are dozens of windows with different trade-offs,⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> and Hann is a fine default.</p>
+<p>A single spectrum of a noisy recording is noisy itself, and recording for longer doesn’t fix that. It only gives you more frequencies, each as jittery as before. The usual cure is Welch’s method: cut the recording into overlapping pieces, take a spectrum of each, and average them.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> You trade fine detail for an estimate you can trust. The result is called a <a class="term" href="glossary.html#psd" data-term="psd">power spectral density</a>, and it’s the first plot to make of any new recording.</p>
+
+<h2 id="filters"><span class="sec-n">5.3</span>Filters, and what they do behind your back</h2>
+<p>A <a class="term" href="glossary.html#filter" data-term="filter">filter</a> keeps some frequencies and reduces others. A high-pass removes slow drift. A low-pass removes fast noise. Use both and you have a band-pass. A <a class="term" href="glossary.html#notch-filter" data-term="notch-filter">notch</a> cuts out one narrow slice, usually the mains hum at 50 or 60 Hz.</p>
+<p>So far, so harmless. But a filter works by mixing each moment with its neighbors, so everything it touches spreads out in time. The orange curve in the next bench shows how far. Watch it while you try the tasks.</p>
+
+<figure class="bench" id="sim-filter" data-sim="filter" aria-labelledby="sim-filter-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 5.3</span>
+<h3 id="sim-filter-t">Filter with care</h3><div class="bench-tools"></div>
+<p class="bench-intro">Clean up a messy recording. Then switch to signals where you know the truth, and see what the same filters do to it.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="clean">Get rid of the drift and the hum, and keep at least 90% of the alpha.</li>
+<li data-task="delay">Switch to “Real time” and build a filter that delays the signal by more than 50 ms.</li>
+<li data-task="ghost">Choose the averaged ERP. Raise the high-pass until a dip shows up <em>before</em> the real wave.</li>
+<li data-task="fake">Choose pure noise and turn it into a convincing alpha rhythm.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Real Butterworth filters, run sample by sample at 250 Hz. “Zero-phase” runs the filter forward and then backward, which cancels the delay and applies the filter twice. The raw EEG is synthetic: 1/f background, a 10 Hz rhythm that comes and goes, drift, hum and three blinks. The ERP is one smooth 6 µV bump.</p></div></details>
+</figure>
+
+<p>Three things to take away from that bench.</p>
+<ul>
+<li><strong>Real-time filters are always late.</strong> Offline, you can run a filter forward and backward so the delays cancel. That’s called <a class="term" href="glossary.html#zero-phase" data-term="zero-phase">zero-phase</a> filtering, and it needs samples from the future. A BCI doesn’t have those. Remember from <a href="loop.html">Chapter&nbsp;0</a> what delay does to a closed loop. How to forecast your way around it is part of <a href="timing.html">Chapter&nbsp;D4</a>.</li>
+<li><strong>High-pass filters can move an effect in time.</strong> In a study of brain responses to language, high-passing at 0.3 Hz or above produced effects that weren’t in the unfiltered data, pointing the other way and arriving <em>before</em> the true one.⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup> Cutoffs of 0.1 Hz and below did little harm.</li>
+<li><strong>Narrow filters make rhythms.</strong> Push anything through an 8 to 12 Hz filter, and out comes something that waxes and wanes at 10 Hz. Before you believe in a rhythm, look for a peak in the unfiltered spectrum.</li>
+</ul>
+<p>Report what you did: the filter type, cutoffs, order, and direction.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> One review of these problems asks for a small plot of the filter’s response to go with every paper.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup> It also asks a better question than “which filter?”, namely whether you need one.</p>
+<div class="call call--bench"><b class="call-t">On the bench</b><p>Always save the raw, unfiltered recording. Filter in software, in a script, where you can change your mind. For band power and motor imagery, a high-pass around 1 Hz is common and fine. For slow brain responses such as the P300, stay at 0.1 Hz or lower.</p></div>
+
+<h2 id="spectrogram"><span class="sec-n">5.4</span>When did it happen?</h2>
+<p>A spectrum tells you which frequencies were present, but not when. For that, slide a short window along the recording and take a spectrum at each stop. Stack them side by side and you get a <a class="term" href="glossary.html#spectrogram" data-term="spectrogram">spectrogram</a>.</p>
+<p>How long should the window be? You already know half of the answer: a short window blurs frequency. The other half is that a long window blurs time. You can choose where to stand between the two, but the product has a floor that no window gets under.</p>
+<div class="eq"><math display="block" alttext="\Delta t \cdot \Delta f \ge \frac{1}{4\pi}"><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>⋅</mo><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>≥</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi></mrow></mfrac></mrow></math><p class="where">with both blurs measured as standard deviations</p></div>
+
+<figure class="bench" id="sim-spectro" data-sim="spectro" aria-labelledby="sim-spectro-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 5.4</span>
+<h3 id="sim-spectro-t">Two tones and two bursts</h3><div class="bench-tools"></div>
+<p class="bench-intro">Two things are hidden in these 20 seconds: a pair of close tones and a pair of quick bursts. Choose the window that reveals each. (The rising streak is there for free.)</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="tones">Between 2 and 8 seconds there’s a band near 10 Hz. Show that it’s two tones.</li>
+<li data-task="bursts">Show that the event at 11 seconds is two events.</li>
+<li data-task="both">Look for a window that shows both pairs. What do you get in the middle?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>A short-time Fourier transform with a Hann window, moved along in steps of a tenth of its length. Colors span 30 dB, a factor of 1,000 in power. The tones are at 9 and 10.5 Hz, and the bursts are 0.35 seconds apart at 30 Hz. Hann comes within 3% of the theoretical floor, so a cleverer window wouldn’t rescue you.</p></div></details>
+</figure>
+
+<p>Wavelets make the trade differently at each frequency: short windows for fast rhythms, long ones for slow. They’re popular for good reason. They still obey the same floor.</p>
+
+<h2 id="space"><span class="sec-n">5.5</span>Combining electrodes</h2>
+<p>Everything so far treats each electrode alone. But every EEG electrode hears a blend of the whole brain, along with the eyes, the heart and the jaw. A <a class="term" href="glossary.html#spatial-filter" data-term="spatial-filter">spatial filter</a> combines channels so that the thing you want adds up and the rest cancels. Four are worth knowing by name:</p>
+<ul>
+<li><strong>Common average reference.</strong> Subtract the mean of all electrodes from each one. Noise that everyone shares goes away. One broken electrode pollutes them all, so find the bad ones first.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup></li>
+<li><strong>Laplacian.</strong> Subtract the average of an electrode’s neighbors, and you’re left with what is local.</li>
+<li><strong>CSP.</strong> <a class="term" href="glossary.html#csp" data-term="csp">Common spatial patterns</a> learns, from labeled examples, the combination whose power differs most between two conditions. It’s the workhorse of motor imagery.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> You’ll build one in <a href="machine-learning.html">Chapter&nbsp;6</a>.</li>
+<li><strong>ICA.</strong> <a class="term" href="glossary.html#ica" data-term="ica">Independent component analysis</a> gets no labels at all. It searches for a set of sources that are as statistically independent as possible.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup></li>
+</ul>
+<p>It matters which you pick. When people trained to move a cursor with their mu rhythm, a common average or a wide Laplacian told “up” from “down” significantly better than the standard ear reference. Same people, same recordings, and only the subtraction changed.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup> The choice also decides which places seem to talk to each other, which is where <a href="connections.html">Chapter&nbsp;D3</a> starts.</p>
+<p>ICA sounds like magic, so do it by hand once.</p>
+
+<figure class="bench" id="sim-ica" data-sim="ica" aria-labelledby="sim-ica-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 5.5</span>
+<h3 id="sim-ica-t">Unmix the room</h3><div class="bench-tools"></div>
+<p class="bench-intro">Two electrodes record two mixtures of a blink and a rhythm. Each dot is one moment in time. Turn the axes until each output is a single thing.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="turn">Find the angle that separates the sources, using the outputs or the curve below them.</li>
+<li data-task="gauss">Make both sources bell-curved noise, then turn the axes again. What happened to the peak?</li>
+<li data-task="blink">Switch to three electrodes, work out which component is the blinks, and remove only that one.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The sources are simulated: an alpha rhythm, blinks, and a heartbeat. The channels are first “whitened”, meaning rescaled so they’re uncorrelated and equally large, and after that only a rotation is left to find. The hand version scores each angle by how far the outputs are from a bell curve (excess kurtosis). The automatic version is FastICA with a tanh contrast. Real EEG has more sources than electrodes, and sources that aren’t fully independent, so real separations are never this clean.</p></div></details>
+</figure>
+
+<p>The trick is that mixtures look more bell-curved than their ingredients. So ICA looks for the <em>least</em> bell-curved outputs it can make. This was shown to work on blinks, eye movements, muscle, heartbeat and line noise in real EEG,⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup> and it means you can keep the seconds when someone blinked. Look at each component before you delete it, though. A component can hold a blink and some frontal brain activity.</p>
+
+<h2 id="spikes"><span class="sec-n">5.6</span>Whose spike was that?</h2>
+<p>Inside the brain the problem changes. An electrode tip hears the spikes of several nearby neurons. First you have to detect the spikes, then work out who fired which. The second step is <a class="term" href="glossary.html#spike-sorting" data-term="spike-sorting">spike sorting</a>, and at heart it’s a clustering problem: spikes with the same shape probably come from the same cell.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup></p>
+<p>Detection is a threshold, usually a few times the noise. But how do you measure noise in a trace that’s full of spikes? The standard deviation is a bad idea, because spikes inflate it. The median hardly notices them:⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup></p>
+<div class="eq"><math display="block" alttext="\hat\sigma = \frac{\operatorname{median}(|x|)}{0.6745}"><mrow><mover accent="true"><mi>σ</mi><mo stretchy="true">^</mo></mover><mo>=</mo><mfrac><mrow><mi>median</mi><mo stretchy="false">(</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo stretchy="false">)</mo></mrow><mn>0.6745</mn></mfrac></mrow></math><p class="where">for pure bell-curve noise, half of all samples lie within 0.6745 standard deviations of zero</p></div>
+
+<figure class="bench" id="sim-spikes" data-sim="spikes" aria-labelledby="sim-spikes-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 5.6</span>
+<h3 id="sim-spikes-t">Sort the spikes</h3><div class="bench-tools"></div>
+<p class="bench-intro">Three neurons, one electrode. Because we made the recording, we know the truth and can grade you.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="sweet">Find a threshold that catches over 90% of the spikes with under 5% false alarms.</li>
+<li data-task="sd">Make the neurons busy, at 80 spikes a second or more. Compare the two ways to measure noise at the same threshold.</li>
+<li data-task="merge">Keep a good threshold and make two of the neurons look alike. When does sorting fail?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Noise is filtered to 300–⁠5,000 Hz, and three fixed spike shapes are added at random times with a short pause after each spike. Sorting uses the first three principal components of each shape and then k-means. Real sorters use many electrodes at once, follow neurons that drift, and untangle spikes that overlap. Real recordings also have dozens of faint neurons in the background.</p></div></details>
+</figure>
+
+<p>Now the story at the top makes sense. Every sorter picks its own threshold, features and rule for when two clusters are one neuron. Probes with hundreds of closely spaced contacts help, since a neuron leaves a different footprint on each. The six-program comparison was made with a tool that runs many sorters behind one interface, and it also hints at a remedy: in simulated data, nearly all the false neurons were found by one program only.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup> If your result depends on which sorter you used, say so.</p>
+<p>For decoding you may not need to sort at all. Counting threshold crossings on each electrode, whoever they came from, is often enough. More in <a href="bci.html">Chapter&nbsp;7</a>.</p>
+
+<h2 id="pipeline"><span class="sec-n">5.7</span>A pipeline, in order</h2>
+<p>The steps affect each other, so the order matters. Here is a reasonable one for EEG.</p>
+<ol>
+<li><strong>Look at the raw data.</strong> Scroll through it. Plot the spectrum of every channel. This catches more problems than all the other steps together.</li>
+<li><strong>Remove hum and slow drift.</strong> Filter the continuous recording rather than short snippets, whose edges cause trouble.⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup></li>
+<li><strong>Find the bad channels</strong> and set them aside, or rebuild them from their neighbors.</li>
+<li><strong>Re-reference.</strong> Averages are fine once the bad channels are out. Which channels look bad depends on the reference, and the reference depends on the bad channels, so a careful pipeline goes around more than once.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup></li>
+<li><strong>Remove blinks and heartbeats</strong> with ICA, if you have enough channels.</li>
+<li><strong>Cut into trials</strong>, and drop the hopeless ones by a rule you wrote down in advance.</li>
+</ol>
+<p>Then write a script that does all of it, from raw file to figure, with nothing clicked by hand. Your teammates will want to run it, and so will you, in a month.</p>
+
+<h2 id="convolution"><span class="sec-n">5.8<span class="deep-flag">Deep end</span></span>One operation behind it all</h2>
+<p>Filters, windows, wavelets and the first layer of a neural network are the same operation. Take a short list of weights <span class="nb"><math alttext="h"><mrow><mi>h</mi></mrow></math>,</span> slide it along the signal, and at each stop multiply and add:</p>
+<div class="eq"><math display="block" alttext="y[n] = \sum_k h[k]\, x[n-k]"><mrow><mi>y</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mi>h</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mspace width="0.167em"/><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false">]</mo></mrow></math><p class="where">this is <a class="term" href="glossary.html#convolution" data-term="convolution">convolution</a>, and <math alttext="h"><mrow><mi>h</mi></mrow></math> is the filter’s response to a single click</p></div>
+<p>The Fourier transform turns this sliding sum into plain multiplication, one frequency at a time:</p>
+<div class="eq"><math display="block" alttext="Y(f) = H(f)\, X(f)"><mrow><mi>Y</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mspace width="0.167em"/><mi>X</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow></math></div>
+<p>That one line explains most of this chapter. A filter scales each frequency by <span class="nb"><math alttext="H(f)"><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow></math>,</span> and can’t create a frequency that wasn’t there. Noise contains every frequency, so a narrow <math alttext="H"><mrow><mi>H</mi></mrow></math> leaves you a rhythm. Cutting out <math alttext="T"><mrow><mi>T</mi></mrow></math> seconds of a signal multiplies it in time, which spreads it in frequency by about <span class="nb"><math alttext="1/T"><mrow><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mi>T</mi></mrow></math>.</span> And a sharp edge in <math alttext="H"><mrow><mi>H</mi></mrow></math> needs a long <span class="nb"><math alttext="h"><mrow><mi>h</mi></mrow></math>,</span> so a steeper filter rings for longer.</p>
+<p>The delay has a formula as well. Write <span class="nb"><math alttext="H(f) = |H(f)|\,e^{i\varphi(f)}"><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>H</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mspace width="0.167em"/><msup><mi>e</mi><mrow><mi>i</mi><mi>φ</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow></msup></mrow></math>.</span> A bump of activity near frequency <math alttext="f"><mrow><mi>f</mi></mrow></math> comes out late by the group delay:</p>
+<div class="eq"><math display="block" alttext="\tau(f) = -\frac{1}{2\pi}\frac{d\varphi}{df}"><mrow><mi>τ</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mfrac><mrow><mi>d</mi><mi>φ</mi></mrow><mrow><mi>d</mi><mi>f</mi></mrow></mfrac></mrow></math></div>
+<p>Running the filter forward and backward multiplies <math alttext="H"><mrow><mi>H</mi></mrow></math> by its mirror image. The phases cancel, the delay becomes zero, and the gain becomes <span class="nb"><math alttext="|H|^2"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>H</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup></mrow></math>.</span> Your “4th-order” filter just acted like an 8th-order one, and it’s worth saying that in your methods section.</p>
+<p>A convolutional network does the same sliding sum, except that it learns <math alttext="h"><mrow><mi>h</mi></mrow></math> from data. When people look inside networks trained on EEG, they often find band-pass filters and spatial patterns that look familiar.⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup></p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Sample faster than twice the highest frequency that reaches the converter, and put an analog filter in front to guarantee it.</li>
+<li>Frequency detail costs time. <math alttext="T"><mrow><mi>T</mi></mrow></math> seconds of recording separates frequencies about <math alttext="1/T"><mrow><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mi>T</mi></mrow></math> apart.</li>
+<li>Every filter spreads things in time. Real-time filters add delay, and careless high-pass filters create effects.</li>
+<li>Combining electrodes well is worth as much as a better decoder.</li>
+<li>Spike sorting is an estimate. So is everything else on this page.</li>
+</ol>
+</section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>Your board samples at 100 samples a second and has no analog filter. The room has strong 60 Hz hum. Where does the hum show up in your spectrum?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>At 60 Hz</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>At 40 Hz</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>Nowhere, because it’s above the limit of 50 Hz</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The nearest multiple of the sampling rate is 100, and 100 − 60 is 40. It looks exactly like a real 40 Hz rhythm, and a digital 60 Hz notch won’t touch it.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">2</span>You want to show that two rhythms, at 10 Hz and 10.5 Hz, are separate. What do you need above all?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>A higher sampling rate</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>A longer recording</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>A steeper filter</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Separating frequencies half a hertz apart takes about two seconds of signal at the very least. Sampling faster adds higher frequencies, not finer detail.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">3</span>A classmate finds a brain response 100 ms after the stimulus. It disappears when you analyze the data without their 1 Hz high-pass filter. What’s most likely?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>Your analysis let too much slow drift through and hid it</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>The filter made it, as an echo of a later, slower response</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>The response is real but only visible at high frequencies</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Zero-phase high-pass filters push a mirror-image dip out ahead of slow waves. Drift adds noise, but it wouldn’t hide a consistent early peak. Check with a cutoff of 0.1 Hz.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">4</span>Why does ICA fail on two sources that both follow a bell curve?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>Bell-curved signals are too noisy</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>There aren’t enough electrodes</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>After whitening, every rotation of the data looks the same, so there’s no best angle</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>ICA finds sources by looking for the least bell-curved directions. With bell-curved sources, no direction stands out.</div></fieldset>
+</section>
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Buccino AP, Hurwitz CL, Garcia S, et al. <cite>SpikeInterface, a unified framework for spike sorting.</cite> <i>eLife</i> 9:e61834 (2020). <a href="https://doi.org/10.7554/eLife.61834" target="_blank" rel="noopener">doi:10.7554/eLife.61834</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7704107/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Six spike sorters on one recording. Also introduces SpikeInterface, which is what to use if you need to sort spikes.</span></li>
+<li id="ref-2" data-n="2">Shannon CE. <cite>Communication in the Presence of Noise.</cite> <i>Proceedings of the IRE</i> 37:10–⁠21 (1949). <a href="https://doi.org/10.1109/JRPROC.1949.232969" target="_blank" rel="noopener">doi:10.1109/JRPROC.1949.232969</a><span class="ref-note">The sampling theorem, in ten readable pages.</span></li>
+<li id="ref-3" data-n="3">Cooley JW, Tukey JW. <cite>An algorithm for the machine calculation of complex Fourier series.</cite> <i>Mathematics of Computation</i> 19:297–⁠301 (1965). <a href="https://doi.org/10.1090/S0025-5718-1965-0178586-1" target="_blank" rel="noopener">doi:10.1090/S0025-5718-1965-0178586-1</a><span class="ref-note">Four and a half pages that made digital signal processing practical.</span></li>
+<li id="ref-4" data-n="4">Harris FJ. <cite>On the use of windows for harmonic analysis with the discrete Fourier transform.</cite> <i>Proceedings of the IEEE</i> 66:51–⁠83 (1978). <a href="https://doi.org/10.1109/PROC.1978.10837" target="_blank" rel="noopener">doi:10.1109/PROC.1978.10837</a><span class="ref-note">The classic catalog of window functions and their trade-offs.</span></li>
+<li id="ref-5" data-n="5">Welch P. <cite>The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms.</cite> <i>IEEE Transactions on Audio and Electroacoustics</i> 15:70–⁠73 (1967). <a href="https://doi.org/10.1109/TAU.1967.1161901" target="_blank" rel="noopener">doi:10.1109/TAU.1967.1161901</a><span class="ref-note">Averaging the spectra of short pieces. Still the default in most software.</span></li>
+<li id="ref-6" data-n="6">Tanner D, Morgan‐Short K, Luck SJ. <cite>How inappropriate high‐pass filters can produce artifactual effects and incorrect conclusions in ERP studies of language and cognition.</cite> <i>Psychophysiology</i> 52:997–⁠1009 (2015). <a href="https://doi.org/10.1111/psyp.12437" target="_blank" rel="noopener">doi:10.1111/psyp.12437</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4506207/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The best demonstration of what a high-pass filter can do to your conclusions. Free to read.</span></li>
+<li id="ref-7" data-n="7">Widmann A, Schröger E, Maess B. <cite>Digital filter design for electrophysiological data – a practical approach.</cite> <i>Journal of Neuroscience Methods</i> 250:34–⁠46 (2015). <a href="https://doi.org/10.1016/j.jneumeth.2014.08.002" target="_blank" rel="noopener">doi:10.1016/j.jneumeth.2014.08.002</a><span class="ref-note">How to choose, check and report a filter, with EEG examples.</span></li>
+<li id="ref-8" data-n="8">de Cheveigné A, Nelken I. <cite>Filters: When, Why, and How (Not) to Use Them.</cite> <i>Neuron</i> 102:280–⁠293 (2019). <a href="https://doi.org/10.1016/j.neuron.2019.02.039" target="_blank" rel="noopener">doi:10.1016/j.neuron.2019.02.039</a><span class="ref-note">Read this before your next analysis. Also covers alternatives to filtering.</span></li>
+<li id="ref-9" data-n="9">Bigdely-Shamlo N, Mullen T, Kothe C, et al. <cite>The PREP pipeline: standardized preprocessing for large-scale EEG analysis.</cite> <i>Frontiers in Neuroinformatics</i> 9:16 (2015). <a href="https://doi.org/10.3389/fninf.2015.00016" target="_blank" rel="noopener">doi:10.3389/fninf.2015.00016</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4471356/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The PREP pipeline, tested on more than 600 datasets. Good on bad channels and references.</span></li>
+<li id="ref-10" data-n="10">Blankertz B, Tomioka R, Lemm S, et al. <cite>Optimizing Spatial filters for Robust EEG Single-Trial Analysis.</cite> <i>IEEE Signal Processing Magazine</i> 25:41–⁠56 (2008). <a href="https://doi.org/10.1109/MSP.2008.4408441" target="_blank" rel="noopener">doi:10.1109/MSP.2008.4408441</a><span class="ref-note">The standard tutorial on common spatial patterns.</span></li>
+<li id="ref-11" data-n="11">Hyvärinen A, Oja E. <cite>Independent component analysis: algorithms and applications.</cite> <i>Neural Networks</i> 13:411–⁠430 (2000). <a href="https://doi.org/10.1016/S0893-6080(00)00026-5" target="_blank" rel="noopener">doi:10.1016/S0893-6080(00)00026-5</a><span class="ref-note">A clear tutorial on ICA by two of the people who built it.</span></li>
+<li id="ref-12" data-n="12">McFarland DJ, McCane LM, David SV, et al. <cite>Spatial filter selection for EEG-based communication.</cite> <i>Electroencephalography and Clinical Neurophysiology</i> 103:386–⁠394 (1997). <a href="https://doi.org/10.1016/S0013-4694(97)00022-2" target="_blank" rel="noopener">doi:10.1016/S0013-4694(97)00022-2</a><span class="ref-note">Four references compared on the same cursor-control recordings.</span></li>
+<li id="ref-13" data-n="13">Jung T, Makeig S, Humphries C, et al. <cite>Removing electroencephalographic artifacts by blind source separation.</cite> <i>Psychophysiology</i> 37:163–⁠178 (2000). <a href="https://doi.org/10.1111/1469-8986.3720163" target="_blank" rel="noopener">doi:10.1111/1469-8986.3720163</a><span class="ref-note">ICA for cleaning EEG, with real examples of every common artifact.</span></li>
+<li id="ref-14" data-n="14">Rey HG, Pedreira C, Quian Quiroga R. <cite>Past, present and future of spike sorting techniques.</cite> <i>Brain Research Bulletin</i> 119:106–⁠117 (2015). <a href="https://doi.org/10.1016/j.brainresbull.2015.04.007" target="_blank" rel="noopener">doi:10.1016/j.brainresbull.2015.04.007</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4674014/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">A friendly review of spike sorting, including why the median beats the standard deviation. Free to read.</span></li>
+<li id="ref-15" data-n="15">Lawhern VJ, Solon AJ, Waytowich NR, et al. <cite>EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces.</cite> <i>Journal of Neural Engineering</i> 15:056013 (2018). <a href="https://doi.org/10.1088/1741-2552/aace8c" target="_blank" rel="noopener">doi:10.1088/1741-2552/aace8c</a><span class="ref-note">EEGNet, a small network built from temporal and spatial filters.</span></li>
+<li id="ref-16" data-n="16">Schirrmeister RT, Springenberg JT, Fiederer LDJ, et al. <cite>Deep learning with convolutional neural networks for EEG decoding and visualization.</cite> <i>Human Brain Mapping</i> 38:5391–⁠5420 (2017). <a href="https://doi.org/10.1002/hbm.23730" target="_blank" rel="noopener">doi:10.1002/hbm.23730</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5655781/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Convolutional networks for EEG, with a careful look at what they learned.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="electronics.html"><span class="mono">← Chapter 4</span><b>Electronics</b></a>
+<a class="ch-fwd" href="machine-learning.html" data-part="decode"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="machine-learning"></canvas></div><span><span class="mono">Next · Chapter 6</span><b>Teaching a <em>decoder.</em></b><small>From a line through a scatter plot to Kalman filters and neural manifolds, plus the many ways to fool yourself.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"sampling-rate": {"t": "Sampling rate", "d": "How many times per second a signal is measured. Research EEG often uses 250 to 1,000, spike recordings 20,000 to 30,000."}, "aliasing": {"t": "Aliasing", "d": "A fast signal disguised as a slow one because it was sampled too rarely. Can’t be undone afterward."}, "fourier-transform": {"t": "Fourier transform", "d": "Splits a signal into the sine waves it’s made of. The fast algorithm for computing it is called the FFT."}, "spectrum": {"t": "Spectrum", "d": "A plot of how much of each frequency a signal contains."}, "window": {"t": "Window", "d": "A curve that fades the ends of a snippet to zero before a Fourier transform, to reduce smearing between frequencies."}, "psd": {"t": "Power spectral density (PSD)", "d": "A spectrum scaled as power per hertz, usually averaged over many short windows so it’s steady enough to trust."}, "filter": {"t": "Filter", "d": "Anything that keeps some frequencies and reduces others. High-pass removes slow drift, low-pass removes fast noise, band-pass does both."}, "notch-filter": {"t": "Notch filter", "d": "A filter that removes one narrow band, usually mains hum at 50 or 60 Hz."}, "zero-phase": {"t": "Zero-phase filter", "d": "A filter run forward and backward so nothing is delayed. It needs samples from the future, so it only works on recordings."}, "spectrogram": {"t": "Spectrogram", "d": "A picture of how the frequencies in a signal change over time."}, "spatial-filter": {"t": "Spatial filter", "d": "A weighted sum of electrodes, chosen so the source you want gets stronger and the rest cancels."}, "csp": {"t": "Common spatial patterns (CSP)", "d": "A way to learn the electrode weights whose output differs most in power between two conditions. Popular for motor imagery."}, "ica": {"t": "Independent component analysis (ICA)", "d": "Separates mixed channels into sources that are as independent as possible. Used to take blinks and heartbeats out of EEG."}, "spike-sorting": {"t": "Spike sorting", "d": "Deciding which neuron produced each recorded spike, mostly from its shape."}, "convolution": {"t": "Convolution", "d": "Sliding a short list of weights along a signal, multiplying and adding at each step. Filters, wavelets and convolutional networks all do this."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/signals.js"></script>
+</body>
+</html>

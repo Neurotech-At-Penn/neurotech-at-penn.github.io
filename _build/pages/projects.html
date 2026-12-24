@@ -1,0 +1,77 @@
+title: Projects
+description: What Neurotech@Penn has built, a DJ that listens to your brain, a dance game played through a decoder and a finger movement predictor, and the ideas that still need a team.
+header: light
+css: assets/css/projects.css
+scripts: assets/js/projects/posters.js
+---
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Projects</span>
+    <h1 data-split>Things that work, <em>and things that might.</em></h1>
+    <p class="lede reveal">The finished projects run right here in your browser, so you can poke at them. Further down are the ideas that still need a team.</p>
+    <div class="btn-row reveal"><a class="btn" href="#ideas">Skip to the open ideas <span class="arr">↓</span></a></div>
+  </div>
+  <svg class="trace-deco" data-trace="projects" aria-hidden="true"></svg>
+</section>
+
+<div class="features" data-render="features">
+  <noscript><div class="wrap section section--tight">
+    <h2><a href="projects/neurorave.html">NeuroRave</a></h2><p class="u-mt-s">An EEG cap picks the music. When your focus changes, so does the song.</p>
+    <h2 class="u-mt-l"><a href="projects/neurohack-game.html">The NeuroHack dance game</a></h2><p class="u-mt-s">A dance game played through a neural decoder, built in a weekend on Science's headset.</p>
+    <h2 class="u-mt-l"><a href="projects/finger-movement.html">Finger movement predictor</a></h2><p class="u-mt-s">Which finger is moving, worked out from electrodes on the surface of the brain.</p>
+  </div></noscript>
+</div>
+
+<section class="section section--paper2">
+  <div class="wrap split">
+    <div class="sticky">
+      <span class="kicker">What it's like</span>
+      <h2 class="u-mt">How a project really goes.</h2>
+      <p class="lede u-mt-s">This is NeuroRave, from the first commit to demo night. Real dates, real commit messages.</p>
+      <p class="u-mt"><a class="link" href="projects/neurorave.html#log">See all 113 commits</a></p>
+    </div>
+    <div class="timeline">
+      <div class="tl"><span class="when">February 27</span><div><h3>“Initial commit”</h3><p class="muted">An empty repository. Seven minutes later the first code goes in, “from online”. Everybody starts like that.</p></div></div>
+      <div class="tl"><span class="when">March 4</span><div><h3>The cap gets a translator</h3><p class="muted">The bridge that turns the amplifier's raw bytes into numbers is finished.</p></div></div>
+      <div class="tl"><span class="when">March 26</span><div><h3>Music first, brain later</h3><p class="muted">Spotify answers, and there's a simulated EEG, so nobody has to put on a cap to test an idea.</p></div></div>
+      <div class="tl"><span class="when">March 27</span><div><h3>“first demo! yayyy”</h3><p class="muted">That's the whole message.</p></div></div>
+      <div class="tl"><span class="when">April 15</span><div><h3>“we need to make it look good”</h3><p class="muted">One week later, the dashboard gets its big overhaul.</p></div></div>
+      <div class="tl"><span class="when">May 4</span><div><h3>Demo night</h3><p class="muted">At 4:59 pm the settings are changed to fit a real human's EEG. At 5:47 the files for the buzzer go in. At 6:30 the audience does too.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ideas">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Open ideas</span><h2>Take one. Please.</h2></div>
+      <p class="lede">None of these exist yet. “Open” means we want a team for it now, “planning” means there's still something to work out first. You don't need experience, and every idea says what the first step would be.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter the ideas">
+      <button class="chip" type="button" data-idea-filter data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-idea-filter data-filter="open" aria-pressed="false">Open</button>
+      <button class="chip" type="button" data-idea-filter data-filter="planning" aria-pressed="false">Planning</button>
+      <label class="visually-hidden" for="idea-search">Search the ideas</label>
+      <input class="search" id="idea-search" type="search" placeholder="Search: EEG, hardware, writing…">
+    </div>
+    <p class="empty" id="ideas-empty">Nothing matches that yet. Maybe it's yours?</p>
+    <div class="grid grid-3" id="ideas-grid" data-render="ideas">
+      <noscript><p class="muted">The list of ideas needs JavaScript, which is switched off in your browser.</p></noscript>
+      <aside class="card card--yours">
+        <svg class="yours-trace" data-trace="proj-cta" data-color="#011f5b" aria-hidden="true"></svg>
+        <h3>Got one that won't leave you alone?</h3>
+        <p>Bring your idea to a meeting or post it on Discord, and see who wants to build it with you.</p>
+        <div class="btn-row"><a class="btn" data-link="discord" href="join.html">Post it on Discord <span class="arr">→</span></a><a class="btn btn--ghost" href="join.html">How to join</a></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-backdrop"></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="proj-art"><span class="proj-code"></span><canvas aria-hidden="true"></canvas></div>
+    <div class="modal-body"></div>
+  </div>
+</div>

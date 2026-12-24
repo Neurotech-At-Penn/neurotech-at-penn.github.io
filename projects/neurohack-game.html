@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The NeuroHack dance game · Neurotech@Penn</title>
+  <meta name="description" content="A dance game played through a neural decoder, built in 48 hours at Global NeuroHack 2026. Play it in your browser and see how the decoder worked.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/projects/neurohack-game.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="The NeuroHack dance game · Neurotech@Penn">
+  <meta property="og:description" content="A dance game played through a neural decoder, built in 48 hours at Global NeuroHack 2026. Play it in your browser and see how the decoder worked.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/projects/neurohack-game.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/projects.css">
+</head>
+<body data-header="light">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html" aria-current="page">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="page-hero proj-hero proj-hero--dance">
+  <div class="wrap proj-hero-grid">
+    <div>
+      <p class="crumb"><a href="../projects.html">Projects</a><span>NTP-02</span><span>Finished, April 2026</span></p>
+      <h1 data-split>Dance with a <em>pretend brain.</em></h1>
+      <p class="lede reveal">Five of us spent a weekend in San Francisco building a game you play through a neural decoder. The brain signals were made up. The decoder, the deadline and the flying sardines were real.</p>
+      <div class="btn-row reveal"><a class="btn" href="#play">Play it <span class="arr">↓</span></a><a class="btn btn--ghost" href="#how">How it works</a></div>
+    </div>
+    <div class="proj-hero-art"><canvas data-poster="dance" aria-hidden="true"></canvas></div>
+  </div>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>Where</dt><dd>Global NeuroHack, San Francisco, April 10–12, 2026</dd></div>
+      <div><dt>Challenge</dt><dd>Science Corp's track: get as many bits per second as you can</dd></div>
+      <div><dt>Hardware</dt><dd>SciFi headstage, game controller</dd></div>
+      <div><dt>Written in</dt><dd>Python, with Pygame, scikit-learn and ONNX</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="play" style="padding-top:clamp(48px,6vw,84px)">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Play it</span><h2>Sixty seconds, fourteen moves.</h2></div>
+      <p class="lede">Press whatever lights up. Get it right and the dancer grows. Get it wrong and the sardines come. The big number is your bit rate: how much information you get across every second.</p>
+    </div>
+    <div class="game" id="game" tabindex="-1" aria-label="The dance game">
+      <div class="game-screen">
+        <canvas role="img" aria-label="A dancer on a stage, and the next three moves drawn on game controllers"></canvas>
+        <div class="game-start"><button class="btn" type="button" data-play>Play <span class="arr">→</span></button></div>
+        <div class="game-over" role="group" aria-label="Your result" hidden>
+          <div>
+            <p class="game-rate"><b data-rate>0</b> bits per second</p>
+            <p data-sum></p>
+            <ul class="game-bars" data-bars></ul>
+            <p class="game-small">The other values are from the organizers' challenge sheet. The people with implants did all that without moving a hand.</p>
+            <button class="btn" type="button" data-play>Play again <span class="arr">→</span></button>
+          </div>
+        </div>
+        <noscript><p class="game-off">The game needs JavaScript, which is switched off in your browser.</p></noscript>
+      </div>
+      <div class="game-bar">
+        <span id="game-odds">The decoder gets it right</span>
+        <div class="rave-chips" role="group" aria-labelledby="game-odds">
+          <button class="chip" type="button" data-odds="1" aria-pressed="true">always</button>
+          <button class="chip" type="button" data-odds="0.9" aria-pressed="false">9 times in 10</button>
+          <button class="chip" type="button" data-odds="0.75" aria-pressed="false">3 times in 4</button>
+        </div>
+        <span class="game-hint"><span class="hint-fine">Use the keys, the mouse or a game controller</span><span class="hint-touch">Tap the part that lights up</span></span>
+        <button class="btn-sm" type="button" data-stop hidden>Stop</button>
+      </div>
+      <p class="visually-hidden" data-say aria-live="polite"></p>
+    </div>
+    <div class="aside-pair reveal">
+      <p><b>Try it once with a worse decoder.</b> A right answer is worth 3.7 bits here, and a wrong one takes 3.7 away. If the decoder mishears you one time in ten, a fifth of your bit rate is gone, however good your thumbs are.</p>
+      <p><b>What's different from the original.</b> The rules, the dancer and the sardines come straight from the team's code. The mirror ball turns more slowly, the key hints are new, and the music is missing, because the song belongs to somebody else. Humming is allowed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper2" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">How it works</span><h2>From thumb to disco.</h2></div>
+      <p class="lede">At the hackathon a real controller went in at one end. By the time it reached the game, everything had passed through made-up brain signals and a model that had to guess what your thumbs did. <span class="hint-fine">Click</span><span class="hint-touch">Tap</span> a box for the details and the code, shortened to fit.</p>
+    </div>
+    <div class="flow" data-flow>
+      <div class="flow-map">
+        <ol class="flow-cols" style="--cols:7">
+          <li class="flow-col" data-zone="In your hands"><button type="button" class="fnode" id="d-pad" data-to="d-signal" data-pic="pad"><b>Controller</b><small>one of 14 moves</small></button></li>
+          <li class="flow-col" data-zone="On the headset"><button type="button" class="fnode" id="d-signal" data-to="d-bins" data-pic="raster"><b>Fake neurons</b><small>64 channels</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="d-bins" data-to="d-stack" data-pic="bins"><b>Bins</b><small>10 ms at a time</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="d-stack" data-to="d-ridge" data-pic="stack"><b>History</b><small>the last 200 ms</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="d-ridge" data-to="d-decide" data-pic="weights"><b>Ridge model</b><small>2,560 numbers in, 10 out</small></button></li>
+          <li class="flow-col" data-zone="On the laptop"><button type="button" class="fnode" id="d-decide" data-to="d-game" data-pic="stick"><b>Decision</b><small>average, then a limit</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="d-game" data-pic="dancer" data-back="d-pad" data-back-label="you see the next move"><b>Game</b><small>right or wrong</small></button></li>
+        </ol>
+      </div>
+      <div class="flow-notes">
+        <article class="flow-note" data-for="d-pad">
+          <div><h3>Controller</h3>
+          <p>The challenge had one strict rule: every prompt is drawn at random, so nobody can see the next one coming. More possible moves means more bits for each right answer. The team settled on 14: four directions on each stick, four buttons and two bumpers. With more than that, the decoder got shaky.</p></div>
+          <pre><code>def random_prompt() -&gt; str:
+    return random.choice(INPUT_NAMES)
+
+# A B X Y LB RB
+# L_UP L_DOWN L_LEFT L_RIGHT
+# R_UP R_DOWN R_LEFT R_RIGHT</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-signal">
+          <div><h3>Fake neurons</h3>
+          <p>No brains were involved. Science set up its SciFi headstage to turn the controller's moves into made-up neural signals: 64 channels, 32,000 values a second in each. In training mode it also sent along what the controller had really done, so that a model could learn from it. In the test it didn't.</p></div>
+          <pre><code>TOTAL_CHANNELS   = 76
+ENCODED_CHANNELS = 64   # "neurons"
+GT_CHANNELS      = 12   # the truth
+FS = 32000</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-bins">
+          <div><h3>Bins</h3>
+          <p>Two million values a second is too many to look at one by one. So they're cut into slices of 10 milliseconds, and every slice keeps two numbers per channel: the average, and the RMS, which says how strong the signal was. Adding the RMS lifted the scores by about 0.05.</p></div>
+          <pre><code>frames = flat.reshape(-1, BIN_SIZE, 76)
+mean = frames.mean(axis=1)
+rms  = np.sqrt((frames ** 2).mean(axis=1))</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-stack">
+          <div><h3>History</h3>
+          <p>One slice doesn't say much. The model always sees the last twenty, which is a fifth of a second: 20 slices × 64 channels × 2 numbers makes 2,560. The team also tried 300, 400 and 600 milliseconds, and every step up made the scores a little worse.</p></div>
+          <pre><code>CONTEXT_BINS = 20        # 200 ms
+
+Xw = _strided_windows(mean)
+Xw = np.concatenate(
+    [Xw, _strided_windows(rms)], axis=1)</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-ridge">
+          <div><h3>Ridge model</h3>
+          <p>Each of the ten outputs is a weighted sum of those 2,560 numbers. Finding the weights is called regression, and the ridge part keeps them small, so that the model doesn't fall for noise. Moments when somebody was really pressing something counted up to four times as much. The finished model runs on the headset itself.</p></div>
+          <pre><code>w  = np.ones(len(Y))
+w += 1.0 * (sticks &gt; 0.10)
+w += 2.0 * (buttons &gt; 0.05)
+
+model = Pipeline([
+    ("scaler", StandardScaler()),
+    ("ridge",  Ridge(alpha=100))])
+model.fit(X, Y, ridge__sample_weight=w)</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-decide">
+          <div><h3>Decision</h3>
+          <p>The model answers a hundred times a second with things like “left stick, 0.41 to the right”. The game needs a yes or a no. A small program on the laptop averages the last twenty answers, checks whether the stick went far enough, picks a direction and sends its name to the game.</p></div>
+          <pre><code>y = np.mean(buf, axis=0)   # last 20
+lx, ly = y[0], y[1]
+if np.sqrt(lx*lx + ly*ly) &gt;= joy_thresh:
+    if abs(lx) &gt;= abs(ly):
+        action = "L_RIGHT" if lx &gt;= 0 \
+            else "L_LEFT"
+sock.sendto(action.encode(), (host, port))</code></pre>
+        </article>
+        <article class="flow-note" data-for="d-game">
+          <div><h3>Game</h3>
+          <p>The game compares the name with the prompt. Then it works out the bit rate the way BCI labs do: right answers minus wrong ones, times the bits in each, divided by the time so far. Everything else on the screen is there to stop you from noticing that you're doing a measurement.</p></div>
+          <pre><code>def bitrate(self, N: int) -&gt; float:
+    Sc = self.total_inputs \
+       - self.incorrect_inputs
+    Si = self.incorrect_inputs
+    return math.log2(N - 1) \
+         * max(Sc - Si, 0) / elapsed</code></pre>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dance-paper" id="decoder">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">The decoder</span><h2>What it saw, sixteen seconds of it.</h2></div>
+      <p class="lede">These are real predictions, on a recording the model had never seen. It gets the timing and usually the direction. It's shy about the size, and it can't sit still.</p>
+    </div>
+    <figure class="fig trace" id="trace">
+      <div class="trace-key"><span style="--c:#3f63cf">where the stick was</span><span style="--c:#c2590c">where the decoder put it</span></div>
+      <div class="trace-grid">
+        <canvas data-stick role="img" aria-label="A joystick seen from above, with one dot for the real position and one for the decoded position"></canvas>
+        <canvas data-lines role="img" aria-label="The same sixteen seconds as three pairs of lines: the left stick sideways, the left stick up and down, and the A button"></canvas>
+      </div>
+      <div class="trace-bar"><button class="btn-sm" type="button" data-hold>Pause</button><label class="visually-hidden" for="trace-time">Time in seconds</label><input id="trace-time" type="range" min="0" max="16" step="0.04" value="0"></div>
+      <figcaption>Easy mode, which used only the left stick and the A button. Over this whole recording, 88 seconds long, the predictions reach r = 0.48 sideways, 0.51 up and down, and 0.45 for the button. An r of 1 would be perfect, 0 would be guessing.</figcaption>
+      <details class="fig-table"><summary>Show the numbers</summary><div><table><thead><tr><th>Seconds</th><th>Sideways, real</th><th>decoded</th><th>Up and down, real</th><th>decoded</th><th>A button, real</th><th>decoded</th></tr></thead><tbody></tbody></table></div></details>
+    </figure>
+
+    <div class="split u-mt-xl score-split">
+      <div>
+        <h3 class="big-h3">Then they switched everything on.</h3>
+        <p class="muted u-mt-s">With both sticks, four buttons and two bumpers there are ten outputs to predict at once. The team recorded in two settings. In the easier one, which they called medium, the average score was 0.67. In hard mode it fell to 0.29.</p>
+        <p class="muted u-mt-s">The code and the organizers' sheet disagree about which button is in which column, so the buttons only have numbers here.</p>
+      </div>
+      <figure class="fig" id="scores">
+        <div class="score-key"><span class="is-medium">easier recordings</span><span class="is-hard">hard mode</span></div>
+        <svg class="score-chart" tabindex="0" role="img" aria-label="Scores for each of the ten controls, from 0 to 1. Use the up and down arrow keys to read the values."></svg>
+        <p class="score-read" aria-live="polite"></p>
+        <details class="fig-table"><summary>Show the numbers</summary><div><table><thead><tr><th>Control</th><th>Easier recordings, r</th><th>Hard mode, r</th></tr></thead><tbody></tbody></table></div></details>
+        <figcaption>Each score comes from one recording that was kept out of the training: 134 seconds for the easier setting, 123 for hard mode. The easier scores are without the RMS numbers.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <div class="wrap split">
+    <div class="sticky">
+      <span class="kicker">Small print</span>
+      <h2 class="u-mt">What didn't work, and what we don't know.</h2>
+    </div>
+    <div class="limits">
+      <div><h3>Asking for the answer directly</h3><p>Instead of guessing how far the stick moved, a model can guess the move itself. With four options it was right 33 percent of the time, where blind luck gives 25. With all 14 it managed 7 percent, which is exactly blind luck.</p></div>
+      <div><h3>A bigger model</h3><p>A small neural network learned the training recordings almost perfectly (r = 0.99) and then did poorly on new ones. It had memorized them. The plain ridge model stayed.</p></div>
+      <div><h3>Our final score</h3><p>Three things we'd like to tell you: what the judges scored, how we ranked, and that we slept. We don't have the first two in writing, so they aren't here.</p></div>
+      <div><h3>Real brains</h3><p>Made-up signals are kind. They don't drift overnight, and the truth comes with them. For what the real thing is like, see <a href="../projects/finger-movement.html">the finger predictor</a>, or read about <a href="../primer/bci.html">brain–computer interfaces</a> in the primer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section dance-paper">
+  <div class="wrap split split--wide">
+    <h2>The next one is April&nbsp;9–&#8288;11, 2027.</h2>
+    <div>
+      <p class="lede">Global NeuroHack brings students from all over the world to San Francisco for 48 hours. We help organize it, and we're sending Penn students again.</p>
+      <p class="u-mt-s" data-until-link="neurohackApply"><strong>The application isn't open yet. Stay tuned.</strong></p>
+      <div class="btn-row u-mt"><a class="btn" data-link="neurohackApply" data-hide-empty href="#">Apply now <span class="arr">→</span></a><a class="btn btn--ghost" href="../events.html#neurohack">About Global NeuroHack</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-media="dance" hidden></section>
+
+<nav class="proj-next" aria-label="More projects">
+  <a class="proj-next--fingers" href="../projects/finger-movement.html"><span>Next project</span><b>Finger movement predictor</b><i>Which finger is moving, read from the surface of the brain.</i></a>
+  <a class="proj-next--all" href="../projects.html"><span>All of them</span><b>Projects</b><i>The finished ones, and the ones waiting for a team.</i></a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/projects/posters.js"></script>
+<script src="../assets/js/projects/flow.js"></script>
+<script src="../assets/js/projects/dance-trace.js"></script>
+<script src="../assets/js/projects/dance.js"></script>
+</body>
+</html>

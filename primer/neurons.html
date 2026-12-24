@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neurons · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="How neurons work, from the ground up: membrane voltage, the action potential, conduction, synapses and plasticity, with five interactive simulations including a live Hodgkin–Huxley neuron.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/neurons.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Neurons · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="How neurons work, from the ground up: membrane voltage, the action potential, conduction, synapses and plasticity, with five interactive simulations including a live Hodgkin–Huxley neuron.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/neurons.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="neurons" data-part="source" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="neurons">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span>Chapter 1<span>/</span>Neurons</p>
+      <h1 data-split>Salt, voltage, <em>spikes.</em></h1>
+      <p class="lede reveal">Everything a brain does, it does with leaky bags of salt water. Learn how one of those bags becomes a battery, fires a spike and talks its neighbors into doing the same, and most of neurotech stops looking like magic.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 35 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-ghk">5 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="loop.html">The loop</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">22 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="neurons"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#cell"><span>1.1</span>Meet the cell</a></li><li><a href="#battery"><span>1.2</span>A battery made of salt</a></li><li><a href="#spike"><span>1.3</span>The spike</a></li><li class=deep><a href="#equations"><span>1.4</span>The four equations</a></li><li><a href="#conduction"><span>1.5</span>Getting the message out</a></li><li><a href="#synapses"><span>1.6</span>Adding it all up</a></li><li><a href="#learning"><span>1.7</span>Connections that learn</a></li><li><a href="#electrode"><span>1.8</span>What an electrode gets to see</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">Every device in this course either listens to neurons or talks to them. Both jobs come down to one quantity: the voltage across a cell’s membrane, and the currents that flow when it changes. So we start with a single cell.</p>
+
+<h2 id="cell"><span class="sec-n">1.1</span>Meet the cell</h2>
+<p>A human brain holds about 86 billion <a class="term" href="glossary.html#neuron" data-term="neuron">neurons</a> and roughly as many non-neuronal cells, most of them <a class="term" href="glossary.html#glia" data-term="glia">glia</a>.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup> That second number surprises people, because the old line about glia outnumbering neurons ten to one was in textbooks for decades. Somebody eventually counted.</p>
+<p>A typical neuron has three working parts. <a class="term" href="glossary.html#dendrite" data-term="dendrite">Dendrites</a> branch like a tree and collect input. The cell body adds that input up. One <a class="term" href="glossary.html#axon" data-term="axon">axon</a> carries the result away, and at its far end it meets other neurons at <a class="term" href="glossary.html#synapse" data-term="synapse">synapses</a>.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> The neocortex alone has something like 150 trillion synapses,⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> which works out to thousands per cortical neuron.</p>
+<aside class="side"><b>Two kinds of voice</b> Roughly 80% of cortical neurons excite the cells they talk to. The other 20% or so inhibit them, and they come in far more varieties.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup></aside>
+<p>Running all this is expensive. Your brain is about 2% of your body mass and uses about 20% of your energy.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> In the cortex, the largest single share of the signaling bill, about half, goes on resetting the receiving side of synapses. The spikes themselves cost about 21%.⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup> Hold on to that detail, because the same synaptic currents that burn the energy are also what most brain recordings pick up.</p>
+
+<h2 id="battery"><span class="sec-n">1.2</span>A battery made of salt</h2>
+<p>Put two salty solutions on either side of a thin wall, let one kind of ion through and not the others, and you have made a battery. That is all a resting neuron is.</p>
+<p>Cells keep potassium (K⁺) in and sodium (Na⁺) out. A pump in the membrane works constantly to maintain the difference, paid for with ATP.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> A typical mammalian neuron has around 140 mM potassium inside and 5 mM outside, and about 10 mM sodium inside and 145 mM outside.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup></p>
+<p>Now open some potassium channels. Potassium drifts out, down its concentration gradient, and every ion that leaves takes a positive charge with it. The inside turns negative, and that negative voltage pulls potassium back in. At some voltage the two tendencies cancel. That is the ion’s <a class="term" href="glossary.html#equilibrium-potential" data-term="equilibrium-potential">equilibrium potential</a>, and the Nernst equation tells you where it sits:</p>
+<div class="eq"><math display="block" alttext="E_{\mathrm{ion}} = \frac{RT}{zF}\,\ln\frac{[\mathrm{ion}]_{\mathrm{out}}}{[\mathrm{ion}]_{\mathrm{in}}}"><mrow><msub><mi>E</mi><mi>ion</mi></msub><mo>=</mo><mfrac><mrow><mi>R</mi><mi>T</mi></mrow><mrow><mi>z</mi><mi>F</mi></mrow></mfrac><mspace width="0.167em"/><mi>ln</mi><mspace width="0.167em"/><mfrac><mrow><mo stretchy="false">[</mo><mi>ion</mi><msub><mo stretchy="false">]</mo><mi>out</mi></msub></mrow><mrow><mo stretchy="false">[</mo><mi>ion</mi><msub><mo stretchy="false">]</mo><mi>in</mi></msub></mrow></mfrac></mrow></math><small><math alttext="R"><mrow><mi>R</mi></mrow></math> is the gas constant, <math alttext="T"><mrow><mi>T</mi></mrow></math> the temperature in kelvin, <math alttext="F"><mrow><mi>F</mi></mrow></math> the Faraday constant and <math alttext="z"><mrow><mi>z</mi></mrow></math> the ion’s charge. At body temperature <math alttext="RT/F"><mrow><mi>R</mi><mi>T</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>F</mi></mrow></math> is about 26.7 mV.</small></div>
+<p>For the concentrations above, potassium wants the membrane at about −89 mV and sodium wants it at about +71 mV. A real membrane lets both through, so it settles in between, closer to whichever ion it is leakier to. The Goldman–Hodgkin–Katz equation does the bookkeeping,⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup> and for a resting neuron the answer usually lands somewhere from −80 to −40 mV.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> We’ll use −65 mV as our typical <a class="term" href="glossary.html#membrane-potential" data-term="membrane-potential">resting potential</a>.</p>
+
+<figure class="bench" id="sim-ghk" data-sim="ghk" aria-labelledby="sim-ghk-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 1.1</span>
+<h3 id="sim-ghk-t">Build a battery</h3><div class="bench-tools"></div>
+<p class="bench-intro">A patch of membrane, salt water on both sides, and a voltmeter. Change the concentrations and how leaky the membrane is to sodium, and watch where the voltage settles.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="ek">Shut sodium out completely. The voltage should land on what potassium wants.</li>
+<li data-task="flip">From resting concentrations, flip the inside of the cell to more than +38 mV by changing only the membrane.</li>
+<li data-task="highk">Keep the membrane at rest and raise outside potassium until the voltage climbs past −40 mV. Concentrations matter too.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The voltage comes from the Goldman–Hodgkin–Katz equation for K⁺ and Na⁺ at 37 °C, with inside concentrations fixed at 140 mM and 10 mM. The two sodium settings labeled “at rest” and “peak of a spike” (0.05 and 6.2 times the potassium permeability) were picked so the model lands on typical values of −65 and +40 mV.</p>
+<p>Left out: chloride, the pump’s own small contribution, and any change in concentration. One dot stands for about 3 mM. The channels are drawn wider when the membrane is leakier; in a real cell more channels open instead. The + and − marks show the direction of the charge, not its amount. The real imbalance is tiny compared with the number of ions in the water.</p></div></details>
+</figure>
+
+<p>Notice what you just did in the second task. You swung the voltage by 100 mV without touching the concentrations at all, only by changing which ion the membrane lets through. That trick is the spike.</p>
+
+<h2 id="spike"><span class="sec-n">1.3</span>The spike</h2>
+<p>A neuron’s sodium channels are voltage-gated: they open when the membrane <a class="term" href="glossary.html#depolarize" data-term="depolarize">depolarizes</a>. Opening them lets sodium in, which depolarizes the membrane further, which opens more channels. Past a certain point the loop runs away, and the voltage shoots from around −60 mV to around +40 mV in under a millisecond.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup></p>
+<p>Two things then shut it down. The sodium channels inactivate, plugging themselves a moment after they open. And slower potassium channels open and let potassium out, which drags the voltage back down, usually a little past where it began.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> The whole event is an <a class="term" href="glossary.html#action-potential" data-term="action-potential">action potential</a>, or spike.</p>
+<p>Three consequences matter for the rest of this course:</p>
+<ul>
+<li><strong>Spikes are all-or-nothing.</strong> A stronger push doesn’t make a bigger spike. Information has to live in when spikes happen and how many there are.</li>
+<li><strong>There is a speed limit.</strong> Until the sodium channels recover, the cell can’t fire again. This is the <a class="term" href="glossary.html#refractory-period" data-term="refractory-period">refractory period</a>, and it puts a ceiling on how fast a neuron can fire.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup></li>
+<li><strong>A spike is an electrical event you can detect.</strong> Current rushes in at one place and out at another, and a nearby wire can feel it. (A little calcium comes in with each spike, too, and that’s how cells can be filmed instead. See <a href="light.html">Chapter&nbsp;D6</a>.)</li>
+</ul>
+<p>In 1952 Alan Hodgkin and Andrew Huxley wrote down equations for all of this, working from the giant axon of a squid,⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> and shared a Nobel Prize for it in 1963.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup> The simulation below solves their equations live, with their original numbers.</p>
+
+<figure class="bench" id="sim-hh" data-sim="hh" aria-labelledby="sim-hh-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 1.2</span>
+<h3 id="sim-hh-t">Poke a neuron</h3><div class="bench-tools"></div>
+<p class="bench-intro">This is the 1952 squid axon, slowed down about 40 times. Give it a one-millisecond jolt of current and see if it fires. Then hold the current on, or poison it.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="thr">Find the threshold. Track down a poke that fails and one that works, no more than 1 µA/cm² apart.</li>
+<li data-task="ref">Poke twice with a short gap, so that the first poke fires and an identical second one doesn’t.</li>
+<li data-task="rep">Set a steady current that makes the neuron fire over and over.</li>
+<li data-task="ttx">Block the sodium channels, then poke as hard as you like.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The full Hodgkin–Huxley equations with their original squid constants (6.3 °C, peak conductances of 120 and 36 mS/cm² for sodium and potassium, 0.3 for the leak), in the modern sign convention with rest at −65 mV. We took the rate functions from the version shipped with the NEURON simulator. They are solved with a fourth-order Runge–Kutta method in 0.025 ms steps.</p>
+<p>Left out: everything that makes a cortical neuron different from a cold squid axon. Yours are warmer and use more kinds of channel, so their spikes are shorter and they recover faster. There is also no axon here for the spike to travel down. This is one patch of membrane.</p></div></details>
+</figure>
+
+<aside class="side"><b>Pufferfish and friends</b> Tetrodotoxin, the pufferfish poison, plugs voltage-gated sodium channels. Tetraethylammonium (TEA) blocks the potassium ones.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> Blocking each in turn is how you prove which current does what.</aside>
+
+<h2 id="equations"><span class="sec-n">1.4<span class="deep-flag">Deep end</span></span>The four equations</h2>
+<p>If you’re comfortable with derivatives, the model is worth meeting in person, because its shape turns up everywhere in this field. The membrane is a capacitor. Each type of channel is a resistor in series with a battery. Current in has to equal current out:</p>
+<div class="eq"><math display="block" alttext="\begin{aligned}C\frac{dV}{dt} = I &amp;- {\bar g_{\mathrm{Na}}\, m^3 h\,(V - E_{\mathrm{Na}})} \\ &amp;- {\bar g_{\mathrm{K}}\, n^4\,(V - E_{\mathrm{K}})} \\ &amp;- g_{\mathrm{L}}(V - E_{\mathrm{L}})\end{aligned}"><mrow><mtable class="aligned" displaystyle="true"><mtr><mtd style="text-align:right"><mrow><mi>C</mi><mfrac><mrow><mi>d</mi><mi>V</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>I</mi></mrow></mtd><mtd style="text-align:left"><mrow><mo form="infix">−</mo><mrow class="na"><mrow><msub><mover accent="true"><mi>g</mi><mo stretchy="false">¯</mo></mover><mi>Na</mi></msub><mspace width="0.167em"/><msup><mi>m</mi><mn>3</mn></msup><mi>h</mi><mspace width="0.167em"/><mo stretchy="false">(</mo><mi>V</mi><mo>−</mo><msub><mi>E</mi><mi>Na</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mrow></mtd></mtr><mtr><mtd style="text-align:right"><mrow></mrow></mtd><mtd style="text-align:left"><mrow><mo form="infix">−</mo><mrow class="k"><mrow><msub><mover accent="true"><mi>g</mi><mo stretchy="false">¯</mo></mover><mi mathvariant="normal">K</mi></msub><mspace width="0.167em"/><msup><mi>n</mi><mn>4</mn></msup><mspace width="0.167em"/><mo stretchy="false">(</mo><mi>V</mi><mo>−</mo><msub><mi>E</mi><mi mathvariant="normal">K</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mrow></mtd></mtr><mtr><mtd style="text-align:right"><mrow></mrow></mtd><mtd style="text-align:left"><mrow><mo form="infix">−</mo><msub><mi>g</mi><mi mathvariant="normal">L</mi></msub><mo stretchy="false">(</mo><mi>V</mi><mo>−</mo><msub><mi>E</mi><mi mathvariant="normal">L</mi></msub><mo stretchy="false">)</mo></mrow></mtd></mtr></mtable></mrow></math><small><math alttext="C"><mrow><mi>C</mi></mrow></math> is membrane capacitance and <math alttext="I"><mrow><mi>I</mi></mrow></math> the current you inject. The sodium term is coral and the potassium term aqua, the same as in the simulation.</small></div>
+<p>The three gating variables <span class="nb"><math alttext="m"><mrow><mi>m</mi></mrow></math>,</span> <math alttext="h"><mrow><mi>h</mi></mrow></math> and <math alttext="n"><mrow><mi>n</mi></mrow></math> run from 0 to 1 and stand for the fraction of gates that are open. Sodium channels need three <math alttext="m"><mrow><mi>m</mi></mrow></math> gates open and the <math alttext="h"><mrow><mi>h</mi></mrow></math> gate not yet closed. Potassium channels need four <math alttext="n"><mrow><mi>n</mi></mrow></math> gates. Each one chases a voltage-dependent target at a voltage-dependent speed:</p>
+<div class="eq"><math display="block" alttext="\frac{dm}{dt} = \alpha_m(V)\,(1-m) - \beta_m(V)\,m"><mrow><mfrac><mrow><mi>d</mi><mi>m</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>α</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo><mspace width="0.167em"/><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>m</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>β</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo><mspace width="0.167em"/><mi>m</mi></mrow></math><small>The same form holds for <math alttext="h"><mrow><mi>h</mi></mrow></math> and <span class="nb"><math alttext="n"><mrow><mi>n</mi></mrow></math>.</span> The <math alttext="\alpha"><mrow><mi>α</mi></mrow></math> and <math alttext="\beta"><mrow><mi>β</mi></mrow></math> functions are curves Hodgkin and Huxley fitted to their measurements.</small></div>
+<p>The whole spike comes from a difference in speed. <math alttext="m"><mrow><mi>m</mi></mrow></math> is fast, so sodium wins at first. <math alttext="h"><mrow><mi>h</mi></mrow></math> and <math alttext="n"><mrow><mi>n</mi></mrow></math> are slow, so a moment later sodium shuts off and potassium takes over. Hodgkin and Huxley worked decades before anyone could record from a single channel, let alone see one. They inferred the gates from the shape of the curves, and the picture held up.</p>
+<p>When you read about electrical stimulation in <a href="stimulation.html">Chapter&nbsp;9</a>, this is the equation the electrode is pushing on.</p>
+
+<h2 id="conduction"><span class="sec-n">1.5</span>Getting the message out</h2>
+<p>A spike at one spot depolarizes the membrane next door, which fires, and so on down the axon. The patch behind is refractory, so the spike only goes forward. It arrives as tall as it left, whether the trip is a millimeter or a meter.</p>
+<p>How fast it goes depends on the wiring. In a bare axon, speed grows only with the square root of the diameter. In an axon wrapped in <a class="term" href="glossary.html#myelin" data-term="myelin">myelin</a>, the spike effectively skips between gaps in the insulation called <a class="term" href="glossary.html#node-of-ranvier" data-term="node-of-ranvier">nodes of Ranvier</a>, and speed grows in proportion to the diameter.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup> A handy rule for large myelinated fibers is 6 m/s for every micrometer of diameter.⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup> The unmyelinated fibers in your skin manage around 1 m/s, a slow walk.⁠<sup class="cites"><a class="cite" href="#ref-17" aria-label="Reference 17">17</a></sup> The quickest axons running from a monkey’s motor cortex to its spinal cord reach 94 m/s, over 200 miles per hour.⁠<sup class="cites"><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup></p>
+
+<figure class="bench" id="sim-axon" data-sim="axon" aria-labelledby="sim-axon-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 1.3</span>
+<h3 id="sim-axon-t">The axon race</h3><div class="bench-tools"></div>
+<p class="bench-intro">Two axons of the same width, one bare and one wrapped. The race runs in real time. Below it, see how fat the bare axon would have to be to keep up.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="race">Send both spikes over one meter.</li>
+<li data-task="fast">Find a myelinated fiber that reaches 100 m/s. Then look at the bare axon it would take to match it.</li>
+<li data-task="slow">Race two thin fibers, about 1 µm wide, over the full meter and wait it out.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Myelinated speed is 6 m/s per µm of outer diameter (Hursh’s factor). Bare speed is the square root of the diameter in µm, scaled so a 1 µm fiber runs at 1 m/s, in the middle of the 0.7 to 2.3 m/s that Gasser measured in unmyelinated skin nerve fibers.</p>
+<p>Both are rules of thumb. Real speeds also depend on temperature, on how thick the myelin is, and on the spacing of the nodes, and the factor of 6 overestimates the thinnest myelinated fibers.</p></div></details>
+</figure>
+
+<p>Myelin is how bodies stay slim. To match one 10 µm myelinated fiber, a bare axon would have to be about 3.6 mm wide, and a bundle of a thousand of those would be as thick as your calf. It also explains why losing myelin does so much damage, as in multiple sclerosis, where the immune system attacks it and signals slow down or fail to arrive.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup></p>
+
+<h2 id="synapses"><span class="sec-n">1.6</span>Adding it all up</h2>
+<p>At the end of the axon the spike meets a synapse. Calcium channels open, and the terminal releases a <a class="term" href="glossary.html#neurotransmitter" data-term="neurotransmitter">neurotransmitter</a> that crosses a narrow gap and opens channels on the other side. The handover takes 0.5 to 1 ms.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> Glutamate mostly excites the receiving cell; GABA mostly inhibits it.</p>
+<p>One input rarely matters by itself. A single excitatory input to a spinal motor neuron moves its voltage by about 1 mV, when it needs something like 15 mV to fire.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> So a neuron is constantly adding up small pushes and pulls. Inputs that arrive close together in time pile on top of each other before the voltage leaks away, and inputs from different places on the tree combine.</p>
+<p>That idea is simple enough to write in one line, and the result, the <a class="term" href="glossary.html#integrate-and-fire" data-term="integrate-and-fire">leaky integrate-and-fire neuron</a>, is one of the most used models in computational neuroscience.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> Think of a bucket with a hole in it. Input pours in, voltage leaks out, and if the level reaches the brim the bucket tips over, spikes, and starts again.</p>
+
+<figure class="bench" id="sim-lif" data-sim="lif" aria-labelledby="sim-lif-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 1.4</span>
+<h3 id="sim-lif-t">Tug of war</h3><div class="bench-tools"></div>
+<p class="bench-intro">One neuron, 80 excitatory inputs and 20 inhibitory ones, all firing at random. You set the rates. The neuron only ever sees the sum.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="ten">Get a steady output of about 10 spikes per second (anywhere from 8 to 12).</li>
+<li data-task="quiet">With the neuron firing on excitation alone, silence it using only inhibition.</li>
+<li data-task="cv">Turn excitation and inhibition both above 20 Hz and find a balance where the output turns irregular.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>A leaky integrate-and-fire neuron: 20 ms membrane time constant, rest at −65 mV, threshold at −50 mV, 2 ms refractory period. Inputs are random (Poisson) spike trains. Each excitatory spike adds 0.6 mV and each inhibitory spike subtracts 1.2 mV. The tall spikes are painted on for show, because this model has no spike shape of its own.</p>
+<p>Left out: the dendritic tree (every input lands in the same place), the time course of synaptic currents, and the way real inhibition fades near its own reversal potential. “Rhythm” is based on the coefficient of variation of the gaps between spikes.</p></div></details>
+</figure>
+
+<p>The third task is closer to real life than it looks. Cortical neurons in an awake animal fire irregularly, and one good explanation is that strong excitation and strong inhibition nearly cancel, leaving the cell to be tipped over by fluctuations.⁠<sup class="cites"><a class="cite" href="#ref-18" aria-label="Reference 18">18</a></sup> So when a decoder has to work with noisy spike counts in <a href="machine-learning.html">Chapter&nbsp;6</a>, the noise isn’t a flaw in the electrode. The neurons really are that jumpy.</p>
+
+<h2 id="learning"><span class="sec-n">1.7</span>Connections that learn</h2>
+<p>Synapses change strength with use, and that is our best account of how brains store anything. In 1973 Tim Bliss and Terje Lømo gave brief bursts of high-frequency stimulation to a pathway in the rabbit hippocampus, and the connection stayed stronger for anywhere from 30 minutes to 10 hours.⁠<sup class="cites"><a class="cite" href="#ref-19" aria-label="Reference 19">19</a></sup> This is long-term potentiation, the standard example of <a class="term" href="glossary.html#plasticity" data-term="plasticity">plasticity</a>.</p>
+<p>Later work showed that order matters. If the sending neuron fires just before the receiving one, as if it helped cause the spike, the synapse gets stronger. Reverse the order and it gets weaker. In cultured hippocampal neurons, both effects need the two spikes to land within about 20 ms of each other.⁠<sup class="cites"><a class="cite" href="#ref-20" aria-label="Reference 20">20</a></sup></p>
+
+<figure class="bench" id="sim-stdp" data-sim="stdp" aria-labelledby="sim-stdp-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 1.5</span>
+<h3 id="sim-stdp-t">Who fired first?</h3><div class="bench-tools"></div>
+<p class="bench-intro">Drag along the curve to choose the gap between the two spikes. Then pair them over and over and see what happens to the synapse.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="up">Build the synapse up past 150% of its starting strength.</li>
+<li data-task="down">Start over, and push it below 70%.</li>
+<li data-task="far">Pair the spikes 60 ms or more apart. Does anything change?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Two exponential curves with 20 ms time constants, one for each order of firing, of the kind used in modeling studies since 2000. Weakening is set to 90% as strong as strengthening, and each pairing changes the synapse by at most about 1%.</p>
+<p>The step sizes are ours, chosen so you can see the effect in a few clicks. Real curves differ between brain areas and cell types, and they depend on how often the pairs repeat and what the dendrite is doing.</p></div></details>
+</figure>
+
+<p>Plasticity is also why brain–computer interfaces can work at all with imperfect decoders. The machine learns the user, and the user’s neurons learn the machine. We’ll come back to that in <a href="bci.html">Chapter&nbsp;7</a>.</p>
+
+<h2 id="electrode"><span class="sec-n">1.8</span>What an electrode gets to see</h2>
+<p>Everything above happened across a membrane, tens of millivolts at a time. Almost no neurotech measures that directly, because it means getting a probe inside a living cell. Instead we sit outside and pick up the leftovers: the tiny voltages that membrane currents create as they flow through the salty fluid around the cells.</p>
+<p>Two kinds of leftovers matter. Spikes give fast, sharp blips that you can only detect with an electrode very close to the cell. Synaptic currents are slower and smaller for each cell, but they overlap in time, so when thousands of neighboring neurons get input together, their fields add up. That sum is the main ingredient of the slower signals recorded inside the brain and, eventually, on the scalp.⁠<sup class="cites"><a class="cite" href="#ref-21" aria-label="Reference 21">21</a></sup></p>
+<div class="call call--bench"><b class="call-t">On the bench</b><p>This is the first thing to ask about any neural recording: am I looking at spikes, or at synaptic input? EEG is almost entirely the second. An implanted microelectrode array gives you both, split by a filter at a few hundred hertz. You’ll build that filter in <a href="signals.html">Chapter&nbsp;5</a>.</p></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>In 1931 Keffer Hartline joined Penn’s Johnson Foundation and began recording from single optic nerve fibers in the eye of the horseshoe crab, one axon at a time.⁠<sup class="cites"><a class="cite" href="#ref-22" aria-label="Reference 22">22</a></sup> That work led to a share of the 1967 Nobel Prize. For what happens here now, see our <a href="../penn.html">guide to neuro labs on campus</a>.</p></div>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>A resting neuron is a battery, charged by keeping potassium in and sodium out. Its voltage depends on which ions the membrane lets through.</li>
+<li>A spike is a brief sodium rush followed by a potassium correction. It is all-or-nothing, and it is followed by a pause.</li>
+<li>Myelin buys speed without width. That is what makes a body your size possible.</li>
+<li>Neurons add up thousands of small excitatory and inhibitory inputs, and fire when the total crosses a threshold.</li>
+<li>Electrodes outside cells see currents, not membrane voltage: spikes up close, summed synaptic input from further away.</li>
+</ol></section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>You raise the potassium concentration outside a resting neuron. What happens to its membrane voltage?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>It gets more negative, because there are more positive ions outside</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>It gets less negative, because potassium’s equilibrium potential moves toward zero</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>Nothing, because potassium channels are closed at rest</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The resting membrane is mostly leaky to potassium, so the voltage follows potassium’s equilibrium potential. Raising the outside concentration shrinks the ratio inside the logarithm, and <math alttext="E_{\mathrm{K}}"><mrow><msub><mi>E</mi><mi mathvariant="normal">K</mi></msub></mrow></math> climbs toward zero.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">2</span>A stimulus just above threshold makes a neuron fire. You double the stimulus. What happens to the spike?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>It becomes about twice as tall</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>It travels about twice as fast</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>It looks essentially the same</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Spikes are all-or-nothing. Once the sodium loop runs away, the size is set by the ion gradients and channels, not by the push. What a stronger input can do is make the neuron fire sooner, or more often.</div></fieldset>
+<fieldset class="q" data-a="a"><legend><span class="q-n">3</span>What stops a spike from turning around and traveling backward up the axon?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>The membrane it has just left is refractory</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>Myelin only conducts in one direction</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>The axon gets narrower toward the far end</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The sodium channels behind the spike are inactivated and need a moment to recover. Start a spike artificially in the middle of an axon and it will run both ways, which matters when you stimulate a nerve in <a href="stimulation.html">Chapter&nbsp;9</a>.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">4</span>You want a bare axon to conduct four times faster. How much wider does it need to be?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>Twice as wide</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>Four times as wide</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>Sixteen times as wide</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>In an unmyelinated axon, speed grows with the square root of diameter, so four times the speed needs 4² = 16 times the width. A myelinated fiber would only need to be four times wider.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">5</span>Which of these contributes most to the slow signals recorded outside neurons?</legend>
+<label><input type="radio" name="q5" value="a"><span class="q-l">A</span><span>Action potentials traveling down axons</span></label>
+<label><input type="radio" name="q5" value="b"><span class="q-l">B</span><span>Synaptic currents flowing in and out of many cells at once</span></label>
+<label><input type="radio" name="q5" value="c"><span class="q-l">C</span><span>The sodium–potassium pump</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Synaptic currents last long enough to overlap, so the contributions of many cells add together. Spikes are so brief that they mostly fail to line up, unless your electrode is right next to the cell.</div></fieldset>
+</section>
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Azevedo FAC, Carvalho LRB, Grinberg LT, et al. <cite>Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled‐up primate brain.</cite> <i>Journal of Comparative Neurology</i> 513:532–⁠541 (2009). <a href="https://doi.org/10.1002/cne.21974" target="_blank" rel="noopener">doi:10.1002/cne.21974</a><span class="ref-note">The count of 86 billion neurons and 85 billion other cells.</span></li>
+<li id="ref-2" data-n="2">Betts JG, Young KA, Wise JA, et al. <cite>Anatomy and Physiology 2e, chapter 12: The Nervous System and Nervous Tissue.</cite> <i>OpenStax</i> (2022). <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-introduction" target="_blank" rel="noopener">openstax.org/books/anatomy-and-physiology-2e/pages/12-i…</a><span class="ref-note">Basic anatomy, the sodium–potassium pump, the sequence of a spike, and multiple sclerosis. A free, readable textbook.</span></li>
+<li id="ref-3" data-n="3">Pakkenberg B, Pelvig D, Marner L, et al. <cite>Aging and the human neocortex.</cite> <i>Experimental Gerontology</i> 38:95–⁠99 (2003). <a href="https://doi.org/10.1016/S0531-5565(02)00151-1" target="_blank" rel="noopener">doi:10.1016/S0531-5565(02)00151-1</a><span class="ref-note">The estimate of 0.15 × 10¹⁵ synapses in the human neocortex.</span></li>
+<li id="ref-4" data-n="4">Mao X, Staiger JF. <cite>Multimodal cortical neuronal cell type classification.</cite> <i>Pflügers Archiv - European Journal of Physiology</i> 476:721–⁠733 (2024). <a href="https://doi.org/10.1007/s00424-024-02923-2" target="_blank" rel="noopener">doi:10.1007/s00424-024-02923-2</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11033238/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The 80/20 split between excitatory and inhibitory cortical neurons.</span></li>
+<li id="ref-5" data-n="5">Herculano-Houzel S. <cite>Scaling of Brain Metabolism with a Fixed Energy Budget per Neuron: Implications for Neuronal Activity, Plasticity and Evolution.</cite> <i>PLoS ONE</i> 6:e17514 (2011). <a href="https://doi.org/10.1371/journal.pone.0017514" target="_blank" rel="noopener">doi:10.1371/journal.pone.0017514</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3046985/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The brain’s share of body mass and energy.</span></li>
+<li id="ref-6" data-n="6">Howarth C, Gleeson P, Attwell D. <cite>Updated Energy Budgets for Neural Computation in the Neocortex and Cerebellum.</cite> <i>Journal of Cerebral Blood Flow &amp; Metabolism</i> 32:1222–⁠1232 (2012). <a href="https://doi.org/10.1038/jcbfm.2012.35" target="_blank" rel="noopener">doi:10.1038/jcbfm.2012.35</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3390818/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">How the cortex spends its signaling energy. It revises an influential 2001 estimate that put spikes much higher.</span></li>
+<li id="ref-7" data-n="7">Gerstner W, Kistler WM, Naud R, et al. <cite>Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition.</cite> <i>Cambridge University Press; free online edition</i>. <a href="https://neuronaldynamics.epfl.ch/" target="_blank" rel="noopener">neuronaldynamics.epfl.ch</a><span class="ref-note">Ion concentrations and the integrate-and-fire model. Free online, with exercises. The best next step if you liked the equations.</span></li>
+<li id="ref-8" data-n="8">Goldman DE. <cite>Potential, impedance, and rectification in membranes.</cite> <i>Journal of General Physiology</i> 27:37–⁠60 (1943). <a href="https://doi.org/10.1085/jgp.27.1.37" target="_blank" rel="noopener">doi:10.1085/jgp.27.1.37</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2142582/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Origin of the equation behind <a class="simref" href="#sim-ghk">Sim&nbsp;1.1</a>.</span></li>
+<li id="ref-9" data-n="9">Hodgkin AL, Katz B. <cite>The effect of sodium ions on the electrical activity of the giant axon of the squid.</cite> <i>The Journal of Physiology</i> 108:37–⁠77 (1949). <a href="https://doi.org/10.1113/jphysiol.1949.sp004310" target="_blank" rel="noopener">doi:10.1113/jphysiol.1949.sp004310</a><span class="ref-note">Showed that sodium drives the spike, and gave the voltage equation its modern form.</span></li>
+<li id="ref-10" data-n="10">Byrne JH (ed.). <cite>Neuroscience Online: An Electronic Textbook for the Neurosciences.</cite> <i>McGovern Medical School at UTHealth Houston</i>. <a href="https://nba.uth.tmc.edu/neuroscience/" target="_blank" rel="noopener">nba.uth.tmc.edu/neuroscience</a><span class="ref-note">Resting potential range, spike size, channel blockers, synaptic delay and the size of single inputs (chapters 1, 2 and 6).</span></li>
+<li id="ref-11" data-n="11">Hodgkin AL, Huxley AF. <cite>A quantitative description of membrane current and its application to conduction and excitation in nerve.</cite> <i>The Journal of Physiology</i> 117:500–⁠544 (1952). <a href="https://doi.org/10.1113/jphysiol.1952.sp004764" target="_blank" rel="noopener">doi:10.1113/jphysiol.1952.sp004764</a><span class="ref-note">The four equations, and the constants in <a class="simref" href="#sim-hh">Sim&nbsp;1.2</a>.</span></li>
+<li id="ref-12" data-n="12">Nobel Prize Outreach. <cite>The Nobel Prize in Physiology or Medicine 1963.</cite> <i>NobelPrize.org</i>. <a href="https://www.nobelprize.org/prizes/medicine/1963/summary/" target="_blank" rel="noopener">nobelprize.org/prizes/medicine/1963/summary</a><span class="ref-note">The prize, shared with John Eccles.</span></li>
+<li id="ref-13" data-n="13">Budd JML, Kisvárday ZF. <cite>Communication and wiring in the cortical connectome.</cite> <i>Frontiers in Neuroanatomy</i> 6:42 (2012). <a href="https://doi.org/10.3389/fnana.2012.00042" target="_blank" rel="noopener">doi:10.3389/fnana.2012.00042</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3472565/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">A clear statement of how speed scales with diameter in bare and myelinated axons.</span></li>
+<li id="ref-14" data-n="14">Waxman SG. <cite>Determinants of conduction velocity in myelinated nerve fibers.</cite> <i>Muscle &amp; Nerve</i> 3:141–⁠150 (1980). <a href="https://doi.org/10.1002/mus.880030207" target="_blank" rel="noopener">doi:10.1002/mus.880030207</a><span class="ref-note">Why speed is nearly proportional to diameter in myelinated fibers.</span></li>
+<li id="ref-15" data-n="15">Hursh JB. <cite>Conduction velocity and diameter of nerve fibers.</cite> <i>American Journal of Physiology-Legacy Content</i> 127:131–⁠139 (1939). <a href="https://doi.org/10.1152/ajplegacy.1939.127.1.131" target="_blank" rel="noopener">doi:10.1152/ajplegacy.1939.127.1.131</a><span class="ref-note">The original measurements behind the 6 m/s per µm rule, made in cats.</span></li>
+<li id="ref-16" data-n="16">Firmin L, Field P, Maier MA, et al. <cite>Axon diameters and conduction velocities in the macaque pyramidal tract.</cite> <i>Journal of Neurophysiology</i> 112:1229–⁠1240 (2014). <a href="https://doi.org/10.1152/jn.00720.2013" target="_blank" rel="noopener">doi:10.1152/jn.00720.2013</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4137254/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Uses the same factor for the brain’s own axons, and reports speeds of 5 to 94 m/s in the macaque.</span></li>
+<li id="ref-17" data-n="17">Gasser HS. <cite>Unmedullated fibers originating in dorsal root ganglia.</cite> <i>Journal of General Physiology</i> 33:651–⁠690 (1950). <a href="https://doi.org/10.1085/jgp.33.6.651" target="_blank" rel="noopener">doi:10.1085/jgp.33.6.651</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2147237/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Speeds of unmyelinated skin nerve fibers: 0.7 to 2.3 m/s, mostly around 1.2.</span></li>
+<li id="ref-18" data-n="18">Song S, Miller KD, Abbott LF. <cite>Competitive Hebbian learning through spike-timing-dependent synaptic plasticity.</cite> <i>Nature Neuroscience</i> 3:919–⁠926 (2000). <a href="https://doi.org/10.1038/78829" target="_blank" rel="noopener">doi:10.1038/78829</a><span class="ref-note">Balanced excitation and inhibition, irregular firing, and the timing curve used in <a class="simref" href="#sim-stdp">Sim&nbsp;1.5</a>.</span></li>
+<li id="ref-19" data-n="19">Bliss TVP, Lømo T. <cite>Long‐lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path.</cite> <i>The Journal of Physiology</i> 232:331–⁠356 (1973). <a href="https://doi.org/10.1113/jphysiol.1973.sp010273" target="_blank" rel="noopener">doi:10.1113/jphysiol.1973.sp010273</a><span class="ref-note">The first full report of long-term potentiation. Fifteen of 18 rabbits showed it.</span></li>
+<li id="ref-20" data-n="20">Bi Gq, Poo Mm. <cite>Synaptic Modifications in Cultured Hippocampal Neurons: Dependence on Spike Timing, Synaptic Strength, and Postsynaptic Cell Type.</cite> <i>The Journal of Neuroscience</i> 18:10464–⁠10472 (1998). <a href="https://doi.org/10.1523/JNEUROSCI.18-24-10464.1998" target="_blank" rel="noopener">doi:10.1523/JNEUROSCI.18-24-10464.1998</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6793365/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The 20 ms windows for strengthening and weakening.</span></li>
+<li id="ref-21" data-n="21">Buzsáki G, Anastassiou CA, Koch C. <cite>The origin of extracellular fields and currents — EEG, ECoG, LFP and spikes.</cite> <i>Nature Reviews Neuroscience</i> 13:407–⁠420 (2012). <a href="https://doi.org/10.1038/nrn3241" target="_blank" rel="noopener">doi:10.1038/nrn3241</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4907333/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What makes up the voltage outside cells. We lean on this review again in <a href="recording.html">Chapter&nbsp;3</a>.</span></li>
+<li id="ref-22" data-n="22">Hartline HK. <cite>Biographical.</cite> <i>NobelPrize.org, The Nobel Prize in Physiology or Medicine 1967</i>. <a href="https://www.nobelprize.org/prizes/medicine/1967/hartline/biographical/" target="_blank" rel="noopener">nobelprize.org/prizes/medicine/1967/hartline/biographical</a><span class="ref-note">Hartline’s own account of his start at Penn.</span></li>
+</ol>
+<h3 class="more-t">Go further</h3><ul class="more">
+<li>Schwiening CJ. <cite>A brief historical perspective: Hodgkin and Huxley.</cite> <i>The Journal of Physiology</i> 590:2571–⁠2575 (2012). <a href="https://doi.org/10.1113/jphysiol.2012.230458" target="_blank" rel="noopener">doi:10.1113/jphysiol.2012.230458</a><span class="ref-note">A short, very readable history of how Hodgkin and Huxley did it.</span></li>
+<li>Izhikevich EM. <cite>Simple model of spiking neurons.</cite> <i>IEEE Transactions on Neural Networks</i> 14:1569–⁠1572 (2003). <a href="https://doi.org/10.1109/TNN.2003.820440" target="_blank" rel="noopener">doi:10.1109/TNN.2003.820440</a><span class="ref-note">Two equations that can imitate about twenty kinds of real neuron. A good weekend coding project.</span></li>
+<li>Henley C. <cite>Foundations of Neuroscience (open edition).</cite> <i>Michigan State University Libraries</i> (2021). <a href="https://openbooks.lib.msu.edu/neuroscience/" target="_blank" rel="noopener">openbooks.lib.msu.edu/neuroscience</a><span class="ref-note">A second free textbook, with short videos for every topic on this page.</span></li>
+<li>NEURON developers. <cite>hh.mod: the original Hodgkin–Huxley squid axon channels, as shipped with the NEURON simulator.</cite> <i>GitHub</i>. <a href="https://github.com/neuronsimulator/nrn/blob/master/src/nrnoc/hh.mod" target="_blank" rel="noopener">github.com/neuronsimulator/nrn/blob/master/src/nrnoc/hh…</a><span class="ref-note">The code our spike simulation was checked against.</span></li>
+</ul>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="loop.html"><span class="mono">← Chapter 0</span><b>The loop</b></a>
+<a class="ch-fwd" href="brain.html" data-part="source"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="brain"></canvas></div><span><span class="mono">Next · Chapter 2</span><b>Maps, codes, <em>rhythms.</em></b><small>Which bits do what, how populations of cells carry a message, and why the brain hums.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"neuron": {"t": "Neuron", "d": "A cell specialized for electrical signaling. It collects input on its dendrites, adds it up near the cell body, and sends spikes down its axon."}, "glia": {"t": "Glia", "d": "The non-neuronal cells of the nervous system. They insulate axons, manage the fluid around neurons, clear up transmitter and handle immune defence."}, "dendrite": {"t": "Dendrite", "d": "A branching input fiber of a neuron. Most synapses land here."}, "axon": {"t": "Axon", "d": "A neuron’s output cable. Anything from a fraction of a millimeter to about a meter long."}, "synapse": {"t": "Synapse", "d": "The junction where one neuron passes a signal to another, usually by releasing a chemical across a tiny gap."}, "equilibrium-potential": {"t": "Equilibrium potential", "d": "The voltage at which the electrical pull on an ion exactly cancels its tendency to diffuse, so there is no net flow. Also called the Nernst or reversal potential."}, "membrane-potential": {"t": "Membrane potential", "d": "The voltage inside a cell measured against the fluid outside it. Around −65 mV in a resting neuron."}, "depolarize": {"t": "Depolarize", "d": "To make the membrane voltage less negative, moving it toward the point where a neuron fires. The opposite is hyperpolarize."}, "action-potential": {"t": "Action potential", "d": "A spike: a brief, all-or-nothing swing in membrane voltage, about a millisecond long, that travels down an axon."}, "refractory-period": {"t": "Refractory period", "d": "The short time after a spike when a neuron can’t fire again (absolute) or needs a stronger push to do so (relative)."}, "myelin": {"t": "Myelin", "d": "Fatty insulation wrapped around many axons. It makes spikes travel much faster."}, "node-of-ranvier": {"t": "Node of Ranvier", "d": "A small gap in the myelin, full of sodium channels, where the spike is refreshed on its way down the axon."}, "neurotransmitter": {"t": "Neurotransmitter", "d": "A chemical a neuron releases at a synapse. Glutamate usually excites the receiving cell; GABA usually inhibits it."}, "integrate-and-fire": {"t": "Integrate-and-fire model", "d": "A stripped-down neuron model. Input charges a leaky bucket; when it reaches a threshold the model spikes and resets."}, "plasticity": {"t": "Plasticity", "d": "Lasting change in the strength of connections between neurons. Long-term potentiation (LTP) strengthens them, long-term depression (LTD) weakens them."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/neurons.js"></script>
+</body>
+</html>

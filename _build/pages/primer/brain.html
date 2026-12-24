@@ -1,0 +1,201 @@
+lede: A map tells you where to put the electrode. A code tells you what you’ll hear when you get there. A rhythm tells you whether you’ll hear anything at all from outside the skull.
+description: The brain for neurotech people: a clickable atlas of the regions devices listen to and stimulate, how populations of neurons encode movement, and why brains produce rhythms you can record through bone.
+---
+<p class="lead">Of the roughly 86 billion neurons in your head, about 69 billion are in the cerebellum, tucked under the back of the brain. It makes up a tenth of the brain’s mass. The cortex, the wrinkled part everybody draws, makes do with 16 billion.[[c:herculano2009]] So counting cells won’t tell you where to listen. You need to know who does what.</p>
+
+<p>This chapter covers three ideas that every neurotech project leans on. Different places do different jobs. Groups of neurons carry messages that no single neuron does. And when groups fall into step, they get loud enough to hear from outside.</p>
+
+<h2 id="tour">A working tour</h2>
+<aside class="side"><b>Finding your way</b> <em>Anterior</em> is toward the nose, <em>posterior</em> toward the back of the head. In the cortex, <em>dorsal</em> is up and <em>ventral</em> is down. <em>Medial</em> is toward the midline, <em>lateral</em> away from it. <em>Contralateral</em> means on the opposite side of the body, which is where each half of the motor cortex has most of its business.</aside>
+<p>The [[t:cortex|cortex]] is a thin sheet of gray matter, crumpled to fit in the skull. A ridge is a gyrus and a groove is a sulcus. The big folds land in similar places in everyone, so surgeons and scientists use them as landmarks.[[c:openstax]] The most useful one to know is the central sulcus. The strip in front of it sends commands to muscles, and the strip behind it receives touch.</p>
+<p>Click around. Every region comes with what it does and what neurotech does with it.</p>
+
+<figure class="bench" data-sim="atlas" data-title="A brain atlas for builders" data-tag="Eighteen regions: what they do, and which devices talk to them">
+<p class="intro">The left side of a brain, with the front to the left. Look at the surface, then switch to the deep view to see what the cortex is hiding.</p>
+<ul class="cards">
+<li data-r="motor" data-name="Motor cortex: arm and hand" data-short="Motor cortex" data-the="the arm and hand part of motor cortex" data-q="the strip that sends movement commands to the arm and hand"><p>Cells here instruct the spinal cord to move muscles, mostly on the opposite side of the body.[[c:openstax]]</p><p><b>In neurotech</b> The classic place for implanted BCIs. The robot arm and coffee bottle in [[ch:loop]] were run from here.[[c:hochberg2012]] Its rhythm also fades when you move or imagine moving, which EEG can pick up through the skull.[[c:pfurtscheller1999]]</p></li>
+<li data-r="speech" data-name="Motor cortex: lips, tongue and voice" data-short="Speech motor cortex" data-the="the speech part of motor cortex" data-q="the area that today’s speech-decoding implants record from"><p>The lower end of the motor strip and the premotor area next to it, which drive the lips, jaw, tongue and larynx.</p><p><b>In neurotech</b> Record from here and you can turn attempted speech into text, even for people whose own speech can no longer be understood.[[c:willett2023,card2024]]</p></li>
+<li data-r="touch" data-name="Somatosensory cortex" data-the="the touch strip" data-q="the strip that receives touch from the body"><p>Receives touch and body-position signals, laid out as a map of the body.[[c:openstax]]</p><p><b>In neurotech</b> Works in reverse too. Small currents here feel like touch on the person’s own hand. Adding that feeling to a robot arm cut the median time for a grasping test from 20.9 to 10.2 seconds.[[c:flesher2021]]</p></li>
+<li data-r="premotor" data-name="Premotor cortex" data-the="premotor cortex"><p>Plans and prepares movement before the command goes out.[[c:openstax]]</p><p><b>In neurotech</b> Many “motor cortex” implants actually sit in the premotor part of the same ridge. One study found cells there responding to movements of the face, the head and all four limbs, not only the hand.[[c:willett2020]]</p></li>
+<li data-r="prefrontal" data-name="Prefrontal cortex" data-the="the prefrontal cortex" data-q="the area targeted by magnetic stimulation for depression"><p>Behind your forehead. Involved in short-term memory and personality, among much else.[[c:openstax]]</p><p><b>In neurotech</b> The left dorsolateral part is the usual target for magnetic stimulation in depression. An intensive five-day protocol cut symptom scores by 52.5% a month later, against 11.1% for a fake version.[[c:cole2022]] It’s also the part of the brain nearest to an EEG headband, which has to listen through the muscles that raise your eyebrows.</p></li>
+<li data-r="broca" data-name="Broca’s area" data-the="Broca’s area"><p>Linked to producing language for more than a century, and on the left side in most people.[[c:openstax]]</p><p><b>In neurotech</b> A cautionary tale. When researchers put electrode arrays in part of it, they found little to no information about the words a person was trying to say. The arrays a short distance away in speech motor cortex had plenty.[[c:willett2023]]</p></li>
+<li data-r="wernicke" data-name="Language comprehension area" data-the="the language comprehension area"><p>Often called Wernicke’s area. Turning sound into meaning uses this neighborhood on both sides of the brain, while turning sound into speech leans heavily left.[[c:hickok2007]]</p><p><b>In neurotech</b> Language is spread widely, so decoders of <em>meaning</em> tend to need whole-brain scanners.[[c:tang2023]]</p></li>
+<li data-r="auditory" data-name="Auditory cortex" data-the="auditory cortex"><p>First cortical stop for sound, mostly hidden inside the fold above the temporal lobe.[[c:openstax]]</p><p><b>In neurotech</b> Its activity follows the loudness of the speech you’re paying attention to. With about a minute of EEG, a decoder can tell which of two speakers a person is listening to.[[c:osullivan2015]]</p></li>
+<li data-r="temporal" data-name="Temporal lobe" data-the="the rest of the temporal lobe"><p>Helps make sense of what you see and hear, and wraps around the memory structures inside it.[[c:openstax]] Switch to the deep view to see them.</p><p><b>In neurotech</b> Many seizures start in its inner side. That makes it one of the most carefully recorded places in the human brain.[[c:nair2020]]</p></li>
+<li data-r="parietal" data-name="Posterior parietal cortex" data-the="posterior parietal cortex"><p>Combines the senses to work out where things are, including your own body, and what you might do about them.</p><p><b>In neurotech</b> An alternative home for BCIs. Arrays here decoded a paralyzed person’s imagined goals and paths, a step more abstract than muscle commands.[[c:aflalo2015]]</p></li>
+<li data-r="visual" data-name="Visual cortex" data-the="visual cortex" data-q="the area that answers when you look at a flickering light"><p>Handles vision, at the opposite end of the head from your eyes.[[c:openstax]]</p><p><b>In neurotech</b> Look at something flickering 12 times a second and this area answers at 12 Hz, which makes one of the most dependable EEG signals there is.[[c:norcia2015]] It can be written to as well: a blind volunteer recognized some letters drawn with a 96-electrode implant.[[c:fernandez2021]]</p></li>
+<li data-r="cerebellum" data-name="Cerebellum" data-the="the cerebellum" data-q="the structure that holds most of the brain’s neurons"><p>Compares the movement you ordered with the movement you got, and helps correct the difference.[[c:openstax]] It holds about 80% of the brain’s neurons.[[c:azevedo2009]]</p><p><b>In neurotech</b> Mostly unexplored. In an early trial with 12 stroke survivors, stimulating one of its deep nuclei during rehabilitation was safe and went along with better arm function.[[c:baker2023]]</p></li>
+<li data-r="brainstem" data-name="Brainstem" data-the="the brainstem" data-q="the place where a small stroke can cut the whole body off from a healthy cortex"><p>Every command to the body and most sensations from it pass through here. It also regulates breathing and heart rate.[[c:openstax]]</p><p><b>In neurotech</b> A stroke here can leave the cortex intact with no way to reach the muscles. The person in the story that opens [[ch:loop]] had one.[[c:hochberg2012]]</p></li>
+<li data-r="thalamus" data-name="Thalamus" data-the="the thalamus" data-q="the relay station for nearly everything you sense"><p>A relay station. Everything you sense, apart from smell, passes through on its way to the cortex.[[c:openstax]]</p><p><b>In neurotech</b> The first modern [[t:dbs|deep brain stimulation]] for tremor aimed here.[[c:benabid1987]] A nearby part, the anterior nucleus, is a target for epilepsy.[[c:fisherr2010]]</p></li>
+<li data-r="stn" data-name="Subthalamic nucleus" data-the="the subthalamic nucleus" data-q="the tiny deep target used to treat Parkinson’s disease"><p>A tiny structure in the loop that controls movement, tucked under the thalamus.[[c:openstax]]</p><p><b>In neurotech</b> A standard target for treating Parkinson’s disease with deep brain stimulation.[[c:deuschl2006]] The same electrode can also listen, so newer stimulators adjust to what they hear.[[c:little2013]]</p></li>
+<li data-r="striatum" data-name="Striatum (basal ganglia)" data-short="Striatum" data-the="the striatum"><p>The input side of the basal ganglia, a set of deep nuclei that help decide which movements to let through. In Parkinson’s disease it loses its supply of dopamine from a neighbor, the substantia nigra.[[c:openstax]]</p><p><b>In neurotech</b> Rarely stimulated itself. Devices usually go for smaller hubs further along the same loop, such as the subthalamic nucleus.</p></li>
+<li data-r="hippocampus" data-name="Hippocampus" data-the="the hippocampus" data-q="the structure you need to form new memories of events"><p>Needed for making new memories of facts and events. What happens without it is one of the great stories of neuroscience, told below.[[c:squire2009]]</p><p><b>In neurotech</b> A frequent starting point for seizures. An implant that detects a seizure and answers with a brief pulse cut them by a median of 75% after nine years, across all the places it was used.[[c:nair2020]]</p></li>
+<li data-r="amygdala" data-name="Amygdala" data-the="the amygdala"><p>Just in front of the hippocampus. Involved in emotional responses, and in remembering the things that caused them.[[c:openstax]]</p><p><b>In neurotech</b> In one person with severe depression, a device was set to stimulate only when it detected a personal warning pattern in the amygdala.[[c:scangos2021]]</p></li>
+</ul>
+<ol class="try">
+<li data-task="strips">Find the strip that robot-arm BCIs listen to, then the one next door that can make you feel a touch.</li>
+<li data-task="deep">Go below the surface and find the target used for Parkinson’s disease. Notice how small it is.</li>
+<li data-task="quiz">Switch to “Quiz me” and get six right on the first try.</li>
+</ol>
+<div class="model">
+<p>A hand-drawn schematic, not a scan. Real folds vary from person to person, borders between areas aren’t visible on the surface, and we’ve drawn 18 regions where careful maps have hundreds. In the deep view, structures are shown as if you could see through the cortex from the side, slightly enlarged so you can click them.</p>
+</div>
+</figure>
+
+<h2 id="maps">Maps, and when to doubt them</h2>
+<p>In the 1930s the neurosurgeon Wilder Penfield and his colleagues touched the exposed cortex of awake patients with a small current and watched what moved.[[c:penfield1937]] The result was the body map you’ve seen in every textbook, with legs at the top of the strip, hands in the middle and the face at the bottom. It’s still a good first guess at where to place an electrode.</p>
+<p>It’s also incomplete, in ways that matter to anyone building a device:</p>
+<ul>
+<li><strong>There are gaps in it.</strong> Detailed scans in 2023 found that the foot, hand and mouth areas are separated by regions that don’t map to one body part. They’re active when you plan an action or move your trunk, and are wired to brain networks for goals and control.[[c:gordon2023]]</li>
+<li><strong>It blurs up close.</strong> Record from single neurons in the “hand” area and you’ll find cells tuned to the entire body. Grasping with a hand and curling the toes even look alike there.[[c:willett2020]]</li>
+<li><strong>Famous labels can mislead.</strong> If you had to pick one spot for a speech implant from an old textbook, you’d pick Broca’s area. Researchers tried both, and the signal was next door, in the motor cortex for the mouth.[[c:willett2023]]</li>
+</ul>
+<p>Modern maps are finer. One widely used atlas divides each half of the cortex into 180 areas, based on scans of 210 people.[[c:glasser2016]] But every map is an average over people, over millions of cells, or both. Treat it as a place to start looking.</p>
+<div class="call call--trap"><b class="call-t">Trap: running the map backward</b><p>“The amygdala is active in fear. Your headset shows amygdala activity. Therefore you’re afraid.” This is called reverse inference, and it isn’t valid logic, because regions do more than one job. The less selective the region, the less you learn.[[c:poldrack2006]] (Also, a headset can’t see the amygdala.) Watch for it in papers, in marketing, and in your own project write-ups.</p></div>
+
+<h2 id="memory">What Henry Molaison taught us</h2>
+<p>Scans show you which regions are <em>active</em>. To learn which are <em>needed</em>, you have to see what happens without them.</p>
+<p>In 1953, a 27-year-old man with severe seizures had parts of both temporal lobes removed, including much of the hippocampus on each side.[[c:scoville1957,squire2009]] The seizures improved. But from then on he couldn’t hold on to new events. For the next five decades he was known to science only as H.M.[[c:dossani2015]]</p>
+<p>Then came a surprise. Asked to trace a star while seeing his hand only in a mirror, he improved over ten attempts and kept the skill for three days. Each time, he had no memory of having done it before.[[c:squire2009]] “Memory” turned out to be several systems. The one for facts and events depends on the hippocampus, and the one for skills doesn’t.</p>
+<p>Keep this in mind when you read about a decoder. Finding information about something in a region doesn’t prove the brain uses it. Changing the region and seeing a change in behavior is much stronger evidence, and that’s one reason tools that write to the brain matter to science as well as medicine.</p>
+
+<h2 id="crowd">A crowd carries the message</h2>
+<p>How does a patch of cortex say “reach up and to the left”? In the early 1980s Apostolos Georgopoulos and colleagues recorded from the motor cortex of monkeys reaching in eight directions. About three quarters of the arm-related cells, 241 of 323, were tuned to direction in an orderly way. Each fired most for a preferred direction, a bit less for its neighbors, and least for the opposite one.[[c:georgopoulos1982]] A cosine describes it well:</p>
+<div class="eq">$$\class{k}{r(\theta)} = b + m\cos(\theta - \class{na}{\theta_{p}})$$<small>where $\class{k}{r}$ is the cell’s firing rate, $\theta$ the direction of the reach, $\class{na}{\theta_{p}}$ the cell’s preferred direction, $b$ its average rate, and $m$ how strongly it cares</small></div>
+<p>One such cell is a terrible compass. It can’t tell left of its favorite from right of it, and because spikes arrive irregularly, its count is different every time. The way out is to ask lots of cells. Let each one vote for its own preferred direction, with a vote as strong as its change in firing, and add up the votes. The sum is called the [[t:population-vector|population vector]], and it points close to where the arm is going.[[c:georgopoulos1986]]</p>
+
+<figure class="bench" data-sim="popvec" data-title="Poll the neurons" data-tag="Decode a reach direction from a handful of noisy cells">
+<p class="intro">Each blue line is a neuron, pointing in its preferred direction. Its length shows how far its firing is above or below average on this reach. Drag the yellow dot to reach somewhere else.</p>
+<ol class="try">
+<li data-task="ten">With evenly spread neurons and 300 ms or less of listening, bring the typical error under 10°.</li>
+<li data-task="lean">Record at least 20 neurons, then bunch up their preferred directions. Which way does the arrow lean?</li>
+<li data-task="fix">Fix that without recording a single extra cell. Compare the two decoders.</li>
+</ol>
+<div class="model">
+<p>Every neuron follows the cosine rule with an average of 20 spikes per second and a swing of 15, typical of motor cortex, and spike counts are random (Poisson). The population vector adds up votes. The best-fitting hill finds the direction whose predicted counts are most likely given what was observed, called maximum likelihood. “Typical error” is the root-mean-square over 360 simulated reaches, and “best possible” is the Cramér–Rao bound, a mathematical limit on how accurate any unbiased decoder can be.</p>
+<p>Real neurons vary in rate and tuning, share some of their noise, and change their minds about preferred directions depending on posture and time. Shared noise is the important omission. It limits how much you gain by adding cells.</p>
+</div>
+</figure>
+
+<p>Two lessons to take with you. First, error shrinks roughly with the square root of what you collect, so to halve it you need four times as many neurons or four times as long. That is why the field keeps building implants with more electrodes, and why fast <em>and</em> accurate is so expensive. Second, with the same cells, a better decoder can fix a problem that more data won’t. That’s the subject of [[ch:machine-learning]].</p>
+
+<h2 id="rhythms">Why brains hum</h2>
+<p>A single neuron’s field is far too weak to notice from outside the head. To be heard, cells have to add up, and that depends less on how many are active than on whether they’re active <em>together</em>. If $N$ cells push and pull at random times, they mostly cancel, and the sum grows only as $\sqrt{N}$. If they move in step, it grows as $N$.</p>
+<p>Put numbers on it. Take a million cells. All firing out of step, they’re about as loud as 1,000 cells. If just 1% of them fall into step, that’s 10,000 cells’ worth of signal from a tiny minority, ten times louder than everybody else combined. So what EEG mostly reports is agreement between cells, more than activity. When a rhythm fades, the cells below may be working harder than before, just not in unison.</p>
+<p>How does a crowd with no conductor fall into step? The simplest model gives every cell its own natural pace and a slight pull toward the average of the others:</p>
+<div class="eq">$$\frac{d\theta_{i}}{dt} = \class{na}{\omega_{i}} + \class{k}{K}\,r\,\sin(\psi - \theta_{i})$$<small>where $\theta_{i}$ is where cell $i$ is in its cycle, $\class{na}{\omega_{i}}$ its natural pace, $\class{k}{K}$ the strength of the pull, $\psi$ the crowd’s average position and $r$ its synchrony, from 0 for chaos to 1 for perfect unison</small></div>
+<p>The strange part is that this isn’t gradual. Below a critical coupling nothing happens. Above it a rhythm appears out of nowhere and quickly grows.[[c:breakspear2010,strogatz2000]]</p>
+
+<figure class="bench" data-sim="sync" data-title="Teach a crowd to clap" data-tag="Synchrony, and the tipping point where a rhythm appears">
+<p class="intro">160 oscillators, each with its own natural rhythm near 10 Hz. Every dot runs around the ring once per cycle. The yellow trace is their sum, which is what an electrode would hear.</p>
+<ol class="try">
+<li data-task="tip">Set the spread to 1 Hz and raise the coupling slowly from zero. Find where the rhythm appears. Theory says twice the spread.</li>
+<li data-task="lock">Keep going until synchrony passes 80%.</li>
+<li data-task="scatter">With strong coupling, scatter the crowd and watch how fast the rhythm comes back.</li>
+</ol>
+<div class="model">
+<p>This is the Kuramoto model with natural rhythms drawn from a Lorentzian distribution, for which the tipping point is exactly twice the spread and synchrony above it is $\sqrt{1 - K_{c}/K}$. That’s the line in the lower plot. The dots are this particular crowd of 160. It wobbles around the line because it’s finite.</p>
+<p>Real neurons aren’t clocks. Brain rhythms come from loops of excitation and inhibition and between cortex and thalamus, with delays, and some cells skip most cycles. What carries over is the tipping point, and the fact that a small change in coupling can switch a rhythm on or off.</p>
+</div>
+</figure>
+
+<h3>The bands</h3>
+<p>Brain rhythms cover a huge range, about five orders of magnitude in frequency.[[c:buzsakidraguhn2004]] EEG people cut the middle of that range into bands with Greek names. The borders are convention. A review of 184 EEG studies found that most agree on theta and alpha and vary widely on the rest, so always write your numbers down.[[c:newson2019]]</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th>Band</th><th>Common range</th><th>Where you’re likely to meet it</th></tr></thead>
+<tbody>
+<tr><td>Delta</td><td>below 4 Hz</td><td>Large slow waves in deep sleep.[[c:wang2010]] When you’re awake, more often sweat, movement or a loose electrode.</td></tr>
+<tr><td>Theta</td><td>4–7.5 Hz</td><td>Strong in a rat’s hippocampus as it explores.[[c:wang2010]]</td></tr>
+<tr><td>Alpha</td><td>7.5–12.5 Hz</td><td>Back of the head. Grows when you close your eyes.[[c:ingram2024]] Over the motor cortex a similar rhythm, called mu, fades when you move or imagine moving.[[c:pfurtscheller1999]]</td></tr>
+<tr><td>Beta</td><td>12.5–30 Hz</td><td>The motor system. A signal that adaptive stimulators for Parkinson’s disease can follow.[[c:little2013]]</td></tr>
+<tr><td>Gamma</td><td>above 30 Hz</td><td>Local cortical processing, clear with implants. On the scalp, most activity up here is muscle.[[c:whitham2007]]</td></tr>
+</tbody></table></div>
+<aside class="side"><b>The slope under the peaks</b> A brain spectrum is a downhill slope with a few bumps on it. If the whole slope tilts, power in every band changes even though no rhythm did. Before you announce that “alpha went up”, check that there’s a bump. Free tools now separate the two.[[c:donoghue2020]]</aside>
+<div class="call call--bench"><b class="call-t">On the bench</b><p>The first thing to do with any EEG headset is to look for alpha. Put an electrode at the back of the head, relax, and record a minute with your eyes open and a minute with them closed. A bump near 10 Hz should grow when the eyes shut. The story behind it is in [[ch:recording]]. If you can’t see it, fix your setup before you try anything harder.</p></div>
+
+<h2 id="dynamics" data-deep>The crowd as a moving point</h2>
+<p>Tuning curves suggest that neurons in motor cortex <em>stand for</em> something, such as direction. But cells there often respond in ways no single movement variable explains, and there’s an old argument about what they represent.</p>
+<p>A newer view asks a different question: what are the <em>rules</em> of the activity? Take 100 neurons. Their firing rates at one moment are 100 numbers, which you can treat as a single point in 100-dimensional space. As the monkey reaches, the point moves, and it doesn’t wander just anywhere. It stays close to a surface with far fewer dimensions, called a [[t:manifold|neural manifold]].[[c:gallego2017]] And it moves in a lawful way:</p>
+<div class="eq">$$\mathbf{x}_{t+1} = \class{k}{A}\,\mathbf{x}_{t} + \class{na}{\mathbf{u}_{t}}$$<small>where $\mathbf{x}_{t}$ is the state of the population now, $\class{k}{A}$ the rule that carries it forward, and $\class{na}{\mathbf{u}_{t}}$ whatever arrives from elsewhere</small></div>
+<p>When Mark Churchland and colleagues fitted rules like this to reaching monkeys, they found a brief, strong rotation, although reaching isn’t a rhythmic movement. Where the rotation started depended on where the population was just before the reach.[[c:churchland2012]] Preparation sets the starting point, and the dynamics do the rest, a little like winding up a toy car.</p>
+<p>This matters for devices because a decoder that knows the rules can use them to clean up noisy measurements. You’ll build one, the Kalman filter, in [[ch:machine-learning]], and fly around a manifold in 3-D. How to find such a rule in a recording, and how it can fool you, is the story of [[ch:states]].</p>
+
+<div class="call call--penn"><b class="call-t">At Penn</b><p>If this chapter is your favorite, look up the Computational Neuroscience Initiative and MindCORE, the Complex Systems Lab for brains as networks, the Kording Lab for what neural data can and can’t tell us, and the Gold Lab for how populations make decisions. There’s more on our <a href="../penn.html">Neuro at Penn</a> page.</p></div>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>The strip in front of the central sulcus moves you and the strip behind it feels. Implants use both.</li>
+<li>Maps are averages. Use them to decide where to start, then trust your own recordings.</li>
+<li>One neuron is noisy and ambiguous. A population isn’t. Error falls with the square root of cells or time.</li>
+<li>Outside the skull you mostly hear synchrony. A weaker rhythm can mean a busier brain.</li>
+<li>Activity in a region doesn’t tell you what someone is thinking or feeling.</li>
+</ol></section>
+
+[[quiz]]
+? You want to decode attempted speech from someone who is paralyzed. Based on recent results, where would you place your electrodes?
+- Broca’s area, because it’s the speech area
+* The motor cortex that controls the mouth and voice
+- The hippocampus
+= In one participant with arrays in both places, speech motor cortex carried detailed information about sounds and words, while the part of Broca’s area they recorded had little to none.
+? In [[sim:popvec]], your typical error is 20° with 25 neurons. About how many similar neurons would bring it down to 10°?
+- 50
+* 100
+- 625
+= Error falls with the square root of the number of cells. Half the error takes four times as many.
+? A person starts to imagine moving their right hand, and the 10 Hz rhythm over their left motor cortex gets weaker. What’s the best explanation?
+- The motor cortex has become less active
+- The electrode has come loose
+* The cells there have stopped working in step
+= The rhythm’s size reflects synchrony. During imagery the local population breaks out of its shared rhythm, and this is exactly the signal that motor imagery BCIs look for.
+? An ad says its headband “measures amygdala activity to detect your stress”. How many problems can you spot?
+- None, the amygdala handles emotion
+- One: headbands don’t reach that deep
+* Two: they can’t see that deep, and activity there wouldn’t prove stress anyway
+= The amygdala is small and deep, and a few forehead electrodes can’t isolate it. Even a perfect recording would leave you with reverse inference, since many things besides stress make it active.
+[[/quiz]]
+=== refs ===
+herculano2009: Counting the brain’s neurons, region by region. Also takes on the “10% of your brain” myth.
+azevedo2009: The original count of 86 billion neurons.
+openstax: Free anatomy textbook. Chapter 13.2 covers everything in the atlas.
+hochberg2012: Implants in motor cortex controlling a robot arm.
+pfurtscheller1999: How rhythms fade and return around movement.
+willett2023: Arrays in speech motor cortex and in area 44, compared in the same person.
+card2024: Four arrays in the left ventral precentral gyrus.
+flesher2021: Touch through stimulation of somatosensory cortex.
+willett2020: The hand area turns out to know about the whole body.
+cole2022: A small sham-controlled trial, 29 people treated. Promising, and still being followed up.
+hickok2007: The two-stream model of speech.
+tang2023: A decoder of meaning, using fMRI.
+osullivan2015: Which speaker are you listening to? Uses about 60 seconds of EEG per decision.
+nair2020: Nine years of data on a seizure-detecting implant. Open label, so without a comparison group.
+aflalo2015: A BCI in posterior parietal cortex.
+norcia2015: Everything about brain responses to flicker.
+fernandez2021: One volunteer, 96 electrodes, six months.
+baker2023: Twelve people, no control group. The authors call for larger trials.
+benabid1987: Deep brain stimulation of the thalamus for tremor.
+fisherr2010: The SANTE trial: stimulating the anterior thalamus in epilepsy.
+deuschl2006: A 156-person randomized trial of subthalamic stimulation.
+little2013: The first adaptive deep brain stimulation in people with Parkinson’s disease.
+squire2009: H.M.’s story and why it mattered, by a memory researcher.
+scoville1957: The original case report.
+dossani2015: A history of the operation, by neurosurgeons.
+scangos2021: One person, so read it as a demonstration.
+penfield1937: The origin of the body map.
+gordon2023: The body map, interrupted.
+glasser2016: 180 areas per hemisphere, 97 of them new.
+poldrack2006: The classic warning about reverse inference.
+georgopoulos1982: Directional tuning in motor cortex.
+georgopoulos1986: The population vector.
+breakspear2010: The Kuramoto model as a tool for neuroscience.
+strogatz2000: How the tipping point was worked out. A pleasure to read.
+buzsakidraguhn2004: The case that rhythms do a job.
+newson2019: Compared band definitions and results across 184 studies.
+wang2010: A long, thorough review of where rhythms come from.
+ingram2024: Eyes open and eyes closed, with EEG and fMRI at the same time.
+whitham2007: Scalp EEG recorded while people were temporarily paralyzed.
+donoghue2020: Separating rhythms from the background slope.
+gallego2017: What a neural manifold is and why it helps.
+churchland2012: Rotations in motor cortex during reaching.
+=== more ===
+gerstner: Free online textbook if you want the math of populations and rhythms.
+hubelwiesel1962: The other famous tuning curves, in visual cortex.

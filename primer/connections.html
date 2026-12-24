@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>False connections · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="Functional connectivity in depth, hands on: coherence, volume conduction, imaginary coherency, phase lag index, Granger causality, hidden common drivers, multiple comparisons, head motion, cortico-cortical evoked potentials, and a lab with real EEG.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/connections.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="False connections · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="Functional connectivity in depth, hands on: coherence, volume conduction, imaginary coherency, phase lag index, Granger causality, hidden common drivers, multiple comparisons, head motion, cortico-cortical evoked potentials, and a lab with real EEG.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/connections.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="connections" data-part="pickup" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="connections">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span><a href="index.html#deep-end">The deep end</a><span>/</span>Chapter D3<span>/</span>False connections</p>
+      <h1 data-split>Linked, or <em>leaking?</em></h1>
+      <p class="lede reveal">Two parts of the brain rise and fall together. Are they connected, or did you record the same thing twice? How false connections are made, how to catch them, and why it sometimes takes a poke.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 30 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-ghostlink">3 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="recording.html">Recording</a> · <a href="signals.html">Signals</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">17 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="connections"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#voice"><span>D3.1</span>One voice, two electrodes</a></li><li><a href="#delay"><span>D3.2</span>What a delay can prove</a></li><li><a href="#luck"><span>D3.3</span>Two thousand chances to be wrong</a></li><li><a href="#arrow"><span>D3.4</span>Who started it?</a></li><li><a href="#poke"><span>D3.5</span>Poke it</a></li><li><a href="#paper"><span>D3.6</span>One paper, closely</a></li><li><a href="#lab"><span>D3.7</span>Lab: one minute with closed eyes</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">As children grow up, short connections in the brain seem to weaken and long ones seem to get stronger. Several groups had seen this in brain scans taken at rest. In 2012, one of them went back to its own scans and found that a moving head leaves the same pattern. And the younger the child, the more it moves.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup> Once the worst moments were cut out, a third of the differences between children and adults were gone: 401 were left of 608.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup></p>
+
+<p>Nobody had cheated. Two signals that rise and fall together look like two places that talk to each other, and there are at least four other ways to get there. One source reaches both sensors. Something about the measurement reaches all of them. Something you didn’t record drives both. Or you were lucky, because you looked at two thousand pairs. In this chapter you make each of these yourself, find out which measure catches which, and end with the one test that settles most arguments. It builds on <a href="recording.html">Chapter&nbsp;3</a> and <a href="signals.html">Chapter&nbsp;5</a>.</p>
+
+<h2 id="voice"><span class="sec-n">D3.1</span>One voice, two electrodes</h2>
+<aside class="side"><p>Papers use three kinds of connectivity. <i>Structural</i>: there are fibers. <i>Functional</i>: the signals agree. <i>Effective</i>: one changes the other. Check which one was measured, and which one the headline is about.</p></aside>
+<p>On its way to the scalp, the signal of a small patch of cortex spreads over several centimeters, so neighboring electrodes hear many of the same cells. This is called <a class="term" href="glossary.html#volconduction" data-term="volconduction">volume conduction</a>, and simple measures of agreement take it for a connection.</p>
+<p>The usual measure works at one frequency. Cut the recording into <math alttext="K"><mrow><mi>K</mi></mrow></math> pieces, say of one second each. For every piece, the Fourier transform turns the wave at the first electrode into one complex number <math alttext="X_k"><mrow><msub><mi>X</mi><mi>k</mi></msub></mrow></math> that holds its size and its timing, and the wave at the second into <span class="nb"><math alttext="Y_k"><mrow><msub><mi>Y</mi><mi>k</mi></msub></mrow></math>.</span> Then compare them:</p>
+<div class="eq"><math display="block" alttext="C = \frac{\sum_k X_k\, Y_k^{*}}{\sqrt{\,\sum_k |X_k|^2 \;\, \sum_k |Y_k|^2\,}}"><mrow><mi>C</mi><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>X</mi><mi>k</mi></msub><mspace width="0.167em"/><msubsup><mi>Y</mi><mi>k</mi><mo>∗</mo></msubsup></mrow><msqrt><mrow><mspace width="0.167em"/><munder><mo>∑</mo><mi>k</mi></munder><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>X</mi><mi>k</mi></msub><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup><mspace width="0.278em"/><mspace width="0.167em"/><munder><mo>∑</mo><mi>k</mi></munder><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>Y</mi><mi>k</mi></msub><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup><mspace width="0.167em"/></mrow></msqrt></mfrac></mrow></math><p class="where"><math alttext="X_k Y_k^{*}"><mrow><msub><mi>X</mi><mi>k</mi></msub><msubsup><mi>Y</mi><mi>k</mi><mo>∗</mo></msubsup></mrow></math> multiplies the two sizes and subtracts the two timings. If the difference in timing is the same in every piece, the terms add up. If it changes from piece to piece, they cancel</p></div>
+<p>The length of this number, <span class="nb"><math alttext="|C|"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>C</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math>,</span> is the <a class="term" href="glossary.html#coherence" data-term="coherence">coherence</a>. It runs from 0 to 1. (SciPy’s <code>coherence</code> returns its square, so check before you compare numbers with anyone.) In the bench, <math alttext="C"><mrow><mi>C</mi></mrow></math> is an arrow, and every second of the recording is a dot.</p>
+
+<figure class="bench" id="sim-ghostlink" data-sim="ghostlink" aria-labelledby="sim-ghostlink-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D3.1</span>
+<h3 id="sim-ghostlink-t">One source, two electrodes</h3><div class="bench-tools"></div>
+<p class="bench-intro">A head, cut from ear to ear. Drag the electrodes along the scalp and watch the arrow. The dots are single seconds, and the arrow is their average.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="near">With one source, slide both electrodes toward it until the coherence is above 0.7. How many connections are in this head?</li>
+<li data-task="ref">Move them to opposite sides again and switch on the noisy reference. Where does the arrow go?</li>
+<li data-task="see">Switch the reference off and the link on. Find a place where the delayed part notices it.</li>
+<li data-task="blind">Now change only the delay until the delayed part goes blind again.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The head from <a href="recording.html">Chapter&nbsp;3</a>: four nested spheres for brain, fluid, skull and scalp. Each source lies 2 cm below the surface, points outward, and hums at about 10 Hz. Right above it, an electrode records it at almost four times the size of its own noise. Two linked sources share 90% of their power, and one runs behind the other. The dots are the 10 Hz part of 60 seconds. They were drawn once and stay, so whatever moves on the screen, you moved it.</p>
+<p>Left out: the folds of the cortex, and the thousands of other sources that a real electrode hears.</p></div></details>
+</figure>
+
+<p>One source is enough for a coherence of 0.9. And the reference manages 0.8 across the whole head, because every channel is a difference between two electrodes. If the second one is noisy, its noise is in every channel you have. Neither problem is new.⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> A tutorial from 2016 still puts both at the top of its list.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup></p>
+
+<h2 id="delay"><span class="sec-n">D3.2</span>What a delay can prove</h2>
+<p>There’s a way out, and you’ve seen it. When one source reached both electrodes, the arrow got long, but it stayed on the flat line. Leakage is instant: both electrodes hear the source at the same moment, one louder than the other. Say the electrodes hear source <math alttext="i"><mrow><mi>i</mi></mrow></math> with the strengths <math alttext="a_i"><mrow><msub><mi>a</mi><mi>i</mi></msub></mrow></math> and <span class="nb"><math alttext="b_i"><mrow><msub><mi>b</mi><mi>i</mi></msub></mrow></math>,</span> and the sources ignore each other. Then the products of different sources cancel, and this is left:</p>
+<div class="eq"><math display="block" alttext="\sum_k X_k\, Y_k^{*} \;\approx\; \sum_i a_i\, b_i \sum_k \left| S_{ik} \right|^2"><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>X</mi><mi>k</mi></msub><mspace width="0.167em"/><msubsup><mi>Y</mi><mi>k</mi><mo>∗</mo></msubsup><mspace width="0.278em"/><mo>≈</mo><mspace width="0.278em"/><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mi>i</mi></msub><mspace width="0.167em"/><msub><mi>b</mi><mi>i</mi></msub><munder><mo>∑</mo><mi>k</mi></munder><msup><mrow><mo>|</mo><msub><mi>S</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>|</mo></mrow><mn>2</mn></msup></mrow></math><p class="where"><math alttext="S_{ik}"><mrow><msub><mi>S</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow></math> is source <math alttext="i"><mrow><mi>i</mi></mrow></math> in piece <span class="nb"><math alttext="k"><mrow><mi>k</mi></mrow></math>.</span> Everything on the right is an ordinary real number, so there’s nothing that could lift the arrow off the line</p></div>
+<p>So whatever does lift it, the imaginary part of <span class="nb"><math alttext="C"><mrow><mi>C</mi></mrow></math>,</span> can’t be leakage alone.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> That’s the “delayed part” in the bench. The paper that introduced it looked at people moving a finger. In their EEG, the two motor areas were linked at 20 Hz, and which side came first changed after the movement.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> A popular relative, the <a class="term" href="glossary.html#pli" data-term="pli">phase lag index</a>, only asks how consistently one signal is ahead of the other.⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup> A weighted version of it copes better with noise.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup></p>
+<p>It’s a strong argument, and it works in one direction only.</p>
+<ul>
+<li><b>It misses real links.</b> With no delay, or with half a cycle, a true connection looks exactly like leakage. At 10 Hz, half a cycle is 50 ms. You found that spot in the bench.</li>
+<li><b>It draws ghosts.</b> Real links leak, too. A dozen electrodes hear each end, so one true connection comes with a crowd of false ones around it.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup></li>
+<li><b>It’s shaky.</b> What’s left after everything instant is gone is small, and small things drown in noise. The paper at the end of this chapter shows what that costs.</li>
+</ul>
+
+<h2 id="luck"><span class="sec-n">D3.3</span>Two thousand chances to be wrong</h2>
+<p>Even signals that have nothing to do with each other never cancel perfectly. With <math alttext="K"><mrow><mi>K</mi></mrow></math> independent pieces, luck gives you a coherence above <math alttext="c"><mrow><mi>c</mi></mrow></math> this often:</p>
+<div class="eq"><math display="block" alttext="P(|C| &gt; c) = (1 - c^2)^{K-1}"><mrow><mi>P</mi><mo stretchy="false">(</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>C</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>&gt;</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><msup><mo stretchy="false">)</mo><mrow><mi>K</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></div>
+<p>With 30 pieces, one pair in twenty gets to 0.31. That’s the usual <span class="nb"><math alttext="p &lt; 0.05"><mrow><mi>p</mi><mo>&lt;</mo><mn>0.05</mn></mrow></math>.</span> Now count the pairs. Sixty-four electrodes make 64 × 63 / 2 = 2,016 of them, and one in twenty of those is about 100. This is the problem of <a class="term" href="glossary.html#multcomp" data-term="multcomp">multiple comparisons</a>, and it draws beautiful networks.</p>
+
+<figure class="bench" id="sim-hairball" data-sim="hairball" aria-labelledby="sim-hairball-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D3.2</span>
+<h3 id="sim-hairball-t">A network made of nothing</h3><div class="bench-tools"></div>
+<p class="bench-intro">You look down on a head with 64 electrodes. A line joins every pair that passes the test. At first, there’s nothing in the recording but noise.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="luck">Record the noise for five minutes or more. Do the false lines go away?</li>
+<li data-task="fix">Be strict, and correct for the number of pairs. How many are left?</li>
+<li data-task="leak">Stay strict and record a brain without links for at least five minutes. Count again.</li>
+<li data-task="ghost">Give the brain three real links and draw the delayed part. How many lines do three links make?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>“Nothing” gives every electrode its own random numbers, one per second. “A brain without links” has 200 sources in random places that ignore each other, seen through the head of the first bench, plus a little noise at every electrode. “Three links” adds three pairs of stronger sources, where the second follows the first by 20 to 30 ms. A line is in the right place if both of its ends are within 4 cm of the two ends of one link. The correction divides 0.05 by 2,016, which is called Bonferroni’s. Gentler ones exist.</p>
+<p>Left out: blinks, muscles, heartbeats and the reference. All of them add lines.</p></div></details>
+</figure>
+
+<p>A longer recording doesn’t help against luck, but the correction does. Against leakage, neither helps. In five minutes of a brain without a single link, 1,126 of the 2,016 pairs pass the strictest test. That’s no failure of the statistics. A small p&#8209;value says that an agreement is real. It doesn’t say what it’s made of.</p>
+<div class="call call--trap"><b class="call-t">Trap: the difference between two groups</b><p>“Leakage is the same for everybody, so we only compare patients with controls.” That helps until something else differs between the groups. If one group has a stronger rhythm, it stands out better from the noise, and coherence goes up although no connection has changed.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> If one group moves more, you get the story at the top of this page. And small groups add luck of their own. The median brain imaging study has about 25 people, while links between brain scans and behavior only began to replicate with thousands.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup></p></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>In the same year as the study at the top, a team from Penn and the Children’s Hospital of Philadelphia looked at 456 children and adolescents. The younger ones moved more, and motion changed the result of every connectivity analysis they tried. With motion accounted for, connections within networks still grew stronger with age, but much less than it had seemed.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup></p></div>
+
+<h2 id="arrow"><span class="sec-n">D3.4</span>Who started it?</h2>
+<p>Suppose the delay is real and A is ahead. Does A drive B? The standard tool comes from economics.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> It asks whether the past of A helps you predict B when you already know the past of B. Fit both models and compare how far off they are:</p>
+<div class="eq"><math display="block" alttext="F_{A \to B} = \ln \frac{{\text{error without A}}}{{\text{error with A}}}"><mrow><msub><mi>F</mi><mrow><mi>A</mi><mo>→</mo><mi>B</mi></mrow></msub><mo>=</mo><mi>ln</mi><mspace width="0.167em"/><mfrac><mrow class="k"><mtext>error without A</mtext></mrow><mrow class="lm"><mtext>error with A</mtext></mrow></mfrac></mrow></math><p class="where">Each error is the variance of what the model couldn’t predict. Zero means that A’s past adds nothing</p></div>
+<p>This is <a class="term" href="glossary.html#granger" data-term="granger">Granger causality</a>, and the second word has caused a lot of trouble. The number is about prediction, and there are two easy ways to get one without any cause.</p>
+<p>The first is leakage again. Let one source reach two electrodes, one clean and one noisy. The clean one knows more about the source’s past, so it helps to predict the noisy one, and out comes an arrow. In simulated EEG, the usual tests were full of such arrows, and it follows straight from the definition. The remedy is lovely: play the recording backward.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> A real delay turns around. An arrow that points the same way in both directions was never about time.</p>
+<p>The second is worse. Something you didn’t record, a <a class="term" href="glossary.html#commondriver" data-term="commondriver">hidden driver</a>, reaches A first and B a little later. Now A’s past really does predict B, the delay is real, and backward the arrow turns around like it should.</p>
+
+<figure class="bench" id="sim-wiring" data-sim="wiring" aria-labelledby="sim-wiring-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D3.3</span>
+<h3 id="sim-wiring-t">Guess the wiring, then poke it</h3><div class="bench-tools"></div>
+<p class="bench-intro">Somebody recorded two areas for a minute. Four things could connect them. You get the measures from this chapter, one guess per brain, and as many pokes as you like.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="commit">Commit to a guess for the first brain. Then poke both areas and see who answers.</li>
+<li data-task="leaky">Find a brain with one source under both electrodes, and name it without poking.</li>
+<li data-task="three">Get three brains right in a row.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Each area rings at about 10 Hz whenever something pushes it. An arrow passes activity on after 10 to 30 ms. Both electrodes add noise, and a little of each area leaks into the other’s electrode. The hidden driver reaches one area first, which simply repeats it. That makes the recording statistically identical to one with a real arrow. The two lower bars are Granger’s measure, with 80 ms of the past. Luck passes the white marks one time in a thousand. A poke is a short push, once a second, averaged over 60 of them. The first six brains are fixed. After that, one in five is a single source, two in five have a real arrow, and two in five a hidden driver.</p>
+<p>Left out: areas that drive each other in both directions, and pokes that spread.</p></div></details>
+</figure>
+
+<p>Without a poke, the best you can hope for here is 60%. You can spot the single source every time, since nothing about it is delayed. Between a real arrow and a hidden driver, you’re tossing a coin, and a better measure wouldn’t change that, because in this bench the two recordings have exactly the same statistics.</p>
+<p>Would more electrodes help? Less than you’d think. Even with unlimited data from every cell of a circuit, algorithms connect cells that fire together without being connected.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup> And nobody records every cell. “The countless unobserved variables likely have more influence than the few observed ones,” as two authors put it, one of them from Penn.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup> They’d like us to use plainer words, such as “improvement in predictive power”.</p>
+
+<h2 id="poke"><span class="sec-n">D3.5</span>Poke it</h2>
+<p>If A drives B, then changing A changes B. So change A. People with epilepsy sometimes live with electrodes on or in the brain for days, so that doctors can find where seizures start. Some of them agree to a second experiment. A short pulse goes through two neighboring electrodes, 10 to 50 times, and all the others listen. Where the pulse arrives, the average shows an early wave after 10 to 30 ms and a slow one after 80 to 250 ms. These are <a class="term" href="glossary.html#ccep" data-term="ccep">cortico-cortical evoked potentials</a>,⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup> and they have a direction, because you chose where the pulse went in.</p>
+<p>A poke has its own fine print. Part of the answer may have traveled backward along a fiber. It may have taken a detour through a third area. All of these brains have epilepsy, and you only hear from places that have an electrode.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup> But a hidden driver can’t fake it, because you decided when the pulse came. When the pulse comes also matters for what it does to the brain, and that’s the subject of <a href="timing.html">Chapter&nbsp;D4</a>.</p>
+<p>Here’s who falls for what:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Measure</th><th scope="col">One source, two sensors</th><th scope="col">Hidden driver</th><th scope="col">What it can’t see</th></tr></thead>
+<tbody>
+<tr><td>Correlation, coherence</td><td>fooled</td><td>fooled</td><td>who is ahead</td></tr>
+<tr><td>Delayed part, phase lag index</td><td>safe, except for ghosts</td><td>fooled</td><td>links without a delay</td></tr>
+<tr><td>Granger</td><td>fooled if one sensor is noisier</td><td>fooled</td><td>links without a delay</td></tr>
+<tr><td>Granger, checked backward</td><td>safe</td><td>fooled</td><td>links without a delay</td></tr>
+<tr><td>Poke and listen</td><td>safe, if you watch the timing</td><td>safe</td><td>places you can’t poke</td></tr>
+</tbody></table></div>
+<div class="call call--bench"><b class="call-t">Before you draw a network</b><p>Four plots, one evening. Coherence against distance: if all it does is fall, you’ve mapped the head. The same network with another reference. The same network with one of the two signals a few seconds late, which shows you what luck looks like. And the power of the rhythm in both conditions, because if that changed, coherence changes with it. (If you only want features for a decoder, use whatever predicts new data. Just don’t call it a connection.)</p></div>
+
+<h2 id="paper"><span class="sec-n">D3.6</span>One paper, closely</h2>
+<p class="paper-ref">Colclough GL, Woolrich MW, Tewarie PK, et al. <cite>How reliable are MEG resting-state connectivity metrics?</cite> <i>NeuroImage</i> 138:284–⁠293 (2016). <a href="https://doi.org/10.1016/j.neuroimage.2016.05.070" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2016.05.070</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5056955/" target="_blank" rel="noopener">Free full text</a></p>
+<p>Nobody knows the true network of a resting brain, so nobody can grade these measures. The authors asked something they could answer: does a measure say the same thing twice? In public MEG data, 61 people had rested in the scanner three times in a row, six minutes each. The team compared 12 measures between 39 regions.⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a></sup> It’s free to read.</p>
+<ol class="look">
+<li><b>The leaky ones win.</b> Compare a person’s network from one session with the next. For coherence and its relatives, the typical correlation is between 0.7 and 0.9 (Figure 2B).</li>
+<li><b>Then the leak is fixed.</b> The authors remove everything that two regions share without a delay. For coherence, the repeatability is “destroyed”. What had come back so faithfully was mostly the leak.</li>
+<li><b>The careful ones wobble.</b> Networks from the imaginary part and the phase lag index agreed with themselves at about 0.3.</li>
+<li><b>What held up best.</b> Something simpler: remove the leak, then compare how the strength of a rhythm slowly swells and fades in two regions.</li>
+<li><b>What it can’t tell you.</b> Repeatable isn’t the same as true. And a resting brain may really be doing something else six minutes later. The authors suspect that some measures would need 15 minutes or more.</li>
+</ol>
+
+<h2 id="lab"><span class="sec-n">D3.7</span>Lab: one minute with closed eyes</h2>
+<p>Our script loads one minute of EEG from someone who is just sitting there with closed eyes. It has 64 electrodes and comes from a public collection of 109 people.⁠<sup class="cites"><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup> The script draws the network that a hasty paper would draw, and then asks it four uncomfortable questions.</p>
+<p><a class="get" href="../assets/labs/connections.py" download>connections.py <small>Python with NumPy, downloads 1.3 MB per person</small></a></p>
+<p>We ran it for the first 20 people:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Question</th><th scope="col">Coherence</th><th scope="col">Delayed part</th></tr></thead>
+<tbody>
+<tr><td>Pairs that pass the strict test for luck</td><td>52% to 96%, typically 79%</td><td>none in ten people, up to 50% in one</td></tr>
+<tr><td>The same with one of the two signals 7 to 29 seconds late</td><td>none</td><td>none</td></tr>
+<tr><td>Typical value under 4 cm, and over 12 cm</td><td>0.96, then 0.47</td><td>0.05, then 0.11</td></tr>
+<tr><td>Does the second half minute look like the first?</td><td>yes, correlation 0.89</td><td>so-so, correlation 0.40</td></tr>
+<tr><td>Does another reference change the best connected electrode?</td><td>yes, in all 20</td><td>yes, in 19</td></tr>
+</tbody></table></div>
+<p>Look at the middle column again. This network passes the strictest test, comes back half a minute later, and has a center. With just those three facts, you could write a paper. The other two rows are the warning. The network fades with distance, as leakage does, and its center moves when you change what you call zero. How much of it is brain? From this column alone, nobody can say.</p>
+<p>Then run <code>python connections.py 4</code>. Half of this person’s pairs have a delay that luck and leakage can’t explain, and it comes back in the second half minute. We don’t know what it is. Map who comes first, and find out whether you’re looking at many links or at one wave that travels.</p>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>Build a head whose connections you know. Start with the lab’s recordings, destroy every true relation by shifting the electrodes against each other, let known sources leak in, and hide a few links with delays that only you know. Then grade the measures in the table above: how many of your links does each one find, and how many does it make up? If you like hardware, do it again with a head made of gelatin. It’s cheap, and the amount of salt sets how it conducts.⁠<sup class="cites"><a class="cite" href="#ref-17" aria-label="Reference 17">17</a></sup> Put two pairs of wires inside, drive them from a battery-powered player with a delay between left and right, check with a scope what really comes out, and let another team find the link. Nobody’s own head goes anywhere near those wires.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>Agreement isn’t connection. A leak, a shared reference, a hidden driver or luck is enough.</li>
+<li>Leakage is instant. A delay beyond luck rules it out, and a missing delay proves nothing.</li>
+<li>Significant means “not luck”, and repeatable means “the same again”. Leakage is both.</li>
+<li>An arrow from a recording is a prediction. To find out who drives whom, poke.</li>
+</ol>
+</section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>Two electrodes 3 cm apart have a coherence of 0.95 at 10 Hz, and the imaginary part is close to zero. What’s the best explanation?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>The two areas below are strongly connected</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>Both electrodes hear the same sources</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>The recording is too short to say anything</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Neighbors share much of what they record, and leakage has no delay. A connection could still be hiding in there, but nothing here points to one.</div></fieldset>
+<fieldset class="q" data-a="a"><legend><span class="q-n">2</span>You switch from a reference near the ear to the average of all electrodes. The “hub” of your network moves from the middle of the head to the front. What did you learn?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>The hub came at least partly from the reference</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>The brain reorganized between the two analyses</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>The average reference is wrong</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>It’s the same recording. If a result depends on what you call zero, it’s a result about zero. In our lab this happened with all 20 people.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">3</span>Granger says that A drives B. You play the recording backward, and it still says that A drives B. What’s most likely?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>A really drives B</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>A hidden driver reaches A before B</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>Both hear one source, and A is the cleaner electrode</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>A true arrow and a hidden driver both involve a delay, and a delay turns around with time. Only instant mixing looks the same in both directions.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">4</span>You correct for all 2,016 comparisons, and 1,100 pairs are still significant. What do you know now?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>That about 1,100 pairs of places are connected</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>That these agreements aren’t luck</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>That the correction was too weak</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The test compares your data with pure chance. Leakage isn’t chance. It passes every such test, and passes better the longer you record.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">5</span>The delay is real, the arrow turns around when you play it backward, and A’s past predicts B. What could still fool you?</legend>
+<label><input type="radio" name="q5" value="a"><span class="q-l">A</span><span>Volume conduction</span></label>
+<label><input type="radio" name="q5" value="b"><span class="q-l">B</span><span>Too many comparisons</span></label>
+<label><input type="radio" name="q5" value="c"><span class="q-l">C</span><span>An area you didn’t record that reaches A first and B later</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>That’s the case no measure can solve from these two signals. Record the third area if you can guess where it is, or poke A and see whether B answers.</div></fieldset>
+</section>
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Satterthwaite TD, Wolf DH, Loughead J, et al. <cite>Impact of in-scanner head motion on multiple measures of functional connectivity: Relevance for studies of neurodevelopment in youth.</cite> <i>NeuroImage</i> 60:623–⁠632 (2012). <a href="https://doi.org/10.1016/j.neuroimage.2011.12.063" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2011.12.063</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3746318/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The same warning from Penn, with 456 young people. Free to read.</span></li>
+<li id="ref-2" data-n="2">Power JD, Barnes KA, Snyder AZ, et al. <cite>Spurious but systematic correlations in functional connectivity MRI networks arise from subject motion.</cite> <i>NeuroImage</i> 59:2142–⁠2154 (2012). <a href="https://doi.org/10.1016/j.neuroimage.2011.10.018" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2011.10.018</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3254728/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">How a moving head makes false networks, by a group that corrected itself. Free to read.</span></li>
+<li id="ref-3" data-n="3">Nunez PL, Srinivasan R, Westdorp AF, et al. <cite>EEG coherency.</cite> <i>Electroencephalography and Clinical Neurophysiology</i> 103:499–⁠515 (1997). <a href="https://doi.org/10.1016/S0013-4694(97)00066-7" target="_blank" rel="noopener">doi:10.1016/S0013-4694(97)00066-7</a><span class="ref-note">An early, thorough account of how reference and volume conduction create coherence.</span></li>
+<li id="ref-4" data-n="4">Bastos AM, Schoffelen JM. <cite>A Tutorial Review of Functional Connectivity Analysis Methods and Their Interpretational Pitfalls.</cite> <i>Frontiers in Systems Neuroscience</i> 9:175 (2016). <a href="https://doi.org/10.3389/fnsys.2015.00175" target="_blank" rel="noopener">doi:10.3389/fnsys.2015.00175</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4705224/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The tutorial to read before your own analysis. Simulated examples with code. Free to read.</span></li>
+<li id="ref-5" data-n="5">Nolte G, Bai O, Wheaton L, et al. <cite>Identifying true brain interaction from EEG data using the imaginary part of coherency.</cite> <i>Clinical Neurophysiology</i> 115:2292–⁠2307 (2004). <a href="https://doi.org/10.1016/j.clinph.2004.04.029" target="_blank" rel="noopener">doi:10.1016/j.clinph.2004.04.029</a><span class="ref-note">Why the imaginary part of coherency can’t be leakage alone.</span></li>
+<li id="ref-6" data-n="6">Stam CJ, Nolte G, Daffertshofer A. <cite>Phase lag index: Assessment of functional connectivity from multi channel EEG and MEG with diminished bias from common sources.</cite> <i>Human Brain Mapping</i> 28:1178–⁠1193 (2007). <a href="https://doi.org/10.1002/hbm.20346" target="_blank" rel="noopener">doi:10.1002/hbm.20346</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6871367/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Where the phase lag index comes from.</span></li>
+<li id="ref-7" data-n="7">Vinck M, Oostenveld R, van Wingerden M, et al. <cite>An improved index of phase-synchronization for electrophysiological data in the presence of volume-conduction, noise and sample-size bias.</cite> <i>NeuroImage</i> 55:1548–⁠1565 (2011). <a href="https://doi.org/10.1016/j.neuroimage.2011.01.055" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2011.01.055</a><span class="ref-note">Weighs the phase lag index and corrects it for short recordings.</span></li>
+<li id="ref-8" data-n="8">Palva JM, Wang SH, Palva S, et al. <cite>Ghost interactions in MEG/EEG source space: A note of caution on inter-areal coupling measures.</cite> <i>NeuroImage</i> 173:632–⁠643 (2018). <a href="https://doi.org/10.1016/j.neuroimage.2018.02.032" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2018.02.032</a><span class="ref-note">Real links leak as well: ghosts around true connections. Simulations.</span></li>
+<li id="ref-9" data-n="9">Marek S, Tervo-Clemmens B, Calabro FJ, et al. <cite>Reproducible brain-wide association studies require thousands of individuals.</cite> <i>Nature</i> 603:654–⁠660 (2022). <a href="https://doi.org/10.1038/s41586-022-04492-9" target="_blank" rel="noopener">doi:10.1038/s41586-022-04492-9</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8991999/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What sample size does to links between brain scans and behavior. About 50,000 people. Free to read.</span></li>
+<li id="ref-10" data-n="10">Granger CWJ. <cite>Investigating Causal Relations by Econometric Models and Cross-spectral Methods.</cite> <i>Econometrica</i> 37:424 (1969). <a href="https://doi.org/10.2307/1912791" target="_blank" rel="noopener">doi:10.2307/1912791</a><span class="ref-note">The original, about economies.</span></li>
+<li id="ref-11" data-n="11">Haufe S, Nikulin VV, Müller KR, et al. <cite>A critical assessment of connectivity measures for EEG data: A simulation study.</cite> <i>NeuroImage</i> 64:120–⁠133 (2013). <a href="https://doi.org/10.1016/j.neuroimage.2012.09.036" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2012.09.036</a><span class="ref-note">Tests popular measures on simulated EEG and explains the trick with reversed time.</span></li>
+<li id="ref-12" data-n="12">Das A, Fiete IR. <cite>Systematic errors in connectivity inferred from activity in strongly recurrent networks.</cite> <i>Nature Neuroscience</i> 23:1286–⁠1296 (2020). <a href="https://doi.org/10.1038/s41593-020-0699-2" target="_blank" rel="noopener">doi:10.1038/s41593-020-0699-2</a><span class="ref-note">Why more cells and more data don’t fix it. Theory and simulations.</span></li>
+<li id="ref-13" data-n="13">Mehler DMA, Kording KP. <cite>The lure of misleading causal statements in functional connectivity research.</cite> <i>arXiv</i> (2018). <a href="https://arxiv.org/abs/1812.03363" target="_blank" rel="noopener">arxiv.org/abs/1812.03363</a><span class="ref-note">An opinion paper on the words we use, one author at Penn. Free to read.</span></li>
+<li id="ref-14" data-n="14">Keller CJ, Honey CJ, Mégevand P, et al. <cite>Mapping human brain networks with cortico-cortical evoked potentials.</cite> <i>Philosophical Transactions of the Royal Society B: Biological Sciences</i> 369:20130528 (2014). <a href="https://doi.org/10.1098/rstb.2013.0528" target="_blank" rel="noopener">doi:10.1098/rstb.2013.0528</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4150303/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">A review of what single pulses can tell about human brain networks. Free to read.</span></li>
+<li id="ref-15" data-n="15">Colclough GL, Woolrich MW, Tewarie PK, et al. <cite>How reliable are MEG resting-state connectivity metrics?</cite> <i>NeuroImage</i> 138:284–⁠293 (2016). <a href="https://doi.org/10.1016/j.neuroimage.2016.05.070" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2016.05.070</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5056955/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The paper to read. Resting MEG from 61 people. Free to read.</span></li>
+<li id="ref-16" data-n="16">Schalk G, PhysioNet. <cite>EEG Motor Movement/Imagery Dataset, version 1.0.0.</cite> (2009). <a href="https://physionet.org/content/eegmmidb/1.0.0/" target="_blank" rel="noopener">physionet.org/content/eegmmidb/1.0.0</a><span class="ref-note">The recordings in the lab, from 109 people.</span></li>
+<li id="ref-17" data-n="17">Hairston WD, Slipher GA, Yu AB. <cite>Ballistic gelatin as a putative substrate for EEG phantom devices.</cite> <i>arXiv</i> (2016). <a href="https://arxiv.org/abs/1609.07691" target="_blank" rel="noopener">arxiv.org/abs/1609.07691</a><span class="ref-note">One page on gelatin as a stand-in for a head. Free to read.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="speech.html"><span class="mono">← Chapter D2</span><b>Decoding speech</b></a>
+<a class="ch-fwd" href="timing.html" data-part="action"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="timing"></canvas></div><span><span class="mono">Next · Chapter D4</span><b>Push at the <em>right moment.</em></b><small>The same pulse can feed a rhythm or stop it. It depends on when, and by the time you know when, it’s already later.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"volconduction": {"t": "Volume conduction", "d": "The spread of electric fields through brain, skull and scalp. It lets many electrodes hear the same source at the same instant."}, "coherence": {"t": "Coherence", "d": "How steadily two signals keep the same difference in timing at one frequency, from 0 to 1. Some programs report its square."}, "pli": {"t": "Phase lag index", "d": "How consistently one signal runs ahead of another. It ignores agreement without a delay, and so most of the leakage."}, "multcomp": {"t": "Multiple comparisons", "d": "Test many pairs, and some will look significant by luck alone. Corrections make each single test stricter to make up for it."}, "granger": {"t": "Granger causality", "d": "How much the past of one signal improves the prediction of another beyond what the other’s own past can do. A statement about prediction, despite its name."}, "commondriver": {"t": "Hidden driver", "d": "Something you didn’t record that drives two places you did. It makes them look connected, often with a convincing delay. Also called a common driver or confounder."}, "ccep": {"t": "Cortico-cortical evoked potential", "d": "The average answer of one place in the cortex to short electrical pulses at another. Measured in people who have electrodes implanted for medical reasons."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/connections.js"></script>
+</body>
+</html>

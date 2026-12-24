@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two learners · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="Co-adaptation in brain–computer interfaces, hands on: motor learning, aftereffects, closed-loop decoder adaptation, learning rates, intrinsic manifolds, and a lab with real motor cortex data.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/colearning.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Two learners · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="Co-adaptation in brain–computer interfaces, hands on: motor learning, aftereffects, closed-loop decoder adaptation, learning rates, intrinsic manifolds, and a lab with real motor cortex data.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/colearning.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="colearning" data-part="action" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="colearning">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span><a href="index.html#deep-end">The deep end</a><span>/</span>Chapter D1<span>/</span>Two learners</p>
+      <h1 data-split>Two learners, <em>one loop.</em></h1>
+      <p class="lede reveal">Your brain adapts to the decoder while the decoder adapts to your brain. Here is what two learners in one loop do to each other, and why some decoders can’t be learned in a day.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 25 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-rotate">3 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="machine-learning.html">Machine learning</a> · <a href="bci.html">Brain–computer interfaces</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">17 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="colearning"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#you"><span>D1.1</span>You can’t switch it off</a></li><li><a href="#decoder"><span>D1.2</span>The decoder learns too</a></li><li><a href="#corridor"><span>D1.3</span>Two people in a corridor</a></li><li><a href="#reach"><span>D1.4</span>What a day can’t teach</a></li><li><a href="#overnight"><span>D1.5</span>Overnight</a></li><li><a href="#paper"><span>D1.6</span>One paper, closely</a></li><li><a href="#lab"><span>D1.7</span>Lab: one session in motor cortex</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">Suppose someone turns your cursor 45° to one side. They tell you exactly that, and they tell you the fix: aim at the neighboring target, 45° the other way. In 2006, two researchers did this to people. The first reaches were perfect. Then they got worse. The longer people used a plan that worked, the more they missed.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup></p>
+
+<p>Some part of the brain had noticed that the hand went one way and the cursor another, and it had started to correct for that on its own, on top of the plan. Nobody asked it to, and people couldn’t make it stop. Now put a decoder into that loop that learns as well, as many <a class="term" href="glossary.html#bci" data-term="bci">BCI</a> teams do on purpose. This is called <a class="term" href="glossary.html#coadaptation" data-term="coadaptation">co-adaptation</a>, and it can go very well or very badly. The chapter builds on <a href="machine-learning.html">Chapter&nbsp;6</a> and <a href="bci.html">Chapter&nbsp;7</a>.</p>
+
+<h2 id="you"><span class="sec-n">D1.1</span>You can’t switch it off</h2>
+<p>The simplest useful model of this kind of learning has one line. Let <math alttext="p_n"><mrow><msub><mi>p</mi><mi>n</mi></msub></mrow></math> be the correction you’ve built up before reach <span class="nb"><math alttext="n"><mrow><mi>n</mi></mrow></math>,</span> and <math alttext="e_n"><mrow><msub><mi>e</mi><mi>n</mi></msub></mrow></math> the miss you then see. After the reach,</p>
+<div class="eq"><math display="block" alttext="p_{n+1} = A\,p_n + B\,e_n"><mrow><msub><mi>p</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>A</mi><mspace width="0.167em"/><msub><mi>p</mi><mi>n</mi></msub><mo>+</mo><mi>B</mi><mspace width="0.167em"/><msub><mi>e</mi><mi>n</mi></msub></mrow></math><p class="where"><math alttext="B"><mrow><mi>B</mi></mrow></math> is how much of a miss you correct, <math alttext="A"><mrow><mi>A</mi></mrow></math> how much of the correction survives until the next reach</p></div>
+<p>So you fix a constant share of whatever is left, and the error melts away along a curve that is steep at first and then flat. When people adapt their arm movements, two such processes seem to run at once. One corrects 21% of an error and keeps only 59% of what it learned from one movement to the next. The other corrects 2% and keeps 99.2%.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> Fast and forgetful, slow and loyal.</p>
+<p>You can measure your own <math alttext="B"><mrow><mi>B</mi></mrow></math> in about two minutes.</p>
+
+<figure class="bench" id="sim-rotate" data-sim="rotate" aria-labelledby="sim-rotate-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D1.1</span>
+<h3 id="sim-rotate-t">Learn a crooked cursor</h3><div class="bench-tools"></div>
+<p class="bench-intro">Press on the circle at the bottom and swipe through the lit target. Only the first part of each swipe counts, before your eyes can correct it.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="learn">Turn the cursor and keep reaching until three in a row start straight.</li>
+<li data-task="after">Now turn it off and reach right away. Which way do you miss?</li>
+<li data-task="both">Turn it back on and let the decoder learn too. Who ends up doing the work?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Your miss is the angle between cursor and target at 40% of the way. The lavender line is the equation above, with <span class="nb"><math alttext="A"><mrow><mi>A</mi></mrow></math>,</span> <math alttext="B"><mrow><mi>B</mi></mrow></math> and a constant bias fitted to all your reaches. The decoder, when it’s on, undoes half of each miss. The simulated person corrects 20% of each miss, keeps 98.5%, and wobbles by 4°. If you correct much faster than that, you may be aiming to the side on purpose. The model can’t tell a plan from a habit. The first reach after switching off can.</p></div></details>
+</figure>
+
+<p>If you missed to the other side at the end, that was an <a class="term" href="glossary.html#aftereffect" data-term="aftereffect">aftereffect</a>: a correction that is still running when there’s nothing left to correct. If you didn’t, you were probably aiming on purpose. People do both at once. The deliberate part is quick and comes from exploring, the automatic part is slow and steady, and watching the cursor the whole way favors the automatic one.⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> What you learn is also local. Practice a turned cursor in one direction only, and it doesn’t carry over to the others.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup></p>
+<p>A BCI user is in the same position, except that the “arm” is a decoder. They carry an idea of how it responds, and the idea is often a little wrong. In monkeys, that gap between the expected and the actual cursor explained roughly 65% of movement errors.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> Most misses weren’t noise. They were good commands for a slightly different decoder.</p>
+
+<h2 id="decoder"><span class="sec-n">D1.2</span>The decoder learns too</h2>
+<p>Why not leave all the learning to the person? Because a decoder starts out bad. The person can’t move, so there’s no movement to fit it to, only guesses about what they were trying to do. And electrodes shift and neurons come and go, so a good decoder doesn’t stay good.</p>
+<p>The usual answer is <a class="term" href="glossary.html#clda" data-term="clda">closed-loop decoder adaptation</a>. Let the person use the decoder, assume that they were trying to reach the target, and refit it to what the neurons did. Then blend the new fit into the old one:</p>
+<div class="eq"><math display="block" alttext="C_{\text{new}} = \alpha\,C_{\text{old}} + (1-\alpha)\,C_{\text{batch}}"><mrow><msub><mi>C</mi><mtext>new</mtext></msub><mo>=</mo><mi>α</mi><mspace width="0.167em"/><msub><mi>C</mi><mtext>old</mtext></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mspace width="0.167em"/><msub><mi>C</mi><mtext>batch</mtext></msub></mrow></math><p class="where"><math alttext="C"><mrow><mi>C</mi></mrow></math> are the decoder’s weights. At <math alttext="\alpha = 0"><mrow><mi>α</mi><mo>=</mo><mn>0</mn></mrow></math> you start over with every batch, at <math alttext="\alpha = 1"><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow></math> you never learn</p></div>
+<p>With updates every one to two minutes, a monkey went from almost no targets to more than eight a minute within about 13 minutes on average, even when the first decoder was random.⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup> In people, a similar trick works without any set targets. If someone typed a letter, they were probably aiming at it. With that kind of self-calibration, people with tetraplegia typed at their own pace for hours to days, and their control didn’t get worse.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> In a more recent test, one participant kept control for a month with a decoder that updated itself.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup></p>
+<p>Two free parameters are hiding here: how often to update, and how much. It’s tempting to choose “often” and “a lot”.</p>
+
+<h2 id="corridor"><span class="sec-n">D1.3</span>Two people in a corridor</h2>
+<p>You know the scene. Someone comes toward you in a narrow corridor. You step aside, they step aside, to the same side. Both of you are polite, both are quick, and that’s exactly why it doesn’t work.</p>
+<p>Say the person fixes a share <math alttext="b"><mrow><mi>b</mi></mrow></math> of every miss and the decoder a share <span class="nb"><math alttext="c"><mrow><mi>c</mi></mrow></math>,</span> after every reach. Then each new miss is</p>
+<div class="eq"><math display="block" alttext="e_{n+1} = (1 - b - c)\,e_n"><mrow><msub><mi>e</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mspace width="0.167em"/><msub><mi>e</mi><mi>n</mi></msub></mrow></math></div>
+<p>With <math alttext="b = 0.7"><mrow><mi>b</mi><mo>=</mo><mn>0.7</mn></mrow></math> and <span class="nb"><math alttext="c = 1"><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow></math>,</span> a miss of 40° becomes one of 28° to the other side, then 20° back. If <math alttext="b + c"><mrow><mi>b</mi><mo>+</mo><mi>c</mi></mrow></math> passes 2, it grows. Real decoders wait for a batch of <math alttext="K"><mrow><mi>K</mi></mrow></math> reaches and correct the average miss they saw. The person keeps learning in the meantime, so what one batch leaves behind is</p>
+<div class="eq"><math display="block" alttext="\frac{e_{K}}{e_0} = q - \frac{c\,(1-q)}{K\,b}, \qquad q = (1-b)^K"><mrow><mfrac><msub><mi>e</mi><mi>K</mi></msub><msub><mi>e</mi><mn>0</mn></msub></mfrac><mo>=</mo><mi>q</mi><mo>−</mo><mfrac><mrow><mi>c</mi><mspace width="0.167em"/><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><mrow><mi>K</mi><mspace width="0.167em"/><mi>b</mi></mrow></mfrac><mo>,</mo><mspace width="2em"/><mi>q</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><msup><mo stretchy="false">)</mo><mi>K</mi></msup></mrow></math><p class="where"><math alttext="q"><mrow><mi>q</mi></mrow></math> is what the person alone would have left. The second term is the decoder’s step</p></div>
+<p>The decoder’s news is old by the time it acts. It corrects a miss that the person has already half fixed.</p>
+
+<figure class="bench" id="sim-chase" data-sim="chase" aria-labelledby="sim-chase-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D1.2</span>
+<h3 id="sim-chase-t">After you. No, after you.</h3><div class="bench-tools"></div>
+<p class="bench-intro">The cursor has been turned by 40°. Person and decoder both try to fix it. Drag the point on the map to set how fast each of them learns.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="dance">Recreate the corridor: make the miss swing past zero at least four times.</li>
+<li data-task="land">With updates every 20 reaches, find a pair that lands on zero after one update.</li>
+<li data-task="share">Let the decoder do at least three quarters of the work.</li>
+<li data-task="night">Now start the decoder over every morning. What does day two look like?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>One number per side: how many degrees of the turn each has corrected. The person learns from every reach and never forgets. The decoder averages the misses since its last update and corrects a share of that. The curve and the band are exact averages, the dots one simulated person. The map shows the root-mean-square miss over both days. Real decoders have hundreds of weights, real people forget overnight and get tired, and their learning speed changes from hour to hour.</p></div></details>
+</figure>
+
+<p>The dashed line on the map is the useful one. Below it, the decoder leaves the person’s own progress alone. It falls steeply: the faster the person, the less the decoder should do. Since you rarely know how fast someone is, middling settings are the safe choice. That’s also what a mathematical model of two linear learners found, and an experiment with people agreed: medium learning rates for the machine worked best, and it hardly mattered who the person was.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup> A preprint with 14 people, who steered a cursor with their forearm muscles, saw the same from the other end. Decoders that learned fast performed worse than ones that learned slowly.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup></p>
+<div class="call call--trap"><b class="call-t">Trap: who got better?</b><p>If performance goes up while both learn, you can’t tell from the score who learned. Freeze the decoder at the end and test again. Then put the <em>first</em> decoder back in and test once more. The difference is what the person learned. Plan these two blocks before you collect any data.</p></div>
+
+<h2 id="reach"><span class="sec-n">D1.4</span>What a day can’t teach</h2>
+<p>A turned cursor is easy in one respect: a good answer exists, and your brain already knows how to make it. Is that always so? You met the reason to doubt it in <a href="machine-learning.html">Chapter&nbsp;6</a>. Neurons in motor cortex don’t vary freely. They move together in a few shared patterns, so the activity of around 90 channels stays close to a flat sheet with perhaps ten dimensions, the <a class="term" href="glossary.html#manifold" data-term="manifold">manifold</a>.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> Write that down, with <math alttext="\mathbf{z}"><mrow><mi mathvariant="normal">𝐳</mi></mrow></math> for the strengths of the shared patterns:</p>
+<div class="eq"><math display="block" alttext="\mathbf{u} = L\,\mathbf{z} + \mathbf{u}_0, \qquad \mathbf{v} = B\,(\mathbf{u} - \mathbf{u}_0) = B L\,\mathbf{z}"><mrow><mi mathvariant="normal">𝐮</mi><mo>=</mo><mi>L</mi><mspace width="0.167em"/><mi mathvariant="normal">𝐳</mi><mo>+</mo><msub><mi mathvariant="normal">𝐮</mi><mn>0</mn></msub><mo>,</mo><mspace width="2em"/><mi mathvariant="normal">𝐯</mi><mo>=</mo><mi>B</mi><mspace width="0.167em"/><mo stretchy="false">(</mo><mi mathvariant="normal">𝐮</mi><mo>−</mo><msub><mi mathvariant="normal">𝐮</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mi>B</mi><mi>L</mi><mspace width="0.167em"/><mi mathvariant="normal">𝐳</mi></mrow></math><p class="where"><math alttext="\mathbf{u}"><mrow><mi mathvariant="normal">𝐮</mi></mrow></math> spike counts, <math alttext="\mathbf{v}"><mrow><mi mathvariant="normal">𝐯</mi></mrow></math> cursor velocity, <math alttext="B"><mrow><mi>B</mi></mrow></math> the decoder, <math alttext="L"><mrow><mi>L</mi></mrow></math> how each pattern spreads over the neurons</p></div>
+<p>Everything the cursor can do goes through <span class="nb"><math alttext="BL"><mrow><mi>B</mi><mi>L</mi></mrow></math>.</span> Scramble the decoder so that <math alttext="BL"><mrow><mi>B</mi><mi>L</mi></mrow></math> still has two healthy directions, and the old patterns only need new jobs. Scramble it so that one direction of <math alttext="BL"><mrow><mi>B</mi><mi>L</mi></mrow></math> shrinks toward zero, and there’s a way to move that no familiar pattern can produce.</p>
+
+<figure class="bench" id="sim-offmanifold" data-sim="offmanifold" aria-labelledby="sim-offmanifold-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D1.3</span>
+<h3 id="sim-offmanifold-t">Out of reach</h3><div class="bench-tools"></div>
+<p class="bench-intro">These three neurons only make patterns on the aqua disk. The cursor listens along the two coral arrows. Turn the readout within the plane, or tilt it out, and give the brain time.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="match">Find a turn and a tilt that hurt equally at first. Which one is fixed after a day?</li>
+<li data-task="lost">Tilt all the way. Which targets are gone?</li>
+<li data-task="weeks">Give a strong tilt two weeks. What has moved?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The percentages are the average push toward eight targets, compared with the original readout. “One day” means that the brain picks the best patterns it already has, anywhere on the disk. “Two weeks” means that the disk itself has moved 92% of the way to the new readout. Both are assumptions that make two experimental findings visible. They aren’t a model of how neurons learn, and the time course is invented. Real manifolds have about ten dimensions, not two.</p></div></details>
+</figure>
+
+<p>With a turn, every arrow is wrong and every target is still in reach. With a tilt, the arrows are only a bit wrong, but the reachable area has collapsed. That difference is a prediction, and it was tested. It’s the paper below.</p>
+<p>A day isn’t the limit, though. When monkeys trained on such a decoder for 6 to 16 days, in small steps, new patterns did appear.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup> In a study with one person with tetraplegia, scrambles that could be solved by aiming somewhere else were learned, and the ones that couldn’t weren’t. The authors add that more time might have helped.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup></p>
+
+<h2 id="overnight"><span class="sec-n">D1.5</span>Overnight</h2>
+<p>So far this was about one session. Skills are built over many, and here the decoder faces a choice. Should it start fresh every morning, or carry on from yesterday?</p>
+<p>Two monkeys used one fixed decoder for up to 19 days. Their neurons settled into a stable pattern for it, a map that came back every day. When the researchers dropped 3 of the 10 or 15 neurons, accuracy fell by more than half.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup> That’s impressive and fragile. In a person who is paralyzed, with electrodes on the surface of the brain, a decoder that was carried from day to day led to control that worked without calibration. Starting it over daily made performance worse.⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a></sup> Adapting and learning can also go together. In monkeys, skills formed and lasted even though the decoder was adjusted along the way.⁠<sup class="cites"><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup></p>
+<p>Put together, a decent recipe is: learn fast on day one, then slow down, then change only what’s broken. Someone who is learning to ride a bike doesn’t want a new bike every morning, even a better one.</p>
+
+<h2 id="paper"><span class="sec-n">D1.6</span>One paper, closely</h2>
+<p class="paper-ref">Sadtler PT, Quick KM, Golub MD, et al. <cite>Neural constraints on learning.</cite> <i>Nature</i> 512:423–⁠426 (2014). <a href="https://doi.org/10.1038/nature13665" target="_blank" rel="noopener">doi:10.1038/nature13665</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4393644/" target="_blank" rel="noopener">Free full text</a></p>
+<p>Read this one in full. It’s four pages, and it turns a vague question (“what limits learning?”) into something you can test before lunch. Two monkeys controlled a cursor, the readout was changed in the middle of the session, and they got a few hundred tries to relearn it. Things to look for:</p>
+<ol class="look">
+<li><b>The trick.</b> The two kinds of change are both scrambles. One shuffles the ten patterns, the other shuffles the neurons. Work out from Figure 1 why the first stays inside the manifold and the second doesn’t.</li>
+<li><b>The control you’d forget.</b> The scrambles were picked so that both kinds were equally hard at first. Without that, “harder to learn” might just mean “further away”.</li>
+<li><b>The aftereffect as evidence.</b> When the old readout came back, monkeys made errors to the other side, but only after changes they had learned. Same logic as your last reach in the first bench.</li>
+<li><b>Five other explanations.</b> The authors list what else could produce the result and test each. Try to add a sixth before you read their list.</li>
+<li><b>What it can’t say.</b> Two animals, a couple of hours per change, and a manifold whose ten dimensions are a choice. The title says “constraints on learning”. The data say “constraints on learning today”.</li>
+</ol>
+
+<h2 id="lab"><span class="sec-n">D1.7</span>Lab: one session in motor cortex</h2>
+<p>With a follow-up paper,⁠<sup class="cites"><a class="cite" href="#ref-17" aria-label="Reference 17">17</a></sup> the same group published one session, small enough to e-mail: 86 channels, the last 50 good trials before the ten patterns were scrambled, and 50 good ones some 600 trials later. Our script asks it three questions. Read it first, it’s short. Then run it.</p>
+<p><a class="get" href="../assets/labs/colearning.py" download>colearning.py <small>Python with NumPy and SciPy, downloads 253 KB of data</small></a></p>
+<p>This is what we got:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Activity</th><th scope="col">Readout</th><th scope="col">Heads off by</th><th scope="col">Push toward the target</th></tr></thead>
+<tbody>
+<tr><td>Before</td><td>original</td><td class="num">6°</td><td class="num">100%</td></tr>
+<tr><td>Before</td><td>scrambled</td><td class="num">38°</td><td class="num">31%</td></tr>
+<tr><td>After practice</td><td>scrambled</td><td class="num">17°</td><td class="num">56%</td></tr>
+<tr><td>After practice</td><td>original</td><td class="num">31°</td><td class="num">110%</td></tr>
+</tbody></table></div>
+<p>Compare it with your own dots from the first bench. Straight, wrong, better, and wrong to the other side when the old readout comes back. That last row is the aftereffect, worked out from spikes that were recorded while the scrambled readout was still on.</p>
+<p>The second question is whether the neurons did anything new. Hardly: 94% of the patterns after learning have a close match among the old ones, where 95% would mean no change at all. The monkey reused old patterns for new directions, which is what the authors found across three animals.⁠<sup class="cites"><a class="cite" href="#ref-17" aria-label="Reference 17">17</a></sup> That’s also one reason why it didn’t get back to 100%. The third question is what a different scramble would have done. Shuffling patterns leaves the cursor 96% of its reach in its best direction and 85% in its worst. Shuffling neurons leaves 38% and 24%. Same neurons, same day, and most of the workspace is gone before any learning starts.</p>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>Build the two-learner loop with muscles instead of neurons. Four to eight battery-powered muscle sensors on a forearm, a cursor, eight targets. Start with a random decoder and compare three versions over a few sessions: fixed, adapting slowly, adapting fast. End every session with the two test blocks from the trap above. You’ll need the filters from <a href="signals.html">Chapter&nbsp;5</a>, a ridge regression, and a plan for who does what on the day. Keep everything on batteries, laptop included, and read <a href="people.html">Chapter&nbsp;10</a> before you test anyone, yourselves included.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>People correct a share of every error, whether they mean to or not. An aftereffect is the proof.</li>
+<li>Two fast learners overshoot. Let one of them be slow, and update the decoder smoothly.</li>
+<li>Within a day, brains mostly find new uses for old patterns. New patterns take days to weeks, and small steps.</li>
+<li>Freeze the decoder before you claim that anyone learned anything.</li>
+</ol>
+</section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>A person corrects 50% of every miss, and your decoder corrects 100% of the last miss after every reach. A 40° turn appears. What happens to the next miss?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>It’s gone, since both corrections add up to more than enough</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>It’s 20° to the other side</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>It’s 20° to the same side</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Together they correct 150%, so 1 − 1.5 = −0.5 of the miss is left. Each fix is reasonable alone. It’s the sum that overshoots.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">2</span>You turn a cursor by 40°, let someone practice until they’re straight, and switch the turn off. Their next reach is straight. What does this suggest?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>They didn’t learn anything</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>They have an unusually good memory</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>They were mostly aiming to the side on purpose</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>A plan can be dropped in an instant. An automatic correction can’t, and would have shown up as a miss to the other side.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">3</span>A new decoder needs activity patterns that a monkey’s neurons have never produced together. What do the experiments predict?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>It’s learned as quickly as any other change of the same difficulty</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>Little progress within a day, and some within a week or two of gradual training</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>It can never be learned</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Sadtler and colleagues saw almost no learning within a session. Oby and colleagues, with 6 to 16 days and small steps, saw new patterns emerge.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">4</span>Your adaptive decoder improves from 40% to 80% over ten sessions, and you report that users learned to control it. What’s missing?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>A larger number of electrodes</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>A comparison with offline decoding accuracy</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>A test with the decoder frozen, and one with the first decoder</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>While both adapt, the score can’t tell them apart. If people do no better with the first decoder than on day one, the decoder did the learning.</div></fieldset>
+<fieldset class="q" data-a="a"><legend><span class="q-n">5</span>Why did shuffling 86 neurons hurt so much more than shuffling ten patterns?</legend>
+<label><input type="radio" name="q5" value="a"><span class="q-l">A</span><span>Hardly any of the neurons’ shared activity reaches the cursor any more</span></label>
+<label><input type="radio" name="q5" value="b"><span class="q-l">B</span><span>More things were shuffled, so the cursor turned further</span></label>
+<label><input type="radio" name="q5" value="c"><span class="q-l">C</span><span>Shuffled neurons fire less</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The cursor only moves as far as the shared patterns push it through the readout. After a random shuffle of neurons, those pushes mostly cancel.</div></fieldset>
+</section>
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Mazzoni P, Krakauer JW. <cite>An Implicit Plan Overrides an Explicit Strategy during Visuomotor Adaptation.</cite> <i>The Journal of Neuroscience</i> 26:3642–⁠3645 (2006). <a href="https://doi.org/10.1523/JNEUROSCI.5317-05.2006" target="_blank" rel="noopener">doi:10.1523/JNEUROSCI.5317-05.2006</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6674132/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The plan that worked until it didn’t. Four pages, free to read.</span></li>
+<li id="ref-2" data-n="2">Smith MA, Ghazizadeh A, Shadmehr R. <cite>Interacting Adaptive Processes with Different Timescales Underlie Short-Term Motor Learning.</cite> <i>PLoS Biology</i> 4:e179 (2006). <a href="https://doi.org/10.1371/journal.pbio.0040179" target="_blank" rel="noopener">doi:10.1371/journal.pbio.0040179</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1463025/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Fast and slow learning at the same time. Where the 21% and 2% come from. Free to read.</span></li>
+<li id="ref-3" data-n="3">Taylor JA, Krakauer JW, Ivry RB. <cite>Explicit and Implicit Contributions to Learning in a Sensorimotor Adaptation Task.</cite> <i>The Journal of Neuroscience</i> 34:3023–⁠3032 (2014). <a href="https://doi.org/10.1523/JNEUROSCI.3619-13.2014" target="_blank" rel="noopener">doi:10.1523/JNEUROSCI.3619-13.2014</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3931506/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Asking people where they aim, to separate plan from habit. Free to read.</span></li>
+<li id="ref-4" data-n="4">Krakauer JW, Pine ZM, Ghilardi MF, et al. <cite>Learning of Visuomotor Transformations for Vectorial Planning of Reaching Trajectories.</cite> <i>The Journal of Neuroscience</i> 20:8916–⁠8924 (2000). <a href="https://doi.org/10.1523/JNEUROSCI.20-23-08916.2000" target="_blank" rel="noopener">doi:10.1523/JNEUROSCI.20-23-08916.2000</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6773094/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">How rotation learning stays with the directions you practiced. Free to read.</span></li>
+<li id="ref-5" data-n="5">Golub MD, Yu BM, Chase SM. <cite>Internal models for interpreting neural population activity during sensorimotor control.</cite> <i>eLife</i> 4:e10015 (2015). <a href="https://doi.org/10.7554/eLife.10015" target="_blank" rel="noopener">doi:10.7554/eLife.10015</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4874779/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What a monkey believes about its decoder, estimated from its neurons. Two animals. Free to read.</span></li>
+<li id="ref-6" data-n="6">Orsborn AL, Dangi S, Moorman HG, et al. <cite>Closed-Loop Decoder Adaptation on Intermediate Time-Scales Facilitates Rapid BMI Performance Improvements Independent of Decoder Initialization Conditions.</cite> <i>IEEE Transactions on Neural Systems and Rehabilitation Engineering</i> 20:468–⁠477 (2012). <a href="https://doi.org/10.1109/TNSRE.2012.2185066" target="_blank" rel="noopener">doi:10.1109/TNSRE.2012.2185066</a><span class="ref-note">SmoothBatch: updates every minute or two, averaged. One monkey, 56 sessions.</span></li>
+<li id="ref-7" data-n="7">Jarosiewicz B, Sarma AA, Bacher D, et al. <cite>Virtual typing by people with tetraplegia using a self-calibrating intracortical brain-computer interface.</cite> <i>Science Translational Medicine</i> 7:313ra179 (2015). <a href="https://doi.org/10.1126/scitranslmed.aac7328" target="_blank" rel="noopener">doi:10.1126/scitranslmed.aac7328</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4765319/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Self-calibration while people with tetraplegia type.</span></li>
+<li id="ref-8" data-n="8">Wilson GH, Stein EA, Kamdar F, et al. <cite>Long-term unsupervised recalibration of cursor-based intracortical brain–computer interfaces using a hidden Markov model.</cite> <i>Nature Biomedical Engineering</i> 10:1466–⁠1484 (2025). <a href="https://doi.org/10.1038/s41551-025-01536-z" target="_blank" rel="noopener">doi:10.1038/s41551-025-01536-z</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13375652/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">A month without supervised recalibration, in one participant.</span></li>
+<li id="ref-9" data-n="9">Müller JS, Vidaurre C, Schreuder M, et al. <cite>A mathematical model for the two-learners problem.</cite> <i>Journal of Neural Engineering</i> 14:036005 (2017). <a href="https://doi.org/10.1088/1741-2552/aa620b" target="_blank" rel="noopener">doi:10.1088/1741-2552/aa620b</a><span class="ref-note">The two-learners problem as a pair of equations, plus an experiment.</span></li>
+<li id="ref-10" data-n="10">Madduri MM, Yamagami M, Li SJ, et al. <cite>Computational Framework to Predict and Shape Human-Machine Interactions in Closed-loop, Co-adaptive Neural Interfaces.</cite> (2024). <a href="https://doi.org/10.1101/2024.05.23.595598" target="_blank" rel="noopener">doi:10.1101/2024.05.23.595598</a><span class="ref-note">Game theory for person and decoder. A preprint, 14 people, muscle signals. Free to read.</span></li>
+<li id="ref-11" data-n="11">Sadtler PT, Quick KM, Golub MD, et al. <cite>Neural constraints on learning.</cite> <i>Nature</i> 512:423–⁠426 (2014). <a href="https://doi.org/10.1038/nature13665" target="_blank" rel="noopener">doi:10.1038/nature13665</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4393644/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The paper to read. Free as an author manuscript.</span></li>
+<li id="ref-12" data-n="12">Oby ER, Golub MD, Hennig JA, et al. <cite>New neural activity patterns emerge with long-term learning.</cite> <i>Proceedings of the National Academy of Sciences</i> 116:15210–⁠15215 (2019). <a href="https://doi.org/10.1073/pnas.1820296116" target="_blank" rel="noopener">doi:10.1073/pnas.1820296116</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6660765/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">New patterns after days of training. Two monkeys. Free to read.</span></li>
+<li id="ref-13" data-n="13">Sakellaridi S, Christopoulos VN, Aflalo T, et al. <cite>Intrinsic Variable Learning for Brain-Machine Interface Control by Human Anterior Intraparietal Cortex.</cite> <i>Neuron</i> 102:694–⁠705.e3 (2019). <a href="https://doi.org/10.1016/j.neuron.2019.02.012" target="_blank" rel="noopener">doi:10.1016/j.neuron.2019.02.012</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6922088/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The human version, in one participant. Free to read.</span></li>
+<li id="ref-14" data-n="14">Ganguly K, Carmena JM. <cite>Emergence of a Stable Cortical Map for Neuroprosthetic Control.</cite> <i>PLoS Biology</i> 7:e1000153 (2009). <a href="https://doi.org/10.1371/journal.pbio.1000153" target="_blank" rel="noopener">doi:10.1371/journal.pbio.1000153</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2702684/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Fixed decoder, stable map. Two monkeys. Free to read.</span></li>
+<li id="ref-15" data-n="15">Silversmith DB, Abiri R, Hardy NF, et al. <cite>Plug-and-play control of a brain–computer interface through neural map stabilization.</cite> <i>Nature Biotechnology</i> 39:326–⁠335 (2021). <a href="https://doi.org/10.1038/s41587-020-0662-5" target="_blank" rel="noopener">doi:10.1038/s41587-020-0662-5</a><span class="ref-note">Carry the decoder over, or start again every day. One participant.</span></li>
+<li id="ref-16" data-n="16">Orsborn A, Moorman H, Overduin S, et al. <cite>Closed-Loop Decoder Adaptation Shapes Neural Plasticity for Skillful Neuroprosthetic Control.</cite> <i>Neuron</i> 82:1380–⁠1393 (2014). <a href="https://doi.org/10.1016/j.neuron.2014.04.048" target="_blank" rel="noopener">doi:10.1016/j.neuron.2014.04.048</a><span class="ref-note">Skills that last while the decoder is adjusted.</span></li>
+<li id="ref-17" data-n="17">Golub MD, Sadtler PT, Oby ER, et al. <cite>Learning by neural reassociation.</cite> <i>Nature Neuroscience</i> 21:607–⁠616 (2018). <a href="https://doi.org/10.1038/s41593-018-0095-3" target="_blank" rel="noopener">doi:10.1038/s41593-018-0095-3</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5876156/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What the neurons did differently after learning, and the source of our lab data. Free as an author manuscript.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="index.html#deep-end"><span class="mono">← Back to</span><b>The deep end</b></a>
+<a class="ch-fwd" href="speech.html" data-part="decode"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="speech"></canvas></div><span><span class="mono">Next · Chapter D2</span><b>From cortex to <em>sentences.</em></b><small>Phonemes, language models and word error rates, and how to tell what the brain said from what the computer made up.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"bci": {"t": "Brain–computer interface", "d": "A system that measures brain activity and turns it into commands for a device in real time. Also called a BCI, BMI (brain–machine interface) or neuroprosthesis."}, "coadaptation": {"t": "Co-adaptation", "d": "Person and decoder learning at the same time, each reacting to what the other just changed."}, "aftereffect": {"t": "Aftereffect", "d": "The miss in the opposite direction right after a distortion is taken away. It shows that a correction was learned and is still running."}, "clda": {"t": "Closed-loop decoder adaptation (CLDA)", "d": "Updating a decoder while the person is using it, from a guess about what they were trying to do."}, "manifold": {"t": "Neural manifold", "d": "The low-dimensional surface that the joint activity of many neurons tends to stay close to."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/colearning.js"></script>
+</body>
+</html>

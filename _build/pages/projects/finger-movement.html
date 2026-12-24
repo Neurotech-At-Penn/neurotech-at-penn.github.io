@@ -1,0 +1,224 @@
+title: Finger movement predictor
+description: Working out which finger moved from electrodes on the surface of the brain, with a neural network and a ridge model. Pick a finger and compare the glove with our guess.
+header: light
+css: assets/css/projects.css
+scripts: assets/js/projects/posters.js, assets/js/projects/flow.js, assets/js/projects/finger-traces.js, assets/js/projects/fingers.js
+---
+<section class="page-hero proj-hero proj-hero--fingers">
+  <div class="wrap proj-hero-grid">
+    <div>
+      <p class="crumb"><a href="{{root}}projects.html">Projects</a><span>NTP-03</span><span>Finished, April 2026</span></p>
+      <h1 data-split>Which finger <em>just moved?</em></h1>
+      <p class="lede reveal">Three people in a hospital in Seattle had electrodes lying on their brains, so that doctors could find out where their seizures start. They also spent ten minutes moving their fingers. We tried to work out from the brain signals alone what the fingers did.</p>
+      <div class="btn-row reveal"><a class="btn" href="#results">See how well it went <span class="arr">↓</span></a><a class="btn btn--ghost" href="#how">How it works</a></div>
+    </div>
+    <div class="proj-hero-art"><canvas data-poster="fingers" aria-hidden="true"></canvas></div>
+  </div>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>Data</dt><dd>BCI Competition IV, data set 4, open to everyone</dd></div>
+      <div><dt>Signal</dt><dd>48 to 64 electrodes on the brain's surface (ECoG)</dd></div>
+      <div><dt>Result</dt><dd>r = 0.62 on average, where 1 is perfect and 0 is guessing</dd></div>
+      <div><dt>Written in</dt><dd>Python, with PyTorch, SciPy and scikit-learn</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="results" style="padding-top:clamp(48px,6vw,84px)">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">The results</span><h2>Caught red-handed.</h2></div>
+      <p class="lede">The taller the finger, the better we could follow it. The blue ring shows how far the simpler of our two models got alone. <span class="hint-fine">Click</span><span class="hint-touch">Tap</span> a finger to compare what the glove measured with what we read from the brain.</p>
+    </div>
+    <figure class="fig hands" id="hands">
+      <div class="hands-who rave-chips" role="group" aria-label="Whose hand"><button class="chip" type="button" data-person="0" aria-pressed="true">Person 1</button><button class="chip" type="button" data-person="1" aria-pressed="false">Person 2</button><button class="chip" type="button" data-person="2" aria-pressed="false">Person 3</button></div>
+      <div class="hands-row" data-hands></div>
+      <div class="hands-key"><span class="k-both">both models together</span><span class="k-ridge">ridge model alone</span><span class="k-ring">not scored</span></div>
+      <div class="replay fig-card" id="replay">
+        <p class="hands-read" aria-live="polite"></p>
+        <div class="replay-stage">
+          <div class="replay-pair"><canvas data-pair role="img" aria-label="Two hands. The left one moves the way the glove measured it, the right one the way the models guessed"></canvas><p><span>the glove</span><span>our guess</span></p></div>
+          <div class="replay-plot"><canvas data-plot role="img" aria-label="Twelve seconds of one finger: the glove's measurement and the prediction"></canvas></div>
+          <p class="replay-none" data-none hidden>The ring finger isn't scored, so the report has no close-up of it. It almost never moves alone anyway. See below.</p>
+        </div>
+        <div class="trace-bar"><button class="btn-sm" type="button" data-hold>Pause</button><label class="visually-hidden" for="replay-time">Time in seconds</label><input id="replay-time" type="range" min="0" max="12" step="0.04" value="0"><button class="btn-sm" type="button" data-solo aria-pressed="false">Show the ridge model</button></div>
+      </div>
+      <figcaption>Real data, read off the plots in our report: twelve seconds around each finger's strongest movement, on a recording the models weren't trained on. The scores cover that whole recording, not just these seconds.</figcaption>
+      <details class="fig-table"><summary>Show the numbers</summary><div><table data-scores><thead><tr><th>Finger</th><th>Both models, r</th><th>Network alone, r</th><th>Ridge model alone, r</th></tr></thead><tbody></tbody></table></div></details>
+    </figure>
+    <div class="aside-pair reveal">
+      <p><b>Why does our hand look so lazy?</b> Because r doesn't care. It only asks whether two curves rise and fall together, not how far. When a model isn't sure, the safest bet is a small movement at the right moment. So that's what it learned to do.</p>
+      <p><b>Why doesn't the ring finger count?</b> Lay your hand flat on a table and lift only your ring finger. Now try the index finger. The ring finger rarely moves without its neighbors, so the organizers of the competition left it out of the score.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper2" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">How it works</span><h2>Two ways of listening, one answer.</h2></div>
+      <p class="lede">A big neural network and a simple ridge model hear the same signals, prepared in different ways. In the end their answers are mixed. <span class="hint-fine">Click</span><span class="hint-touch">Tap</span> a box for the details and the code, shortened to fit.</p>
+    </div>
+    <div class="flow" data-flow>
+      <div class="flow-map no-back">
+        <ol class="flow-cols" style="--cols:7">
+          <li class="flow-col" data-zone="In the hospital"><button type="button" class="fnode" id="g-ecog" data-to="g-clean" data-pic="ecog"><b>Electrodes</b><small>on the brain itself</small></button></li>
+          <li class="flow-col" data-zone="On the computer"><button type="button" class="fnode" id="g-clean" data-to="g-wave g-bands" data-pic="notch"><b>Filters</b><small>take out the hum</small></button></li>
+          <li class="flow-col two" data-zone>
+            <button type="button" class="fnode" id="g-wave" data-to="g-net" data-pic="wavelets"><b>Wavelets</b><small>up to 40 frequencies</small></button>
+            <button type="button" class="fnode" id="g-bands" data-to="g-ridge" data-pic="bands"><b>Six bands</b><small>slow to fast</small></button>
+          </li>
+          <li class="flow-col two" data-zone>
+            <button type="button" class="fnode" id="g-net" data-to="g-shift" data-pic="unet"><b>Neural network</b><small>up to 4.5 s at once</small></button>
+            <button type="button" class="fnode" id="g-ridge" data-to="g-shift" data-pic="lags"><b>Ridge model</b><small>up to 0.8 s back</small></button>
+          </li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="g-shift" data-to="g-blend" data-pic="shift"><b>Delay</b><small>slide until it fits</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="g-blend" data-to="g-out" data-pic="blend"><b>Mix</b><small>finger by finger</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="g-out" data-pic="fingers"><b>Five fingers</b><small>1,000 values a second</small></button></li>
+        </ol>
+      </div>
+      <div class="flow-notes">
+        <article class="flow-note" data-for="g-ecog">
+          <div><h3>Electrodes</h3>
+          <p>A grid of small platinum discs, one centimeter apart, lying on the surface of the brain. That gives much cleaner signals than a cap on the scalp, and it takes an operation. Nobody has one for a finger experiment: these three people had the grids to find the source of their epilepsy, and agreed to take part. A word on a screen said which finger to move, and a data glove recorded it.</p></div>
+          <pre><code>seconds   0–2       2–4      4–6      6–8
+screen    "thumb"   blank    "ring"   blank
+glove     3–5 taps  rest     3–5 taps rest
+
+# 30 rounds for each finger, in random
+# order: ten minutes per person</code></pre>
+        </article>
+        <article class="flow-note" data-for="g-clean">
+          <div><h3>Filters</h3>
+          <p>The power grid hums at 60 hertz, and the electrodes hear it, along with its overtones at 120 and 180. Those three go first. For persons 2 and 3 the average of all electrodes is subtracted as well, which removes whatever they all pick up at once.</p></div>
+          <pre><code>for f0 in [60, 120, 180]:
+    b, a = signal.iirnotch(w0=f0, Q=30,
+                           fs=1000)
+    X = signal.filtfilt(b, a, X, axis=0)
+
+# persons 2 and 3
+X = X - X.mean(axis=1, keepdims=True)</code></pre>
+        </article>
+        <article class="flow-note" data-for="g-wave">
+          <div><h3>Wavelets</h3>
+          <p>A wavelet is a short wiggle of one frequency. Slide it along the signal, and you learn how strong that frequency is at every moment. The team used 36 to 40 of them, up to 200 hertz, on every electrode. The logarithm at the end lifts the weak, fast frequencies, so the strong, slow ones don't drown them out.</p></div>
+          <pre><code>for f_hz in freqs_hz:
+    conv_r = F.conv1d(x_pad, real_w, groups=C)
+    conv_i = F.conv1d(x_pad, imag_w, groups=C)
+    amp = torch.sqrt(conv_r**2 + conv_i**2)
+    amp = torch.log1p(amp)
+    # then 1,000 → 100 values a second</code></pre>
+        </article>
+        <article class="flow-note" data-for="g-net">
+          <div><h3>Neural network</h3>
+          <p>It reads up to four and a half seconds in one go and answers for all five fingers, a hundred times a second. It has two to four million numbers to tune, and every person gets a network of their own. Each one is trained three times from different random starts, and the three answers are averaged. <a href="#network">What happens inside</a> is the next figure.</p></div>
+          <pre><code>e1 = self.enc1(x)
+e2 = self.enc2(self.down1(e1))
+b  = self.bottleneck(self.down2(e2))
+u1 = self.dec1(self.up1(b)  + e2)
+u2 = self.dec2(self.up2(u1) + e1)
+return self.head(u2)     # five fingers</code></pre>
+        </article>
+        <article class="flow-note" data-for="g-bands">
+          <div><h3>Six bands</h3>
+          <p>The ridge model gets a much shorter summary. The signal is split into six ranges between 1 and 200 hertz, and only the strength of each one is kept, 25 times a second. A very slow version of the raw signal goes in as a seventh.</p></div>
+          <pre><code>for (low_hz, high_hz) in bands_hz:
+    x_bp = signal.sosfiltfilt(sos, X_raw, axis=0)
+    env  = np.abs(signal.hilbert(x_bp, axis=0))
+    env  = np.log1p(env)
+    feats.append(block_mean_downsample(env, ds))</code></pre>
+        </article>
+        <article class="flow-note" data-for="g-ridge">
+          <div><h3>Ridge model</h3>
+          <p>A weighted sum, the same kind of model as in <a href="{{root}}projects/neurohack-game.html#how">the dance game</a>. It sees the last 0.3 to 0.8 seconds, whichever works best. The penalty that keeps the weights small is chosen separately for each finger, from thirteen on offer.</p></div>
+          <pre><code>for lag in range(n_lags):
+    out[lag:, lag*D:(lag+1)*D] = X[:T - lag]
+
+model = RidgeCV(alphas=alphas,
+                alpha_per_target=True)
+model.fit(X_lag, y)</code></pre>
+        </article>
+        <article class="flow-note" data-for="g-shift">
+          <div><h3>Delay</h3>
+          <p>The brain is a moment ahead of the finger, and the glove lags a little too. So each prediction is slid back and forth by up to 180 milliseconds until it fits best, for every finger on its own. Some smoothing is tried out in the same round.</p></div>
+          <pre><code>for shift_ms in range(-180, 181, 20):
+    for win in savgol_windows:
+        cand = apply_shift_and_smoothing(
+            pred, shift_ms, win, fs=100)
+        r = safe_corr(glove, cand)</code></pre>
+        </article>
+        <article class="flow-note" data-for="g-blend">
+          <div><h3>Mix</h3>
+          <p>For every finger, the search tries all mixtures from “only the ridge model” to “only the network”, in steps of five percent. The network does most of the work: mixing lifts the average from 0.61 to 0.62. For person 3 the best share of ridge model was none at all.</p></div>
+          <pre><code>for w_deep in np.arange(0, 1.01, 0.05):
+    pred = w_deep * deep \
+         + (1 - w_deep) * ridge
+    if score(pred) &gt; best:
+        best, keep = score(pred), w_deep</code></pre>
+        </article>
+        <article class="flow-note" data-for="g-out">
+          <div><h3>Five fingers</h3>
+          <p>Five curves come out, a hundred values a second. The task asks for a thousand, so they're stretched with a kind of interpolation that never swings past the points it connects. Then comes the moment of truth: the glove.</p></div>
+          <pre><code>for d in range(5):
+    interp = PchipInterpolator(t_in, x_low[:, d])
+    out[:, d] = interp(t_out)
+
+r = np.corrcoef(glove, out[:, d])[0, 1]</code></pre>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep" id="network">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Inside the network</span><h2>Zoom out, then zoom back in.</h2></div>
+      <p class="lede">To know what a finger is doing right now, it helps to know what it did before and what it does next. So the network takes in more and more of the signal with every step, and then climbs back to full detail. Drawn on its side, that's a U.</p>
+    </div>
+    <figure class="reach" id="reach">
+      <p class="reach-read" aria-live="polite"></p>
+      <div class="reach-grid"><ol></ol><canvas role="img" aria-label="Ten rows, one for each step of the network. Red marks everything that one number in the chosen row depends on"></canvas></div>
+      <figcaption><button class="btn-sm" type="button" data-again>Stop</button><span>Counted from the layers in our code, for the longest window we tried. The finger is person 1's.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="path">
+  <div class="wrap split">
+    <div class="sticky">
+      <span class="kicker">The path</span>
+      <h2 class="u-mt">Two dead ends and a wall.</h2>
+      <p class="lede u-mt-s">Bars run from the worst finger to the best one. A dot is an average.</p>
+    </div>
+    <ol class="tries">
+      <li><h3>A straight line</h3><p>Plain linear regression. For some fingers it found something, for others next to nothing.</p><div class="try" style="--a:.08;--b:.62"><i></i><span>0.08</span><span>0.62</span></div></li>
+      <li><h3>A crowd of little decision trees</h3><p>LightGBM did better straight away, and then stopped getting better.</p><div class="try" style="--a:.22;--b:.75"><i></i><span>0.22</span><span>0.75</span></div></li>
+      <li><h3>A first neural network, in five versions</h3><p>Built after a published one called FingerFlex, with 2.4 million parameters. New training settings, wavelets, smoothing, a search for the delay and a new way of scoring the training came one after the other. Then it hit a wall.</p><div class="try try--dot" style="--a:.6;--b:.6"><i></i><span>about 0.60</span></div></li>
+      <li><h3>A new network, and the straight line again</h3><p>A network with a wider view, after a paper from 2025, plus the ridge model, which is step one with better manners.</p><div class="try try--now" style="--a:.431;--b:.828"><i></i><span>0.43</span><span>0.83</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--paper2" id="limits">
+  <div class="wrap split">
+    <div class="sticky">
+      <span class="kicker">Small print</span>
+      <h2 class="u-mt">Before you order a robot hand.</h2>
+    </div>
+    <div class="limits">
+      <div><h3>It peeks into the future</h3><p>For every moment, the network also uses what comes after it, up to two and a half seconds' worth. That's fine for a recording. Somebody who wants to move a hand now would have to wait.</p></div>
+      <div><h3>One person, one model</h3><p>The electrodes lie in different places, and no two brains are the same. Nothing that was learned from one person was used for another.</p></div>
+      <div><h3>Person 2</h3><p>Every single finger did worst here. This grid had only 48 electrodes, and the report suspects it missed the best spots. Nobody can check, because the organizers scrambled the order of the electrodes.</p></div>
+      <div><h3>How good is 0.62?</h3><p>The competition itself was won with <a href="https://www.bbci.de/competition/iv/results/index.html" target="_blank" rel="noopener">0.46</a>. A <a href="https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2025.1627819/full" target="_blank" rel="noopener">paper from 2025</a> reports 0.69. Both were tested on a different recording than we were, and we chose our settings with the help of ours, which flatters the result a little.</p></div>
+    </div>
+  </div>
+  <div class="wrap"><p class="fig-note">Data: Kai J. Miller and Gerwin Schalk, <a href="https://www.bbci.de/competition/iv/desc_4.pdf" target="_blank" rel="noopener">BCI Competition IV, data set 4</a>. New to all this? The primer explains <a href="{{root}}primer/recording.html">how brain signals are recorded</a> and <a href="{{root}}primer/bci.html">what a brain–computer interface is</a>.</p></div>
+</section>
+
+<section class="section" data-media="fingers" hidden></section>
+
+<nav class="proj-next" aria-label="More projects">
+  <a class="proj-next--rave" href="{{root}}projects/neurorave.html"><span>Next project</span><b>NeuroRave</b><i>A DJ that listens to your brain.</i></a>
+  <a class="proj-next--all" href="{{root}}projects.html"><span>All of them</span><b>Projects</b><i>The finished ones, and the ones waiting for a team.</i></a>
+</nav>

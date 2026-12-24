@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hidden states · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="Hidden states and neural population dynamics in depth, hands on: trial averages, ramps and steps, hidden Markov models, expectation maximization, model comparison, linear dynamical systems, eigenvalues, attractors, perturbations, and a lab with 142 neurons from a reaching monkey.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/states.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Hidden states · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="Hidden states and neural population dynamics in depth, hands on: trial averages, ramps and steps, hidden Markov models, expectation maximization, model comparison, linear dynamical systems, eigenvalues, attractors, perturbations, and a lab with 142 neurons from a reaching monkey.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/states.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="states" data-part="source" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="states">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span><a href="index.html#deep-end">The deep end</a><span>/</span>Chapter D5<span>/</span>Hidden states</p>
+      <h1 data-split>The rules <em>underneath.</em></h1>
+      <p class="lede reveal">You never see what a crowd of neurons is doing. You see spikes. What averages hide, how to work out which hidden state a population is in and which rule carries it along, and why the only real test of a rule is a push.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 30 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-ramp">3 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="brain.html">The brain</a> · <a href="machine-learning.html">Machine learning</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">23 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="states"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#average"><span>D5.1</span>What the average hides</a></li><li><a href="#states"><span>D5.2</span>Let the spikes say when</a></li><li><a href="#rule"><span>D5.3</span>Where is it heading?</a></li><li><a href="#push"><span>D5.4</span>Push it</a></li><li><a href="#paper"><span>D5.5</span>One paper, closely</a></li><li><a href="#lab"><span>D5.6</span>Lab: when does a plan become a movement?</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">Some cells in the parietal cortex of a monkey fire faster and faster while the animal makes up its mind where to look. Average many decisions, and you see a slow climb, like a scale filling up. In 2015, a group looked at single decisions instead. In 31 of 40 cells, the spikes were better described by a sudden jump, at a different moment each time.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup> So the climb could be something that only the averaging had made. A year later, a group of colleagues objected: the comparison had been unfair to the climb.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup></p>
+<p>Both sides were talking about the same spikes. That’s the trouble with everything in this chapter. The state that a population is in, and the rule that moves it along, can’t be seen. You have to work them out, and every method for doing so can fool you. You’ll meet three of these methods, fool yourself with each of them, and then find out what helps. Bring the crowd as a moving point from <a href="brain.html">Chapter&nbsp;2</a> and the habit of testing on new data from <a href="machine-learning.html">Chapter&nbsp;6</a>.</p>
+
+<h2 id="average"><span class="sec-n">D5.1</span>What the average hides</h2>
+<p>Say a cell fires at a low rate <math alttext="r_{0}"><mrow><msub><mi>r</mi><mn>0</mn></msub></mrow></math> and jumps to a high rate <math alttext="r_{1}"><mrow><msub><mi>r</mi><mn>1</mn></msub></mrow></math> at a moment <math alttext="T"><mrow><mi>T</mi></mrow></math> that’s different in every trial. What does the average over trials look like?</p>
+<div class="eq"><math display="block" alttext="\overline{r}(t) = r_{0} + (r_{1} - r_{0}) \cdot {P(T \le t)}"><mrow><mover accent="true"><mi>r</mi><mo stretchy="true">‾</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>r</mi><mn>0</mn></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>r</mi><mn>1</mn></msub><mo>−</mo><msub><mi>r</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>⋅</mo><mrow class="hi"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>T</mi><mo>≤</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></math><p class="where"><math alttext="{P(T \le t)}"><mrow><mrow class="hi"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>T</mi><mo>≤</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></math> is the share of trials in which the jump has happened by time <span class="nb"><math alttext="t"><mrow><mi>t</mi></mrow></math>.</span> If every moment is equally likely, that’s a straight line</p></div>
+<p>So the average is a picture of <em>when</em> the jumps come. No single trial looks like it. To find out what happens in one trial, you compare models on its spikes: how probable are they if the rate ramps, and how probable if it jumps? For the jump there’s a catch, since nobody tells you <span class="nb"><math alttext="T"><mrow><mi>T</mi></mrow></math>.</span> The way out works for hidden things of every kind. Try all the values, and average:</p>
+<div class="eq"><math display="block" alttext="P(\text{spikes} \mid \text{jump}) = \sum_{T} {P(T)} \; {P(\text{spikes} \mid T)}"><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>spikes</mtext><mo>∣</mo><mtext>jump</mtext><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>T</mi></munder><mrow class="k"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></mrow><mspace width="0.278em"/><mrow class="na"><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>spikes</mtext><mo>∣</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></math><p class="where"><math alttext="{P(T)}"><mrow><mrow class="k"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></math> is how likely a jump at <math alttext="T"><mrow><mi>T</mi></mrow></math> was before you looked, and <math alttext="{P(\text{spikes} \mid T)}"><mrow><mrow class="na"><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>spikes</mtext><mo>∣</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></math> how well a jump there would explain what you recorded</p></div>
+
+<figure class="bench" id="sim-ramp" data-sim="ramp" aria-labelledby="sim-ramp-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D5.1</span>
+<h3 id="sim-ramp-t">Three worlds, one average</h3><div class="bench-tools"></div>
+<p class="bench-intro">In one of these worlds the rate jumps. In one it makes a short climb of 0.3 seconds. In one it climbs the same way in every trial. For each trial, a method looks for the moment where a jump would fit best.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="same">Compare the averages of A, B and C.</li>
+<li data-task="ghost">With one cell, line the trials up on the jump we find, in all three worlds. What do you get?</li>
+<li data-task="match">Which world is which? Record more cells, and watch the ones that didn’t choose the moment.</li>
+<li data-task="blur">Now make the true jump look like a climb.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>All cells in a world do the same thing at the same time: 10 spikes a second before and 40 after, with the randomness of a Poisson process. Real cells differ, and many of them go down instead of up. Half of the cells choose the moment and the other half don’t. “Step” is the rate just after the moment minus the rate just before it, as a share of the whole climb. The two models that are compared know both rates exactly, so they’re far more certain than anyone could be with real cells, where the rates have to be estimated as well.</p></div></details>
+</figure>
+
+<p>Two traps in one bench. The first: line trials up on a moment that you found in the data, and you’ll see something at that moment. One cell gives you a perfect step in every world, even in the one without any. The cure is cheap. Let some cells choose the moment, and look at the others.</p>
+<div class="call call--trap"><b class="call-t">Trap: the better of two wrong models</b><p>In the world with the short climb, the comparison says “jump”, with more certainty than you’ll ever meet again, and it’s wrong. It knew only two answers. A short climb at a random moment is more like a jump than like a ramp that takes the whole second. This was the heart of the objection: the jump was allowed to come at any time, while the climb had to start at a fixed one.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> In 2019, authors of the first study gave the climb more freedom. Now each model won about as many cells, and the two had become hard to tell apart.⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> A comparison tells you which of your models is better. It never tells you that one of them is right.</p></div>
+
+<h2 id="states"><span class="sec-n">D5.2</span>Let the spikes say when</h2>
+<p>Before and after a jump: those are two hidden states. Allow a few more, in any order, and you have a <a class="term" href="glossary.html#hmm" data-term="hmm">hidden Markov model</a>. Each state has its own firing rate for every cell. From one moment to the next, the population stays in its state or switches, with fixed chances. To follow it, do what the Kalman filter did in <a href="machine-learning.html">Chapter&nbsp;6</a>: predict, then correct.</p>
+<div class="eq"><math display="block" alttext="p_{t}(j) \;\propto\; {P(\text{spikes}_{t} \mid j)} \cdot \sum_{i} p_{t-1}(i) \; {Q_{ij}}"><mrow><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>j</mi><mo stretchy="false">)</mo><mspace width="0.278em"/><mo>∝</mo><mspace width="0.278em"/><mrow class="na"><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mtext>spikes</mtext><mi>t</mi></msub><mo>∣</mo><mi>j</mi><mo stretchy="false">)</mo></mrow></mrow><mo>⋅</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mspace width="0.278em"/><mrow class="k"><msub><mi>Q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></mrow></math><p class="where"><math alttext="p_{t}(j)"><mrow><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>j</mi><mo stretchy="false">)</mo></mrow></math> is how likely state <math alttext="j"><mrow><mi>j</mi></mrow></math> is now, given everything so far. The sum asks where the population could have come from, with <math alttext="{Q_{ij}}"><mrow><mrow class="k"><msub><mi>Q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></mrow></math> the chance of going from <math alttext="i"><mrow><mi>i</mi></mrow></math> to <span class="nb"><math alttext="j"><mrow><mi>j</mi></mrow></math>.</span> The first factor asks which state makes the newest spikes likely</p></div>
+<p>If you have the whole trial, you can do the same backward from its end and combine the two. And the firing rates of the states? Start with random ones. Work out which state fits each moment, then change the rates to fit the moments each state was given, and repeat. This is called <a class="term" href="glossary.html#em" data-term="em">expectation maximization</a>. Every round makes the recording more probable, until nothing changes any more.</p>
+
+<figure class="bench" id="sim-hmm" data-sim="hmm" aria-labelledby="sim-hmm-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D5.2</span>
+<h3 id="sim-hmm-t">Color by state</h3><div class="bench-tools"></div>
+<p class="bench-intro">Twelve cells, twelve trials. Nobody tells the model what the states are or when they change. Each color is a state, and its height at the top is how likely that state is.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="settle">Press “One round” until the colors settle.</li>
+<li data-task="count">How many states does it take? Let new trials decide, then set the model to that number.</li>
+<li data-task="stuck">Start over from other guesses until the search gets stuck in a worse answer.</li>
+<li data-task="none">Switch to the world without states, and try 1 to 8 again. What does the model say?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Trials last two seconds, in steps of 20 ms, and new trials are twelve others from the same world. Scores are bits per trial, compared with a model that has a single state. “Try 1 to 8 states” starts each search four times and keeps the best. In the world without states, every cell has a favorite point on a circle, and the activity turns through more than half of it, at a slightly different speed each time. A hidden Markov model also assumes that the chance of leaving a state never changes, however long it has lasted. Real states don’t keep to that.</p></div></details>
+</figure>
+
+<p>In 2007, a group used this on rats that were tasting something. Cells in the taste cortex went through a series of states. The series was reliable and different for each taste, but its timing changed from trial to trial.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> An average smears that. In a later study, the ramp toward the decision to spit something out turned into a jump, once each trial was lined up on its own switch. You know by now that this alone proves little. So the group sent simulated climbs through the same steps, and the real cells came out closer to a true jump.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup></p>
+<p>The states don’t have to be in the brain. From nothing but the choices of 37 mice, such a model found long stretches in which they paid attention, and others in which they simply preferred one side. One mouse got 90% right in the first and about 60% in the others. Its overall score of 80% describes no part of its day.⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup> And devices use hidden states as well. One group detected when a monkey had begun to plan a reach, which nothing on the outside shows.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> Another worked out which target a person had been heading for, and kept a cursor calibrated that way for a month.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup></p>
+<div class="call call--trap"><b class="call-t">Trap: how many states does a brain have?</b><p>A hidden Markov model finds states because that’s all it can say. In a world with one smooth wave, it’s about 90% sure of states that don’t exist. New trials tell you how many states to use, but their answer depends on how much you’ve recorded. In our lab below, 20 reaches vote for 4 states, 80 for 15, and 400 for 28 or more. The brain is the same. So read the number as a resolution, like pixels, and not as a discovery.</p></div>
+
+<h2 id="rule"><span class="sec-n">D5.3</span>Where is it heading?</h2>
+<p>States suit things that switch. When a monkey reaches, the state of its motor cortex glides, and in <a href="brain.html">Chapter&nbsp;2</a> you met a rule for that: <span class="nb"><math alttext="\mathbf{x}_{t+1} = A\,\mathbf{x}_{t}"><mrow><msub><mi mathvariant="normal">𝐱</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>A</mi><mspace width="0.167em"/><msub><mi mathvariant="normal">𝐱</mi><mi>t</mi></msub></mrow></math>.</span> What such a rule does is easier to see than it looks. For a state that turns, it comes down to one number, an <a class="term" href="glossary.html#eigenvalue" data-term="eigenvalue">eigenvalue</a> of <span class="nb"><math alttext="A"><mrow><mi>A</mi></mrow></math>:</span></p>
+<div class="eq"><math display="block" alttext="\lambda = {e^{-\Delta t/\tau}} \cdot {e^{2\pi i f \Delta t}}"><mrow><mi>λ</mi><mo>=</mo><mrow class="hi"><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>τ</mi></mrow></msup></mrow><mo>⋅</mo><mrow class="k"><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>f</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msup></mrow></mrow></math><p class="where">Think of <math alttext="\lambda"><mrow><mi>λ</mi></mrow></math> as an arrow. <math alttext="{e^{-\Delta t/\tau}}"><mrow><mrow class="hi"><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>τ</mi></mrow></msup></mrow></mrow></math> is its length: how much of the state is left after one step <span class="nb"><math alttext="\Delta t"><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></math>,</span> if it fades to about a third in the time <span class="nb"><math alttext="\tau"><mrow><mi>τ</mi></mrow></math>.</span> <math alttext="{e^{2\pi i f \Delta t}}"><mrow><mrow class="k"><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>f</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msup></mrow></mrow></math> is its angle: how far the state turns in one step, at <math alttext="f"><mrow><mi>f</mi></mrow></math> turns per second. The tip lies inside a circle of radius 1. Closer to the rim, the state fades more slowly. Higher up, it turns faster</p></div>
+<aside class="side"><p>Outside the circle, activity would grow without end. A fitted rule that lands there is telling you that something is missing.</p></aside>
+<p>To fit <span class="nb"><math alttext="A"><mrow><mi>A</mi></mrow></math>,</span> record many trials, average them, and look for the matrix that carries each point best to the next one. That’s ordinary least squares.</p>
+
+<figure class="bench" id="sim-flow" data-sim="flow" aria-labelledby="sim-flow-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D5.3</span>
+<h3 id="sim-flow-t">Drag the rule</h3><div class="bench-tools"></div>
+<p class="bench-intro">The yellow dot is the state of a population, shown about five times slower than life. The arrows are the rule that was fitted to a recording with eight starting points. Press anywhere to push the state there, or drag the coral dot to change the rule.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="hold">Build a memory: a sideways push that’s still there after three seconds.</li>
+<li data-task="shrink">Average five trials or fewer, and record again a few times. Which way does the fit miss?</li>
+<li data-task="push">Push the state while a rule inside moves it, and again while an input from outside does.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Two dimensions instead of dozens. Each recording follows eight starting points for one second, in steps of 50 ms, with noise that shrinks with the square root of the number of trials. With an input from outside, the population itself forgets within 0.06 seconds and is led along the same path step by step. Without turning, the second direction always fades within 0.15 seconds. In a real brain, rule and input are mixed, and both change with time.</p></div></details>
+</figure>
+
+<p>Noise makes every fitted rule forgetful. It enters each point twice, once as “now” and once as “next”, and only the first of these does damage: noise in the points you predict <em>from</em> makes the past look less useful than it is.</p>
+<div class="eq"><math display="block" alttext="\lambda_{\text{fit}} \;\approx\; \lambda \cdot \frac{S}{S + {N}}"><mrow><msub><mi>λ</mi><mtext>fit</mtext></msub><mspace width="0.278em"/><mo>≈</mo><mspace width="0.278em"/><mi>λ</mi><mo>⋅</mo><mfrac><mi>S</mi><mrow><mi>S</mi><mo>+</mo><mrow class="hi"><mi>N</mi></mrow></mrow></mfrac></mrow></math><p class="where"><math alttext="S"><mrow><mi>S</mi></mrow></math> is the variance of the true states and <math alttext="{N}"><mrow><mrow class="hi"><mi>N</mi></mrow></mrow></math> that of the noise that’s left after averaging. The angle survives, so the turning is right. The length shrinks</p></div>
+<p>Five percent of noise sounds harmless. With steps of 50 ms, it turns a fading time of 0.4 seconds into 0.29, and a memory of ten seconds into one of less than a second.</p>
+<p>So what about the turning state in the motor cortex?⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup> Is it a rule? In 2017, a test with fake recordings that shared the tuning, the smoothness and the correlations of the real ones found that these features don’t explain it.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> In 2019, another group pointed out that you get a rotation whenever cells peak one after the other, in the same order for every reach.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> The rotation is there. By itself, it doesn’t tell you what makes it.</p>
+
+<h2 id="push"><span class="sec-n">D5.4</span>Push it</h2>
+<p>A fitted rule makes predictions about places where the state has never been. So put it there. In the bench, the recording and the fit were the same for a rule inside and for an input from outside. Only the push could tell them apart.</p>
+<p>In 2023, a model fitted to cells in the hypothalamus of mice found a direction in which activity hardly faded at all, with a time constant of more than 50 seconds. The farther along it the state was, the more aggressive the mouse.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup> Such a line on which a state stays put is a <a class="term" href="glossary.html#attractor" data-term="attractor">line attractor</a>. That was a fit. A year later, with light, the group activated five of the cells that counted most for this direction. The activity stayed, and with every further pulse it moved on. Pushed in another direction, it soon fell back.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup> That’s what the rule had promised. (These cells were also read with light, which has traps of its own. You’ll meet them in <a href="light.html">Chapter&nbsp;D6</a>.)</p>
+<p>The rats got a push, too. Half a second of silence in the taste cortex delayed the gape with which a rat rejects something bitter, but only if it came <em>before</em> the switch in that trial. Right after it, the same silence did nothing.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup> The moment that counted was one that only the model could see.</p>
+<p>Not every rule survives. In the prefrontal cortex, the strong rotation during eye movements seems to be driven from other areas.⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a></sup> And when a group silenced the parietal cells with the famous climb, the monkeys decided as well as before.⁠<sup class="cites"><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup> A signal can follow a decision beautifully without making it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Model</th><th>What it says</th><th>Good for</th><th>How it fools you</th></tr></thead><tbody>
+<tr><td>Hidden Markov</td><td>The crowd is in one of a few states, and switches</td><td>When something changes, on single trials</td><td>It finds states in anything</td></tr>
+<tr><td>Linear dynamics</td><td>The state moves by one rule</td><td>Turning and memory, and decoders like the Kalman filter</td><td>An input looks like a rule, and noise makes it forgetful</td></tr>
+<tr><td>Switching linear</td><td>A few rules take turns</td><td>Long, natural behavior⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup></td><td>So many settings that something always fits</td></tr>
+<tr><td>Neural network</td><td>The rule can have any shape</td><td>Cleaning up single trials⁠<sup class="cites"><a class="cite" href="#ref-17" aria-label="Reference 17">17</a></sup></td><td>It predicts well and explains little</td></tr>
+</tbody></table></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>Two people in this story work here. Joshua Gold signed the objection of 2016,⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> and the Gold Lab studies how brains gather evidence and when they stop. Konrad Kording, with Eric Jonas, asked a ruder question: do our methods work on something we already understand? They took the kind of chip that ran old Atari games, simulated its 3,510 transistors while it played Donkey Kong, and treated them like neurons. The standard methods found interesting structure. They didn’t find out how the chip works.⁠<sup class="cites"><a class="cite" href="#ref-18" aria-label="Reference 18">18</a></sup></p></div>
+
+<h2 id="paper"><span class="sec-n">D5.5</span>One paper, closely</h2>
+<p class="paper-ref">Steinemann N, Stine GM, Trautmann E, et al. <cite>Direct observation of the neural computations underlying a single decision.</cite> <i>eLife</i> 12:RP90859 (2024). <a href="https://doi.org/10.7554/elife.90859" target="_blank" rel="noopener">doi:10.7554/elife.90859</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11488853/" target="_blank" rel="noopener">Free full text</a></p>
+<p>So, does it climb or jump? This paper has the best answer so far, and it’s free to read, with the arguments of its reviewers printed below it.⁠<sup class="cites"><a class="cite" href="#ref-19" aria-label="Reference 19">19</a></sup></p>
+<ol class="look">
+<li><b>Why nobody had seen it.</b> One cell gives you a handful of spikes per decision, far too few to see a path. This group recorded up to 203 cells of the same area at once, in two monkeys.</li>
+<li><b>From 200 cells to one line.</b> They add up all cells with weights. Weights that were chosen to give a ramp will give you ramps, so they also use the direction in which the cells vary most, and a plain average of the cells that respond to the chosen target. The three lines look alike on single trials. One reviewer found the argument circular. Read both sides and decide for yourself.</li>
+<li><b>What drift looks like.</b> A slope would prove nothing, since averages had always shown one. Look for paths that wander apart: their spread grows with time, and each moment resembles the one before it more than earlier ones. Both came out close to what noisy evidence that adds up would do.</li>
+<li><b>Does it matter to the animal?</b> The first 300 ms of the line already said something about the choice and its timing, in decisions that ended much later. And later moments took over much of what earlier ones had said, as they should if evidence adds up.</li>
+<li><b>The soft spot.</b> The lines are compared with simulated drift. A model with jumps isn’t fitted to the same spikes. And the last author had led the objection of 2016. Everyone in this argument has a side. That’s normal, and it’s one more reason to publish the data, as this group did.</li>
+</ol>
+<p>In another area, a group let the model choose the shape of the rule by itself, instead of picking the better of two. In the premotor cortex of two monkeys, the state slid smoothly toward the right choice, and had to get over a barrier to reach the wrong one.⁠<sup class="cites"><a class="cite" href="#ref-20" aria-label="Reference 20">20</a></sup></p>
+
+<h2 id="lab"><span class="sec-n">D5.6</span>Lab: when does a plan become a movement?</h2>
+<p>A monkey sees a target, waits for a go signal, and reaches. You get the spikes of 142 cells during 100 reaches,⁠<sup class="cites"><a class="cite" href="#ref-21" aria-label="Reference 21">21</a></sup> from a public benchmark for exactly this kind of model.⁠<sup class="cites"><a class="cite" href="#ref-22" aria-label="Reference 22">22</a></sup> Give a hidden Markov model two states and nothing but spikes. The script needs NumPy and h5py, downloads 29 MB, and works for about 20 seconds.</p>
+<p><a class="get" href="../assets/labs/states.py" download>states.py <small>Python, 110 lines, needs NumPy and h5py</small></a></p>
+<p><b>It finds the moment.</b> In reaches the model hadn’t learned from, the state switched 128 ms before the hand moved, in the median. When the hand was late, so was the switch (r&nbsp;=&nbsp;0.87). Don’t be too impressed by that number: without the slowest 5% of the reaches it’s 0.59. With each cell taken from a different reach, 0.14 is left.</p>
+<p><b>It isn’t a jump.</b> Let half of the cells choose the moment, and the other half take 178 ms to change. In fake reaches with one true jump each, the same method says 60. The model calls it a switch because it has no word for a slide.</p>
+<p>Three things to try:</p>
+<ul>
+<li>Run it with <code>medium</code> and <code>large</code>, two more recordings from the same monkey. Which of the results hold, and which get weaker?</li>
+<li>Take cells away. How few can still find the moment?</li>
+<li>Cut the window around the <em>movement</em> instead of the go signal, and take each cell from a different reach. The match should be gone, and it’s better than ever (r&nbsp;=&nbsp;0.92). Where does the answer leak in?</li>
+</ul>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>Have a go at the big argument. The recordings of those decisions are public, 814 MB.⁠<sup class="cites"><a class="cite" href="#ref-23" aria-label="Reference 23">23</a></sup> Fit a jump and a drift to single trials, and give both the same freedom: any starting moment, any height. Then let half of the cells choose the moment and look at the others. Before you touch the real data, make fake data of both kinds, with as many cells and trials, and count how often your method names the right one. Write down first what you would accept as a jump.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>An average over trials can show something that happens in no trial at all.</li>
+<li>A moment found in the data always looks special in the same data. Let some cells choose, and others judge.</li>
+<li>A model finds what it was built to find. Give it fake data in which that thing is missing, and see what it says.</li>
+<li>A rule tells you what happens after a push. So push.</li>
+</ol></section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>Averaged over 300 trials, a cell’s rate climbs slowly for a second. What do you know about single trials?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>The rate climbs slowly there, too</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>Not much. Jumps at different moments would give the same average</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>The rate jumps there</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The average shows how many trials have changed by each moment. Ramps, short climbs and jumps can all add up to the same line.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">2</span>You line up the trials on the moment when a cell seems to jump, and the average shows a sharp step. What’s the best next check?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>More trials</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>Cells that had no part in choosing the moment</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>A finer time scale</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The moment was chosen because the cell fired more after it. More trials of the same trick give a cleaner step out of the same nothing.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">3</span>With ten times more data, your best hidden Markov model has 25 states instead of 8. What happened?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>The brain learned new states</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>The first model was broken</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>More data can support finer slices</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The number depends on the recording as much as on the brain, above all if the activity really moves smoothly.</div></fieldset>
+<fieldset class="q" data-a="a"><legend><span class="q-n">4</span>Your fitted rule says that a memory fades within one second. The recording is noisy. What do you suspect?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>In truth it fades more slowly</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>In truth it fades faster</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>Nothing, noise averages out</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Noise pulls the fitted eigenvalue toward zero, always in the same direction. More trials reduce the noise, and the fitted fading time grows.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">5</span>Activity in an area rotates, and a rule fitted there describes it almost perfectly. How can you find out whether the area makes the rotation itself?</legend>
+<label><input type="radio" name="q5" value="a"><span class="q-l">A</span><span>Fit a larger model</span></label>
+<label><input type="radio" name="q5" value="b"><span class="q-l">B</span><span>Record more cells there</span></label>
+<label><input type="radio" name="q5" value="c"><span class="q-l">C</span><span>Push the activity, and see whether it goes where the rule says</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>An input from elsewhere can lead the state along the same path. After a push, only a rule inside carries the state on from its new place.</div></fieldset>
+</section>
+
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Latimer KW, Yates JL, Meister MLR, et al. <cite>Single-trial spike trains in parietal cortex reveal discrete steps during decision-making.</cite> <i>Science</i> 349:184–⁠187 (2015). <a href="https://doi.org/10.1126/science.aaa4056" target="_blank" rel="noopener">doi:10.1126/science.aaa4056</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4799998/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. Ramps or steps, one trial at a time.</span></li>
+<li id="ref-2" data-n="2">Shadlen MN, Kiani R, Newsome WT, et al. <cite>Comment on “Single-trial spike trains in parietal cortex reveal discrete steps during decision-making”.</cite> <i>Science</i> 351:1406–⁠1406 (2016). <a href="https://doi.org/10.1126/science.aad3242" target="_blank" rel="noopener">doi:10.1126/science.aad3242</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6103430/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. Two pages, and a good lesson in how to disagree.</span></li>
+<li id="ref-3" data-n="3">Zoltowski DM, Latimer KW, Yates JL, et al. <cite>Discrete Stepping and Nonlinear Ramping Dynamics Underlie Spiking Responses of LIP Neurons during Decision-Making.</cite> <i>Neuron</i> 102:1249–⁠1258.e10 (2019). <a href="https://doi.org/10.1016/j.neuron.2019.04.031" target="_blank" rel="noopener">doi:10.1016/j.neuron.2019.04.031</a><span class="ref-note">Both models get more freedom, and move closer together.</span></li>
+<li id="ref-4" data-n="4">Jones LM, Fontanini A, Sadacca BF, et al. <cite>Natural stimuli evoke dynamic sequences of states in sensory cortical ensembles.</cite> <i>Proceedings of the National Academy of Sciences</i> 104:18772–⁠18777 (2007). <a href="https://doi.org/10.1073/pnas.0705546104" target="_blank" rel="noopener">doi:10.1073/pnas.0705546104</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2141852/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. The taste of something as a series of states.</span></li>
+<li id="ref-5" data-n="5">Sadacca BF, Mukherjee N, Vladusich T, et al. <cite>The Behavioral Relevance of Cortical Neural Ensemble Responses Emerges Suddenly.</cite> <i>The Journal of Neuroscience</i> 36:655–⁠669 (2016). <a href="https://doi.org/10.1523/jneurosci.2265-15.2016" target="_blank" rel="noopener">doi:10.1523/jneurosci.2265-15.2016</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4719008/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. A ramp that turns out to be a jump.</span></li>
+<li id="ref-6" data-n="6">Ashwood ZC, Roy NA, Stone IR, et al. <cite>Mice alternate between discrete strategies during perceptual decision-making.</cite> <i>Nature Neuroscience</i> 25:201–⁠212 (2022). <a href="https://doi.org/10.1038/s41593-021-01007-z" target="_blank" rel="noopener">doi:10.1038/s41593-021-01007-z</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8890994/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. Mice that take turns between paying attention and not.</span></li>
+<li id="ref-7" data-n="7">Kemere C, Santhanam G, Yu BM, et al. <cite>Detecting Neural-State Transitions Using Hidden Markov Models for Motor Cortical Prostheses.</cite> <i>Journal of Neurophysiology</i> 100:2441–⁠2452 (2008). <a href="https://doi.org/10.1152/jn.00924.2007" target="_blank" rel="noopener">doi:10.1152/jn.00924.2007</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2576226/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. Finding the start of a plan automatically.</span></li>
+<li id="ref-8" data-n="8">Wilson GH, Stein EA, Kamdar F, et al. <cite>Long-term unsupervised recalibration of cursor-based intracortical brain–computer interfaces using a hidden Markov model.</cite> <i>Nature Biomedical Engineering</i> 10:1466–⁠1484 (2025). <a href="https://doi.org/10.1038/s41551-025-01536-z" target="_blank" rel="noopener">doi:10.1038/s41551-025-01536-z</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13375652/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. Hidden states as a calibration that never stops. See <a href="colearning.html">Chapter&nbsp;D1</a>.</span></li>
+<li id="ref-9" data-n="9">Churchland MM, Cunningham JP, Kaufman MT, et al. <cite>Neural population dynamics during reaching.</cite> <i>Nature</i> 487:51–⁠56 (2012). <a href="https://doi.org/10.1038/nature11129" target="_blank" rel="noopener">doi:10.1038/nature11129</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3393826/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. The rotation that started it. See <a href="brain.html">Chapter&nbsp;2</a>.</span></li>
+<li id="ref-10" data-n="10">Elsayed GF, Cunningham JP. <cite>Structure in neural population recordings: an expected byproduct of simpler phenomena?</cite> <i>Nature Neuroscience</i> 20:1310–⁠1318 (2017). <a href="https://doi.org/10.1038/nn.4617" target="_blank" rel="noopener">doi:10.1038/nn.4617</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5577566/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. How to make fake recordings that are fair.</span></li>
+<li id="ref-11" data-n="11">Lebedev MA, Ossadtchi A, Mill NA, et al. <cite>Analysis of neuronal ensemble activity reveals the pitfalls and shortcomings of rotation dynamics.</cite> <i>Scientific Reports</i> 9:18978 (2019). <a href="https://doi.org/10.1038/s41598-019-54760-4" target="_blank" rel="noopener">doi:10.1038/s41598-019-54760-4</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6908571/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. The skeptical side.</span></li>
+<li id="ref-12" data-n="12">Nair A, Karigo T, Yang B, et al. <cite>An approximate line attractor in the hypothalamus encodes an aggressive state.</cite> <i>Cell</i> 186:178–⁠193.e15 (2023). <a href="https://doi.org/10.1016/j.cell.2022.11.027" target="_blank" rel="noopener">doi:10.1016/j.cell.2022.11.027</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9990527/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. A fitted rule with a very long memory.</span></li>
+<li id="ref-13" data-n="13">Vinograd A, Nair A, Kim JH, et al. <cite>Causal evidence of a line attractor encoding an affective state.</cite> <i>Nature</i> 634:910–⁠918 (2024). <a href="https://doi.org/10.1038/s41586-024-07915-x" target="_blank" rel="noopener">doi:10.1038/s41586-024-07915-x</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11499281/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. The push.</span></li>
+<li id="ref-14" data-n="14">Mukherjee N, Wachutka J, Katz DB. <cite>Impact of precisely-timed inhibition of gustatory cortex on taste behavior depends on single-trial ensemble dynamics.</cite> <i>eLife</i> 8:e45968 (2019). <a href="https://doi.org/10.7554/elife.45968" target="_blank" rel="noopener">doi:10.7554/elife.45968</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6625792/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. Silence before the switch, and after it.</span></li>
+<li id="ref-15" data-n="15">Galgali AR, Sahani M, Mante V. <cite>Residual dynamics resolves recurrent contributions to neural computation.</cite> <i>Nature Neuroscience</i> 26:326–⁠338 (2023). <a href="https://doi.org/10.1038/s41593-022-01230-2" target="_blank" rel="noopener">doi:10.1038/s41593-022-01230-2</a><span class="ref-note">Finding the rule in what varies from trial to trial.</span></li>
+<li id="ref-16" data-n="16">Katz LN, Yates JL, Pillow JW, et al. <cite>Dissociated functional significance of decision-related activity in the primate dorsal stream.</cite> <i>Nature</i> 535:285–⁠288 (2016). <a href="https://doi.org/10.1038/nature18617" target="_blank" rel="noopener">doi:10.1038/nature18617</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4966283/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. The famous cells, switched off.</span></li>
+<li id="ref-17" data-n="17">Pandarinath C, O’Shea DJ, Collins J, et al. <cite>Inferring single-trial neural population dynamics using sequential auto-encoders.</cite> <i>Nature Methods</i> 15:805–⁠815 (2018). <a href="https://doi.org/10.1038/s41592-018-0109-9" target="_blank" rel="noopener">doi:10.1038/s41592-018-0109-9</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6380887/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. A neural network that cleans up single trials. See <a href="machine-learning.html">Chapter&nbsp;6</a>.</span></li>
+<li id="ref-18" data-n="18">Jonas E, Kording KP. <cite>Could a Neuroscientist Understand a Microprocessor?</cite> <i>PLOS Computational Biology</i> 13:e1005268 (2017). <a href="https://doi.org/10.1371/journal.pcbi.1005268" target="_blank" rel="noopener">doi:10.1371/journal.pcbi.1005268</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5230747/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free, and fun to read.</span></li>
+<li id="ref-19" data-n="19">Steinemann N, Stine GM, Trautmann E, et al. <cite>Direct observation of the neural computations underlying a single decision.</cite> <i>eLife</i> 12:RP90859 (2024). <a href="https://doi.org/10.7554/elife.90859" target="_blank" rel="noopener">doi:10.7554/elife.90859</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11488853/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free, with reviews.</span></li>
+<li id="ref-20" data-n="20">Genkin M, Shenoy KV, Chandrasekaran C, et al. <cite>The dynamics and geometry of choice in the premotor cortex.</cite> <i>Nature</i> 645:168–⁠176 (2025). <a href="https://doi.org/10.1038/s41586-025-09199-1" target="_blank" rel="noopener">doi:10.1038/s41586-025-09199-1</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12408350/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Free. The rule gets to choose its own shape.</span></li>
+<li id="ref-21" data-n="21">Churchland M, Kaufman M. <cite>MC_Maze_Small: macaque primary motor and dorsal premotor cortex spiking activity during delayed reaching.</cite> (2022). <a href="https://dandiarchive.org/dandiset/000140" target="_blank" rel="noopener">dandiarchive.org/dandiset/000140</a><span class="ref-note">The recording used in the lab. Two larger ones are next to it.</span></li>
+<li id="ref-22" data-n="22">Pei F, Ye J, Zoltowski D, et al. <cite>Neural Latents Benchmark ’21: Evaluating latent variable models of neural population activity.</cite> (2021). <a href="https://arxiv.org/abs/2109.04463" target="_blank" rel="noopener">arxiv.org/abs/2109.04463</a><span class="ref-note">The benchmark it belongs to, with four areas and tasks.</span></li>
+<li id="ref-23" data-n="23">Steinemann NA, Stine GM, Trautmann EM, et al. <cite>Data for “Direct observation of the neural computations underlying a single decision”.</cite> (2024). <a href="https://doi.org/10.5281/zenodo.13207505" target="_blank" rel="noopener">doi.org/10.5281/zenodo.13207505</a><span class="ref-note">The single decisions.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="timing.html"><span class="mono">← Chapter D4</span><b>The right moment</b></a>
+<a class="ch-fwd" href="light.html" data-part="source"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="light"></canvas></div><span><span class="mono">Next · Chapter D6</span><b>Neurons that <em>glow.</em></b><small>Calcium imaging shows thousands of cells at once, late and blurred. How to get the spikes back, and when you can’t.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"hmm": {"t": "Hidden Markov model", "d": "HMM: explains a recording as a series of hidden states that switch with fixed chances, each with its own typical activity. Used to find out when something changed in a single trial."}, "em": {"t": "Expectation maximization", "d": "EM: a way to fit a model with hidden parts. Work out the hidden parts with the current guess, improve the guess with the hidden parts, and repeat. It can get stuck, so start it several times."}, "eigenvalue": {"t": "Eigenvalue", "d": "The number by which a rule stretches, shrinks or turns activity in one of its natural directions at every step. It says how fast a state turns and how long it lasts."}, "attractor": {"t": "Attractor", "d": "A state, or a line of states, that activity moves toward and stays at by itself. On a line attractor, a push along the line is remembered, and a push away from it fades."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/states.js"></script>
+</body>
+</html>

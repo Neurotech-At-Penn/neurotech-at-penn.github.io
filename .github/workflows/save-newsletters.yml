@@ -1,0 +1,53 @@
+# Saves new issues of the newsletter in the website, with their pictures, on the
+# 1st and the 15th of every month. To save them right away, open the "Actions"
+# tab on GitHub, pick "Save newsletters" on the left, and press "Run workflow".
+# README.md says more under "The newsletter".
+
+name: Save newsletters
+
+on:
+  schedule:
+    - cron: "23 9 1,15 * *"
+      timezone: "America/New_York"
+  workflow_dispatch:
+
+permissions:
+  contents: write # to commit the new issues
+  pages: write # to put them online
+
+concurrency: save-newsletters
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install Pillow, which makes the pictures smaller
+        run: pip install pillow
+
+      - name: Look for new issues
+        run: python3 _build/save_newsletters.py
+
+      # This also runs when the step above failed, because one issue may have to
+      # wait for its picture while another one is ready. GitHub doesn't publish
+      # commits that come from a job, so the last line asks for it.
+      - name: Commit and publish them
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add assets/js/newsletters.js assets/img/newsletter
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save new issues of the newsletter"
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

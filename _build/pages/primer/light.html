@@ -1,0 +1,175 @@
+lede: Give neurons a protein that glows, and you can film thousands of them at work. What such a film shows, what it leaves out, how to turn glow back into spikes, and why a cell’s light is never only its own.
+description: Calcium imaging in depth, hands on: calcium indicators, two-photon microscopy, photon noise and spike detection, laser power and heating, deconvolution, neuropil contamination, light against electrodes, and a lab with real neurons that were filmed and recorded with an electrode at the same time.
+---
+<p class="lead">In 2021, a group filmed about a million neurons in the cortex of one mouse, twice a second.[[c:demas2021]] No electrode touched them. The cells carried a gene for a protein that glows brighter when they’re active, and a microscope did the rest. The best probes in [[ch:recording]] read a few hundred places at once, so this sounds like the end of the hunt for more channels. But between two pictures of that film, a neuron can fire many times. What did they see?</p>
+<p>This chapter takes such a film apart: from spike to glow, from glow to photons, from photons back to spikes, and then the question whose light it was in the first place. For once, we can check our answers. A few hundred neurons have been filmed and recorded with an electrode at the same time, and you can download them. Bring the spike from [[ch:neurons]] and the habit of asking what a signal really measures from [[ch:recording]].</p>
+
+<h2 id="glow">From spike to glow</h2>
+<p>When a neuron fires, channels in its membrane open and calcium flows in.[[c:gcamp6,wilt2013]] For a moment, the cell holds more of it than usual. Calcium itself can’t be seen. So the cells are given the gene for a [[t:calciumindicator|calcium indicator]], a protein in two parts. One part grabs calcium. The other glows green, and comes from a jellyfish.[[c:tsien1998]] With calcium on board, it glows brighter.</p>
+<p>The microscope has a trick of its own. A single photon from its laser carries too little energy to make the protein glow. Two of them have to arrive together, and that only happens where the beam is tightest. So the only thing that lights up is one tiny point inside the tissue.[[c:denk1990]] The microscope moves that point across the brain, line by line, and notes how much light comes back from each place. This is [[t:twophoton|two-photon microscopy]]. Keep two things in mind. There’s one point for all the cells. And twice the laser power gives four times the glow.</p>
+<p>What does a spike look like through all this? Say $c_{t}$ is the glow in picture $t$, and $s_{t}$ the number of new spikes:</p>
+<div class="eq">$$c_{t} = \class{hi}{\gamma} \, c_{t-1} + \class{k}{s_{t}}$$$$y_{t} = \class{na}{A} \, c_{t} + \text{noise}$$<p class="where">Every spike adds 1, and from one picture to the next the share $\class{hi}{\gamma}$ of the glow is left. You measure $y_{t}$, how much brighter the cell is than at rest. One spike makes it brighter by $\class{na}{A}$</p></div>
+<aside class="side"><p>Compare the times, not the heights. In the newer recordings, light from the surroundings had already been subtracted, and that makes every spike look taller.</p></aside>
+<p>We measured both in real cells, with the script at the end of this chapter. The spike itself is over in a thousandth of a second. With GCaMP6s, an indicator from 2013,[[c:gcamp6]] it makes the cell 24% brighter, and it takes 0.36 seconds until half of that is gone. With jGCaMP8s, from 2023,[[c:zhang2023]] it’s 79% and 0.15 seconds.</p>
+
+<h2 id="photons">One laser, many cells</h2>
+<p>How sure can you be that a small bump was a spike? Light arrives in photons, and photons arrive like raindrops. Where you expect 100, you’ll count 100 give or take 10. The more you collect, the better you can tell a spike from luck. With the best possible filter, it stands out from the noise by</p>
+<div class="eq">$$\class{hi}{d'} = \class{k}{\frac{\Delta F}{F}} \cdot \sqrt{\frac{\class{na}{F_{0}} \, \tau}{2}}$$<p class="where">$\class{k}{\Delta F / F}$ is how much brighter one spike makes the cell, $\class{na}{F_{0}}$ how many photons a second come from it at rest, and $\tau$ how long the glow lasts, until about a third is left.[[c:wilt2013]] If you accept one false alarm in 100, a spike with $d'$ = 4 is found nine times in ten, and one with $d'$ = 2 only four times in ten</p></div>
+<p>Now count the cells. If one laser has to visit 1,000 of them, each gets a thousandth of its time. So it sends back a thousandth of the photons, and $d'$ shrinks by the square root of 1,000, which is 32.</p>
+
+<figure class="bench" data-sim="movie" data-title="One laser, many cells" data-tag="A microscope whose laser is shared by one cell or by a million">
+<p class="intro">A cell with an indicator, under a microscope. The marked cell fires about every two seconds. Let more cells share the laser, and see how many of its spikes you can still find.</p>
+<ol class="try">
+<li data-task="share">Let 1,000 cells share the laser. What happens to the spikes?</li>
+<li data-task="power">Go to 10,000 cells, and find 9 of 10 spikes again. How warm does the brain get?</li>
+<li data-task="deep">Look 0.6 mm deep. How many cells can you still follow without passing 250 mW?</li>
+<li data-task="cool">3,000 cells, 9 of 10 spikes, and less than 1 °C. Which indicator do you need?</li>
+</ol>
+<div class="model"><p>Three rules set the light from a cell: the cells share it, it grows with the square of the laser power, and on the way down the beam loses about two thirds every 0.2 mm.[[c:demas2021]] We set its size so that 150 cells at 0.2 mm and 60 mW are as noisy as a large public data set with 100 to 200 cells per film.[[c:rupprecht2021]] The 60 mW are a guess. How bright a spike is, and for how long, comes from our lab below. “Found” means above a line that noise alone crosses in 1 of 100 tries, for spikes that differ in height by 20%. The heat was measured on one square millimeter.[[c:podgorski2016]] We assume that 30,000 cells fit there. With more of them, the film gets wider and the heat spreads out, as in a simulation for the film of a million neurons.[[c:demas2021]] Left out are light from the surroundings, movement, a baseline that wanders, and the time the laser spends between cells. Real spikes are harder to find.</p></div>
+</figure>
+
+<p>This is why two true statements about the same protein sound so different. In 2013, GCaMP6s showed 99% of all single spikes in nine cells, with one false alarm in 100. The microscope was zoomed in on a patch of 0.03 by 0.03 millimeters, just enough for one cell.[[c:gcamp6]] Later, another group tested 48 cells with the settings that people use to film whole populations. Often, fewer than 10% of single spikes were found, and 20 to 30% of pairs.[[c:huang2021]]</p>
+<p>More power helps, until it does harm. A laser that scans one square millimeter warms the brain by about 1.8 °C for every 100 mW. Above 250 mW, it did lasting damage in mice.[[c:podgorski2016]] Depth costs even more. The beam loses about two thirds of its light every 0.2 millimeters, and because it takes two photons at once, the glow drops to a seventh. The film of the million neurons spread up to 450 mW over both halves of the cortex, which kept the heat down, and it stayed within the top 0.6 millimeters. Its authors speak of transients, waves of glow, and never of spikes.[[c:demas2021]]</p>
+
+<h2 id="unglow">And back again</h2>
+<p>Most questions are about spikes. So turn the model around, and ask which spikes would explain the glow best. That’s called [[t:deconvolution|deconvolution]]. For a glow measured in units of one spike:</p>
+<div class="eq">$$\min_{s \, \ge \, 0} \; \class{k}{\frac{1}{2} \sum_{t} (y_{t} - c_{t})^{2}} + \class{hi}{\lambda \sum_{t} s_{t}}$$<p class="where">The <span class="c-k">first part</span> wants the explained glow to match the measured one. The <span class="c-hi">second part</span> puts a price on every spike, so that noise isn’t explained by lots of tiny ones. And there are no negative spikes</p></div>
+<p>This has one exact answer, and finding it takes a single pass through the recording, fast enough to run while the microscope does.[[c:friedrich2017]] The method only has to be told how quickly the glow fades.</p>
+
+<figure class="bench" data-sim="unglow" data-title="From glow to spikes" data-tag="Spikes, the glow they cause, and what a method makes of it">
+<p class="intro">Six seconds of one cell. The method gets the blue glow, and your word for how fast it fades. Everything below is what it makes of that.</p>
+<ol class="try">
+<li data-task="tail">Tell the method that the glow fades much faster than it does. What does it invent?</li>
+<li data-task="blind">Now tell it that the glow lasts far too long. Which spikes go missing?</li>
+<li data-task="pair">Switch to pairs, 50 ms apart. What does it take to see two?</li>
+<li data-task="count">Switch to GCaMP6s, and set the right decay. Why does the method report too many?</li>
+</ol>
+<div class="model"><p>The glow of jGCaMP8s follows the equations exactly. GCaMP6s takes 0.15 seconds to its peak, and it bends: $n$ spikes at once glow $n^{1.43}$ times as much as one, which gives the 2.7 that we measured for two. The noise comes from the photons. A report counts as right if it comes within 60 ms after a true spike, or within two pictures if they’re farther apart. Real recordings add a baseline that wanders and a decay that isn’t always the same.</p></div>
+</figure>
+
+<p>In the bench, you pay for both mistakes. Real cells are less fair. In our lab, we compared the method’s answer with the true spikes, in steps of a tenth of a second. With the decay we had measured for GCaMP6s, the correlation was 0.50. With one that’s three times too short, it was 0.31. With one that’s three times too <em>long</em>, it was 0.62, and all four indicators we tried showed the same order. One reason is that there’s no single decay. After one spike, half of the glow of jGCaMP8s is gone in about 0.15 seconds. After four to seven, it takes 0.25. If you tell the method the shorter one, it fills the tail of every burst with spikes that never happened. So if you have to guess, guess long.</p>
+<div class="call call--trap"><b class="call-t">Trap: calling it spikes</b><p>What comes out is counted in “glow of one spike”. With GCaMP6s, two spikes together glow 2.7 times as much as one, so the method in the bench turns ten spikes into about 19. And a spike that never rose above the noise is gone for good. Papers call the result “inferred spikes” or “events”, and draw it as little lines, like spikes. Read it as an amount of activity.</p></div>
+<p>Can’t a smarter method do better? There was an open contest, with 37 entries. Ten of them beat the old favorite. They worked in very different ways, and gave rather similar answers.[[c:berens2018]] Later, a neural network learned from 298 neurons whose true spikes are known, and did better than methods built on a model like ours. But all of them missed much the same spikes.[[c:rupprecht2021]] What left no photons, nobody can bring back.</p>
+
+<h2 id="whose">Whose light is it?</h2>
+<p>So far, each cell had its light to itself. In real tissue, the space between the cells is packed with thin branches of other cells, and those glow too. This web is called [[t:neuropil|neuropil]]. The point of light that scans the brain is several thousandths of a millimeter tall, so at every cell it also collects a bit of what lies above and below.[[c:harris2016]] The usual cure is to measure the light in a ring around the cell, and to subtract part of it:</p>
+<div class="eq">$$F_{\text{cell}} = F_{\text{measured}} - \class{hi}{r} \cdot \class{k}{F_{\text{ring}}}$$<p class="where">$\class{hi}{r}$ is how much of the light around the cell ends up in it. The GCaMP6 paper used 0.7 for every cell.[[c:gcamp6]] A later study could check with true spikes, and got 0.82 on average in 20 cells[[c:huang2021]]</p></div>
+
+<figure class="bench" data-sim="whose" data-title="Friends in the fog" data-tag="Two cells, the light around them, and how much of it to subtract">
+<p class="intro">Thousands of thin fibers glow around these two cells. To the microscope they’re a fog, and part of it ends up in each cell. The dashed rings measure the fog, so you can subtract it.</p>
+<ol class="try">
+<li data-task="friends">These cells have nothing in common. Drag one until they look like close friends (above 0.5).</li>
+<li data-task="clean">Subtract fog until the friendship is gone.</li>
+<li data-task="back">Subtract even more. What comes back, and why?</li>
+<li data-task="real">Switch to cells that really work together. What’s left at the right amount?</li>
+</ol>
+<div class="model"><p>The fog has twelve patches, and each gets brighter and darker in its own time, within a second or two. A cell gets the fog at its place, times the leak. Its ring measures the same fog, with a little noise. The cells have the glow of jGCaMP8s, and the ones that work together share two thirds of their spikes. We use 90 seconds at 10 pictures a second. In a real brain, the ring isn’t quite the fog inside the cell, the leak differs from cell to cell, and the fog comes from the spikes of the neighbors, so it can be related to the cells themselves.</p></div>
+</figure>
+
+<p>In [[ch:connections]], electrodes looked connected because they heard the same source. This is the same mistake under a microscope. Neighbors sit in the same fog, so they look alike, and the closer they are, the more. That’s exactly what you’d also expect if nearby cells worked together. And the fog isn’t innocent noise. It’s the activity of a great many cells, so it can follow a picture on a screen or an animal’s movements all by itself.[[c:harris2016]]</p>
+<div class="call call--trap"><b class="call-t">Trap: the factor that makes it go away</b><p>It’s tempting to turn $r$ until the correlation is as small as possible. But then you’ve assumed what you wanted to find out. And one number doesn’t suit all cells. In 16 cells from our lab, a factor of 0.8 to 0.9 brought us closest to the true spikes on average, and single cells did best with anything from 0 to 1. So run your analysis with several factors, and see whether the finding survives. Compare pairs that are equally far apart. Leave out cells that are hardly brighter than their surroundings.</p></div>
+<p>The tool can change the brain, too. In several labs, some lines of mice that make GCaMP6 throughout their cortex showed large, brief events that look like the ones in epilepsy.[[c:steinmetz2017]] So check that the glowing cells still behave like ordinary ones.</p>
+
+<h2 id="device">Could a device read light?</h2>
+<p>It has been tried. In 2021, a group put a window over the motor cortex of a macaque. A virus carried the gene into the cells, and the first glow appeared four and a half weeks later. Many of the cells that drive movement lie 1.5 to 2.5 millimeters down, out of reach, so the group watched their branches near the surface. From the pixels alone, a program guessed which of four targets the monkey was about to reach for. It was right in 70% of trials in the best session, and in 45% on average, where luck gives 25%.[[c:trautmann2021]]</p>
+<p>The microscope doesn’t have to be a big machine. Another group shrank one of a simpler kind to 1.9 grams, light enough for a mouse to carry on its head, and followed up to 206 cells with it.[[c:ghosh2011]] And there are proteins that react to voltage instead of calcium, so they show the spike itself. But a spike is over in a millisecond, so you need about 1,000 pictures a second, each with very few photons. In 2023, a group followed more than 100 cells in mice this way, for over an hour.[[c:platisa2023]]</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col"></th><th scope="col">Two-photon light</th><th scope="col">Electrodes</th></tr></thead>
+<tbody>
+<tr><td>Cells at once</td><td>Thousands, up to a million[[c:demas2021]]</td><td>Hundreds[[c:paulk2022]]</td></tr>
+<tr><td>Timing</td><td>About 0.1 seconds</td><td>Under 0.001 seconds</td></tr>
+<tr><td>One lone spike</td><td>Often missed[[c:huang2021]]</td><td>Seen, if the cell is close</td></tr>
+<tr><td>Quiet cells</td><td>In the picture anyway</td><td>Easily overlooked[[c:siegle2021]]</td></tr>
+<tr><td>The same cell weeks later</td><td>Find it in the picture[[c:gcamp6]]</td><td>Hard to prove, electrodes drift[[c:harris2016]]</td></tr>
+<tr><td>Depth</td><td>Less than a millimeter</td><td>Anywhere</td></tr>
+<tr><td>What it takes</td><td>A new gene in the cells, a window in the skull, a laser</td><td>A wire in the brain</td></tr>
+</tbody></table></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>Why choose? In 2014, a group at Penn made electrodes out of graphene, a layer of carbon so thin that light passes through it. They filmed glowing cells in slices of hippocampus through an electrode that was recording at the same time, and the laser left no trace in the recording.[[c:kuzum2014]] The light shows which cells are active, and the electrode shows when.</p></div>
+
+<h2 id="paper">One paper, closely</h2>
+<p>Take the same place in the brain and show it the same pictures. Do light and electrodes tell the same story? One institute had collected both, in large numbers: 41,578 cells seen with light and 11,030 heard with electrodes, in five visual areas of awake mice.</p>
+[[paper:siegle2021]]
+<ol class="look">
+<li><b>What agrees.</b> Which pictures a cell likes best. If that’s your question, either tool will do.</li>
+<li><b>What doesn’t.</b> With electrodes, more cells respond at all. With light, the ones that respond are choosier.[[c:siegle2021]]</li>
+<li><b>The test.</b> The group sent the spikes from the electrodes through a model of the glow, and analyzed the result like a film. The cells became choosier, just as with light. So this difference is made by the glow: many lone spikes vanish, and bursts count extra.</li>
+<li><b>What was left.</b> The glow model didn’t change how many cells respond. That gap comes from the other side. Electrodes overlook small and quiet cells, and mix up neighbors. To make the numbers agree, the group would have had to drop 61 to 93% of the least active cells from the film.</li>
+<li><b>The soft spots.</b> Nearly everything rests on one indicator, in mice that were bred to make it, and the two tools were used in different animals. Part of the gap stays unexplained. And around a freshly inserted probe, cells hold extra calcium for at least half an hour, so they may not be their usual selves.</li>
+<li><b>What to take from it.</b> When a paper says “40% of the cells respond”, the tool is part of that number.</li>
+</ol>
+
+<h2 id="lab">Lab: how many spikes can you see?</h2>
+<p>These neurons were filmed while an electrode touched them, so every spike is known. The script asks how bright one spike is, lets more and more cells share the light, and then turns the glow back into spikes. It starts with seven cells (10 MB), and three larger sets are one word away. We ran all four. The last three columns show how many lone spikes we found when one cell had all the light, and when 10 or 100 shared it.</p>
+<p><a class="get" href="../assets/labs/light.py" download>light.py <small>Python, 150 lines, needs NumPy and SciPy</small></a></p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Indicator</th><th scope="col">One spike</th><th scope="col">Half gone</th><th scope="col">Found, alone</th><th scope="col">10 share</th><th scope="col">100 share</th></tr></thead>
+<tbody>
+<tr><td>GCaMP6s</td><td>+24%</td><td>0.36&nbsp;s</td><td>98%</td><td>74%</td><td>25%</td></tr>
+<tr><td>GCaMP6f</td><td>+7%</td><td>0.18&nbsp;s</td><td>80%</td><td>26%</td><td>2%</td></tr>
+<tr><td>jGCaMP8f</td><td>+36%</td><td>0.04&nbsp;s</td><td>72%</td><td>7%</td><td>2%</td></tr>
+<tr><td>jGCaMP8s</td><td>+79%</td><td>0.15&nbsp;s</td><td>97%</td><td>90%</td><td>19%</td></tr>
+</tbody></table></div>
+<p>Careful, this isn’t a fair race. The four sets were filmed with different amounts of light, and only in the two newer ones had light from the surroundings been subtracted. That leads to the first of three things to try:</p>
+<ul>
+<li>Give all four sets the same noise, say 4% in the units of the function <code>noise</code>, by adding what’s missing. Who wins now, and by how much?</li>
+<li>Measure how fast the glow fades after one spike, after two or three, and after four or more. Take <code>8s</code>, it has enough bursts. What does that tell you about step 4?</li>
+<li>The two newer sets also contain the raw light of the cell and of its ring, <code>fluo_raw</code> and <code>neuropil</code>. Subtract the ring yourself, with factors from 0 to 1.2. Which one gets you closest to the true spikes? Does every cell agree?</li>
+</ul>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>Which findings survive the light? In the lab of [[ch:states]], a model found the moment when a monkey’s plan became a movement, 128 ms before the hand moved. We turned the spikes of those 142 cells into the glow of GCaMP6s, with the numbers from this lab and little noise. Now the same model found the moment 1 ms before the hand, and you’d have told a different story about this part of the brain. Deconvolution brought back 89 ms. With jGCaMP8s, it brought back all of it. Build this properly, with real noise, light from the surroundings and a camera of 30 pictures a second. Then do the same to other findings from recordings with electrodes. Write down first which ones you expect to break.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>You’re looking at calcium. It arrives with the spike, stays for tenths of a second, and a burst counts extra.</li>
+<li>Light is one budget. Cells, speed, depth and certainty are all paid from it, and heat sets its size.</li>
+<li>Deconvolution gives you amounts of activity, not spikes. What left no photons can’t be brought back.</li>
+<li>A cell’s light is never only its own. Before you believe in a friendship, ask what the fog was doing.</li>
+</ol></section>
+
+[[quiz]]
+? You film twice as many cells with the same laser. How much more power gives you back the old certainty about each spike?
+- Twice as much
+* About 1.4 times as much
+- Four times as much
+= Each cell gets half the light. The glow grows with the square of the power, and 1.4 squared is 2. The brain warms up 1.4 times as much, too.
+? A method reports a trail of small spikes after every burst. What do you suspect first?
+- The cell really fires like that
+* The method expects the glow to fade faster than it does
+- The camera is too slow
+= Glow that lasts longer than expected has to be explained somehow, and the only thing the method has is more spikes.
+? A film of 10,000 cells shows that a third of them never fire during a task. What do you ask?
+- Whether the task was hard enough
+- Whether the microscope hurt the cells
+* How many lone spikes this film would have shown at all
+= With so little light for each cell, single spikes and pairs mostly disappear. “Never fired” may mean “never fired in long bursts”.
+? Two neighbors have r = 0.6. You subtract more and more of the ring. It falls to 0.1, then climbs again. Why does it climb?
+- Subtracting always adds noise, and noise is correlated
+* Both cells now carry the same light with a minus sign
+- The cells really work together, and it finally shows
+= Too much subtraction puts the shared light back in, upside down. Two cells with the same mistake look alike again.
+? Electrodes say that most cells in an area respond to a picture. Light says fewer do. Who is right?
+- Electrodes, they measure spikes directly
+- Light, it sees every cell
+* Perhaps neither. Each overlooks different cells
+= Light misses lone spikes. Electrodes miss small and quiet cells, so their list is full of busy ones.
+[[/quiz]]
+
+=== refs ===
+demas2021: Free. The film of a million neurons, and how the microscope works.
+gcamp6: Free. GCaMP6s, 6m and 6f, tested in fish, flies and mice.
+wilt2013: Free. How well light can ever do.
+tsien1998: A review of the jellyfish protein that all of this is built on.
+denk1990: Four pages, and the idea behind the microscope.
+zhang2023: Free. A faster and more sensitive family.
+rupprecht2021: Free. The collection used in the lab, and a network trained on it.
+podgorski2016: Free. A thermometer in the brain.
+huang2021: Free. What’s left of single spikes when you film whole populations.
+friedrich2017: Free. The method in the bench.
+berens2018: Free. The contest.
+harris2016: Free. Everything that can go wrong, with light and with electrodes.
+steinmetz2017: Free. When the tool changes the brain.
+trautmann2021: Free. A first interface that reads light, in a monkey.
+ghosh2011: Free. A microscope for a mouse to wear.
+platisa2023: Free. Voltage instead of calcium.
+paulk2022: Electrodes in people, for comparison. See [[ch:recording]].
+siegle2021: Free, with reviews.
+kuzum2014: Free. Electrodes you can look through.

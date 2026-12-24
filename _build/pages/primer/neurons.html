@@ -1,0 +1,196 @@
+lede: Everything a brain does, it does with leaky bags of salt water. Learn how one of those bags becomes a battery, fires a spike and talks its neighbors into doing the same, and most of neurotech stops looking like magic.
+description: How neurons work, from the ground up: membrane voltage, the action potential, conduction, synapses and plasticity, with five interactive simulations including a live Hodgkin–Huxley neuron.
+---
+<p class="lead">Every device in this course either listens to neurons or talks to them. Both jobs come down to one quantity: the voltage across a cell’s membrane, and the currents that flow when it changes. So we start with a single cell.</p>
+
+<h2 id="cell">Meet the cell</h2>
+<p>A human brain holds about 86 billion [[t:neuron|neurons]] and roughly as many non-neuronal cells, most of them [[t:glia]].[[c:azevedo2009]] That second number surprises people, because the old line about glia outnumbering neurons ten to one was in textbooks for decades. Somebody eventually counted.</p>
+<p>A typical neuron has three working parts. [[t:dendrite|Dendrites]] branch like a tree and collect input. The cell body adds that input up. One [[t:axon]] carries the result away, and at its far end it meets other neurons at [[t:synapse|synapses]].[[c:openstax]] The neocortex alone has something like 150 trillion synapses,[[c:pakkenberg2003]] which works out to thousands per cortical neuron.</p>
+<aside class="side"><b>Two kinds of voice</b> Roughly 80% of cortical neurons excite the cells they talk to. The other 20% or so inhibit them, and they come in far more varieties.[[c:mao2024]]</aside>
+<p>Running all this is expensive. Your brain is about 2% of your body mass and uses about 20% of your energy.[[c:herculano2011]] In the cortex, the largest single share of the signaling bill, about half, goes on resetting the receiving side of synapses. The spikes themselves cost about 21%.[[c:howarth2012]] Hold on to that detail, because the same synaptic currents that burn the energy are also what most brain recordings pick up.</p>
+
+<h2 id="battery">A battery made of salt</h2>
+<p>Put two salty solutions on either side of a thin wall, let one kind of ion through and not the others, and you have made a battery. That is all a resting neuron is.</p>
+<p>Cells keep potassium (K⁺) in and sodium (Na⁺) out. A pump in the membrane works constantly to maintain the difference, paid for with ATP.[[c:openstax]] A typical mammalian neuron has around 140 mM potassium inside and 5 mM outside, and about 10 mM sodium inside and 145 mM outside.[[c:gerstner]]</p>
+<p>Now open some potassium channels. Potassium drifts out, down its concentration gradient, and every ion that leaves takes a positive charge with it. The inside turns negative, and that negative voltage pulls potassium back in. At some voltage the two tendencies cancel. That is the ion’s [[t:equilibrium-potential]], and the Nernst equation tells you where it sits:</p>
+<div class="eq">$$E_{\mathrm{ion}} = \frac{RT}{zF}\,\ln\frac{[\mathrm{ion}]_{\mathrm{out}}}{[\mathrm{ion}]_{\mathrm{in}}}$$<small>$R$ is the gas constant, $T$ the temperature in kelvin, $F$ the Faraday constant and $z$ the ion’s charge. At body temperature $RT/F$ is about 26.7 mV.</small></div>
+<p>For the concentrations above, potassium wants the membrane at about −89 mV and sodium wants it at about +71 mV. A real membrane lets both through, so it settles in between, closer to whichever ion it is leakier to. The Goldman–Hodgkin–Katz equation does the bookkeeping,[[c:goldman1943,hodgkinkatz1949]] and for a resting neuron the answer usually lands somewhere from −80 to −40 mV.[[c:byrne]] We’ll use −65 mV as our typical [[t:membrane-potential|resting potential]].</p>
+
+<figure class="bench" data-sim="ghk" data-title="Build a battery" data-tag="Resting potential and the Goldman–Hodgkin–Katz equation">
+<p class="intro">A patch of membrane, salt water on both sides, and a voltmeter. Change the concentrations and how leaky the membrane is to sodium, and watch where the voltage settles.</p>
+<ol class="try">
+<li data-task="ek">Shut sodium out completely. The voltage should land on what potassium wants.</li>
+<li data-task="flip">From resting concentrations, flip the inside of the cell to more than +38 mV by changing only the membrane.</li>
+<li data-task="highk">Keep the membrane at rest and raise outside potassium until the voltage climbs past −40 mV. Concentrations matter too.</li>
+</ol>
+<div class="model">
+<p>The voltage comes from the Goldman–Hodgkin–Katz equation for K⁺ and Na⁺ at 37 °C, with inside concentrations fixed at 140 mM and 10 mM. The two sodium settings labeled “at rest” and “peak of a spike” (0.05 and 6.2 times the potassium permeability) were picked so the model lands on typical values of −65 and +40 mV.</p>
+<p>Left out: chloride, the pump’s own small contribution, and any change in concentration. One dot stands for about 3 mM. The channels are drawn wider when the membrane is leakier; in a real cell more channels open instead. The + and − marks show the direction of the charge, not its amount. The real imbalance is tiny compared with the number of ions in the water.</p>
+</div>
+</figure>
+
+<p>Notice what you just did in the second task. You swung the voltage by 100 mV without touching the concentrations at all, only by changing which ion the membrane lets through. That trick is the spike.</p>
+
+<h2 id="spike">The spike</h2>
+<p>A neuron’s sodium channels are voltage-gated: they open when the membrane [[t:depolarize|depolarizes]]. Opening them lets sodium in, which depolarizes the membrane further, which opens more channels. Past a certain point the loop runs away, and the voltage shoots from around −60 mV to around +40 mV in under a millisecond.[[c:byrne]]</p>
+<p>Two things then shut it down. The sodium channels inactivate, plugging themselves a moment after they open. And slower potassium channels open and let potassium out, which drags the voltage back down, usually a little past where it began.[[c:openstax]] The whole event is an [[t:action-potential]], or spike.</p>
+<p>Three consequences matter for the rest of this course:</p>
+<ul>
+<li><strong>Spikes are all-or-nothing.</strong> A stronger push doesn’t make a bigger spike. Information has to live in when spikes happen and how many there are.</li>
+<li><strong>There is a speed limit.</strong> Until the sodium channels recover, the cell can’t fire again. This is the [[t:refractory-period]], and it puts a ceiling on how fast a neuron can fire.[[c:byrne]]</li>
+<li><strong>A spike is an electrical event you can detect.</strong> Current rushes in at one place and out at another, and a nearby wire can feel it. (A little calcium comes in with each spike, too, and that’s how cells can be filmed instead. See [[ch:light]].)</li>
+</ul>
+<p>In 1952 Alan Hodgkin and Andrew Huxley wrote down equations for all of this, working from the giant axon of a squid,[[c:hh1952]] and shared a Nobel Prize for it in 1963.[[c:nobel1963]] The simulation below solves their equations live, with their original numbers.</p>
+
+<figure class="bench" data-sim="hh" data-title="Poke a neuron" data-tag="A live Hodgkin–Huxley action potential">
+<p class="intro">This is the 1952 squid axon, slowed down about 40 times. Give it a one-millisecond jolt of current and see if it fires. Then hold the current on, or poison it.</p>
+<ol class="try">
+<li data-task="thr">Find the threshold. Track down a poke that fails and one that works, no more than 1 µA/cm² apart.</li>
+<li data-task="ref">Poke twice with a short gap, so that the first poke fires and an identical second one doesn’t.</li>
+<li data-task="rep">Set a steady current that makes the neuron fire over and over.</li>
+<li data-task="ttx">Block the sodium channels, then poke as hard as you like.</li>
+</ol>
+<div class="model">
+<p>The full Hodgkin–Huxley equations with their original squid constants (6.3 °C, peak conductances of 120 and 36 mS/cm² for sodium and potassium, 0.3 for the leak), in the modern sign convention with rest at −65 mV. We took the rate functions from the version shipped with the NEURON simulator. They are solved with a fourth-order Runge–Kutta method in 0.025 ms steps.</p>
+<p>Left out: everything that makes a cortical neuron different from a cold squid axon. Yours are warmer and use more kinds of channel, so their spikes are shorter and they recover faster. There is also no axon here for the spike to travel down. This is one patch of membrane.</p>
+</div>
+</figure>
+
+<aside class="side"><b>Pufferfish and friends</b> Tetrodotoxin, the pufferfish poison, plugs voltage-gated sodium channels. Tetraethylammonium (TEA) blocks the potassium ones.[[c:byrne]] Blocking each in turn is how you prove which current does what.</aside>
+
+<h2 id="equations" data-deep>The four equations</h2>
+<p>If you’re comfortable with derivatives, the model is worth meeting in person, because its shape turns up everywhere in this field. The membrane is a capacitor. Each type of channel is a resistor in series with a battery. Current in has to equal current out:</p>
+<div class="eq">$$\begin{aligned}C\frac{dV}{dt} = I &- \class{na}{\bar g_{\mathrm{Na}}\, m^3 h\,(V - E_{\mathrm{Na}})} \\ &- \class{k}{\bar g_{\mathrm{K}}\, n^4\,(V - E_{\mathrm{K}})} \\ &- g_{\mathrm{L}}(V - E_{\mathrm{L}})\end{aligned}$$<small>$C$ is membrane capacitance and $I$ the current you inject. The sodium term is coral and the potassium term aqua, the same as in the simulation.</small></div>
+<p>The three gating variables $m$, $h$ and $n$ run from 0 to 1 and stand for the fraction of gates that are open. Sodium channels need three $m$ gates open and the $h$ gate not yet closed. Potassium channels need four $n$ gates. Each one chases a voltage-dependent target at a voltage-dependent speed:</p>
+<div class="eq">$$\frac{dm}{dt} = \alpha_m(V)\,(1-m) - \beta_m(V)\,m$$<small>The same form holds for $h$ and $n$. The $\alpha$ and $\beta$ functions are curves Hodgkin and Huxley fitted to their measurements.</small></div>
+<p>The whole spike comes from a difference in speed. $m$ is fast, so sodium wins at first. $h$ and $n$ are slow, so a moment later sodium shuts off and potassium takes over. Hodgkin and Huxley worked decades before anyone could record from a single channel, let alone see one. They inferred the gates from the shape of the curves, and the picture held up.</p>
+<p>When you read about electrical stimulation in [[ch:stimulation]], this is the equation the electrode is pushing on.</p>
+
+<h2 id="conduction">Getting the message out</h2>
+<p>A spike at one spot depolarizes the membrane next door, which fires, and so on down the axon. The patch behind is refractory, so the spike only goes forward. It arrives as tall as it left, whether the trip is a millimeter or a meter.</p>
+<p>How fast it goes depends on the wiring. In a bare axon, speed grows only with the square root of the diameter. In an axon wrapped in [[t:myelin]], the spike effectively skips between gaps in the insulation called [[t:node-of-ranvier|nodes of Ranvier]], and speed grows in proportion to the diameter.[[c:budd2012,waxman1980]] A handy rule for large myelinated fibers is 6 m/s for every micrometer of diameter.[[c:hursh1939,firmin2014]] The unmyelinated fibers in your skin manage around 1 m/s, a slow walk.[[c:gasser1950]] The quickest axons running from a monkey’s motor cortex to its spinal cord reach 94 m/s, over 200 miles per hour.[[c:firmin2014]]</p>
+
+<figure class="bench" data-sim="axon" data-title="The axon race" data-tag="Conduction speed, with and without myelin">
+<p class="intro">Two axons of the same width, one bare and one wrapped. The race runs in real time. Below it, see how fat the bare axon would have to be to keep up.</p>
+<ol class="try">
+<li data-task="race">Send both spikes over one meter.</li>
+<li data-task="fast">Find a myelinated fiber that reaches 100 m/s. Then look at the bare axon it would take to match it.</li>
+<li data-task="slow">Race two thin fibers, about 1 µm wide, over the full meter and wait it out.</li>
+</ol>
+<div class="model">
+<p>Myelinated speed is 6 m/s per µm of outer diameter (Hursh’s factor). Bare speed is the square root of the diameter in µm, scaled so a 1 µm fiber runs at 1 m/s, in the middle of the 0.7 to 2.3 m/s that Gasser measured in unmyelinated skin nerve fibers.</p>
+<p>Both are rules of thumb. Real speeds also depend on temperature, on how thick the myelin is, and on the spacing of the nodes, and the factor of 6 overestimates the thinnest myelinated fibers.</p>
+</div>
+</figure>
+
+<p>Myelin is how bodies stay slim. To match one 10 µm myelinated fiber, a bare axon would have to be about 3.6 mm wide, and a bundle of a thousand of those would be as thick as your calf. It also explains why losing myelin does so much damage, as in multiple sclerosis, where the immune system attacks it and signals slow down or fail to arrive.[[c:openstax]]</p>
+
+<h2 id="synapses">Adding it all up</h2>
+<p>At the end of the axon the spike meets a synapse. Calcium channels open, and the terminal releases a [[t:neurotransmitter]] that crosses a narrow gap and opens channels on the other side. The handover takes 0.5 to 1 ms.[[c:byrne]] Glutamate mostly excites the receiving cell; GABA mostly inhibits it.</p>
+<p>One input rarely matters by itself. A single excitatory input to a spinal motor neuron moves its voltage by about 1 mV, when it needs something like 15 mV to fire.[[c:byrne]] So a neuron is constantly adding up small pushes and pulls. Inputs that arrive close together in time pile on top of each other before the voltage leaks away, and inputs from different places on the tree combine.</p>
+<p>That idea is simple enough to write in one line, and the result, the [[t:integrate-and-fire|leaky integrate-and-fire neuron]], is one of the most used models in computational neuroscience.[[c:gerstner]] Think of a bucket with a hole in it. Input pours in, voltage leaks out, and if the level reaches the brim the bucket tips over, spikes, and starts again.</p>
+
+<figure class="bench" data-sim="lif" data-title="Tug of war" data-tag="Synaptic summation in an integrate-and-fire neuron">
+<p class="intro">One neuron, 80 excitatory inputs and 20 inhibitory ones, all firing at random. You set the rates. The neuron only ever sees the sum.</p>
+<ol class="try">
+<li data-task="ten">Get a steady output of about 10 spikes per second (anywhere from 8 to 12).</li>
+<li data-task="quiet">With the neuron firing on excitation alone, silence it using only inhibition.</li>
+<li data-task="cv">Turn excitation and inhibition both above 20 Hz and find a balance where the output turns irregular.</li>
+</ol>
+<div class="model">
+<p>A leaky integrate-and-fire neuron: 20 ms membrane time constant, rest at −65 mV, threshold at −50 mV, 2 ms refractory period. Inputs are random (Poisson) spike trains. Each excitatory spike adds 0.6 mV and each inhibitory spike subtracts 1.2 mV. The tall spikes are painted on for show, because this model has no spike shape of its own.</p>
+<p>Left out: the dendritic tree (every input lands in the same place), the time course of synaptic currents, and the way real inhibition fades near its own reversal potential. “Rhythm” is based on the coefficient of variation of the gaps between spikes.</p>
+</div>
+</figure>
+
+<p>The third task is closer to real life than it looks. Cortical neurons in an awake animal fire irregularly, and one good explanation is that strong excitation and strong inhibition nearly cancel, leaving the cell to be tipped over by fluctuations.[[c:song2000]] So when a decoder has to work with noisy spike counts in [[ch:machine-learning]], the noise isn’t a flaw in the electrode. The neurons really are that jumpy.</p>
+
+<h2 id="learning">Connections that learn</h2>
+<p>Synapses change strength with use, and that is our best account of how brains store anything. In 1973 Tim Bliss and Terje Lømo gave brief bursts of high-frequency stimulation to a pathway in the rabbit hippocampus, and the connection stayed stronger for anywhere from 30 minutes to 10 hours.[[c:blisslomo1973]] This is long-term potentiation, the standard example of [[t:plasticity]].</p>
+<p>Later work showed that order matters. If the sending neuron fires just before the receiving one, as if it helped cause the spike, the synapse gets stronger. Reverse the order and it gets weaker. In cultured hippocampal neurons, both effects need the two spikes to land within about 20 ms of each other.[[c:bipoo1998]]</p>
+
+<figure class="bench" data-sim="stdp" data-title="Who fired first?" data-tag="Spike-timing-dependent plasticity">
+<p class="intro">Drag along the curve to choose the gap between the two spikes. Then pair them over and over and see what happens to the synapse.</p>
+<ol class="try">
+<li data-task="up">Build the synapse up past 150% of its starting strength.</li>
+<li data-task="down">Start over, and push it below 70%.</li>
+<li data-task="far">Pair the spikes 60 ms or more apart. Does anything change?</li>
+</ol>
+<div class="model">
+<p>Two exponential curves with 20 ms time constants, one for each order of firing, of the kind used in modeling studies since 2000. Weakening is set to 90% as strong as strengthening, and each pairing changes the synapse by at most about 1%.</p>
+<p>The step sizes are ours, chosen so you can see the effect in a few clicks. Real curves differ between brain areas and cell types, and they depend on how often the pairs repeat and what the dendrite is doing.</p>
+</div>
+</figure>
+
+<p>Plasticity is also why brain–computer interfaces can work at all with imperfect decoders. The machine learns the user, and the user’s neurons learn the machine. We’ll come back to that in [[ch:bci]].</p>
+
+<h2 id="electrode">What an electrode gets to see</h2>
+<p>Everything above happened across a membrane, tens of millivolts at a time. Almost no neurotech measures that directly, because it means getting a probe inside a living cell. Instead we sit outside and pick up the leftovers: the tiny voltages that membrane currents create as they flow through the salty fluid around the cells.</p>
+<p>Two kinds of leftovers matter. Spikes give fast, sharp blips that you can only detect with an electrode very close to the cell. Synaptic currents are slower and smaller for each cell, but they overlap in time, so when thousands of neighboring neurons get input together, their fields add up. That sum is the main ingredient of the slower signals recorded inside the brain and, eventually, on the scalp.[[c:buzsaki2012]]</p>
+<div class="call call--bench"><b class="call-t">On the bench</b><p>This is the first thing to ask about any neural recording: am I looking at spikes, or at synaptic input? EEG is almost entirely the second. An implanted microelectrode array gives you both, split by a filter at a few hundred hertz. You’ll build that filter in [[ch:signals]].</p></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>In 1931 Keffer Hartline joined Penn’s Johnson Foundation and began recording from single optic nerve fibers in the eye of the horseshoe crab, one axon at a time.[[c:hartline1967]] That work led to a share of the 1967 Nobel Prize. For what happens here now, see our <a href="../penn.html">guide to neuro labs on campus</a>.</p></div>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>A resting neuron is a battery, charged by keeping potassium in and sodium out. Its voltage depends on which ions the membrane lets through.</li>
+<li>A spike is a brief sodium rush followed by a potassium correction. It is all-or-nothing, and it is followed by a pause.</li>
+<li>Myelin buys speed without width. That is what makes a body your size possible.</li>
+<li>Neurons add up thousands of small excitatory and inhibitory inputs, and fire when the total crosses a threshold.</li>
+<li>Electrodes outside cells see currents, not membrane voltage: spikes up close, summed synaptic input from further away.</li>
+</ol></section>
+
+[[quiz]]
+? You raise the potassium concentration outside a resting neuron. What happens to its membrane voltage?
+- It gets more negative, because there are more positive ions outside
+* It gets less negative, because potassium’s equilibrium potential moves toward zero
+- Nothing, because potassium channels are closed at rest
+= The resting membrane is mostly leaky to potassium, so the voltage follows potassium’s equilibrium potential. Raising the outside concentration shrinks the ratio inside the logarithm, and $E_{\mathrm{K}}$ climbs toward zero.
+? A stimulus just above threshold makes a neuron fire. You double the stimulus. What happens to the spike?
+- It becomes about twice as tall
+- It travels about twice as fast
+* It looks essentially the same
+= Spikes are all-or-nothing. Once the sodium loop runs away, the size is set by the ion gradients and channels, not by the push. What a stronger input can do is make the neuron fire sooner, or more often.
+? What stops a spike from turning around and traveling backward up the axon?
+* The membrane it has just left is refractory
+- Myelin only conducts in one direction
+- The axon gets narrower toward the far end
+= The sodium channels behind the spike are inactivated and need a moment to recover. Start a spike artificially in the middle of an axon and it will run both ways, which matters when you stimulate a nerve in [[ch:stimulation]].
+? You want a bare axon to conduct four times faster. How much wider does it need to be?
+- Twice as wide
+- Four times as wide
+* Sixteen times as wide
+= In an unmyelinated axon, speed grows with the square root of diameter, so four times the speed needs 4² = 16 times the width. A myelinated fiber would only need to be four times wider.
+? Which of these contributes most to the slow signals recorded outside neurons?
+- Action potentials traveling down axons
+* Synaptic currents flowing in and out of many cells at once
+- The sodium–potassium pump
+= Synaptic currents last long enough to overlap, so the contributions of many cells add together. Spikes are so brief that they mostly fail to line up, unless your electrode is right next to the cell.
+[[/quiz]]
+=== refs ===
+azevedo2009: The count of 86 billion neurons and 85 billion other cells.
+openstax: Basic anatomy, the sodium–potassium pump, the sequence of a spike, and multiple sclerosis. A free, readable textbook.
+pakkenberg2003: The estimate of 0.15 × 10¹⁵ synapses in the human neocortex.
+herculano2011: The brain’s share of body mass and energy.
+howarth2012: How the cortex spends its signaling energy. It revises an influential 2001 estimate that put spikes much higher.
+mao2024: The 80/20 split between excitatory and inhibitory cortical neurons.
+gerstner: Ion concentrations and the integrate-and-fire model. Free online, with exercises. The best next step if you liked the equations.
+goldman1943: Origin of the equation behind [[sim:ghk]].
+hodgkinkatz1949: Showed that sodium drives the spike, and gave the voltage equation its modern form.
+byrne: Resting potential range, spike size, channel blockers, synaptic delay and the size of single inputs (chapters 1, 2 and 6).
+hh1952: The four equations, and the constants in [[sim:hh]].
+nobel1963: The prize, shared with John Eccles.
+budd2012: A clear statement of how speed scales with diameter in bare and myelinated axons.
+waxman1980: Why speed is nearly proportional to diameter in myelinated fibers.
+hursh1939: The original measurements behind the 6 m/s per µm rule, made in cats.
+firmin2014: Uses the same factor for the brain’s own axons, and reports speeds of 5 to 94 m/s in the macaque.
+gasser1950: Speeds of unmyelinated skin nerve fibers: 0.7 to 2.3 m/s, mostly around 1.2.
+song2000: Balanced excitation and inhibition, irregular firing, and the timing curve used in [[sim:stdp]].
+blisslomo1973: The first full report of long-term potentiation. Fifteen of 18 rabbits showed it.
+bipoo1998: The 20 ms windows for strengthening and weakening.
+buzsaki2012: What makes up the voltage outside cells. We lean on this review again in [[ch:recording]].
+hartline1967: Hartline’s own account of his start at Penn.
+=== more ===
+schwiening2012: A short, very readable history of how Hodgkin and Huxley did it.
+izhikevich2003: Two equations that can imitate about twenty kinds of real neuron. A good weekend coding project.
+henley: A second free textbook, with short videos for every topic on this page.
+neuron: The code our spike simulation was checked against.

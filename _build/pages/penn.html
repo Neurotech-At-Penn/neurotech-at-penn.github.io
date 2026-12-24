@@ -1,0 +1,123 @@
+title: Neuro at Penn
+description: A student field guide to neuroscience and neurotechnology at the University of Pennsylvania — research centers, labs, programs, and how undergraduates can get involved in research.
+header: dark
+---
+<section class="page-hero page-hero--ink">
+  <div class="wrap">
+    <span class="kicker">Neuro at Penn</span>
+    <h1 data-split>A field guide to the <em>brain</em> on campus.</h1>
+    <p class="lede reveal">Penn is one of the densest places in the world for brain research: neuroengineers, theorists, clinicians and cognitive scientists, often in buildings a few minutes apart. Here's who's doing what, and how a student can get involved.</p>
+    <div class="btn-row u-mt-l reveal">
+      <a class="btn btn--aqua" href="#directory">Browse the directory <span class="arr">→</span></a>
+      <a class="btn btn--ghost" href="#get-in">How to join a lab</a>
+    </div>
+  </div>
+  <svg class="trace-deco" data-trace="penn" aria-hidden="true"></svg>
+</section>
+
+<section class="section section--tight section--paper2">
+  <div class="wrap">
+    <div class="grid grid-3 reveal-stagger">
+      <div><span class="kicker">Neural interfaces</span><p class="u-mt-s">Devices that record from and stimulate the nervous system, from intracranial EEG for epilepsy to sensory neuroprosthetics and living, engineered tissue.</p></div>
+      <div><span class="kicker">Computation &amp; theory</span><p class="u-mt-s">Machine learning, causal inference and network science applied to neural data, and the math of how brains compute.</p></div>
+      <div><span class="kicker">Mind, modulation &amp; repair</span><p class="u-mt-s">Decision-making and cognition, brain stimulation, and research into neurodegeneration and brain injury.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="directory">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Directory</span><h2>Centers, labs &amp; programs.</h2></div>
+      <p class="lede">A starting point, not a complete list: Penn has hundreds of neuroscience faculty. Showing <span id="labs-shown">all</span> of <span data-lab-count>14</span>.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by theme">
+      <button class="chip" data-lab-filter data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-lab-filter data-filter="interfaces" aria-pressed="false">Neural interfaces</button>
+      <button class="chip" data-lab-filter data-filter="computation" aria-pressed="false">Computation</button>
+      <button class="chip" data-lab-filter data-filter="modulation" aria-pressed="false">Neuromodulation</button>
+      <button class="chip" data-lab-filter data-filter="cognition" aria-pressed="false">Mind &amp; behavior</button>
+      <button class="chip" data-lab-filter data-filter="disease" aria-pressed="false">Disease &amp; repair</button>
+      <button class="chip" data-lab-filter data-filter="training" aria-pressed="false">Training</button>
+      <label class="visually-hidden" for="lab-search">Search labs</label>
+      <input class="search" id="lab-search" type="search" placeholder="Search: epilepsy, ML, TMS…">
+    </div>
+    <div id="labs-list" data-render="labs" style="border-top:1px solid var(--line-strong)"></div>
+    <p class="empty" id="labs-empty">No matches. Try a broader word, or tell us what we're missing.</p>
+    <p class="note u-mt-l">Descriptions are written by Neurotech@Penn students from each group's public website (last checked December 2026) and aren't endorsed by the labs. Spot an error, or run a lab that should be here? Message us on <a class="link" data-link="linkedin" href="join.html">LinkedIn</a>.</p>
+  </div>
+</section>
+
+<section class="section section--ink" id="get-in">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Field guide</span><h2>How to get into a lab.</h2></div>
+      <p class="lede">The process is less mysterious than it looks. Here it is in four steps.</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="timeline">
+          <div class="tl" style="border-color:rgba(240,238,233,.14)"><span class="when" style="color:var(--aqua)">01 · Read</span><div><h3>Pick three labs, not thirty.</h3><p style="color:rgba(240,238,233,.7)">Read each lab's website and skim one recent paper (the abstract, the figures and the discussion are enough). Note one specific thing that excited you.</p></div></div>
+          <div class="tl" style="border-color:rgba(240,238,233,.14)"><span class="when" style="color:var(--aqua)">02 · Write</span><div><h3>Send a short, specific email.</h3><p style="color:rgba(240,238,233,.7)">Five sentences beats five paragraphs. Attach a one-page résumé. If the lab lists a lab manager or undergraduate coordinator, write to them.</p></div></div>
+          <div class="tl" style="border-color:rgba(240,238,233,.14)"><span class="when" style="color:var(--aqua)">03 · Ask around</span><div><h3>Talk to the grad students.</h3><p style="color:rgba(240,238,233,.7)">PhD students and postdocs often supervise undergrads day to day. Seminars are the easiest way to meet them, and so are our meetings.</p></div></div>
+          <div class="tl" style="border-color:rgba(240,238,233,.14)"><span class="when" style="color:var(--aqua)">04 · Follow up</span><div><h3>Wait ten days, then nudge once.</h3><p style="color:rgba(240,238,233,.7)">Faculty inboxes are brutal. A polite follow-up is normal, not annoying. Silence usually means busy, not no.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="background:rgba(240,238,233,.04);position:sticky;top:110px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <span class="kicker">Email template</span>
+            <button class="btn-sm" data-copy="#email-template" style="border-color:rgba(240,238,233,.3)">Copy</button>
+          </div>
+<pre id="email-template" class="mono" style="white-space:pre-wrap;font-size:13.5px;line-height:1.7;color:rgba(240,238,233,.85)">Subject: Undergraduate interested in [specific topic] in your lab
+
+Dear Dr. [Name],
+
+I'm a [year] studying [major] at Penn. I read your [year] paper on [topic], and I was especially interested in [one specific finding or method].
+
+I'd love to contribute to work like this. I have experience with [one or two relevant skills, e.g. Python, a lab course, an EEG project with Neurotech@Penn] and can commit [X] hours a week starting [semester].
+
+Would you or someone in your lab have time for a short conversation about possible undergraduate positions? My résumé is attached.
+
+Thank you,
+[Name]</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Programs &amp; funding</span><h2>Useful doors to know about.</h2></div>
+    </div>
+    <div class="grid grid-2">
+      <div>
+        <h3 class="mono res-group">Research &amp; funding</h3>
+        <a class="resource" href="https://curf.upenn.edu/undergraduate-research/research-directory" target="_blank" rel="noopener"><h4>CURF Research Directory</h4><span class="r-type">Year-round</span><p>Faculty who've said they're open to talking with undergraduates about research. Start here.</p></a>
+        <a class="resource" href="https://www.curf.upenn.edu/purm" target="_blank" rel="noopener"><h4>PURM</h4><span class="r-type">Summer · 1st &amp; 2nd years</span><p>Penn Undergraduate Research Mentoring: a funded summer in a faculty member's lab for first- and second-year students.</p></a>
+        <a class="resource" href="https://mindcore.sas.upenn.edu/research/summer/" target="_blank" rel="noopener"><h4>MindCORE Summer Research Fellowship</h4><span class="r-type">Summer</span><p>Funded summer research on the mind and brain through MindCORE.</p></a>
+        <a class="resource" href="https://cni.upenn.edu/" target="_blank" rel="noopener"><h4>CNI &amp; MindCORE seminars</h4><span class="r-type">Weekly</span><p>Free talks from Penn and visiting researchers. The easiest way to hear what labs are working on.</p></a>
+      </div>
+      <div>
+        <h3 class="mono res-group">Study the brain</h3>
+        <a class="resource" href="https://catalog.upenn.edu/undergraduate/programs/neuroscience-ba/" target="_blank" rel="noopener"><h4>Neuroscience (BA)</h4><span class="r-type">The College</span><p>The interdisciplinary neuroscience major, formerly Biological Basis of Behavior (BBB). There's a minor, too.</p></a>
+        <a class="resource" href="https://mindcore.sas.upenn.edu" target="_blank" rel="noopener"><h4>Cognitive Science</h4><span class="r-type">The College</span><p>Mind and brain through psychology, linguistics, computation and philosophy, housed with MindCORE.</p></a>
+        <a class="resource" href="https://be.seas.upenn.edu/" target="_blank" rel="noopener"><h4>Bioengineering</h4><span class="r-type">Penn Engineering</span><p>Home to many of Penn's neuroengineering faculty and a natural route into neural interfaces.</p></a>
+        <a class="resource" href="https://www.med.upenn.edu/ngg/" target="_blank" rel="noopener"><h4>Neuroscience Graduate Group</h4><span class="r-type">PhD</span><p>Penn's neuroscience PhD program. Good to know if grad school is on your horizon.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <svg class="cta-trace" data-trace="penn-cta" data-color="#011f5b" aria-hidden="true"></svg>
+      <h2>Ask somebody who works there.</h2>
+      <p>Some of us are in these labs every day, and the people who give talks at our meetings usually are too. Come and ask how they got in.</p>
+      <div class="btn-row"><a class="btn" href="events.html">See events <span class="arr">→</span></a><a class="btn btn--ghost" href="about.html#board">Meet the board</a></div>
+    </div>
+  </div>
+</section>

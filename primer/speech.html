@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decoding speech · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="Speech neuroprostheses in depth, hands on: articulators and phonemes, CTC, Viterbi search, language model weight, word error rate, noise controls, streaming, inner speech, and a lab that decodes a play.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/speech.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Decoding speech · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="Speech neuroprostheses in depth, hands on: articulators and phonemes, CTC, Viterbi search, language model weight, word error rate, noise controls, streaming, inner speech, and a lab that decodes a play.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/speech.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="speech" data-part="decode" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="speech">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span><a href="index.html#deep-end">The deep end</a><span>/</span>Chapter D2<span>/</span>Decoding speech</p>
+      <h1 data-split>From cortex to <em>sentences.</em></h1>
+      <p class="lede reveal">Electrodes in speech cortex read a mouth, not words. Here is how its movements become sentences, how much of each sentence a language model wrote, and how to find out.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 25 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-phones">3 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="machine-learning.html">Machine learning</a> · <a href="bci.html">Brain–computer interfaces</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">15 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="speech"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#mouth"><span>D2.1</span>It reads a mouth</a></li><li><a href="#time"><span>D2.2</span>Letters without timestamps</a></li><li><a href="#prior"><span>D2.3</span>The other author</a></li><li><a href="#noise"><span>D2.4</span>Feed it nothing</a></li><li><a href="#now"><span>D2.5</span>Now, or right</a></li><li><a href="#inner"><span>D2.6</span>The voice you didn’t mean to use</a></li><li><a href="#paper"><span>D2.7</span>One paper, closely</a></li><li><a href="#lab"><span>D2.8</span>Lab: decode a play</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">In 2021, a man who hadn’t been able to speak for more than 15 years tried to say short sentences while a computer read his speech cortex. It had 50 words to choose from. Going by the brain signals alone, it got about six words in ten wrong. With a language model helping, it was about one in four.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup></p>
+
+<p>Nothing in his brain had changed between those two numbers. Some words were on the screen because his cortex said so, and some because a model of English expected them there. Could you tell which? In this chapter you take a speech decoder apart until you can, word by word. Then you feed it pure noise and watch it write sentences anyway. It builds on <a href="machine-learning.html">Chapter&nbsp;6</a> and <a href="bci.html">Chapter&nbsp;7</a>.</p>
+
+<h2 id="mouth"><span class="sec-n">D2.1</span>It reads a mouth</h2>
+<p>The strip of cortex under these implants doesn’t hold words. It moves a mouth. Lips, jaw, tongue and larynx each have their own region there, the regions overlap, and different speech sounds show up as different patterns across all of them.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup> Single electrodes follow whole movements, such as the tongue going up to close the mouth and coming back, and each movement is colored by the ones before and after it.⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> You can see that last part in a mirror. Say “stay”, then “stew”. In “stew”, your lips probably start to round during the s.</p>
+<p>So a sound is a combination. Close your lips and stop the air, and that’s a p. Do the same with your voice on, and it’s a b. Let the air out through your nose as well, and it’s an m. Sounds like these, the ones that tell words apart, are called <a class="term" href="glossary.html#phoneme" data-term="phoneme">phonemes</a>. The dictionary we use below spells American English with 39 of them.</p>
+<p>Write the mouth position for sound <math alttext="s"><mrow><mi>s</mi></mrow></math> as a list of numbers, <span class="nb"><math alttext="f_s"><mrow><msub><mi>f</mi><mi>s</mi></msub></mrow></math>.</span> The electrodes give you a noisy version <math alttext="x"><mrow><mi>x</mi></mrow></math> of whatever the person is attempting. How well does each sound explain it?</p>
+<div class="eq"><math display="block" alttext="\log p(x \mid s) = -\frac{N}{2\sigma^2}\,\left\| x - f_s \right\|^2 + \text{const}"><mrow><mi>log</mi><mspace width="0.167em"/><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo>∣</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mfrac><mi>N</mi><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.167em"/><msup><mrow><mo>‖</mo><mi>x</mi><mo>−</mo><msub><mi>f</mi><mi>s</mi></msub><mo>‖</mo></mrow><mn>2</mn></msup><mo>+</mo><mtext>const</mtext></mrow></math><p class="where"><math alttext="N"><mrow><mi>N</mi></mrow></math> is the number of electrodes, <math alttext="\sigma"><mrow><mi>σ</mi></mrow></math> the noise of a single one, and <math alttext="\left\| x - f_s \right\|"><mrow><mrow><mo>‖</mo><mi>x</mi><mo>−</mo><msub><mi>f</mi><mi>s</mi></msub><mo>‖</mo></mrow></mrow></math> the distance between what you measured and what sound <math alttext="s"><mrow><mi>s</mi></mrow></math> should look like</p></div>
+<p>Two things follow. Sounds made with nearly the same mouth get mixed up, whichever decoder you use. And every electrode you add pushes all the sounds further apart.</p>
+
+<figure class="bench" id="sim-phones" data-sim="phones" aria-labelledby="sim-phones-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D2.1</span>
+<h3 id="sim-phones-t">A mouth, read from cortex</h3><div class="bench-tools"></div>
+<p class="bench-intro">You see what the mouth would do if it could, what the electrodes pick up, and, in the lower picture, how likely the decoder finds each sound at each moment. Drag there to stop time.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="pair">Drag to a moment when the decoder hesitates between two sounds. What do they have in common?</li>
+<li data-task="few">Take electrodes away until half of the sounds are wrong. What kind of mistakes are left?</li>
+<li data-task="twin">Choose “good day” and let them say it again. How many d’s does the decoder report?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Each of the 39 sounds is a set of 13 numbers that we wrote down by hand from how the sound is made: lips closed, tongue tip up, voice on, and so on. Gliding vowels such as “eye” get one blurred position. A sound lasts two to five steps of 80 ms. Every electrode hears its own random mixture of the 13 numbers, plus noise that lingers for a few steps. The decoder compares each step with its neighbors (the forward–backward algorithm) and knows nothing about words. The noise is set so that 128 electrodes get about one sound in five wrong, as in the study further down.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup></p>
+<p>Left out: how a network learns all this from examples, how one sound bends the next, and how signals drift from day to day.</p></div></details>
+</figure>
+
+<p>The mistakes that remain aren’t random. A t turns into a d, an “ee” into a y. The decoder of the study below fails in the same way: sounds that are made alike are the ones it confuses.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> That’s a good sign, by the way. It’s what you’d expect if the signal really comes from a mouth, and it’s hard to get by accident.</p>
+
+<h2 id="time"><span class="sec-n">D2.2</span>Letters without timestamps</h2>
+<p>In the bench, we knew when each sound began. With someone who can’t speak, nobody does. You know which sentence was on the screen and roughly when they started, and there’s no voice to line it up with. How do you train a network if you can’t tell it when it should have said what?</p>
+<p>Speech recognition solved this in 2006 with <a class="term" href="glossary.html#ctc" data-term="ctc">connectionist temporal classification</a>, or CTC.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> The network gets one extra output, a blank, which means “nothing new here”. At every step it picks a sound or the blank. To read the result, merge neighbors that are equal, then drop the blanks.</p>
+<figure class="fig ctc" role="img" aria-label="Thirteen steps: blank, g, g, blank, oo, oo, d, blank, d, d, ay, ay, blank. After merging equal neighbors and dropping blanks: g, oo, d, d, ay, good day.">
+<p>one output per step</p>
+<div class="ctc-r"><i></i><b>g</b><b>g</b><i></i><b>oo</b><b>oo</b><b>d</b><i class="on"></i><b>d</b><b>d</b><b>ay</b><b>ay</b><i></i></div>
+<p>merge equal neighbors</p>
+<div class="ctc-r"><i></i><b style="grid-column:span 2">g</b><i></i><b style="grid-column:span 2">oo</b><b>d</b><i class="on"></i><b style="grid-column:span 2">d</b><b style="grid-column:span 2">ay</b><i></i></div>
+<p>drop the blanks</p>
+<div class="ctc-r"><b style="grid-column:2/span 2">g</b><b style="grid-column:5/span 2">oo</b><b style="grid-column:7">d</b><b style="grid-column:9/span 2">d</b><b style="grid-column:11/span 2">ay</b></div>
+<figcaption>Blanks are the empty boxes. The lavender one keeps the two d’s of “good day” apart. Our bench has no blanks, so its two d’s melted into one.</figcaption>
+</figure>
+<p>Many different outputs read “good day”, and training doesn’t care which one the network uses. It adds up the probability of all of them and pushes that sum up:</p>
+<div class="eq"><math display="block" alttext="p(\ell \mid x) = \sum_{\pi \to \ell}\; \prod_{t} p(\pi_t \mid x)"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>ℓ</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>π</mi><mo>→</mo><mi>ℓ</mi></mrow></munder><mspace width="0.278em"/><munder><mo>∏</mo><mi>t</mi></munder><mi>p</mi><mo stretchy="false">(</mo><msub><mi>π</mi><mi>t</mi></msub><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math><p class="where"><math alttext="\ell"><mrow><mi>ℓ</mi></mrow></math> is the list of sounds in the sentence, <math alttext="\pi"><mrow><mi>π</mi></mrow></math> one possible output with a choice <math alttext="\pi_t"><mrow><msub><mi>π</mi><mi>t</mi></msub></mrow></math> for every step <span class="nb"><math alttext="t"><mrow><mi>t</mi></mrow></math>,</span> and <math alttext="\pi \to \ell"><mrow><mi>π</mi><mo>→</mo><mi>ℓ</mi></mrow></math> means that it reads <math alttext="\ell"><mrow><mi>ℓ</mi></mrow></math> once merged and cleaned up</p></div>
+<p>The network is free to choose its own timing, and it does. It typically answers in short spikes with long blanks in between.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> So don’t read the moment of a spike as the moment a lip moved.</p>
+
+<h2 id="prior"><span class="sec-n">D2.3</span>The other author</h2>
+<p>Now from sounds to words. A decoder like the one in 2021 looks for the sentence <math alttext="W"><mrow><mi>W</mi></mrow></math> that does best on two counts at once:</p>
+<div class="eq"><math display="block" alttext="\hat W = \argmax_{W}\, \left[\, {\log p(x \mid W)} + \lambda\, {\log P(W)} \,\right]"><mrow><mover accent="true"><mi>W</mi><mo stretchy="true">^</mo></mover><mo>=</mo><munder><mi>arg max</mi><mi>W</mi></munder><mspace width="0.167em"/><mrow><mo>[</mo><mspace width="0.167em"/><mrow class="k"><mrow><mi>log</mi><mspace width="0.167em"/><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo>∣</mo><mi>W</mi><mo stretchy="false">)</mo></mrow></mrow><mo>+</mo><mi>λ</mi><mspace width="0.167em"/><mrow class="lm"><mrow><mi>log</mi><mspace width="0.167em"/><mi>P</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo></mrow></mrow><mspace width="0.167em"/><mo>]</mo></mrow></mrow></math><p class="where">The <span class="c-k">first part</span> says how well the sentence explains the signals, the <span class="c-lm">second</span> how likely anyone is to say it. <math alttext="\lambda"><mrow><mi>λ</mi></mrow></math> sets how much the second one counts</p></div>
+<p>The first part comes from the brain. The second comes from a <a class="term" href="glossary.html#langmodel" data-term="langmodel">language model</a> that has never met the person. It has read a lot of text and knows that “very” is often followed by “good” and hardly ever by “the”. This is Bayes’ rule with a volume knob on the prior. If both parts were exactly right, <math alttext="\lambda = 1"><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow></math> would be best. They never are, so people tune it, on sentences they don’t use for anything else.</p>
+<p>The usual score is the <a class="term" href="glossary.html#wer" data-term="wer">word error rate</a>. Count the words you’d have to replace, remove or add to repair the output, and divide by the number of words in the real sentence. A decoder that talks too much can score above 100%.</p>
+
+<figure class="bench" id="sim-invent" data-sim="invent" aria-labelledby="sim-invent-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D2.2</span>
+<h3 id="sim-invent-t">Who wrote this sentence?</h3><div class="bench-tools"></div>
+<p class="bench-intro">The same kind of signals, now with a dictionary of 120 words. The two bars under a word show who argued for it, measured against its strongest rival.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="best">Turn up the language model step by step. Where are the fewest words wrong?</li>
+<li data-task="rescue">Find a word that was a tie, or worse, for the electrodes, and click on it.</li>
+<li data-task="noise">Replace the brain with noise, set the weight to ×2, and read five sentences. Would you have noticed?</li>
+<li data-task="salad">Keep the noise and turn the language model off. What gives it away now?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The dictionary has 120 everyday words with pronunciations from the CMU Pronouncing Dictionary (© Carnegie Mellon University, <a href="../assets/js/primer/cmudict-LICENSE.txt">license</a>). The language model counted which word follows which in 274 sentences we made up, mixed with how common each word is. The scores come from 40 other sentences with 206 words, so differences of a few points mean nothing. The search is a <a class="term" href="glossary.html#viterbi" data-term="viterbi">Viterbi search</a>, which finds the best of all possible chains of words. For the bars, each word competes against the best alternative for the same stretch of time. Blue is the difference in <span class="nb"><math alttext="\log p(x \mid W)"><mrow><mi>log</mi><mspace width="0.167em"/><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo>∣</mo><mi>W</mi><mo stretchy="false">)</mo></mrow></math>,</span> lavender the difference in <span class="nb"><math alttext="\lambda \log P(W)"><mrow><mi>λ</mi><mspace width="0.167em"/><mi>log</mi><mspace width="0.167em"/><mi>P</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo></mrow></math>,</span> and both are cut off at 12. The noise is as lively as real speech and has the same average.</p>
+<p>Left out: size. The big systems know a thousand times as many words and look further back than one word, which makes them better at sentences, including sentences nobody said.</p></div></details>
+</figure>
+
+<p>In our 40 sentences, the language model takes the errors from 40% down to 17%. Turn it up further and it starts to talk over the brain. And some words only ever had one author. “Right” and “write” are the same mouth, so the electrodes’ bar is exactly zero, and whichever one you see, the person had no say in it.</p>
+
+<h2 id="noise"><span class="sec-n">D2.4</span>Feed it nothing</h2>
+<p>At ×2, noise gave us “It was a good morning” and “Can you bring my book?” That isn’t a bug in a small model. The search returns the best sentence, and there’s always a best sentence.</p>
+<p>In 2024, a group went back to earlier studies that had turned the EEG of people reading into text. They trained and tested the same models on EEG and on random noise. Noise did about as well, sometimes better. Two habits had hidden this. During testing, the models were often handed the correct previous words before they had to guess the next one, which is called <a class="term" href="glossary.html#teacherforcing" data-term="teacherforcing">teacher forcing</a>. And no one had reported a score for noise.⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup></p>
+<div class="call call--trap"><b class="call-t">The trap: fluent means decoded</b><p>A fluent sentence tells you that a language model works. It tells you nothing about the brain. Before you believe a speech decoder, your own included, ask for three numbers:</p>
+<ul><li>the errors with the language model turned off</li><li>the errors when noise, or recordings paired with the wrong sentences, goes through the whole pipeline</li><li>the errors with a vocabulary as large as the one people actually need</li></ul>
+<p>The 2021 team printed the first two. Sentences drawn at random from their language model got 92% of the words wrong, and their decoder got 26% wrong.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup> The gap between those two numbers is the evidence.</p></div>
+
+<h2 id="now"><span class="sec-n">D2.5</span>Now, or right</h2>
+<p>Conversation is fast. Between one person finishing and the next one starting, there are often less than 0.3 seconds,⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> and in ten languages from around the world the average stayed within a quarter of a second of the overall mean.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup> A decoder that waits for the end of the sentence misses that moment every time.</p>
+<p>So why not say each word right away? Because later sounds change what the earlier ones probably were. The best chain of words so far may not be part of the best chain two sounds later, and what has been said out loud can’t be taken back. The usual way out is a short wait: say a word once it has been over for a while and is still in the best chain.</p>
+
+<figure class="bench" id="sim-lag" data-sim="lag" aria-labelledby="sim-lag-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim D2.3</span>
+<h3 id="sim-lag-t">Say it now, or say it right</h3><div class="bench-tools"></div>
+<p class="bench-intro">Above, the words as the person tries to say them. Below, the words as they come out. The slanted lines are the wait.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="zero">Set the wait to zero. Which words go wrong first, the short ones or the long ones?</li>
+<li data-task="knee">With 48 electrodes, find the shortest wait that costs at most two words in a hundred.</li>
+<li data-task="buy">Now use 128 electrodes. How short can the wait be?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The decoder from the second bench, with its language model at ×1.5. At every 80 ms step it looks at the best chain of words so far and says every word that ended at least one waiting time ago. Nothing is ever taken back. The curve comes from 40 sentences, so it wobbles by a few points.</p>
+<p>Left out: the time a computer needs to think and a loudspeaker needs to make a sound, and all the cues a listener gets from a face that is clearly about to speak.</p></div></details>
+</figure>
+
+<p>Real systems have picked different spots on this curve. In 2025, one team decoded surface recordings in steps of 80 ms. In offline tests, its voice reached 47 words a minute, against 25 for a version that waited for the whole sentence.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup> Another team went all the way to zero and skipped words altogether. Their decoder turns activity straight into sound within 10 ms, with no vocabulary and no language model.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup></p>
+<p>Who fixes the mistakes then? The listener. Given six written sentences, people picked the one they had just heard 94% of the time. Asked to write down what they heard with no help, they got a median of 44% of the words wrong. For what is left of the man’s own voice, it was 96%.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> The language model hadn’t gone away. It had moved into the listener’s head.</p>
+
+<h2 id="inner"><span class="sec-n">D2.6</span>The voice you didn’t mean to use</h2>
+<p>All of this asks people to try to speak, which is tiring. Could they just think the words? In a 2025 study with four participants, inner speech looked like a weaker copy of attempted speech in motor cortex. Three of them had sentences decoded that way, with 14% to 33% of the words wrong from a list of 50.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup></p>
+<p>If you can use inner speech, you can also leak it. The same team checked. While people counted shapes on a screen or kept a sequence in mind, without being told to talk to themselves, some of what went through their heads could be decoded. Free thoughts mostly came out as gibberish.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> So they tested two locks. A decoder for attempted speech can be trained to treat inner speech as silence. And a decoder for inner speech can stay off until it hears a password that nobody thinks by accident. Theirs was “chittychittybangbang”, and in tests with one participant it was recognized correctly 98.75% of the time.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> Both exist because somebody asked early enough. <a href="people.html">Chapter&nbsp;10</a> has more questions of that kind.</p>
+
+<h2 id="paper"><span class="sec-n">D2.7</span>One paper, closely</h2>
+<p class="paper-ref">Willett FR, Kunz EM, Fan C, et al. <cite>A high-performance speech neuroprosthesis.</cite> <i>Nature</i> 620:1031–⁠1036 (2023). <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">doi:10.1038/s41586-023-06377-x</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10468393/" target="_blank" rel="noopener">Free full text</a></p>
+<p>One participant with ALS, called T12, 125,000 words to choose from, and 62 words a minute.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> It’s free to read. Go through it with the three benches in mind:</p>
+<ol class="look">
+<li><b>One electrode, the whole mouth.</b> Figure 1f shows that jaw, larynx, lips and tongue are mixed within single electrodes. All of it was there in patches of 3.2 × 3.2 mm. Compare that with the neat map you’d draw after reading a textbook.</li>
+<li><b>Before the language model.</b> Figure 2d prints the raw sounds. Read them aloud before you look at the finished sentences.</li>
+<li><b>Same brain, two dictionaries.</b> Table 1 has 9.1% of words wrong with 50 words to choose from and 23.8% with 125,000. Look at the sounds, too: about one in five is wrong. Which part of the system earned the 9.1%?</li>
+<li><b>Two ways to improve, offline.</b> A better language model took 23.8% to 17.4%. Adding training data recorded closer in time took it to 11.8%. Only one of the two says anything about the brain.</li>
+<li><b>The price.</b> One participant, and 140 minutes of recording and training on each test day before the decoder was ready. Ask yourself who has that kind of time, and who helps them.</li>
+</ol>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>The sentences T12 practiced were picked at random from Switchboard,⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> a collection of 2,438 American phone calls recorded in 1990.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup> Penn’s Linguistic Data Consortium looks after it, along with many other collections. It was founded in 1992 to end what it calls a “critical data shortage” in research on language technology.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup> If you need speech or text for a project, ask there first.</p></div>
+
+<h2 id="lab"><span class="sec-n">D2.8</span>Lab: decode a play</h2>
+<p>Our script does what the second bench does, at a more serious size. Someone tries to say lines from <i>The Importance of Being Earnest</i>. The dictionary holds the 800 most common words of the play. The language model has read the rest of it, about 2,100 lines, but not the 40 lines it’s tested on. The brain is simulated. The text and the pronunciations are real.</p>
+<p><a class="get" href="../assets/labs/speech.py" download>speech.py <small>Python with NumPy, downloads 4 MB of text and pronunciations</small></a></p>
+<p>Words wrong, averaged over three runs with different random numbers:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Signals</th><th scope="col">Dictionary only</th><th scope="col">Language model from the play</th><th scope="col">Language model from <i>Alice in Wonderland</i></th></tr></thead>
+<tbody>
+<tr><td>32 electrodes</td><td class="num">74%</td><td class="num">55%</td><td class="num">70%</td></tr>
+<tr><td>64 electrodes</td><td class="num">34%</td><td class="num">18%</td><td class="num">28%</td></tr>
+<tr><td>128 electrodes</td><td class="num">9%</td><td class="num">4%</td><td class="num">6%</td></tr>
+<tr><td>Pure noise</td><td class="num">102%</td><td class="num">104%</td><td class="num">not run</td></tr>
+</tbody></table></div>
+<p>The last column is the one to think about. A model that grew up on another book still knows English, so it helps. But at 64 electrodes it repairs less than half of what the right one does. Real users get a model that grew up on other people’s sentences. The further their own words are from that, their names, their dialect, their second language, the more often it will overrule them. A prior always belongs to somebody.</p>
+<p>Two things to try. Change <code>VOCABULARY</code> and see where the errors stop rising. With T12’s recordings, that was at around 1,000 words.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> Then replace <i>Alice</i> with a few thousand lines you wrote yourself, test on your own sentences, and see how much a decoder gains from knowing you.</p>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>T12’s recordings are public: 12,100 sentences, 80 GB in all, so start with the part prepared for the competition.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup> The benchmark built on them is still open. Its baseline gets 9.7% of the words wrong on 1,200 hidden sentences, and the best entry of 2024 got 5.8%.⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a></sup> Don’t aim for the top of that list. Aim for the plot from the second bench, with real recordings: errors against language model weight, once with the right recordings, once with recordings swapped between sentences, once with noise. Then write one paragraph about what the brain contributed. You’ll need PyTorch, patience, and <a href="machine-learning.html">Chapter&nbsp;6</a>.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>Speech cortex moves a mouth. Sounds that are made alike get confused, whatever the decoder.</li>
+<li>Every decoded sentence has two authors. The weight of the language model decides who wins an argument.</li>
+<li>Fluent output proves nothing about the brain. Send noise through the whole pipeline and report the score.</li>
+<li>Waiting buys accuracy, and conversation gives you about 0.3 seconds. Better signals buy both.</li>
+</ol>
+</section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>A network trained with CTC puts out: g, blank, oo, d, d, d, ay, blank. What does it say?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>“good day”</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>“goo day”</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>Nothing, since it needs a blank after every sound</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The three d’s are neighbors with no blank between them, so they merge into one. What’s left is g, oo, d, ay.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">2</span>You raise the language model’s weight. The sentences read more naturally, and the word error rate goes up. What happened?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>The electrodes got noisier</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>The score is broken, since better sentences should score better</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>The language model now overrules what the electrodes say, even when they’re right</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>The output drifts toward what people usually say. That reads well, and it’s often not what this person said.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">3</span>A headset “writes” fluent sentences while people read. The authors report scores far above zero. What do you ask for first?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>A test with more people</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>The score of the same pipeline when it’s fed noise</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>A larger language model</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Part of any such score comes from the language model alone. Only the distance to the noise score says something about the EEG.</div></fieldset>
+<fieldset class="q" data-a="a"><legend><span class="q-n">4</span>“Hear” and “here” come up in a decoded sentence. How can the system get them right?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>Only through the words around them</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>With more electrodes on the lip area</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>With a longer wait before each sound</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>They’re made with the same mouth, so no electrode can tell them apart. The neighbors can.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">5</span>Your decoder waits 0.6 seconds before each word, and users complain about the pauses. Without the wait, too many words are wrong. What improves both at once?</legend>
+<label><input type="radio" name="q5" value="a"><span class="q-l">A</span><span>A higher weight for the language model</span></label>
+<label><input type="radio" name="q5" value="b"><span class="q-l">B</span><span>A larger vocabulary</span></label>
+<label><input type="radio" name="q5" value="c"><span class="q-l">C</span><span>Better signals, for example from more electrodes</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>With clear signals, a word is settled soon after it ends, and there’s little left to wait for.</div></fieldset>
+</section>
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Moses DA, Metzger SL, Liu JR, et al. <cite>Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria.</cite> <i>New England Journal of Medicine</i> 385:217–⁠227 (2021). <a href="https://doi.org/10.1056/NEJMoa2027540" target="_blank" rel="noopener">doi:10.1056/NEJMoa2027540</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8972947/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The first sentences decoded from someone who couldn’t speak, with and without the language model. Free to read.</span></li>
+<li id="ref-2" data-n="2">Bouchard KE, Mesgarani N, Johnson K, et al. <cite>Functional organization of human sensorimotor cortex for speech articulation.</cite> <i>Nature</i> 495:327–⁠332 (2013). <a href="https://doi.org/10.1038/nature11911" target="_blank" rel="noopener">doi:10.1038/nature11911</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3606666/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The map: lips, jaw, tongue and larynx on speech cortex. Free to read.</span></li>
+<li id="ref-3" data-n="3">Chartier J, Anumanchipalli GK, Johnson K, et al. <cite>Encoding of Articulatory Kinematic Trajectories in Human Speech Sensorimotor Cortex.</cite> <i>Neuron</i> 98:1042–⁠1054.e4 (2018). <a href="https://doi.org/10.1016/j.neuron.2018.04.031" target="_blank" rel="noopener">doi:10.1016/j.neuron.2018.04.031</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5992088/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What single electrodes follow while people talk: whole movements. Free to read.</span></li>
+<li id="ref-4" data-n="4">Willett FR, Kunz EM, Fan C, et al. <cite>A high-performance speech neuroprosthesis.</cite> <i>Nature</i> 620:1031–⁠1036 (2023). <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">doi:10.1038/s41586-023-06377-x</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10468393/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The paper to read. Free to read, with the data.</span></li>
+<li id="ref-5" data-n="5">Graves A, Fernández S, Gomez F, et al. <cite>Connectionist temporal classification.</cite> <i>Proceedings of the 23rd international conference on Machine learning - ICML '06</i> (2006). <a href="https://doi.org/10.1145/1143844.1143891" target="_blank" rel="noopener">doi:10.1145/1143844.1143891</a><span class="ref-note">How to train on a sequence when nobody knows the timing. Free on the first author’s page.</span></li>
+<li id="ref-6" data-n="6">Jo H, Yang Y, Han J, et al. <cite>Are EEG-to-Text Models Working?</cite> <i>arXiv</i> (2024). <a href="https://arxiv.org/abs/2405.06459" target="_blank" rel="noopener">arxiv.org/abs/2405.06459</a><span class="ref-note">EEG-to-text models, tested on noise. Short and free to read.</span></li>
+<li id="ref-7" data-n="7">Meyer AS. <cite>Timing in Conversation.</cite> <i>Journal of Cognition</i> 6:20 (2023). <a href="https://doi.org/10.5334/joc.268" target="_blank" rel="noopener">doi:10.5334/joc.268</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10077995/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">A short review of how fast we take turns. Free to read.</span></li>
+<li id="ref-8" data-n="8">Stivers T, Enfield NJ, Brown P, et al. <cite>Universals and cultural variation in turn-taking in conversation.</cite> <i>Proceedings of the National Academy of Sciences</i> 106:10587–⁠10592 (2009). <a href="https://doi.org/10.1073/pnas.0903616106" target="_blank" rel="noopener">doi:10.1073/pnas.0903616106</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The same question in ten languages. Free to read.</span></li>
+<li id="ref-9" data-n="9">Littlejohn KT, Cho CJ, Liu JR, et al. <cite>A streaming brain-to-voice neuroprosthesis to restore naturalistic communication.</cite> <i>Nature Neuroscience</i> 28:902–⁠912 (2025). <a href="https://doi.org/10.1038/s41593-025-01905-6" target="_blank" rel="noopener">doi:10.1038/s41593-025-01905-6</a><span class="ref-note">Streaming speech from the brain’s surface. One participant.</span></li>
+<li id="ref-10" data-n="10">Wairagkar M, Card NS, Singer-Clark T, et al. <cite>An instantaneous voice-synthesis neuroprosthesis.</cite> <i>Nature</i> 644:145–⁠152 (2025). <a href="https://doi.org/10.1038/s41586-025-09127-3" target="_blank" rel="noopener">doi:10.1038/s41586-025-09127-3</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12369848/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">From brain to sound without words in between. One participant. Free as an author manuscript.</span></li>
+<li id="ref-11" data-n="11">Kunz EM, Abramovich Krasa B, Kamdar F, et al. <cite>Inner speech in motor cortex and implications for speech neuroprostheses.</cite> <i>Cell</i> 188:4658–⁠4673.e17 (2025). <a href="https://doi.org/10.1016/j.cell.2025.06.015" target="_blank" rel="noopener">doi:10.1016/j.cell.2025.06.015</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12360486/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What inner speech looks like in motor cortex, and how to keep it private. Four participants. Free to read.</span></li>
+<li id="ref-12" data-n="12">Graff D, Bird S. <cite>Many Uses, Many Annotations for Large Speech Corpora: Switchboard and TDT as Case Studies.</cite> <i>arXiv</i> (2000). <a href="https://arxiv.org/abs/cs/0007024" target="_blank" rel="noopener">arxiv.org/abs/cs/0007024</a><span class="ref-note">Two people from Penn’s data consortium on what happens to a collection once everybody uses it. Free to read.</span></li>
+<li id="ref-13" data-n="13">Linguistic Data Consortium. <cite>About LDC.</cite> <a href="https://www.ldc.upenn.edu/about" target="_blank" rel="noopener">ldc.upenn.edu/about</a><span class="ref-note">Where to ask for speech and text.</span></li>
+<li id="ref-14" data-n="14">Willett F, Kunz E, Fan C. <cite>Data for: A high-performance speech neuroprosthesis.</cite> <i>Dryad</i> (2023). <a href="https://datadryad.org/stash/dataset/doi:10.5061/dryad.x69p8czpq" target="_blank" rel="noopener">datadryad.org/stash/dataset/doi:10.5061/dryad.x69p8czpq</a><span class="ref-note">Everything recorded for the 2023 paper, free to use.</span></li>
+<li id="ref-15" data-n="15">Willett FR, Li J, Le T, et al. <cite>Brain-to-Text Benchmark ’24: Lessons Learned.</cite> <i>arXiv</i> (2024). <a href="https://arxiv.org/abs/2412.17227" target="_blank" rel="noopener">arxiv.org/abs/2412.17227</a><span class="ref-note">What a competition on these recordings taught the teams that entered. Free to read.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="colearning.html"><span class="mono">← Chapter D1</span><b>Two learners</b></a>
+<a class="ch-fwd" href="connections.html" data-part="pickup"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="connections"></canvas></div><span><span class="mono">Next · Chapter D3</span><b>Linked, or <em>leaking?</em></b><small>Why two electrodes can agree when no two brain areas are talking, and what it takes to show that one drives the other.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"phoneme": {"t": "Phoneme", "d": "One of the sounds that tell words apart, like the p and b in “pat” and “bat”. The dictionary we use counts 39 of them in American English."}, "ctc": {"t": "Connectionist temporal classification (CTC)", "d": "A way to train a network on sequences when nobody knows the timing. It adds a blank to the possible answers, and every output counts that reads correctly once repeats are merged and blanks dropped."}, "langmodel": {"t": "Language model", "d": "A program that says how likely a word is, given the words around it. It learned that from text, not from the person who is speaking."}, "wer": {"t": "Word error rate", "d": "The number of words to replace, remove or add until the output is right, divided by the number of words in the true sentence. It can go above 100%."}, "viterbi": {"t": "Viterbi search", "d": "A way to find the single best path through a chain of hidden steps without trying all of them. At each step it only keeps the best way to get to every state."}, "teacherforcing": {"t": "Teacher forcing", "d": "Giving a model the correct previous words while it predicts the next one. That’s fine in training. In a test, it hides how badly the model does by itself."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/speech.js"></script>
+</body>
+</html>

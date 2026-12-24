@@ -1,0 +1,192 @@
+lede: Recording listens. Stimulation answers. Here is how a current outside a neuron makes it fire, how to do that without harm, and what it has done for people so far.
+description: How electrical, magnetic, ultrasonic and optical stimulation of the nervous system works, hands on: strength and duration, charge limits, cochlear implants, adaptive deep brain stimulation, and why not to try it at home.
+---
+<p class="lead">One of the most successful neural interfaces doesn’t read the brain at all. It writes. By December 2019, about 736,900 cochlear implants had been fitted around the world,[[c:nidcd]] each one turning sound into small currents that a nerve can understand.</p>
+
+<p>Everything in this chapter puts energy into living tissue, so it comes with a different standard from the rest of the course. A bad recording wastes an afternoon. A bad pulse can injure someone. We’ll build the ideas with simulations, and with simulations only. Nothing here is medical advice. If you’re thinking about a treatment for yourself or someone else, that’s a conversation for a doctor.</p>
+
+<h2 id="fire">Making a neuron fire from outside</h2>
+<p>A neuron fires when the voltage across its membrane rises far enough ([[ch:neurons]]). An electrode outside the cell can’t reach the inside, but it can change the voltage <em>outside</em>, and that’s half of the difference.</p>
+<p>Now think of a long fiber passing by. If the outside voltage changed by the same amount everywhere, nothing much would happen, since no current would flow along the fiber. What counts is how the voltage <em>varies</em> along it.[[c:ranck1975,rattay1986]] Close to a small electrode it varies a lot. A negative electrode pulls the stretch right beneath it toward firing and pushes the stretches on either side away from it. A positive electrode does the reverse, which is why it usually takes less current to fire a passing fiber with a negative one.[[c:ranck1975]]</p>
+
+<figure class="bench" data-sim="strength" data-title="Hard, or long?" data-tag="A myelinated fiber and an electrode, solved in time and space">
+<p class="intro">Send a pulse and watch the voltage along the fiber, slowed down more than a thousand times. Or tap anywhere on the plot below to try that combination of width and current.</p>
+<ol class="try">
+<li data-task="edge">At a width of 100 µs, find the weakest pulse that still fires the fiber.</li>
+<li data-task="cheap">Fire it with as little charge as you can. Are long weak pulses cheaper, or short strong ones?</li>
+<li data-task="chron">Show the curve. Fire the fiber at the width where it needs twice the current of a very long pulse.</li>
+<li data-task="anode">Make the electrode positive and fire the fiber anyway.</li>
+</ol>
+<div class="model">
+<p>Forty-one bare patches of membrane, 1 mm apart, joined by perfectly insulated stretches, as in McNeal’s classic model.[[c:mcneal1976]] Each patch uses the Hodgkin–Huxley equations from Chapter 1, sped up to 27 °C as others have done for the auditory nerve,[[c:rattay2013]] with ten times as many channels per area. The tissue is uniform and the electrode is a point. The numbers are in a realistic range, but don’t take them as settings for anything.</p>
+</div>
+</figure>
+
+<p>You’ve just measured a <b>strength–duration curve</b>. Two numbers describe it. The current that a very long pulse needs is the [[t:rheobase|rheobase]]. The width at which you need twice that is the [[t:chronaxie|chronaxie]]. Most insulated fibers in the brain have chronaxies of 50 to 100 µs. When gray matter is stimulated, it’s often 200 to 700 µs, and it isn’t clear what exactly is responding.[[c:ranck1975]]</p>
+<p>That last part is worth keeping in mind. An electrode doesn’t switch on “a spot”. It fires whatever fibers happen to pass by, and those may belong to cells far away. Their spikes also run in both directions, including the wrong one.</p>
+
+<h2 id="harm">Without doing harm</h2>
+<p>Metal carries current with electrons, tissue carries it with ions. Where they meet, a pulse can do one of two things. It can pile up charge on the surface, which can be taken back. Or it can drive a chemical reaction, which may not be reversible.[[c:merrill2005]] Push too far and water itself breaks down. The surroundings turn acidic or alkaline, gas forms, and the electrode can dissolve.[[c:cogan2016]]</p>
+<p>So nearly all stimulators send a second phase, the mirror image of the first, that takes the charge back. This is [[t:charge-balance|charge balance]]. It’s necessary, and it’s not enough. Cells can also be harmed by being driven too hard, and with common electrode materials that seems to happen first.[[c:cogan2016]]</p>
+
+<figure class="bench" data-sim="shannon" data-title="A budget for charge" data-tag="Charge, charge density, and the zone where damage has been reported">
+<p class="intro">The dot is your stimulator. It starts near a deep brain electrode’s size. The red band comes from animal experiments that are more than 30 years old.</p>
+<ol class="try">
+<li data-task="cross">Keep the current and shrink the electrode until you’ve gone too far.</li>
+<li data-task="climb">Take away the mirror image and watch the voltage on the metal.</li>
+<li data-task="tiny">Set up a 50 µm electrode that delivers 20 µA without passing 4 nC per phase.</li>
+</ol>
+<div class="model">
+<p>The red lines are Shannon’s rule, log D = k − log Q, for k between 1.5 and 2.[[c:shannon1992,cogan2016]] The electrode is a flat disk. For the voltage we assumed that the metal can take 50 µC/cm² before water breaks down and that it leaks slowly; real values depend on the material and are lower in tissue than in salt water.[[c:cogan2016]] This is a teaching picture. It can’t tell you whether a device is safe.</p>
+</div>
+</figure>
+
+<p>The rule behind the red band is Shannon’s equation.[[c:shannon1992]] It’s simple and still widely used, and it’s easy to forget how little it rests on: flat platinum disks on the surface of the brain, one pulse width and one pulse rate. It leaves out how often you pulse and for how long. For tiny electrodes it fails altogether. There, damage has been seen at around 4 nC per phase, far below the line, and the authors of that number warn against reading too much into it as well.[[c:cogan2016]] For brain electrodes of the usual size, 30 µC/cm² is the commonly recommended limit.[[c:cogan2016]]</p>
+
+<h2 id="hear">Hearing through a handful of channels</h2>
+<p>In the inner ear, position stands for pitch. High notes excite one end of the cochlea and low notes the other. A [[t:cochlear-implant|cochlear implant]] uses that map. It splits sound into frequency bands, measures how loud each one is from moment to moment, and drives one electrode per band.</p>
+<p>That sounds like far too little. A healthy ear has thousands of hair cells, and here are a dozen or two contacts. In 1995, a group tested how little is enough. They kept only the loudness of a few bands and filled them with noise. Listeners understood speech well with just three.[[c:shannonrv1995]] You can try it yourself.</p>
+
+<figure class="bench" data-sim="vocoder" data-title="Three channels of speech" data-tag="A noise vocoder: roughly what reaches the nerve, for ears that still work (sound on)">
+<p class="intro">Play the sentence through the implant, then pick what you heard. The volume starts low. Headphones help.</p>
+<ol class="try">
+<li data-task="one">Listen through a single channel. What’s left of the voice?</li>
+<li data-task="few">Get three sentences right with four channels or fewer.</li>
+<li data-task="tune">Switch to the tune. Try it with 4 channels, then with 16 or more.</li>
+</ol>
+<div class="model">
+<p>The sound is split into bands between 100 and 3,700 Hz. In each, the slow changes in loudness (up to 50 Hz) are kept and everything else is replaced by noise. A real implant sends pulses to electrodes whose currents overlap, often at a different place in the cochlea than the ear expects, and people need months to get used to it. Picking from four sentences is also much easier than understanding a conversation. The speech comes from the <a href="https://www.voiptroubleshooter.com/open_speech/index.html" rel="noopener">Open Speech Repository</a>. The tune is Beethoven’s.</p>
+</div>
+</figure>
+
+<p>Your brain did most of that work. Once you knew a sentence, you probably couldn’t un-hear it. People with implants rely on the same talent. In quiet, the average user follows a predictable conversation with relative ease. In a noisy workplace, the same person has a great deal of trouble.[[c:wilson2008]]</p>
+<p>The tune shows why music is harder. The slow ups and downs of each band carry most of speech, while melody lives in the fast fine structure underneath,[[c:smith2002]] and that is what gets thrown away.</p>
+
+<h2 id="deep">A stimulator that listens</h2>
+<p>In [[t:dbs|deep brain stimulation]], a thin lead sits in a small region deep in the brain and pulses around the clock. In a trial with 156 people with advanced Parkinson’s disease, it improved quality of life and movement more than medication alone over six months. It’s still brain surgery. Serious side effects were more common too, 13% against 4%, and one person died of bleeding in the brain.[[c:deuschl2006]]</p>
+<p>But the brain it stimulates changes from second to second. In people with Parkinson’s, the same lead can pick up a beta rhythm that comes in bursts, and long bursts go along with worse movement.[[c:tinkhauser2017]] So why not stimulate only when they appear?</p>
+
+<figure class="bench" data-sim="adbs" data-title="Only when needed" data-tag="Simulated beta bursts and three ways to stimulate">
+<p class="intro">Nonstop stimulation is the starting point. Let the stimulator listen instead, and find settings that keep the benefit.</p>
+<ol class="try">
+<li data-task="half">Keep three quarters of the benefit with at most half of the stimulation.</li>
+<li data-task="twitchy">Make it trigger almost all the time.</li>
+<li data-task="late">Make it react too late to be useful.</li>
+<li data-task="random">Give the same amount at random times. Does timing matter?</li>
+</ol>
+<div class="model">
+<p>Bursts arrive at random and last about half a second on average. In the model, stimulation ends a burst shortly after it switches on. In people, adaptive stimulation does cut long bursts short,[[c:tinkhauser2017]] though not this neatly. “Benefit” here only means less beta. In people, what matters is how they move and feel, and beta is an imperfect stand-in for that.</p>
+</div>
+</figure>
+
+<p>The first test in people worked much like your settings. In eight people with Parkinson’s, stimulating only when beta was high cut stimulation time by 56%. Their movement scores improved more than with nonstop stimulation, by 27% in the blinded ratings.[[c:little2013]] Later, four men used such a system over the long term in a blinded trial. The best signal turned out not to be beta but a gamma rhythm that stimulation itself had set off, and both movement and quality of life were better than with their carefully tuned regular settings.[[c:oehrn2024]] Eight people and four people are small numbers. In February 2025, the company Medtronic announced approval for an adaptive system in the US.[[c:medtronic2025]] These systems watch how strong a rhythm is. [[ch:timing]] goes one step finer and asks at which moment of the cycle a pulse should come.</p>
+
+<h2 id="more">Seizures, steps and touch</h2>
+<ul>
+<li><b>Epilepsy.</b> A device in the skull watches for the start of a seizure and answers with a short burst. In 230 people followed for up to nine years, seizures fell by a median of 75%. The study had no comparison group by then, so some of that may have other causes.[[c:nair2020]]</li>
+<li><b>Spinal cord injury.</b> Stimulating the nerve roots of the lower spinal cord in a pattern that matches each movement let three people with complete paralysis stand, walk, cycle and swim within a day. Doing so outside the lab took further rehabilitation.[[c:rowald2022]] In 2023, one person’s brain signals were used to steer such a stimulator. He could later walk on crutches even with it switched off.[[c:lorach2023]]</li>
+<li><b>Touch.</b> Small currents in the part of cortex that handles touch can create the feeling of being touched. With that feedback, a person with tetraplegia who steered a robot arm by brain signals needed half as long on a clinical arm test: a median of 10.2 seconds instead of 20.9.[[c:flesher2021]]</li>
+</ul>
+
+<h2 id="outside">From outside the head</h2>
+<p>All of the above needs surgery. Can you stimulate through the skull? Yes, with trade-offs.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Method</th><th scope="col">How it works</th><th scope="col">What’s been shown</th></tr></thead>
+<tbody>
+<tr><td>[[t:tms|TMS]], magnetic pulses</td><td>A brief magnetic pulse sets up a current in the cortex, strong enough to make neurons fire[[c:barker1985]]</td><td>Used in clinics for depression. In one trial with 29 people, scores fell by 52.5% with real and 11.1% with fake stimulation[[c:cole2022]]. Seizures are the most serious risk, and rare when guidelines are followed[[c:rossi2021]]</td></tr>
+<tr><td>[[t:tdcs|tDCS]], weak steady current</td><td>One or two milliamps through the scalp. Too weak to make neurons fire</td><td>Shifts how easily motor cortex responds, by up to 40% for minutes[[c:nitsche2000]]. At 2 mA the field in the brain is at the lower limit of what works in animals[[c:huang2017]]</td></tr>
+<tr><td>[[t:focused-ultrasound|Focused ultrasound]]</td><td>Sound waves that meet at a point</td><td>A focus of about 5 by 18 mm, and changed responses to touch in healthy people[[c:legon2014]]. How it works on neurons is still being studied</td></tr>
+<tr><td>Temporal interference</td><td>Two fast electric fields that beat against each other deep inside</td><td>Drove deep neurons in living mice without driving those above[[c:grossman2017]]</td></tr>
+</tbody></table></div>
+<p>Why is tDCS so weak? Skin and skull divert most of it. In measurements on human cadavers and rodents, about 75% of the current never got past them.[[c:voroslakos2018]]</p>
+<div class="call call--trap"><b class="call-t">Trap: the control group that isn’t one</b><p>People often improve because they expect to, and because bad phases pass. That’s why trials compare against [[t:sham|sham]] stimulation that looks and feels the same. Look at the 11.1% above. Without it, you’d credit the machine with all 52.5%.</p></div>
+
+<h2 id="light">Light</h2>
+<p>In 2005, researchers put a light-sensitive protein from algae into neurons and made them fire with flashes of light, one spike at a time.[[c:boyden2005]] [[t:optogenetics|Optogenetics]] can address one cell type and leave its neighbors alone, something no electrode can do. It needs a gene to be delivered first, so it’s mostly a tool for animal research. There’s one striking exception. In 2021, a blind person could find, count and touch objects, with the protein in one eye and goggles that turned the scene into light pulses. Without the goggles, nothing.[[c:sahel2021]]</p>
+
+<h2 id="home">Please don’t try this at home</h2>
+<p>A weak-current stimulator looks simple enough to build yourself, and some people do. Researchers who study the method wrote them an open letter.[[c:wurzman2016]] Their reasons are worth knowing:</p>
+<ul>
+<li>The current reaches well beyond the electrode, and changes in one region spread to others.</li>
+<li>What you do during stimulation changes what it does to you.</li>
+<li>Getting better at one thing can mean getting worse at another, and studies rarely check.</li>
+<li>Changes can last. Some were still there six months later, and nobody knows whether they can always be undone.</li>
+<li>With identical settings, up to 30% of people respond in the opposite direction.</li>
+<li>Daily use for months has never been formally studied.</li>
+</ul>
+<div class="call call--bench"><b class="call-t">Our rule</b><p>Neurotech@Penn does not stimulate people: not members, not friends, not yourself. If a project needs it, it belongs in a research lab with ethics approval, medical oversight and equipment made for the purpose. There’s plenty to build on the listening side, and in simulation.</p></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>The Center for Neuroengineering and Therapeutics builds and tests devices that restore function lost to disease or injury. Its people, and labs that take students, are in our <a href="../penn.html">guide to neuro at Penn</a>.</p></div>
+
+<h2 id="cable" data-deep>Why the second derivative</h2>
+<p>Write down the currents at one point of a thin fiber. Whatever flows in along the fiber has to leave through the membrane. With $V$ the voltage across the membrane, measured from rest, and $V_e$ the voltage outside:</p>
+<div class="eq">$$\tau \frac{\partial V}{\partial t} + V - \lambda^2 \frac{\partial^2 V}{\partial x^2} = \lambda^2 \frac{\partial^2 V_e}{\partial x^2}$$<p class="where">$\lambda$ is how far a voltage spreads along the fiber, $\tau$ how fast the membrane reacts</p></div>
+<p>The left side is the ordinary cable equation. The right side is the push from outside. Rattay called it the activating function.[[c:rattay1986]] For a point electrode that sends a current $I$ into tissue with resistivity $\rho_e$, at a distance $z$ from the fiber:</p>
+<div class="eq">$$V_e = \frac{\rho_e I}{4\pi\sqrt{x^2+z^2}} \qquad \left.\frac{\partial^2 V_e}{\partial x^2}\right|_{x=0} = -\frac{\rho_e I}{4\pi z^3}$$</div>
+<p>Everything you saw in the first bench is in there. A negative $I$ makes the push positive, so a cathode excites directly below. The sign flips at $x = \pm z/\sqrt{2}$, which gives the stretches on either side that are pushed away from firing. And the push fades with the cube of the distance, so an electrode has a small neighborhood.</p>
+<p>It also tells you where else a fiber is vulnerable. In a uniform field the second derivative is zero, and a long straight fiber feels nothing. But where it ends or bends, current that was flowing along the inside has to get out, and the membrane there takes the push.</p>
+<p>For short pulses there’s a simpler rule. The threshold current is close to $I_{rh}\,(1 + t_c/w)$, with rheobase $I_{rh}$, chronaxie $t_c$ and pulse width $w$. Multiply by $w$ and the threshold <em>charge</em> becomes a straight line, $I_{rh}(w + t_c)$. That’s why short pulses are cheap.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Fibers respond to how voltage varies along them, not to voltage itself. A negative electrode usually needs less current.</li>
+<li>Short pulses need more current and less charge.</li>
+<li>Take back the charge you put in, stay well below known limits, and remember how few experiments those limits rest on.</li>
+<li>Good stimulation is about timing and place as much as strength, and a sham group tells you what it really did.</li>
+<li>Don’t stimulate yourself or anyone else outside a proper study.</li>
+</ol>
+</section>
+
+[[quiz]]
+? You halve the pulse width, from 100 to 50 µs, for a fiber with a chronaxie of 100 µs. What happens to the threshold?
+- The current doubles and the charge stays the same
+* The current goes up by half and the charge goes down by a quarter
+- The current stays the same and the charge halves
+= With I = rheobase × (1 + 100/w), the current goes from 2 to 3 times rheobase. Charge goes from 2 × 100 to 3 × 50, which is 25% less.
+? A stimulator’s pulses are perfectly charge-balanced. Is it safe?
+- Yes, since no net charge is delivered
+* Not necessarily. A single phase can already be too much, and overdriven cells can be harmed too
+- Yes, as long as the electrode is platinum
+= Balance prevents slow build-up. It doesn’t limit what happens within a phase, or how hard the tissue is being driven.
+? People with implants often follow speech well in quiet but find melodies hard. Why?
+- The electrodes can’t carry high frequencies
+- Music is louder than speech
+* Speech survives in the slow loudness of a few bands. Melody depends on fine detail that is discarded
+= Three or four bands of envelope carry a lot of speech. Pitch mostly lives in the fine structure within each band.
+? A study gives 20 people a new brain stimulation and finds 40% fewer symptoms after a month. There’s no other group. What do you know?
+* That symptoms went down. How much of it was the stimulation, you can’t say
+- That the stimulation works in 40% of people
+- That it works, but the group was too small to be sure how well
+= Expectation, attention and natural ups and downs all look the same as a treatment effect until there’s a sham group to compare with.
+[[/quiz]]
+=== refs ===
+nidcd: The US institute’s plain-language page on cochlear implants.
+ranck1975: Old, short, and still the best summary of what an electrode excites.
+rattay1986: The activating function, in the original.
+mcneal1976: The model behind our first bench.
+rattay2013: Hodgkin–Huxley fibers for the human auditory nerve. Free to read.
+merrill2005: The review to read before you design a stimulator.
+cogan2016: What we know about tissue damage, and how thin the evidence is. Free to read.
+shannon1992: The line on the plot. Two pages.
+shannonrv1995: The three-band experiment you just repeated.
+wilson2008: A friendly history of cochlear implants. Free to read.
+smith2002: Sounds with the loudness of one recording and the detail of another. Free to read.
+deuschl2006: A large trial of deep brain stimulation against medication.
+tinkhauser2017: Stimulation that listens trims the long bursts. Free to read.
+little2013: The first test of adaptive stimulation in people with Parkinson’s. Free to read.
+oehrn2024: Long-term adaptive stimulation, blinded, in four people. Free to read.
+medtronic2025: The company’s own announcement, so read it as one.
+nair2020: Nine years of responsive stimulation for epilepsy. Free to read.
+rowald2022: Three people, one day, and a carefully placed electrode.
+lorach2023: A bridge from brain to spinal cord. Free to read.
+flesher2021: What touch adds to a robot arm. Free to read.
+barker1985: One page that started magnetic stimulation of the brain.
+cole2022: An intense five-day magnetic treatment for depression, against sham.
+rossi2021: The safety guidelines for magnetic stimulation. Free to read.
+nitsche2000: The paper that restarted interest in weak currents. Free to read.
+huang2017: Measured inside people’s heads: how much of the current arrives. Free to read.
+voroslakos2018: The same question in cadavers and rats, with a sobering answer. Free to read.
+legon2014: Focused ultrasound on the human touch cortex.
+grossman2017: Two fields that only work where they overlap. Free to read.
+boyden2005: The start of optogenetics in neurons.
+sahel2021: One person, one eye, and a protein from algae.
+wurzman2016: Researchers write to people who stimulate themselves. Read it if you’re tempted. Free to read.

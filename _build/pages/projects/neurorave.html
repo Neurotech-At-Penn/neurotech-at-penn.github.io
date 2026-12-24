@@ -1,0 +1,268 @@
+title: NeuroRave
+description: An EEG cap picks the music. How our first project team turned 32 sensors into two scores, four moods and a Spotify playlist, with a live demo.
+header: dark
+css: assets/css/projects.css
+scripts: assets/js/projects/posters.js, assets/js/projects/flow.js, assets/js/projects/neurorave-songs.js, assets/js/projects/neurorave.js
+---
+<section class="page-hero page-hero--ink proj-hero proj-hero--rave">
+  <div class="wrap proj-hero-grid">
+    <div>
+      <p class="crumb"><a href="{{root}}projects.html">Projects</a><span>NTP-01</span><span>Finished, spring 2026</span></p>
+      <h1 data-split>Neuro<em>Rave</em></h1>
+      <p class="lede reveal">An EEG cap picks the music. When your focus changes, so does the song. Our first project team built it in one semester and showed it on May 4, 2026.</p>
+      <div class="btn-row reveal"><a class="btn btn--aqua" href="#try">Try it <span class="arr">↓</span></a><a class="btn btn--ghost" href="https://github.com/penn-neurotech/neuro-rave" target="_blank" rel="noopener">The code <span class="arr" aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="proj-hero-art"><canvas data-poster="rave" aria-hidden="true"></canvas></div>
+  </div>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>Signal</dt><dd>EEG, 32 sensors, 512 samples a second</dd></div>
+      <div><dt>Hardware</dt><dd>BioSemi amplifier, Bluetooth buzzer</dd></div>
+      <div><dt>Written in</dt><dd>Python, React, C++ and C</dd></div>
+      <div><dt>Built</dt><dd>February 27 to May 4, 2026</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--deep" id="try" style="padding-top:clamp(40px,5vw,72px)">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">Live demo</span><h2>Try it on a pretend listener.</h2></div>
+      <p class="lede">You probably aren't wearing an EEG cap right now, so this one runs on the simulated signals the team tested with. The filters, the scores and the rules are the project's own, moved from Python into your browser.</p>
+    </div>
+    <div class="rave" id="rave">
+      <div class="rave-bar">
+        <span class="rave-ask" id="rave-ask">The listener is</span>
+        <div class="rave-chips" role="group" aria-labelledby="rave-ask">
+          <button class="chip" type="button" data-state="calm" aria-pressed="false">calm</button>
+          <button class="chip" type="button" data-state="focus" aria-pressed="false">focusing</button>
+          <button class="chip" type="button" data-state="hype" aria-pressed="false">hyped up</button>
+          <button class="chip" type="button" data-state="auto" aria-pressed="true">all three, in turns</button>
+        </div>
+        <span class="rave-speed">Three times real speed</span>
+        <button class="btn-sm" type="button" data-hold>Pause</button>
+      </div>
+      <div class="rave-main">
+        <figure class="rave-scope"><figcaption>Simulated EEG, 6 of the 32 channels</figcaption><canvas id="rave-scope" role="img" aria-label="Six channels of simulated EEG, drawn from left to right"></canvas></figure>
+        <div class="rave-side">
+          <canvas id="rave-disk" aria-hidden="true"></canvas>
+          <p class="rave-mood"><i></i><span data-out="mood">calm</span></p>
+          <p class="rave-song"><a data-out="title" href="https://open.spotify.com" target="_blank" rel="noopener"></a><span data-out="artist"></span></p>
+          <div class="rave-time"><span class="meter"><i data-out="timeBar"></i></span><span data-out="time"></span></div>
+          <dl class="rave-scores">
+            <div><dt>Focus</dt><dd><span class="meter"><i data-out="focusBar"></i></span><b data-out="focus">0</b></dd></div>
+            <div><dt>Energy</dt><dd><span class="meter"><i data-out="energyBar"></i></span><b data-out="energy">0</b></dd></div>
+            <div><dt>Alpha is down by</dt><dd><b data-out="drop">0%</b></dd></div>
+          </dl>
+        </div>
+      </div>
+      <figure class="rave-strip"><canvas id="rave-strip" role="img" aria-label="The last two minutes: what the simulated listener was doing, and the mood NeuroRave chose"></canvas><figcaption><span class="rave-key"><span style="--c:#3bb0b6">calm</span><span style="--c:#bc9827">focus</span><span style="--c:#9f86fd">deep focus</span><span style="--c:#cc4640">hype</span></span>The last two minutes. The solid line is focus, the dashed one energy, and a triangle marks a new song.</figcaption></figure>
+      <p class="visually-hidden" data-say aria-live="polite"></p>
+      <noscript><p>The demo needs JavaScript, which is switched off in your browser.</p></noscript>
+    </div>
+    <div class="aside-pair reveal">
+      <p><b>Compare the two rows of blocks.</b> Whenever the listener changes, NeuroRave says <i>hype</i> for a while, no matter what the new state is. The energy score measures how much the alpha rhythm has varied over the last 15 seconds, and a change of state is a lot of variation.</p>
+      <p><b>Then it settles.</b> Once the signal is steady again, energy falls and the focus score decides between <i>calm</i> and <i>deep focus</i>. A listener who stays hyped up for a minute gets deep focus music. Fixing that would be a good first job for the next team.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">How it works</span><h2>From scalp to song.</h2></div>
+      <p class="lede">Every box is a real piece of the repository. <span class="hint-fine">Click</span><span class="hint-touch">Tap</span> one to see what it does and the lines that do it, shortened to fit.</p>
+    </div>
+    <div class="flow" data-flow>
+      <div class="flow-map">
+        <ol class="flow-cols" style="--cols:7">
+          <li class="flow-col" data-zone="In the lab"><button type="button" class="fnode" id="f-cap" data-to="f-bridge" data-pic="cap"><b>EEG cap</b><small>32 sensors</small></button></li>
+          <li class="flow-col" data-zone="On the laptop"><button type="button" class="fnode" id="f-bridge" data-to="f-window" data-pic="bytes"><b>Bridge</b><small>bytes to numbers</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="f-window" data-to="f-alpha" data-pic="window"><b>Buffer</b><small>one second at a time</small></button></li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="f-alpha" data-to="f-energy f-focus" data-pic="alpha"><b>Filters</b><small>keep the alpha rhythm</small></button></li>
+          <li class="flow-col two" data-zone>
+            <button type="button" class="fnode" id="f-energy" data-to="f-mood" data-pic="jitter"><b>Energy</b><small>how much alpha varies</small></button>
+            <button type="button" class="fnode" id="f-focus" data-to="f-mood f-buzz" data-pic="drop"><b>Focus</b><small>how long alpha stays low</small></button>
+          </li>
+          <li class="flow-col" data-zone><button type="button" class="fnode" id="f-mood" data-to="f-song f-dash" data-pic="votes"><b>Mood</b><small>five rules, ten votes</small></button></li>
+          <li class="flow-col" data-zone="What you notice">
+            <button type="button" class="fnode" id="f-song" data-pic="song" data-back="f-cap" data-back-label="you hear it, and your EEG changes"><b>Spotify</b><small>the next song</small></button>
+            <button type="button" class="fnode" id="f-dash" data-pic="screen"><b>Dashboard</b><small>everything, live</small></button>
+            <button type="button" class="fnode" id="f-buzz" data-pic="buzz"><b>Buzzer</b><small>when focus slips</small></button>
+          </li>
+        </ol>
+      </div>
+      <div class="flow-notes">
+        <article class="flow-note" data-for="f-cap">
+          <div><h3>EEG cap</h3>
+          <p>A BioSemi amplifier reads 32 sensors, 512 times a second. ActiView, the program that comes with it, passes the numbers on over the network while the recording runs. The laptop connects to it like a browser connects to a website, and keeps reading.</p>
+          <p class="flow-file"><a href="https://github.com/penn-neurotech/neuro-rave/blob/ffcc762/src/streaming/lslbridge.py#L32-L50" target="_blank" rel="noopener">src/streaming/lslbridge.py</a></p></div>
+          <pre><code>class TCPSource:
+    def recv_exact(self, n_bytes):
+        buf = b''
+        while len(buf) &lt; n_bytes:
+            buf += self.socket.recv(
+                       n_bytes - len(buf))
+        return buf</code></pre>
+        </article>
+        <article class="flow-note" data-for="f-bridge">
+          <div><h3>Bridge</h3>
+          <p>ActiView sends three bytes per sensor, the smallest one first. The bridge turns them back into numbers and republishes them as a Lab Streaming Layer stream, a common format for lab equipment. After this step it no longer matters which amplifier the signal came from.</p>
+          <p class="flow-file"><a href="https://github.com/penn-neurotech/neuro-rave/blob/ffcc762/src/streaming/lslbridge.py#L52-L68" target="_blank" rel="noopener">src/streaming/lslbridge.py</a></p></div>
+          <pre><code>for ch in range(self.n_channels):
+    start = ch * 3
+    three_bytes = raw_block[start:start+3]
+    value = int.from_bytes(three_bytes,
+                byteorder='little', signed=True)
+    sample[ch] = value</code></pre>
+        </article>
+        <article class="flow-note" data-for="f-window">
+          <div><h3>Buffer</h3>
+          <p>The numbers go into a ring that always holds the latest second: 512 samples from 32 sensors. When a second is complete, the next step gets all of it at once. Everything after this point happens once per second.</p>
+          <p class="flow-file"><a href="https://github.com/penn-neurotech/neuro-rave/blob/ffcc762/src/processing/fifo.py" target="_blank" rel="noopener">src/processing/fifo.py</a></p></div>
+          <pre><code>self.buffer = MirrorCircleFIFO.from_seconds(
+    seconds=window_seconds,        # 1.0
+    sample_rate=const.SAMPLE_RATE,
+    n_channels=const.N_CHANNELS,
+)</code></pre>
+        </article>
+        <article class="flow-note" data-for="f-alpha">
+          <div><h3>Filters</h3>
+          <p>Three filters in a row. The first removes the 60 Hz hum of the power lines, the second keeps 1 to 100 Hz, and the third keeps only 8 to 13 Hz, the <a href="{{root}}primer/brain.html">alpha rhythm</a>. Square what's left, take the average, and you have the strength of alpha at each sensor.</p>
+          <p class="flow-file"><a href="https://github.com/penn-neurotech/neuro-rave/blob/ffcc762/main.py#L100-L110" target="_blank" rel="noopener">main.py</a></p></div>
+          <pre><code>data  = notch(data, 60, const.SAMPLE_RATE)
+data  = bandpass(data, 1, 100, const.SAMPLE_RATE)
+alpha = bandpass(data, ALPHA[0], ALPHA[1],
+                 const.SAMPLE_RATE)
+alpha_power = bandpower(alpha)</code></pre>
+        </article>
+        <article class="flow-note" data-for="f-energy">
+          <div><h3>Energy</h3>
+          <p>How much has alpha jumped around over the last 15 seconds? The code takes the standard deviation and divides it by a fixed maximum. A steady signal gives a low score, a restless one a high score, whichever way it's moving.</p>
+          <p class="flow-file"><a href="https://github.com/penn-neurotech/neuro-rave/blob/ffcc762/main.py#L92-L98" target="_blank" rel="noopener">main.py</a></p></div>
+          <pre><code>rolling_variability =
+    float(np.std(self._alpha_sup_history))
+energy_index = min(rolling_variability
+    / const.ATTENTION_VARIABILITY_MAX, 1.0)</code></pre>
+        </article>
+        <article class="flow-note" data-for="f-focus">
+          <div><h3>Focus</h3>
+          <p>The first five seconds are the baseline. From then on the code asks how far alpha has dropped below it. Focus is the number of seconds in a row that the drop has been bigger than 9 percent, and two and a half seconds is full marks.</p>
+          <p class="flow-file"><a href="https://github.com/penn-neurotech/neuro-rave/blob/ffcc762/main.py#L112-L128" target="_blank" rel="noopener">main.py</a></p></div>
+          <pre><code>if alpha_sup_mean &gt; ALPHA_SUP_THRESHOLD:  # 0.09
+    self._current_streak_sec += window_seconds
+else:
+    self._current_streak_sec = 0.0
+focus = min(streak / 2.5, 1.0)</code></pre>
+        </article>
+        <article class="flow-note" data-for="f-mood">
+          <div><h3>Mood</h3>
+          <p>Both scores are smoothed, then five rules sort them into calm, deep focus, focus or hype. One second can't change the mood on its own: the last ten seconds vote, and a tie keeps the old mood. You can play with the rules <a href="#rules">further down</a>.</p>
+          <p class="flow-file"><a href="https://github.com/penn-neurotech/neuro-rave/blob/ffcc762/src/music_gen/spotify_controller.py#L80-L102" target="_blank" rel="noopener">src/music_gen/spotify_controller.py</a></p></div>
+          <pre><code>if e_eff &gt;= 0.68:             return "hype"
+if e &lt; 0.33 and f &lt; 0.42:     return "calm"
+if e &lt; 0.43 and f &gt;= 0.52:    return "deep_focus"
+if e &gt;= 0.52 and f &lt; 0.38:    return "hype"
+return "focus"</code></pre>
+        </article>
+        <article class="flow-note" data-for="f-song">
+          <div><h3>Spotify</h3>
+          <p>The scores also describe a song: how energetic, how cheerful, how fast. The code looks for the eight closest matches among 28,356 tracks and plays one of them, skipping the last 24. It moves on when a song is nearly over, or early if the mood changed and the song has had 20 seconds. There's also a simpler mode with one playlist per mood.</p>
+          <p class="flow-file"><a href="https://github.com/penn-neurotech/neuro-rave/blob/ffcc762/src/music_gen/track_pool.py#L136-L172" target="_blank" rel="noopener">src/music_gen/track_pool.py</a></p></div>
+          <pre><code>diff = self.mat - np.array([e, v, t_n])
+d = w_e * diff[:, 0] ** 2 \
+  + w_v * diff[:, 1] ** 2 \
+  + w_t * diff[:, 2] ** 2
+order = np.argsort(d)</code></pre>
+        </article>
+        <article class="flow-note" data-for="f-dash">
+          <div><h3>Dashboard</h3>
+          <p>A web page, written in React, shows the raw EEG, both scores, the mood and the song. It gets them through a WebSocket, a connection that stays open so the laptop can push new numbers whenever it has some. This is the screen everybody watched at the demo.</p>
+          <p class="flow-file"><a href="https://github.com/penn-neurotech/neuro-rave/blob/ffcc762/dashboard/src/hooks/useEEGStream.ts" target="_blank" rel="noopener">dashboard/src/hooks/useEEGStream.ts</a></p></div>
+          <pre><code>export interface EEGFeatures {
+  energy: number
+  focus:  number
+  mood:   string
+  alpha_suppression: number
+}</code></pre>
+        </article>
+        <article class="flow-note" data-for="f-buzz">
+          <div><h3>Buzzer</h3>
+          <p>A small Bluetooth device listens to the focus score. When it falls below 0.6 the device buzzes, and it keeps buzzing every two seconds until you're back. Its files went into the repository at 5:47 pm on May 4. The demo started at 6:30.</p>
+          <p class="flow-file"><a href="https://github.com/penn-neurotech/neuro-rave/blob/ffcc762/src/hardware/websock_2_ble.py#L81-L88" target="_blank" rel="noopener">src/hardware/websock_2_ble.py</a></p></div>
+          <pre><code>if focus &lt; THRESHOLD:                 # 0.6
+    if last_buzz is None or \
+       (now - last_buzz) &gt;= DURATION:   # 2.0
+        print("LOW ATTENTION → BUZZ")
+        await client.write_gatt_char(
+            CHAR_UUID, bytearray([0x01]))
+        last_buzz = now</code></pre>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep" id="rules">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">The rules</span><h2>You are the dot.</h2></div>
+      <p class="lede">Drag it. The colored areas are the project's rules, and every speck is a song, placed where your scores would have to be for a perfect match. The eight nearest ones are what NeuroRave would choose from.</p>
+    </div>
+    <div class="pad" id="rave-pad">
+      <div class="pad-plane">
+        <span class="pad-y">energy</span>
+        <svg viewBox="0 0 500 500" role="img" aria-label="A map of the four moods, with focus from left to right and energy from bottom to top"></svg>
+        <span class="pad-x">focus</span>
+      </div>
+      <div class="pad-side">
+        <p class="rave-mood"><i></i><span data-out="mood" aria-live="polite"></span></p>
+        <div class="pad-sliders">
+          <label for="pad-focus">Focus</label><input id="pad-focus" type="range" min="0" max="100" value="70"><output data-out="f" for="pad-focus"></output>
+          <label for="pad-energy">Energy</label><input id="pad-energy" type="range" min="0" max="100" value="30"><output data-out="e" for="pad-energy"></output>
+        </div>
+        <div class="btn-row"><button class="chip" type="button" data-rising aria-pressed="false">Energy is rising fast</button><button class="chip" type="button" data-beat aria-pressed="false">Hear it</button></div>
+        <p class="pad-target">NeuroRave would look for a song with <b data-out="tempo"></b> beats a minute, <b data-out="level"></b> energy and <b data-out="cheer"></b> cheer.</p>
+        <ol class="pad-songs"></ol>
+        <p class="pad-small">From a sample of 323 well-known songs; the project picks from 28,356. The beat is made in your browser and only follows the numbers. Want actual music? The playlist is on <a data-link="spotify" href="{{root}}join.html#find-us">our Spotify</a>.</p>
+      </div>
+      <noscript><p>This part needs JavaScript, which is switched off in your browser.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="log">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker">The build</span><h2>113 commits, one “yayyy”.</h2></div>
+      <p class="lede">Almost half of it happened in two weeks: the one before the first demo, and one in April when the dashboard came together. The messages are the team's own.</p>
+    </div>
+    <figure class="fig" id="rave-commits">
+      <p class="commit-read" aria-live="polite"></p>
+      <svg class="commit-chart" tabindex="0" role="img" aria-label="Commits per day from February 27 to May 4, 2026. The busiest day was March 26, with 15. Use the left and right arrow keys to read the messages."></svg>
+      <details class="fig-table"><summary>Show the numbers</summary><div><table><thead><tr><th>Day</th><th>Commits</th><th>One of the messages</th></tr></thead><tbody></tbody></table></div></details>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--paper2" id="limits">
+  <div class="wrap split">
+    <div class="sticky">
+      <span class="kicker">Small print</span>
+      <h2 class="u-mt">What it can't tell you.</h2>
+    </div>
+    <div class="limits">
+      <div><h3>Whether you're paying attention</h3><p>The focus score only knows how long alpha has stayed below the baseline. The hope is that alpha fades when you concentrate. It also fades when you <a href="{{root}}primer/brain.html">open your eyes</a>, so a person who starts with their eyes shut looks very focused a moment later.</p></div>
+      <div><h3>Whether the score is right</h3><p>The limits were set by hand, and some of them changed on the day of the demo. Nobody has compared the score with a proper attention test yet. That's the idea behind <a href="{{root}}projects.html#fieldnotes">Fieldnotes</a>, which still needs a team.</p></div>
+      <div><h3>What you were like before</h3><p>Five seconds is a short baseline. Fidget during those five and the whole session gets measured against fidgeting.</p></div>
+      <div><h3>Where to pick it up</h3><p>The repository also has the beginnings of a faster version in C++, and a client for the music generator Suno that nothing calls yet. Both are waiting for somebody.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-media="neurorave" hidden></section>
+
+<nav class="proj-next" aria-label="More projects">
+  <a class="proj-next--dance" href="{{root}}projects/neurohack-game.html"><span>Next project</span><b>The NeuroHack dance game</b><i>Dance with your brain. A pretend one, for now.</i></a>
+  <a class="proj-next--all" href="{{root}}projects.html"><span>All of them</span><b>Projects</b><i>The finished ones, and the ones waiting for a team.</i></a>
+</nav>

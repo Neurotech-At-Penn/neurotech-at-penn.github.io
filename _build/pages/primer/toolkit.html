@@ -1,0 +1,197 @@
+lede: The free tools, open data and working code that a first project needs. Then build the whole pipeline yourself, for three people who want very different things.
+description: A starter kit for neurotech projects: open-source tools, public datasets, file formats, a complete motor imagery decoder in Python with its real output, and a pipeline simulator you can break.
+---
+<p class="lead">Below is a complete brain decoder in 25 lines of Python. It downloads real EEG, learns to tell whether someone is imagining a left or a right fist, and tests itself honestly. For one of the three people in it, it’s right 98% of the time. For another, it might as well flip a coin.</p>
+
+<p>That’s neurotech in one screen: the tools are free, the data is public, the first result takes an afternoon, and then the actual work starts. This chapter gets you to that point, and ends with a pipeline you can take apart without breaking anything that costs money.</p>
+
+<h2 id="stack">The tools</h2>
+<p>You don’t need all of these. You need the one that fits this week’s job.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">When you want to…</th><th scope="col">Use</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td>clean, plot and analyze EEG or MEG</td><td>MNE-Python</td><td>An open-source toolbox for the whole path: cleaning, statistics, source maps[[c:gramfort2013]]</td></tr>
+<tr><td>show stimuli and time them</td><td>PsychoPy</td><td>Experiments in Python, or built by clicking[[c:peirce2019]]</td></tr>
+<tr><td>record several devices at once</td><td>Lab Streaming Layer</td><td>Puts EEG, eye trackers, buttons and more on one clock. Over 150 kinds of devices speak it[[c:kothe2025]]</td></tr>
+<tr><td>sort spikes from implanted electrodes</td><td>SpikeInterface</td><td>One interface to many spike sorters, so you can compare them[[c:buccino2020]]</td></tr>
+<tr><td>compare decoders fairly</td><td>MOABB</td><td>Runs the same test over a dozen open datasets[[c:jayaram2018]]</td></tr>
+<tr><td>run a complete BCI in the lab</td><td>BCI2000</td><td>A general system for any signal, method or device[[c:schalk2004]]</td></tr>
+<tr><td>try geometry or deep networks</td><td>pyRiemann, Braindecode</td><td>Classifiers on covariance matrices,[[c:pyriemann]] and neural networks for raw signals[[c:braindecode]]</td></tr>
+</tbody></table></div>
+<p>If you’re new to Python, start with NumPy, Matplotlib and MNE, in that order. Nearly everything else on the list assumes them.</p>
+
+<h2 id="hardware">The hardware</h2>
+<p>There are roughly three kinds, and they suit different jobs.</p>
+<ul>
+<li><b>Consumer headbands.</b> A few dry electrodes in fixed places, on in seconds. Good for alpha waves, blinks and demos. Before you buy, check whether you can get the raw signal or just the company’s “focus score”.</li>
+<li><b>Open boards.</b> You choose where the electrodes go and you get every sample. You also get every problem from [[ch:recording]], which is how you learn.</li>
+<li><b>Research amplifiers.</b> Many channels, low noise, gel, and somebody who knows how to use them. If your question needs one, find a lab that has one and ask.</li>
+</ul>
+<div class="call call--trap"><b class="call-t">Trap: buying first</b><p>Most first projects don’t need hardware. If your idea doesn’t work on a clean public recording, it won’t work on a noisy one that you made yourself. Try the public data first, then borrow, then buy.</p></div>
+
+<h2 id="data">Data you can have today</h2>
+<p>[[t:open-data|Open data]] is how small teams do serious work. Good places to look:</p>
+<ul>
+<li><b>PhysioNet</b> hosts physiological recordings of many kinds.[[c:goldberger2000]] Its motor imagery set is our favorite starter: 109 people, 64 electrodes, 160 samples a second, moving or imagining to move their fists and feet.[[c:eegmmidb]]</li>
+<li><b>OpenNeuro</b> is a free platform for sharing brain imaging data, EEG included.[[c:openneuro]]</li>
+<li><b>DANDI</b> is an open archive for neurophysiology, such as electrical and optical recordings of neurons.[[c:dandi]]</li>
+</ul>
+<p>Read the license before you use a dataset, and cite it when you do. Someone sat in a chair for hours so that you could have it.</p>
+
+<h2 id="files">Files that others can open</h2>
+<p>In three months you won’t remember which column was C3, whether the values were volts or microvolts, or why there are two files called <code>final</code>. So use a standard. [[t:bids|BIDS]] fixes folder names and stores the description next to the data. It began with MRI[[c:gorgolewski2016]] and has an EEG version.[[c:pernet2019]] [[t:nwb|NWB]] does the same job for recordings from neurons.[[c:rubel2022]]</p>
+<p>The goal behind both is four words long: findable, accessible, interoperable, reusable.[[c:wilkinson2016]] The person who’ll be most grateful is you, next semester.</p>
+
+<h2 id="pipeline">A real decoder, line by line</h2>
+<p>This runs as it stands. You need Python with MNE and scikit-learn (<code>pip install mne scikit-learn</code>) and some patience for the download.</p>
+<pre class="code"><code><span class="kw">import</span> mne, numpy <span class="kw">as</span> np
+<span class="kw">from</span> mne.datasets <span class="kw">import</span> eegbci
+<span class="kw">from</span> mne.decoding <span class="kw">import</span> CSP
+<span class="kw">from</span> sklearn.discriminant_analysis <span class="kw">import</span> LinearDiscriminantAnalysis
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> LeaveOneGroupOut, cross_val_score
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> make_pipeline
+
+mne.set_log_level(<span class="st">"ERROR"</span>)
+
+<span class="kw">def</span> load(person):
+    X, y, run_of = [], [], []
+    <span class="kw">for</span> run <span class="kw">in</span> (<span class="nu">4</span>, <span class="nu">8</span>, <span class="nu">12</span>):                               <span class="cm"># imagined left or right fist</span>
+        file = eegbci.load_data(person, run, update_path=<span class="kw">True</span>)[<span class="nu">0</span>]  <span class="cm"># downloads once</span>
+        raw = mne.io.read_raw_edf(file, preload=<span class="kw">True</span>)
+        raw.set_eeg_reference(<span class="st">"average"</span>).filter(<span class="nu">8</span>, <span class="nu">30</span>)   <span class="cm"># keep the mu and beta rhythms</span>
+        events, _ = mne.events_from_annotations(raw, event_id=dict(T1=<span class="nu">0</span>, T2=<span class="nu">1</span>))
+        e = mne.Epochs(raw, events, tmin=<span class="nu">0.5</span>, tmax=<span class="nu">3.5</span>, baseline=<span class="kw">None</span>, preload=<span class="kw">True</span>)
+        X.append(e.get_data()); y.append(e.events[:, <span class="nu">2</span>]); run_of.append(np.full(len(e), run))
+    <span class="kw">return</span> map(np.concatenate, (X, y, run_of))
+
+<span class="kw">for</span> person <span class="kw">in</span> (<span class="nu">7</span>, <span class="nu">1</span>, <span class="nu">5</span>):
+    X, y, run_of = load(person)
+    model = make_pipeline(CSP(<span class="nu">6</span>, reg=<span class="st">"ledoit_wolf"</span>, log=<span class="kw">True</span>), LinearDiscriminantAnalysis())
+    score = cross_val_score(model, X, y, groups=run_of, cv=LeaveOneGroupOut())
+    print(<span class="st">f"person {person}: {score.mean():.0%} of {len(y)} trials right"</span>)</code></pre>
+<p>And this is what it printed for us:</p>
+<pre class="code"><code>person 7: 98% of 45 trials right
+person 1: 73% of 45 trials right
+person 5: 53% of 45 trials right</code></pre>
+<ol>
+<li><b>Load.</b> Three recordings per person. In each, a target told them to imagine closing the left or the right fist.[[c:eegmmidb]]</li>
+<li><b>Clean.</b> Subtract the average of all electrodes, then keep 8 to 30 Hz. That’s where the rhythms of the motor cortex live ([[ch:brain]]).</li>
+<li><b>Cut.</b> Each trial becomes an [[t:epoch|epoch]] from 0.5 to 3.5 seconds after the cue, once the person has had time to react.</li>
+<li><b>Learn.</b> CSP finds mixtures of electrodes whose strength differs most between left and right. LDA draws a line between them ([[ch:machine-learning]]).</li>
+<li><b>Test.</b> Train on two recordings, test on the third, and rotate. CSP is <em>inside</em> the pipeline, so it never sees the test trials.</li>
+</ol>
+<p>We ran the same steps on the first 30 people in the set. The average was 58%, half of them scored below 54%, and four were above 70%. Chance is 50%. When we made the classic mistake and let CSP see all the trials first, the average “rose” to 86%. Nobody’s brain had changed.</p>
+<div class="call call--bench"><b class="call-t">On the bench: change one thing</b><p>Before you change a line, write down what you think will happen. Try 1 to 7 Hz instead of 8 to 30. Try three CSP components. Shuffle the labels. The last one should give about 50%. If it doesn’t, you’ve found a leak, and you’ve found it early.</p></div>
+
+<h2 id="capstone">Build the whole loop</h2>
+<p>Now everything at once. Three people have asked you for three things. The recording is simulated, but the rest is real: your choices are applied to it, a decoder is trained on two minutes, and what you see is scored on the four minutes after that.</p>
+
+<figure class="bench" data-sim="pipeline" data-title="Build the whole loop" data-tag="From electrode to device, scored on data it hasn’t seen">
+<p class="intro">Follow the signal from top to bottom. Every row is computed from the one above it, so when something goes wrong, look for the first row that looks wrong.</p>
+<ol class="try">
+<li data-task="spell">Meet all three needs of the speller.</li>
+<li data-task="game">Meet the needs of the game. Its 0.3 seconds are the hard part.</li>
+<li data-task="hand">Build a robotic hand that never drops the cup.</li>
+<li data-task="break">Get at least 70% right. Then change a single choice and drop to chance.</li>
+</ol>
+<div class="model">
+<p>Five electrodes at 500 samples per second. A 10 Hz and a 21 Hz rhythm shrink by up to half while the person acts, and fast activity (70–110 Hz) grows. On top come alpha waves from the back of the head, blinks, muscle, slow drift, loose contacts and 60 Hz hum, with sizes that suit each sensor. The sampler has no anti-aliasing filter, so you can see what one is for. Real devices have it.</p>
+<p>The decoder sees one electrode: the logarithm of its variance in the window, and a threshold learned with LDA. “Right” is the average for acting and resting, on windows that lie inside one stretch. Delay is the median time from a change of mind to the device’s response. A slip is every time the device switches to the wrong state.</p>
+<p>This person is a good performer. Ten simulated people averaged 73% with the default settings, 83% with neighbors, and 91% with neighbors and a 3-second window. “Yesterday” is an unlucky day: across 90 pairs of days, the old decoder lost more than ten points in 23. Real implants and real muscles vary more than these do.</p>
+</div>
+</figure>
+
+<p>Three different people, three different sensors. A muscle sensor beats every brain signal at the game, and it’s useless to someone who can’t move. The implant is fast and almost never wrong, and it costs an operation. The cap is slow and wrong now and then, and it’s the only one you can take off. There is no best pipeline, just the best one for somebody.</p>
+<p>Did you notice what comparing with the neighbors did? Researchers found the same with people steering a cursor: subtracting the surroundings, or the average of all 64 electrodes, clearly beat a reference on the ear.[[c:mcfarland1997]]</p>
+
+<h2 id="papers">How to read a paper</h2>
+<p>You’ll be sent papers from the first week on. Don’t read them front to back. A short guide by a computer scientist suggests three passes.[[c:keshav2007]]</p>
+<ol>
+<li><b>Skim.</b> Title, abstract, introduction, headings, conclusion. Then decide whether to go on. For most papers this is enough.</li>
+<li><b>Read, and skip the proofs.</b> Look hard at the figures. Afterward you should be able to explain the main point to someone else.</li>
+<li><b>Rebuild it in your head.</b> Given the same assumptions, what would you have done? The gaps show you what’s clever and what’s hidden.</li>
+</ol>
+<p>For anything with a decoder in it, ask the questions from [[ch:machine-learning]] too: how many people, what’s chance, and was the test data really new?</p>
+
+<h2 id="month">Your first four weeks</h2>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Week</th><th scope="col">Do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Sit in on a [[ch:people|consented]] recording and find the alpha waves yourself. Learn everyone’s name.</td></tr>
+<tr><td>2</td><td>Run the decoder above. Change one thing, and predict the result first.</td></tr>
+<tr><td>3</td><td>Take one small job on a team that you can finish in a week: a plot, a cable, a folder that makes sense.</td></tr>
+<tr><td>4</td><td>Show it, even if it doesn’t work. Write down what you’d tell the next person.</td></tr>
+</tbody></table></div>
+<p>The teams are on the <a href="../projects.html">projects page</a>. If you haven’t joined yet, <a href="../join.html">start here</a>. No team expects you to know this course by heart. They’d like you to know what to look up.</p>
+
+<h2 id="realtime" data-deep>Real time: buffers, jitter and clocks</h2>
+<p>Eight channels at 250 samples per second, three bytes each, is 6,000 bytes a second. Music from a CD moves about thirty times as much. So the amount of data is never your problem. <em>When</em> it arrives is.</p>
+<p>The delay of a loop is a sum, and it helps to write it out for your own system:</p>
+<div class="eq">$$\begin{aligned}t_\text{loop} \approx \frac{W}{2} &+ t_\text{filter} + t_\text{packet} \\ &+ t_\text{buffer} + t_\text{compute} + t_\text{screen}\end{aligned}$$<p class="where">$W$: window length</p></div>
+<p>Half the window appears because, on average, about half of it has to fill with the new state before the decision flips. The filter in the code above also costs something when it runs live: at 10.5 Hz, an 8–30 Hz filter like the one in the simulation holds the signal back by 57 ms. A faster laptop only shrinks $t_\text{compute}$, which is usually the smallest term.</p>
+<p>Radio adds [[t:jitter|jitter]]: packets leave at even intervals and arrive at uneven ones. A [[t:buffer|buffer]] evens them out, and you pay for it in delay.</p>
+
+<figure class="bench" data-sim="late" data-title="Late packets" data-tag="Five samples per packet, 50 packets a second">
+<p class="intro">Every dot on top is a packet leaving the headset. Below, you see when it gets to the laptop, and whether that’s in time to be used.</p>
+<ol class="try">
+<li data-task="crowd">In a crowded room, get below 1% late packets. What does it cost?</li>
+<li data-task="cable">Get below 1% with a buffer of 10 ms or less.</li>
+</ol>
+<div class="model">
+<p>Each packet needs a fixed time plus a random one, and now and then it has to be sent again. Packets can’t overtake each other. The numbers are made up to show the principle. Measure your own link.</p>
+</div>
+</figure>
+
+<p>If you only record, you don’t need a buffer. You need [[t:time-stamp|time stamps]]: write down when each sample was <em>measured</em>, and the jitter can be taken out later. That’s what [[t:lsl|Lab Streaming Layer]] does, with a common clock for all devices on the network. It can’t know how long a sample spent inside the headset before it got its stamp, though.[[c:kothe2025]] So measure that yourself once: make something happen that both the screen and the electrode can see, and look at the gap.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Try your idea on public data before you buy or build anything.</li>
+<li>Predict the result, then run it. Shuffle the labels to check for leaks.</li>
+<li>When a pipeline fails, look for the first stage that looks wrong. Later stages can’t repair it.</li>
+<li>The window is usually the biggest part of the delay.</li>
+<li>Ask who it’s for before you ask which sensor.</li>
+</ol>
+</section>
+
+[[quiz]]
+? A decoder gets 80% on a recorded file. Fed by the live headset, it’s at chance. What do you check first?
+- Whether the person is trying hard enough
+- Whether a larger model does better
+* Whether the live data goes through exactly the same steps as the file
+= Play the recorded file through the live code and compare the numbers at each stage. The usual suspects are channel order, volts versus microvolts, and a filter that could look into the future offline.
+? Your game must react within 0.3 seconds. The decoder needs a 1-second window to be any good. What helps?
+- A faster laptop
+- Four times as many samples per second
+* A signal that changes faster, such as muscle activity
+= Computing was never the slow part, and more samples of a slow rhythm don’t contain more swings of it. You need a signal with more to say in 0.3 seconds.
+? You sample 50 times a second without an anti-aliasing filter. Can a very good 8–30 Hz filter remove the 60 Hz hum afterward?
+- Yes, since 60 Hz lies outside 8 to 30
+* No, since the hum now sits at 10 Hz
+- Yes, if the filter is steep enough
+= After sampling, that hum and a real 10 Hz rhythm look the same. The filter has to come before the sampler.
+? You train a decoder on Tuesday and it does worse on Wednesday with the same person. What’s the most ordinary explanation?
+* The cap sits a little differently and the person is in a different state
+- The model has forgotten what it learned
+- Someone changed the code
+= This is why most systems start each session with a short calibration. If your demo skips it, plan for the drop.
+[[/quiz]]
+=== refs ===
+gramfort2013: The paper behind the toolbox you’ll use most. Free to read.
+peirce2019: What PsychoPy can do, by its makers. Free to read.
+kothe2025: How Lab Streaming Layer keeps clocks together, and its known pitfalls. Free to read.
+buccino2020: Why comparing spike sorters matters. Free to read.
+jayaram2018: Decoders tested on 12 open datasets and more than 250 people.
+schalk2004: The system that also recorded the data used here.
+pyriemann: The official documentation, with examples you can run.
+braindecode: The official site. Start with its tutorials.
+goldberger2000: The founding paper of PhysioNet.
+eegmmidb: The dataset in the code above, with its task and event codes explained.
+openneuro: Where to look for brain imaging data.
+dandi: Where to look for recordings from neurons.
+gorgolewski2016: The original folder standard. Free to read.
+pernet2019: The same idea for EEG. Free to read.
+rubel2022: The standard for recordings from neurons. Free to read.
+wilkinson2016: Four principles that funders now ask about. Free to read.
+mcfarland1997: Four spatial filters compared on cursor control.
+keshav2007: Short, and worth reading before your next paper.

@@ -1,0 +1,165 @@
+lede: Your brain adapts to the decoder while the decoder adapts to your brain. Here is what two learners in one loop do to each other, and why some decoders can’t be learned in a day.
+description: Co-adaptation in brain–computer interfaces, hands on: motor learning, aftereffects, closed-loop decoder adaptation, learning rates, intrinsic manifolds, and a lab with real motor cortex data.
+---
+<p class="lead">Suppose someone turns your cursor 45° to one side. They tell you exactly that, and they tell you the fix: aim at the neighboring target, 45° the other way. In 2006, two researchers did this to people. The first reaches were perfect. Then they got worse. The longer people used a plan that worked, the more they missed.[[c:mazzoni2006]]</p>
+
+<p>Some part of the brain had noticed that the hand went one way and the cursor another, and it had started to correct for that on its own, on top of the plan. Nobody asked it to, and people couldn’t make it stop. Now put a decoder into that loop that learns as well, as many [[t:bci|BCI]] teams do on purpose. This is called [[t:coadaptation|co-adaptation]], and it can go very well or very badly. The chapter builds on [[ch:machine-learning]] and [[ch:bci]].</p>
+
+<h2 id="you">You can’t switch it off</h2>
+<p>The simplest useful model of this kind of learning has one line. Let $p_n$ be the correction you’ve built up before reach $n$, and $e_n$ the miss you then see. After the reach,</p>
+<div class="eq">$$p_{n+1} = A\,p_n + B\,e_n$$<p class="where">$B$ is how much of a miss you correct, $A$ how much of the correction survives until the next reach</p></div>
+<p>So you fix a constant share of whatever is left, and the error melts away along a curve that is steep at first and then flat. When people adapt their arm movements, two such processes seem to run at once. One corrects 21% of an error and keeps only 59% of what it learned from one movement to the next. The other corrects 2% and keeps 99.2%.[[c:smith2006]] Fast and forgetful, slow and loyal.</p>
+<p>You can measure your own $B$ in about two minutes.</p>
+
+<figure class="bench" data-sim="rotate" data-title="Learn a crooked cursor" data-tag="Your own learning curve, and what is left of it afterward">
+<p class="intro">Press on the circle at the bottom and swipe through the lit target. Only the first part of each swipe counts, before your eyes can correct it.</p>
+<ol class="try">
+<li data-task="learn">Turn the cursor and keep reaching until three in a row start straight.</li>
+<li data-task="after">Now turn it off and reach right away. Which way do you miss?</li>
+<li data-task="both">Turn it back on and let the decoder learn too. Who ends up doing the work?</li>
+</ol>
+<div class="model">
+<p>Your miss is the angle between cursor and target at 40% of the way. The lavender line is the equation above, with $A$, $B$ and a constant bias fitted to all your reaches. The decoder, when it’s on, undoes half of each miss. The simulated person corrects 20% of each miss, keeps 98.5%, and wobbles by 4°. If you correct much faster than that, you may be aiming to the side on purpose. The model can’t tell a plan from a habit. The first reach after switching off can.</p>
+</div>
+</figure>
+
+<p>If you missed to the other side at the end, that was an [[t:aftereffect]]: a correction that is still running when there’s nothing left to correct. If you didn’t, you were probably aiming on purpose. People do both at once. The deliberate part is quick and comes from exploring, the automatic part is slow and steady, and watching the cursor the whole way favors the automatic one.[[c:taylor2014]] What you learn is also local. Practice a turned cursor in one direction only, and it doesn’t carry over to the others.[[c:krakauer2000]]</p>
+<p>A BCI user is in the same position, except that the “arm” is a decoder. They carry an idea of how it responds, and the idea is often a little wrong. In monkeys, that gap between the expected and the actual cursor explained roughly 65% of movement errors.[[c:golub2015]] Most misses weren’t noise. They were good commands for a slightly different decoder.</p>
+
+<h2 id="decoder">The decoder learns too</h2>
+<p>Why not leave all the learning to the person? Because a decoder starts out bad. The person can’t move, so there’s no movement to fit it to, only guesses about what they were trying to do. And electrodes shift and neurons come and go, so a good decoder doesn’t stay good.</p>
+<p>The usual answer is [[t:clda|closed-loop decoder adaptation]]. Let the person use the decoder, assume that they were trying to reach the target, and refit it to what the neurons did. Then blend the new fit into the old one:</p>
+<div class="eq">$$C_{\text{new}} = \alpha\,C_{\text{old}} + (1-\alpha)\,C_{\text{batch}}$$<p class="where">$C$ are the decoder’s weights. At $\alpha = 0$ you start over with every batch, at $\alpha = 1$ you never learn</p></div>
+<p>With updates every one to two minutes, a monkey went from almost no targets to more than eight a minute within about 13 minutes on average, even when the first decoder was random.[[c:orsborn2012]] In people, a similar trick works without any set targets. If someone typed a letter, they were probably aiming at it. With that kind of self-calibration, people with tetraplegia typed at their own pace for hours to days, and their control didn’t get worse.[[c:jarosiewicz2015]] In a more recent test, one participant kept control for a month with a decoder that updated itself.[[c:wilson2025]]</p>
+<p>Two free parameters are hiding here: how often to update, and how much. It’s tempting to choose “often” and “a lot”.</p>
+
+<h2 id="corridor">Two people in a corridor</h2>
+<p>You know the scene. Someone comes toward you in a narrow corridor. You step aside, they step aside, to the same side. Both of you are polite, both are quick, and that’s exactly why it doesn’t work.</p>
+<p>Say the person fixes a share $b$ of every miss and the decoder a share $c$, after every reach. Then each new miss is</p>
+<div class="eq">$$e_{n+1} = (1 - b - c)\,e_n$$</div>
+<p>With $b = 0.7$ and $c = 1$, a miss of 40° becomes one of 28° to the other side, then 20° back. If $b + c$ passes 2, it grows. Real decoders wait for a batch of $K$ reaches and correct the average miss they saw. The person keeps learning in the meantime, so what one batch leaves behind is</p>
+<div class="eq">$$\frac{e_{K}}{e_0} = q - \frac{c\,(1-q)}{K\,b}, \qquad q = (1-b)^K$$<p class="where">$q$ is what the person alone would have left. The second term is the decoder’s step</p></div>
+<p>The decoder’s news is old by the time it acts. It corrects a miss that the person has already half fixed.</p>
+
+<figure class="bench" data-sim="chase" data-title="After you. No, after you." data-tag="Two learning speeds in one loop, over two days">
+<p class="intro">The cursor has been turned by 40°. Person and decoder both try to fix it. Drag the point on the map to set how fast each of them learns.</p>
+<ol class="try">
+<li data-task="dance">Recreate the corridor: make the miss swing past zero at least four times.</li>
+<li data-task="land">With updates every 20 reaches, find a pair that lands on zero after one update.</li>
+<li data-task="share">Let the decoder do at least three quarters of the work.</li>
+<li data-task="night">Now start the decoder over every morning. What does day two look like?</li>
+</ol>
+<div class="model">
+<p>One number per side: how many degrees of the turn each has corrected. The person learns from every reach and never forgets. The decoder averages the misses since its last update and corrects a share of that. The curve and the band are exact averages, the dots one simulated person. The map shows the root-mean-square miss over both days. Real decoders have hundreds of weights, real people forget overnight and get tired, and their learning speed changes from hour to hour.</p>
+</div>
+</figure>
+
+<p>The dashed line on the map is the useful one. Below it, the decoder leaves the person’s own progress alone. It falls steeply: the faster the person, the less the decoder should do. Since you rarely know how fast someone is, middling settings are the safe choice. That’s also what a mathematical model of two linear learners found, and an experiment with people agreed: medium learning rates for the machine worked best, and it hardly mattered who the person was.[[c:muller2017]] A preprint with 14 people, who steered a cursor with their forearm muscles, saw the same from the other end. Decoders that learned fast performed worse than ones that learned slowly.[[c:madduri2024]]</p>
+<div class="call call--trap"><b class="call-t">Trap: who got better?</b><p>If performance goes up while both learn, you can’t tell from the score who learned. Freeze the decoder at the end and test again. Then put the <em>first</em> decoder back in and test once more. The difference is what the person learned. Plan these two blocks before you collect any data.</p></div>
+
+<h2 id="reach">What a day can’t teach</h2>
+<p>A turned cursor is easy in one respect: a good answer exists, and your brain already knows how to make it. Is that always so? You met the reason to doubt it in [[ch:machine-learning]]. Neurons in motor cortex don’t vary freely. They move together in a few shared patterns, so the activity of around 90 channels stays close to a flat sheet with perhaps ten dimensions, the [[t:manifold|manifold]].[[c:sadtler2014]] Write that down, with $\mathbf{z}$ for the strengths of the shared patterns:</p>
+<div class="eq">$$\mathbf{u} = L\,\mathbf{z} + \mathbf{u}_0, \qquad \mathbf{v} = B\,(\mathbf{u} - \mathbf{u}_0) = B L\,\mathbf{z}$$<p class="where">$\mathbf{u}$ spike counts, $\mathbf{v}$ cursor velocity, $B$ the decoder, $L$ how each pattern spreads over the neurons</p></div>
+<p>Everything the cursor can do goes through $BL$. Scramble the decoder so that $BL$ still has two healthy directions, and the old patterns only need new jobs. Scramble it so that one direction of $BL$ shrinks toward zero, and there’s a way to move that no familiar pattern can produce.</p>
+
+<figure class="bench" data-sim="offmanifold" data-title="Out of reach" data-tag="Three neurons, one plane, and a cursor that listens somewhere else">
+<p class="intro">These three neurons only make patterns on the aqua disk. The cursor listens along the two coral arrows. Turn the readout within the plane, or tilt it out, and give the brain time.</p>
+<ol class="try">
+<li data-task="match">Find a turn and a tilt that hurt equally at first. Which one is fixed after a day?</li>
+<li data-task="lost">Tilt all the way. Which targets are gone?</li>
+<li data-task="weeks">Give a strong tilt two weeks. What has moved?</li>
+</ol>
+<div class="model">
+<p>The percentages are the average push toward eight targets, compared with the original readout. “One day” means that the brain picks the best patterns it already has, anywhere on the disk. “Two weeks” means that the disk itself has moved 92% of the way to the new readout. Both are assumptions that make two experimental findings visible. They aren’t a model of how neurons learn, and the time course is invented. Real manifolds have about ten dimensions, not two.</p>
+</div>
+</figure>
+
+<p>With a turn, every arrow is wrong and every target is still in reach. With a tilt, the arrows are only a bit wrong, but the reachable area has collapsed. That difference is a prediction, and it was tested. It’s the paper below.</p>
+<p>A day isn’t the limit, though. When monkeys trained on such a decoder for 6 to 16 days, in small steps, new patterns did appear.[[c:oby2019]] In a study with one person with tetraplegia, scrambles that could be solved by aiming somewhere else were learned, and the ones that couldn’t weren’t. The authors add that more time might have helped.[[c:sakellaridi2019]]</p>
+
+<h2 id="overnight">Overnight</h2>
+<p>So far this was about one session. Skills are built over many, and here the decoder faces a choice. Should it start fresh every morning, or carry on from yesterday?</p>
+<p>Two monkeys used one fixed decoder for up to 19 days. Their neurons settled into a stable pattern for it, a map that came back every day. When the researchers dropped 3 of the 10 or 15 neurons, accuracy fell by more than half.[[c:ganguly2009]] That’s impressive and fragile. In a person who is paralyzed, with electrodes on the surface of the brain, a decoder that was carried from day to day led to control that worked without calibration. Starting it over daily made performance worse.[[c:silversmith2021]] Adapting and learning can also go together. In monkeys, skills formed and lasted even though the decoder was adjusted along the way.[[c:orsborn2014]]</p>
+<p>Put together, a decent recipe is: learn fast on day one, then slow down, then change only what’s broken. Someone who is learning to ride a bike doesn’t want a new bike every morning, even a better one.</p>
+
+<h2 id="paper">One paper, closely</h2>
+[[paper:sadtler2014]]
+<p>Read this one in full. It’s four pages, and it turns a vague question (“what limits learning?”) into something you can test before lunch. Two monkeys controlled a cursor, the readout was changed in the middle of the session, and they got a few hundred tries to relearn it. Things to look for:</p>
+<ol class="look">
+<li><b>The trick.</b> The two kinds of change are both scrambles. One shuffles the ten patterns, the other shuffles the neurons. Work out from Figure 1 why the first stays inside the manifold and the second doesn’t.</li>
+<li><b>The control you’d forget.</b> The scrambles were picked so that both kinds were equally hard at first. Without that, “harder to learn” might just mean “further away”.</li>
+<li><b>The aftereffect as evidence.</b> When the old readout came back, monkeys made errors to the other side, but only after changes they had learned. Same logic as your last reach in the first bench.</li>
+<li><b>Five other explanations.</b> The authors list what else could produce the result and test each. Try to add a sixth before you read their list.</li>
+<li><b>What it can’t say.</b> Two animals, a couple of hours per change, and a manifold whose ten dimensions are a choice. The title says “constraints on learning”. The data say “constraints on learning today”.</li>
+</ol>
+
+<h2 id="lab">Lab: one session in motor cortex</h2>
+<p>With a follow-up paper,[[c:golub2018]] the same group published one session, small enough to e-mail: 86 channels, the last 50 good trials before the ten patterns were scrambled, and 50 good ones some 600 trials later. Our script asks it three questions. Read it first, it’s short. Then run it.</p>
+<p><a class="get" href="../assets/labs/colearning.py" download>colearning.py <small>Python with NumPy and SciPy, downloads 253 KB of data</small></a></p>
+<p>This is what we got:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Activity</th><th scope="col">Readout</th><th scope="col">Heads off by</th><th scope="col">Push toward the target</th></tr></thead>
+<tbody>
+<tr><td>Before</td><td>original</td><td class="num">6°</td><td class="num">100%</td></tr>
+<tr><td>Before</td><td>scrambled</td><td class="num">38°</td><td class="num">31%</td></tr>
+<tr><td>After practice</td><td>scrambled</td><td class="num">17°</td><td class="num">56%</td></tr>
+<tr><td>After practice</td><td>original</td><td class="num">31°</td><td class="num">110%</td></tr>
+</tbody></table></div>
+<p>Compare it with your own dots from the first bench. Straight, wrong, better, and wrong to the other side when the old readout comes back. That last row is the aftereffect, worked out from spikes that were recorded while the scrambled readout was still on.</p>
+<p>The second question is whether the neurons did anything new. Hardly: 94% of the patterns after learning have a close match among the old ones, where 95% would mean no change at all. The monkey reused old patterns for new directions, which is what the authors found across three animals.[[c:golub2018]] That’s also one reason why it didn’t get back to 100%. The third question is what a different scramble would have done. Shuffling patterns leaves the cursor 96% of its reach in its best direction and 85% in its worst. Shuffling neurons leaves 38% and 24%. Same neurons, same day, and most of the workspace is gone before any learning starts.</p>
+<div class="call call--bench"><b class="call-t">A project for a semester</b><p>Build the two-learner loop with muscles instead of neurons. Four to eight battery-powered muscle sensors on a forearm, a cursor, eight targets. Start with a random decoder and compare three versions over a few sessions: fixed, adapting slowly, adapting fast. End every session with the two test blocks from the trap above. You’ll need the filters from [[ch:signals]], a ridge regression, and a plan for who does what on the day. Keep everything on batteries, laptop included, and read [[ch:people]] before you test anyone, yourselves included.</p></div>
+
+<section class="keep"><h2>Keep these four</h2>
+<ol>
+<li>People correct a share of every error, whether they mean to or not. An aftereffect is the proof.</li>
+<li>Two fast learners overshoot. Let one of them be slow, and update the decoder smoothly.</li>
+<li>Within a day, brains mostly find new uses for old patterns. New patterns take days to weeks, and small steps.</li>
+<li>Freeze the decoder before you claim that anyone learned anything.</li>
+</ol>
+</section>
+
+[[quiz]]
+? A person corrects 50% of every miss, and your decoder corrects 100% of the last miss after every reach. A 40° turn appears. What happens to the next miss?
+- It’s gone, since both corrections add up to more than enough
+* It’s 20° to the other side
+- It’s 20° to the same side
+= Together they correct 150%, so 1 − 1.5 = −0.5 of the miss is left. Each fix is reasonable alone. It’s the sum that overshoots.
+? You turn a cursor by 40°, let someone practice until they’re straight, and switch the turn off. Their next reach is straight. What does this suggest?
+- They didn’t learn anything
+- They have an unusually good memory
+* They were mostly aiming to the side on purpose
+= A plan can be dropped in an instant. An automatic correction can’t, and would have shown up as a miss to the other side.
+? A new decoder needs activity patterns that a monkey’s neurons have never produced together. What do the experiments predict?
+- It’s learned as quickly as any other change of the same difficulty
+* Little progress within a day, and some within a week or two of gradual training
+- It can never be learned
+= Sadtler and colleagues saw almost no learning within a session. Oby and colleagues, with 6 to 16 days and small steps, saw new patterns emerge.
+? Your adaptive decoder improves from 40% to 80% over ten sessions, and you report that users learned to control it. What’s missing?
+- A larger number of electrodes
+- A comparison with offline decoding accuracy
+* A test with the decoder frozen, and one with the first decoder
+= While both adapt, the score can’t tell them apart. If people do no better with the first decoder than on day one, the decoder did the learning.
+? Why did shuffling 86 neurons hurt so much more than shuffling ten patterns?
+* Hardly any of the neurons’ shared activity reaches the cursor any more
+- More things were shuffled, so the cursor turned further
+- Shuffled neurons fire less
+= The cursor only moves as far as the shared patterns push it through the readout. After a random shuffle of neurons, those pushes mostly cancel.
+[[/quiz]]
+=== refs ===
+mazzoni2006: The plan that worked until it didn’t. Four pages, free to read.
+smith2006: Fast and slow learning at the same time. Where the 21% and 2% come from. Free to read.
+taylor2014: Asking people where they aim, to separate plan from habit. Free to read.
+krakauer2000: How rotation learning stays with the directions you practiced. Free to read.
+golub2015: What a monkey believes about its decoder, estimated from its neurons. Two animals. Free to read.
+orsborn2012: SmoothBatch: updates every minute or two, averaged. One monkey, 56 sessions.
+jarosiewicz2015: Self-calibration while people with tetraplegia type.
+wilson2025: A month without supervised recalibration, in one participant.
+muller2017: The two-learners problem as a pair of equations, plus an experiment.
+madduri2024: Game theory for person and decoder. A preprint, 14 people, muscle signals. Free to read.
+oby2019: New patterns after days of training. Two monkeys. Free to read.
+sakellaridi2019: The human version, in one participant. Free to read.
+ganguly2009: Fixed decoder, stable map. Two monkeys. Free to read.
+silversmith2021: Carry the decoder over, or start again every day. One participant.
+orsborn2014: Skills that last while the decoder is adjusted.
+sadtler2014: The paper to read. Free as an author manuscript.
+golub2018: What the neurons did differently after learning, and the source of our lab data. Free as an author manuscript.

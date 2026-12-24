@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toolkit · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="A starter kit for neurotech projects: open-source tools, public datasets, file formats, a complete motor imagery decoder in Python with its real output, and a pipeline simulator you can break.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/toolkit.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Toolkit · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="A starter kit for neurotech projects: open-source tools, public datasets, file formats, a complete motor imagery decoder in Python with its real output, and a pipeline simulator you can break.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/toolkit.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="toolkit" data-part="ground" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="toolkit">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span>Chapter 11<span>/</span>Toolkit</p>
+      <h1 data-split>Your first <em>build.</em></h1>
+      <p class="lede reveal">The free tools, open data and working code that a first project needs. Then build the whole pipeline yourself, for three people who want very different things.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 20 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-pipeline">2 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="signals.html">Signals</a> · <a href="machine-learning.html">Machine learning</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">18 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="toolkit"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#stack"><span>11.1</span>The tools</a></li><li><a href="#hardware"><span>11.2</span>The hardware</a></li><li><a href="#data"><span>11.3</span>Data you can have today</a></li><li><a href="#files"><span>11.4</span>Files that others can open</a></li><li><a href="#pipeline"><span>11.5</span>A real decoder, line by line</a></li><li><a href="#capstone"><span>11.6</span>Build the whole loop</a></li><li><a href="#papers"><span>11.7</span>How to read a paper</a></li><li><a href="#month"><span>11.8</span>Your first four weeks</a></li><li class=deep><a href="#realtime"><span>11.9</span>Real time: buffers, jitter and clocks</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">Below is a complete brain decoder in 25 lines of Python. It downloads real EEG, learns to tell whether someone is imagining a left or a right fist, and tests itself honestly. For one of the three people in it, it’s right 98% of the time. For another, it might as well flip a coin.</p>
+
+<p>That’s neurotech in one screen: the tools are free, the data is public, the first result takes an afternoon, and then the actual work starts. This chapter gets you to that point, and ends with a pipeline you can take apart without breaking anything that costs money.</p>
+
+<h2 id="stack"><span class="sec-n">11.1</span>The tools</h2>
+<p>You don’t need all of these. You need the one that fits this week’s job.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">When you want to…</th><th scope="col">Use</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td>clean, plot and analyze EEG or MEG</td><td>MNE-Python</td><td>An open-source toolbox for the whole path: cleaning, statistics, source maps⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup></td></tr>
+<tr><td>show stimuli and time them</td><td>PsychoPy</td><td>Experiments in Python, or built by clicking⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup></td></tr>
+<tr><td>record several devices at once</td><td>Lab Streaming Layer</td><td>Puts EEG, eye trackers, buttons and more on one clock. Over 150 kinds of devices speak it⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup></td></tr>
+<tr><td>sort spikes from implanted electrodes</td><td>SpikeInterface</td><td>One interface to many spike sorters, so you can compare them⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup></td></tr>
+<tr><td>compare decoders fairly</td><td>MOABB</td><td>Runs the same test over a dozen open datasets⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup></td></tr>
+<tr><td>run a complete BCI in the lab</td><td>BCI2000</td><td>A general system for any signal, method or device⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup></td></tr>
+<tr><td>try geometry or deep networks</td><td>pyRiemann, Braindecode</td><td>Classifiers on covariance matrices,⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> and neural networks for raw signals⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup></td></tr>
+</tbody></table></div>
+<p>If you’re new to Python, start with NumPy, Matplotlib and MNE, in that order. Nearly everything else on the list assumes them.</p>
+
+<h2 id="hardware"><span class="sec-n">11.2</span>The hardware</h2>
+<p>There are roughly three kinds, and they suit different jobs.</p>
+<ul>
+<li><b>Consumer headbands.</b> A few dry electrodes in fixed places, on in seconds. Good for alpha waves, blinks and demos. Before you buy, check whether you can get the raw signal or just the company’s “focus score”.</li>
+<li><b>Open boards.</b> You choose where the electrodes go and you get every sample. You also get every problem from <a href="recording.html">Chapter&nbsp;3</a>, which is how you learn.</li>
+<li><b>Research amplifiers.</b> Many channels, low noise, gel, and somebody who knows how to use them. If your question needs one, find a lab that has one and ask.</li>
+</ul>
+<div class="call call--trap"><b class="call-t">Trap: buying first</b><p>Most first projects don’t need hardware. If your idea doesn’t work on a clean public recording, it won’t work on a noisy one that you made yourself. Try the public data first, then borrow, then buy.</p></div>
+
+<h2 id="data"><span class="sec-n">11.3</span>Data you can have today</h2>
+<p><a class="term" href="glossary.html#open-data" data-term="open-data">Open data</a> is how small teams do serious work. Good places to look:</p>
+<ul>
+<li><b>PhysioNet</b> hosts physiological recordings of many kinds.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup> Its motor imagery set is our favorite starter: 109 people, 64 electrodes, 160 samples a second, moving or imagining to move their fists and feet.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup></li>
+<li><b>OpenNeuro</b> is a free platform for sharing brain imaging data, EEG included.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup></li>
+<li><b>DANDI</b> is an open archive for neurophysiology, such as electrical and optical recordings of neurons.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup></li>
+</ul>
+<p>Read the license before you use a dataset, and cite it when you do. Someone sat in a chair for hours so that you could have it.</p>
+
+<h2 id="files"><span class="sec-n">11.4</span>Files that others can open</h2>
+<p>In three months you won’t remember which column was C3, whether the values were volts or microvolts, or why there are two files called <code>final</code>. So use a standard. <a class="term" href="glossary.html#bids" data-term="bids">BIDS</a> fixes folder names and stores the description next to the data. It began with MRI⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup> and has an EEG version.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup> <a class="term" href="glossary.html#nwb" data-term="nwb">NWB</a> does the same job for recordings from neurons.⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a></sup></p>
+<p>The goal behind both is four words long: findable, accessible, interoperable, reusable.⁠<sup class="cites"><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup> The person who’ll be most grateful is you, next semester.</p>
+
+<h2 id="pipeline"><span class="sec-n">11.5</span>A real decoder, line by line</h2>
+<p>This runs as it stands. You need Python with MNE and scikit-learn (<code>pip install mne scikit-learn</code>) and some patience for the download.</p>
+<pre class="code"><code><span class="kw">import</span> mne, numpy <span class="kw">as</span> np
+<span class="kw">from</span> mne.datasets <span class="kw">import</span> eegbci
+<span class="kw">from</span> mne.decoding <span class="kw">import</span> CSP
+<span class="kw">from</span> sklearn.discriminant_analysis <span class="kw">import</span> LinearDiscriminantAnalysis
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> LeaveOneGroupOut, cross_val_score
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> make_pipeline
+
+mne.set_log_level(<span class="st">"ERROR"</span>)
+
+<span class="kw">def</span> load(person):
+    X, y, run_of = [], [], []
+    <span class="kw">for</span> run <span class="kw">in</span> (<span class="nu">4</span>, <span class="nu">8</span>, <span class="nu">12</span>):                               <span class="cm"># imagined left or right fist</span>
+        file = eegbci.load_data(person, run, update_path=<span class="kw">True</span>)[<span class="nu">0</span>]  <span class="cm"># downloads once</span>
+        raw = mne.io.read_raw_edf(file, preload=<span class="kw">True</span>)
+        raw.set_eeg_reference(<span class="st">"average"</span>).filter(<span class="nu">8</span>, <span class="nu">30</span>)   <span class="cm"># keep the mu and beta rhythms</span>
+        events, _ = mne.events_from_annotations(raw, event_id=dict(T1=<span class="nu">0</span>, T2=<span class="nu">1</span>))
+        e = mne.Epochs(raw, events, tmin=<span class="nu">0.5</span>, tmax=<span class="nu">3.5</span>, baseline=<span class="kw">None</span>, preload=<span class="kw">True</span>)
+        X.append(e.get_data()); y.append(e.events[:, <span class="nu">2</span>]); run_of.append(np.full(len(e), run))
+    <span class="kw">return</span> map(np.concatenate, (X, y, run_of))
+
+<span class="kw">for</span> person <span class="kw">in</span> (<span class="nu">7</span>, <span class="nu">1</span>, <span class="nu">5</span>):
+    X, y, run_of = load(person)
+    model = make_pipeline(CSP(<span class="nu">6</span>, reg=<span class="st">"ledoit_wolf"</span>, log=<span class="kw">True</span>), LinearDiscriminantAnalysis())
+    score = cross_val_score(model, X, y, groups=run_of, cv=LeaveOneGroupOut())
+    print(<span class="st">f"person {person}: {score.mean():.0%} of {len(y)} trials right"</span>)</code></pre>
+<p>And this is what it printed for us:</p>
+<pre class="code"><code>person 7: 98% of 45 trials right
+person 1: 73% of 45 trials right
+person 5: 53% of 45 trials right</code></pre>
+<ol>
+<li><b>Load.</b> Three recordings per person. In each, a target told them to imagine closing the left or the right fist.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup></li>
+<li><b>Clean.</b> Subtract the average of all electrodes, then keep 8 to 30 Hz. That’s where the rhythms of the motor cortex live (<a href="brain.html">Chapter&nbsp;2</a>).</li>
+<li><b>Cut.</b> Each trial becomes an <a class="term" href="glossary.html#epoch" data-term="epoch">epoch</a> from 0.5 to 3.5 seconds after the cue, once the person has had time to react.</li>
+<li><b>Learn.</b> CSP finds mixtures of electrodes whose strength differs most between left and right. LDA draws a line between them (<a href="machine-learning.html">Chapter&nbsp;6</a>).</li>
+<li><b>Test.</b> Train on two recordings, test on the third, and rotate. CSP is <em>inside</em> the pipeline, so it never sees the test trials.</li>
+</ol>
+<p>We ran the same steps on the first 30 people in the set. The average was 58%, half of them scored below 54%, and four were above 70%. Chance is 50%. When we made the classic mistake and let CSP see all the trials first, the average “rose” to 86%. Nobody’s brain had changed.</p>
+<div class="call call--bench"><b class="call-t">On the bench: change one thing</b><p>Before you change a line, write down what you think will happen. Try 1 to 7 Hz instead of 8 to 30. Try three CSP components. Shuffle the labels. The last one should give about 50%. If it doesn’t, you’ve found a leak, and you’ve found it early.</p></div>
+
+<h2 id="capstone"><span class="sec-n">11.6</span>Build the whole loop</h2>
+<p>Now everything at once. Three people have asked you for three things. The recording is simulated, but the rest is real: your choices are applied to it, a decoder is trained on two minutes, and what you see is scored on the four minutes after that.</p>
+
+<figure class="bench" id="sim-pipeline" data-sim="pipeline" aria-labelledby="sim-pipeline-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 11.1</span>
+<h3 id="sim-pipeline-t">Build the whole loop</h3><div class="bench-tools"></div>
+<p class="bench-intro">Follow the signal from top to bottom. Every row is computed from the one above it, so when something goes wrong, look for the first row that looks wrong.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="spell">Meet all three needs of the speller.</li>
+<li data-task="game">Meet the needs of the game. Its 0.3 seconds are the hard part.</li>
+<li data-task="hand">Build a robotic hand that never drops the cup.</li>
+<li data-task="break">Get at least 70% right. Then change a single choice and drop to chance.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Five electrodes at 500 samples per second. A 10 Hz and a 21 Hz rhythm shrink by up to half while the person acts, and fast activity (70–⁠110 Hz) grows. On top come alpha waves from the back of the head, blinks, muscle, slow drift, loose contacts and 60 Hz hum, with sizes that suit each sensor. The sampler has no anti-aliasing filter, so you can see what one is for. Real devices have it.</p>
+<p>The decoder sees one electrode: the logarithm of its variance in the window, and a threshold learned with LDA. “Right” is the average for acting and resting, on windows that lie inside one stretch. Delay is the median time from a change of mind to the device’s response. A slip is every time the device switches to the wrong state.</p>
+<p>This person is a good performer. Ten simulated people averaged 73% with the default settings, 83% with neighbors, and 91% with neighbors and a 3-second window. “Yesterday” is an unlucky day: across 90 pairs of days, the old decoder lost more than ten points in 23. Real implants and real muscles vary more than these do.</p></div></details>
+</figure>
+
+<p>Three different people, three different sensors. A muscle sensor beats every brain signal at the game, and it’s useless to someone who can’t move. The implant is fast and almost never wrong, and it costs an operation. The cap is slow and wrong now and then, and it’s the only one you can take off. There is no best pipeline, just the best one for somebody.</p>
+<p>Did you notice what comparing with the neighbors did? Researchers found the same with people steering a cursor: subtracting the surroundings, or the average of all 64 electrodes, clearly beat a reference on the ear.⁠<sup class="cites"><a class="cite" href="#ref-17" aria-label="Reference 17">17</a></sup></p>
+
+<h2 id="papers"><span class="sec-n">11.7</span>How to read a paper</h2>
+<p>You’ll be sent papers from the first week on. Don’t read them front to back. A short guide by a computer scientist suggests three passes.⁠<sup class="cites"><a class="cite" href="#ref-18" aria-label="Reference 18">18</a></sup></p>
+<ol>
+<li><b>Skim.</b> Title, abstract, introduction, headings, conclusion. Then decide whether to go on. For most papers this is enough.</li>
+<li><b>Read, and skip the proofs.</b> Look hard at the figures. Afterward you should be able to explain the main point to someone else.</li>
+<li><b>Rebuild it in your head.</b> Given the same assumptions, what would you have done? The gaps show you what’s clever and what’s hidden.</li>
+</ol>
+<p>For anything with a decoder in it, ask the questions from <a href="machine-learning.html">Chapter&nbsp;6</a> too: how many people, what’s chance, and was the test data really new?</p>
+
+<h2 id="month"><span class="sec-n">11.8</span>Your first four weeks</h2>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Week</th><th scope="col">Do</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Sit in on a <a href="people.html">consented</a> recording and find the alpha waves yourself. Learn everyone’s name.</td></tr>
+<tr><td>2</td><td>Run the decoder above. Change one thing, and predict the result first.</td></tr>
+<tr><td>3</td><td>Take one small job on a team that you can finish in a week: a plot, a cable, a folder that makes sense.</td></tr>
+<tr><td>4</td><td>Show it, even if it doesn’t work. Write down what you’d tell the next person.</td></tr>
+</tbody></table></div>
+<p>The teams are on the <a href="../projects.html">projects page</a>. If you haven’t joined yet, <a href="../join.html">start here</a>. No team expects you to know this course by heart. They’d like you to know what to look up.</p>
+
+<h2 id="realtime"><span class="sec-n">11.9<span class="deep-flag">Deep end</span></span>Real time: buffers, jitter and clocks</h2>
+<p>Eight channels at 250 samples per second, three bytes each, is 6,000 bytes a second. Music from a CD moves about thirty times as much. So the amount of data is never your problem. <em>When</em> it arrives is.</p>
+<p>The delay of a loop is a sum, and it helps to write it out for your own system:</p>
+<div class="eq"><math display="block" alttext="\begin{aligned}t_\text{loop} \approx \frac{W}{2} &amp;+ t_\text{filter} + t_\text{packet} \\ &amp;+ t_\text{buffer} + t_\text{compute} + t_\text{screen}\end{aligned}"><mrow><mtable class="aligned" displaystyle="true"><mtr><mtd style="text-align:right"><mrow><msub><mi>t</mi><mtext>loop</mtext></msub><mo>≈</mo><mfrac><mi>W</mi><mn>2</mn></mfrac></mrow></mtd><mtd style="text-align:left"><mrow><mo form="infix">+</mo><msub><mi>t</mi><mtext>filter</mtext></msub><mo>+</mo><msub><mi>t</mi><mtext>packet</mtext></msub></mrow></mtd></mtr><mtr><mtd style="text-align:right"><mrow></mrow></mtd><mtd style="text-align:left"><mrow><mo form="infix">+</mo><msub><mi>t</mi><mtext>buffer</mtext></msub><mo>+</mo><msub><mi>t</mi><mtext>compute</mtext></msub><mo>+</mo><msub><mi>t</mi><mtext>screen</mtext></msub></mrow></mtd></mtr></mtable></mrow></math><p class="where"><span class="nb"><math alttext="W"><mrow><mi>W</mi></mrow></math>:</span> window length</p></div>
+<p>Half the window appears because, on average, about half of it has to fill with the new state before the decision flips. The filter in the code above also costs something when it runs live: at 10.5 Hz, an 8–⁠30 Hz filter like the one in the simulation holds the signal back by 57 ms. A faster laptop only shrinks <span class="nb"><math alttext="t_\text{compute}"><mrow><msub><mi>t</mi><mtext>compute</mtext></msub></mrow></math>,</span> which is usually the smallest term.</p>
+<p>Radio adds <a class="term" href="glossary.html#jitter" data-term="jitter">jitter</a>: packets leave at even intervals and arrive at uneven ones. A <a class="term" href="glossary.html#buffer" data-term="buffer">buffer</a> evens them out, and you pay for it in delay.</p>
+
+<figure class="bench" id="sim-late" data-sim="late" aria-labelledby="sim-late-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 11.2</span>
+<h3 id="sim-late-t">Late packets</h3><div class="bench-tools"></div>
+<p class="bench-intro">Every dot on top is a packet leaving the headset. Below, you see when it gets to the laptop, and whether that’s in time to be used.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="crowd">In a crowded room, get below 1% late packets. What does it cost?</li>
+<li data-task="cable">Get below 1% with a buffer of 10 ms or less.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Each packet needs a fixed time plus a random one, and now and then it has to be sent again. Packets can’t overtake each other. The numbers are made up to show the principle. Measure your own link.</p></div></details>
+</figure>
+
+<p>If you only record, you don’t need a buffer. You need <a class="term" href="glossary.html#time-stamp" data-term="time-stamp">time stamps</a>: write down when each sample was <em>measured</em>, and the jitter can be taken out later. That’s what <a class="term" href="glossary.html#lsl" data-term="lsl">Lab Streaming Layer</a> does, with a common clock for all devices on the network. It can’t know how long a sample spent inside the headset before it got its stamp, though.⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> So measure that yourself once: make something happen that both the screen and the electrode can see, and look at the gap.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Try your idea on public data before you buy or build anything.</li>
+<li>Predict the result, then run it. Shuffle the labels to check for leaks.</li>
+<li>When a pipeline fails, look for the first stage that looks wrong. Later stages can’t repair it.</li>
+<li>The window is usually the biggest part of the delay.</li>
+<li>Ask who it’s for before you ask which sensor.</li>
+</ol>
+</section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="c"><legend><span class="q-n">1</span>A decoder gets 80% on a recorded file. Fed by the live headset, it’s at chance. What do you check first?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>Whether the person is trying hard enough</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>Whether a larger model does better</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>Whether the live data goes through exactly the same steps as the file</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Play the recorded file through the live code and compare the numbers at each stage. The usual suspects are channel order, volts versus microvolts, and a filter that could look into the future offline.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">2</span>Your game must react within 0.3 seconds. The decoder needs a 1-second window to be any good. What helps?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>A faster laptop</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>Four times as many samples per second</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>A signal that changes faster, such as muscle activity</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Computing was never the slow part, and more samples of a slow rhythm don’t contain more swings of it. You need a signal with more to say in 0.3 seconds.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">3</span>You sample 50 times a second without an anti-aliasing filter. Can a very good 8–⁠30 Hz filter remove the 60 Hz hum afterward?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>Yes, since 60 Hz lies outside 8 to 30</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>No, since the hum now sits at 10 Hz</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>Yes, if the filter is steep enough</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>After sampling, that hum and a real 10 Hz rhythm look the same. The filter has to come before the sampler.</div></fieldset>
+<fieldset class="q" data-a="a"><legend><span class="q-n">4</span>You train a decoder on Tuesday and it does worse on Wednesday with the same person. What’s the most ordinary explanation?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>The cap sits a little differently and the person is in a different state</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>The model has forgotten what it learned</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>Someone changed the code</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>This is why most systems start each session with a short calibration. If your demo skips it, plan for the drop.</div></fieldset>
+</section>
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Gramfort A, Luessi M, Larson E, et al. <cite>MEG and EEG data analysis with MNE-Python.</cite> <i>Frontiers in Neuroscience</i> 7:267 (2013). <a href="https://doi.org/10.3389/fnins.2013.00267" target="_blank" rel="noopener">doi:10.3389/fnins.2013.00267</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3872725/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The paper behind the toolbox you’ll use most. Free to read.</span></li>
+<li id="ref-2" data-n="2">Peirce J, Gray JR, Simpson S, et al. <cite>PsychoPy2: Experiments in behavior made easy.</cite> <i>Behavior Research Methods</i> 51:195–⁠203 (2019). <a href="https://doi.org/10.3758/s13428-018-01193-y" target="_blank" rel="noopener">doi:10.3758/s13428-018-01193-y</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6420413/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What PsychoPy can do, by its makers. Free to read.</span></li>
+<li id="ref-3" data-n="3">Kothe C, Shirazi SY, Stenner T, et al. <cite>The lab streaming layer for synchronized multimodal recording.</cite> <i>Imaging Neuroscience</i> 3:IMAG.a.136 (2025). <a href="https://doi.org/10.1162/IMAG.a.136" target="_blank" rel="noopener">doi:10.1162/IMAG.a.136</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12434378/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">How Lab Streaming Layer keeps clocks together, and its known pitfalls. Free to read.</span></li>
+<li id="ref-4" data-n="4">Buccino AP, Hurwitz CL, Garcia S, et al. <cite>SpikeInterface, a unified framework for spike sorting.</cite> <i>eLife</i> 9:e61834 (2020). <a href="https://doi.org/10.7554/eLife.61834" target="_blank" rel="noopener">doi:10.7554/eLife.61834</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7704107/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Why comparing spike sorters matters. Free to read.</span></li>
+<li id="ref-5" data-n="5">Jayaram V, Barachant A. <cite>MOABB: trustworthy algorithm benchmarking for BCIs.</cite> <i>Journal of Neural Engineering</i> 15:066011 (2018). <a href="https://doi.org/10.1088/1741-2552/aadea0" target="_blank" rel="noopener">doi:10.1088/1741-2552/aadea0</a><span class="ref-note">Decoders tested on 12 open datasets and more than 250 people.</span></li>
+<li id="ref-6" data-n="6">Schalk G, McFarland DJ, Hinterberger T, et al. <cite>BCI2000: A General-Purpose Brain-Computer Interface (BCI) System.</cite> <i>IEEE Transactions on Biomedical Engineering</i> 51:1034–⁠1043 (2004). <a href="https://doi.org/10.1109/TBME.2004.827072" target="_blank" rel="noopener">doi:10.1109/TBME.2004.827072</a><span class="ref-note">The system that also recorded the data used here.</span></li>
+<li id="ref-7" data-n="7">pyRiemann developers. <cite>pyRiemann: machine learning for multivariate data through Riemannian geometry.</cite> <a href="https://pyriemann.readthedocs.io/en/latest/" target="_blank" rel="noopener">pyriemann.readthedocs.io/en/latest</a><span class="ref-note">The official documentation, with examples you can run.</span></li>
+<li id="ref-8" data-n="8">Braindecode developers. <cite>Braindecode: deep learning for EEG, iEEG, MEG and fNIRS.</cite> <a href="https://braindecode.org/stable/index.html" target="_blank" rel="noopener">braindecode.org/stable/index.html</a><span class="ref-note">The official site. Start with its tutorials.</span></li>
+<li id="ref-9" data-n="9">Goldberger AL, Amaral LAN, Glass L, et al. <cite>PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals.</cite> <i>Circulation</i> 101:E215–⁠20 (2000). <a href="https://doi.org/10.1161/01.CIR.101.23.e215" target="_blank" rel="noopener">doi:10.1161/01.CIR.101.23.e215</a><span class="ref-note">The founding paper of PhysioNet.</span></li>
+<li id="ref-10" data-n="10">Schalk G, PhysioNet. <cite>EEG Motor Movement/Imagery Dataset, version 1.0.0.</cite> (2009). <a href="https://physionet.org/content/eegmmidb/1.0.0/" target="_blank" rel="noopener">physionet.org/content/eegmmidb/1.0.0</a><span class="ref-note">The dataset in the code above, with its task and event codes explained.</span></li>
+<li id="ref-11" data-n="11">OpenNeuro. <cite>OpenNeuro documentation.</cite> <a href="https://docs.openneuro.org/" target="_blank" rel="noopener">docs.openneuro.org</a><span class="ref-note">Where to look for brain imaging data.</span></li>
+<li id="ref-12" data-n="12">DANDI Archive. <cite>What is DANDI?</cite> <a href="https://docs.dandiarchive.org/introduction/" target="_blank" rel="noopener">docs.dandiarchive.org/introduction</a><span class="ref-note">Where to look for recordings from neurons.</span></li>
+<li id="ref-13" data-n="13">Gorgolewski KJ, Auer T, Calhoun VD, et al. <cite>The brain imaging data structure, a format for organizing and describing outputs of neuroimaging experiments.</cite> <i>Scientific Data</i> 3:160044 (2016). <a href="https://doi.org/10.1038/sdata.2016.44" target="_blank" rel="noopener">doi:10.1038/sdata.2016.44</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4978148/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The original folder standard. Free to read.</span></li>
+<li id="ref-14" data-n="14">Pernet CR, Appelhoff S, Gorgolewski KJ, et al. <cite>EEG-BIDS, an extension to the brain imaging data structure for electroencephalography.</cite> <i>Scientific Data</i> 6:103 (2019). <a href="https://doi.org/10.1038/s41597-019-0104-8" target="_blank" rel="noopener">doi:10.1038/s41597-019-0104-8</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6592877/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The same idea for EEG. Free to read.</span></li>
+<li id="ref-15" data-n="15">Rübel O, Tritt A, Ly R, et al. <cite>The Neurodata Without Borders ecosystem for neurophysiological data science.</cite> <i>eLife</i> 11:e78362 (2022). <a href="https://doi.org/10.7554/eLife.78362" target="_blank" rel="noopener">doi:10.7554/eLife.78362</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9531949/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The standard for recordings from neurons. Free to read.</span></li>
+<li id="ref-16" data-n="16">Wilkinson MD, Dumontier M, Aalbersberg IJ, et al. <cite>The FAIR Guiding Principles for scientific data management and stewardship.</cite> <i>Scientific Data</i> 3:160018 (2016). <a href="https://doi.org/10.1038/sdata.2016.18" target="_blank" rel="noopener">doi:10.1038/sdata.2016.18</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Four principles that funders now ask about. Free to read.</span></li>
+<li id="ref-17" data-n="17">McFarland DJ, McCane LM, David SV, et al. <cite>Spatial filter selection for EEG-based communication.</cite> <i>Electroencephalography and Clinical Neurophysiology</i> 103:386–⁠394 (1997). <a href="https://doi.org/10.1016/S0013-4694(97)00022-2" target="_blank" rel="noopener">doi:10.1016/S0013-4694(97)00022-2</a><span class="ref-note">Four spatial filters compared on cursor control.</span></li>
+<li id="ref-18" data-n="18">Keshav S. <cite>How to read a paper.</cite> <i>ACM SIGCOMM Computer Communication Review</i> 37:83–⁠84 (2007). <a href="https://doi.org/10.1145/1273445.1273458" target="_blank" rel="noopener">doi:10.1145/1273445.1273458</a><span class="ref-note">Short, and worth reading before your next paper.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="people.html"><span class="mono">← Chapter 10</span><b>People</b></a>
+<a class="ch-fwd" href="index.html#deep-end" data-part="ground"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="loop"></canvas></div><span><span class="mono">That’s all twelve</span><b>Or go <em>deeper.</em></b><small>You can pick a project team now and put this to work. If you want more first, the deep end picks up where these chapters stop.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"open-data": {"t": "Open data", "d": "Recordings that anyone may download and use, under a license that says how."}, "bids": {"t": "BIDS", "d": "Brain Imaging Data Structure. A standard for naming folders and files and describing what is in them, for MRI, EEG and more."}, "nwb": {"t": "NWB", "d": "Neurodata Without Borders. A standard file format for recordings from neurons."}, "epoch": {"t": "Epoch", "d": "A short stretch of recording cut out around an event. Also called a trial."}, "jitter": {"t": "Jitter", "d": "Delay that varies from one packet or trial to the next. Harder to deal with than a delay that is always the same."}, "buffer": {"t": "Buffer", "d": "A short waiting line for incoming data. It hides uneven arrival and adds delay."}, "time-stamp": {"t": "Time stamp", "d": "The moment a sample was measured, stored with the sample."}, "lsl": {"t": "Lab Streaming Layer (LSL)", "d": "Software that lets devices on one network share their data with a common clock."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/toolkit.js"></script>
+</body>
+</html>

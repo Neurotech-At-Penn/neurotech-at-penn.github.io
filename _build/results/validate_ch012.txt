@@ -1,0 +1,21 @@
+ok   loop, 100 ms delay, 60 ms smoothing: follows the linear theory within 6e-10 for 7.0 s; a disturbance fades at 4.11 per second
+ok   loop, 300 ms delay, 60 ms smoothing: follows the linear theory within 5e-10 for 7.0 s; a disturbance fades at 0.48 per second
+ok   loop, 500 ms delay, 60 ms smoothing: follows the linear theory within 6e-10 for 4.3 s; a disturbance grows at 0.26 per second
+ok   loop, 300 ms delay, 300 ms smoothing: follows the linear theory within 9e-10 for 7.0 s; a disturbance fades at 0.08 per second
+     smallest delay at which the loop swings out of control: 450 ms with 0 ms smoothing, 400 ms with 60 ms smoothing, 350 ms with 200 ms smoothing (continuous theory without smoothing: 449 ms)
+ok   potassium -89.1, sodium +71.5, at rest -65.2, peak of a spike +40.1 mV
+ok   Hodgkin-Huxley, 10 µA/cm² for 1 ms: within 0.0105 mV, peak on the 1 ms grid 21 mV
+ok   Hodgkin-Huxley, 6.75 µA/cm² for 1 ms: within 0.0000 mV, peak on the 1 ms grid -58 mV
+ok   Hodgkin-Huxley, 7 µA/cm² for 1 ms: within 0.0383 mV, peak on the 1 ms grid 35 mV
+ok   Hodgkin-Huxley, 10 µA/cm² for 40 ms: within 0.0440 mV, peak on the 1 ms grid 30 mV
+ok   Hodgkin-Huxley, -5 µA/cm² for 5 ms: within 0.0122 mV, peak on the 1 ms grid 22 mV
+ok   integrate and fire, 100 exciting and 0 inhibiting inputs: 22.2 against 22.2 spikes per second
+ok   integrate and fire, 200 exciting and 50 inhibiting inputs: 10.4 against 10.6 spikes per second
+ok   integrate and fire, 400 exciting and 100 inhibiting inputs: 2.5 against 2.6 spikes per second
+ok   12 cells, 200 ms: votes 16.5° (16.5°), best fit 15.4° (15.3°), limit 14.2° (14.2°)
+ok   40 cells, 300 ms: votes 7.0° (7.1°), best fit 6.5° (6.5°), limit 6.4° (6.4°)
+ok   200 cells bunched up, 200 ms: votes 19.4° (19.4°), best fit 4.0° (3.9°), limit 3.9° (3.9°)
+ok   oscillators, coupling 1: synchrony 0.076, theory 0.000 (a small crowd never cancels completely)
+ok   oscillators, coupling 3: synchrony 0.578, theory 0.577
+ok   oscillators, coupling 4: synchrony 0.708, theory 0.707
+ok   oscillators, coupling 6: synchrony 0.817, theory 0.816

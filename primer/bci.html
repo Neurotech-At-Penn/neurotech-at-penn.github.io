@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain–computer interfaces · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="How brain–computer interfaces work, hands on: P300 spellers, SSVEP, motor imagery, implanted cursors and speech, information transfer rate, and what users actually ask for.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/bci.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Brain–computer interfaces · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="How brain–computer interfaces work, hands on: P300 spellers, SSVEP, motor imagery, implanted cursors and speech, information transfer rate, and what users actually ask for.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/bci.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="bci" data-part="action" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="bci">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span>Chapter 7<span>/</span>Brain–computer interfaces</p>
+      <h1 data-split>From intent to <em>action.</em></h1>
+      <p class="lede reveal">A brain–computer interface turns a pattern of brain activity into an action, live, without muscles. Here is how each kind does it, how fast it really is, and who it’s for.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 30 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-speller">4 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="machine-learning.html">Machine learning</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">24 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="bci"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#kinds"><span>7.1</span>Three ways to get a signal</a></li><li><a href="#surprise"><span>7.2</span>Typing with surprise</a></li><li><a href="#tags"><span>7.3</span>Typing by looking</a></li><li><a href="#imagery"><span>7.4</span>Imagining a movement</a></li><li><a href="#inside"><span>7.5</span>Inside the skull</a></li><li><a href="#score"><span>7.6</span>Keeping score</a></li><li><a href="#users"><span>7.7</span>What people actually want</a></li><li class=deep><a href="#evidence"><span>7.8</span>Adding up evidence</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">In 1988, two psychologists built a typewriter that ran on surprise. It typed 2.3 characters a minute, and the person typing didn’t move a muscle.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup> In 2024, a team reported on a man with ALS who had held conversations through electrodes in his brain for more than 248 hours, at about 32 words a minute, with 97.5% of the words right.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup></p>
+
+<p>Those two systems have almost nothing in common, except the loop from <a href="loop.html">Chapter&nbsp;0</a>: measure, decode, act, and let the person see what happened. This chapter walks through the main families, from the outside of the head to the inside. You’ll build a small version of each.</p>
+
+<h2 id="kinds"><span class="sec-n">7.1</span>Three ways to get a signal</h2>
+<p>It helps to ask where the brain activity comes from. In an <strong>active</strong> <a class="term" href="glossary.html#bci" data-term="bci">BCI</a> you produce it on purpose, for instance by imagining a movement. In a <strong>reactive</strong> one the machine shows you things and reads your response to the one you care about. A <strong>passive</strong> one watches in the background, for workload or drowsiness, and you don’t send commands at all.⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup></p>
+<p>Reactive systems are the easiest to get working, since they lean on responses you don’t have to learn. Active ones feel more natural and take more practice. Passive ones are the easiest to oversell.</p>
+
+<h2 id="surprise"><span class="sec-n">7.2</span>Typing with surprise</h2>
+<aside class="side"><b>Our flashes are slow</b> Real spellers flash several times a second. Ours stays below two, faintly, because flashing light can trigger seizures. The warning further down applies here as well.</aside>
+<p>Show someone a grid of letters and ask them to watch one. Light up the rows and columns in random order. Whenever theirs lights up, the brain responds with a <a class="term" href="glossary.html#p300" data-term="p300">P300</a>, the bump you averaged out of noise in <a href="recording.html">Chapter&nbsp;3</a>. Find the row with the biggest response and the column with the biggest response. The letter is where they cross.⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup></p>
+<p>The catch is that a single response is hard to see, so you flash again and again and add up the evidence. More flashes, fewer mistakes, slower typing. Every reactive BCI lives on that trade.</p>
+
+<figure class="bench" id="sim-speller" data-sim="speller" aria-labelledby="sim-speller-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 7.1</span>
+<h3 id="sim-speller-t">A typewriter that runs on surprise</h3><div class="bench-tools"></div>
+<p class="bench-intro">Tap the letter you want. The machine doesn’t know which one it is. It only gets your brain’s noisy answer to each flash.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="spell">Get it to type PENN without a mistake.</li>
+<li data-task="few">Use a single round per letter, for eight letters. How often is it right?</li>
+<li data-task="best">Find the number of rounds that gives the most correct letters a minute. Is it the most accurate setting?</li>
+<li data-task="prior">Type PENN with three rounds or fewer, with help from the language model.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>After each flash, the analysis of the EEG is boiled down to one number: how P300-like the response was. Flashes of your letter average one unit higher than the others at the “typical” setting, against noise of one unit. Evidence adds up as described in the Deep end below. Letters a minute assumes five flashes a second, a one-second pause, and that every error costs a backspace and a retry. The language model counts which letter follows which in the text of this course, so it is unusually fond of neurons. Real responses vary with attention, overlap when flashes come quickly, and shrink as people tire.</p></div></details>
+</figure>
+
+<p>Notice that the fastest setting isn’t the most accurate one, and also that being too hasty is worse than being slow. The language model helps for free. If you’ve typed PE and the evidence is torn between N and 1, a decent guess is N. Every modern system for spelling or speech uses the same idea with a much bigger model. It has a cost worth remembering: the machine starts putting words in your mouth.</p>
+
+<h2 id="tags"><span class="sec-n">7.3</span>Typing by looking</h2>
+<p>Here’s a different trick. Let every key on the screen flicker at its own rate. When you look at one, your visual cortex follows along at the same rate, and at multiples of it. This is a <a class="term" href="glossary.html#ssvep" data-term="ssvep">steady-state visual evoked potential</a>, and you can read it from a single electrode at the back of the head.</p>
+<p>To find out which rate it is, compare the recording with a sine wave for each key, at the flicker rate and its harmonics. <a class="term" href="glossary.html#cca" data-term="cca">Canonical correlation analysis</a> does this for all electrodes together: it finds the mixture of channels and the mixture of sines that match best, and reports how well.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> The key with the best match wins. No training needed.</p>
+<div class="call call--trap"><b class="call-t">Safety: before anything flickers</b><p>Flashing light can set off a seizure in up to 1 in 4,000 people, and more often in young ones. Rates from 3 to 60 flashes a second are the risky ones, and 15 to 20 above all.⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> Spellers like this one work inside that range, and so do the flashing rows of a P300 speller. So ask everyone about seizures and epilepsy, in their family too, before you show them anything that flashes. If the answer is “yes” or “maybe”, don’t do it, and don’t count on people knowing that they’re sensitive. Keep the flashing area small and the contrast low, never test alone, and stop at the first odd feeling.</p></div>
+
+<figure class="bench" id="sim-ssvep" data-sim="ssvep" aria-labelledby="sim-ssvep-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 7.2</span>
+<h3 id="sim-ssvep-t">Six rates, one gaze</h3><div class="bench-tools"></div>
+<p class="bench-intro">Tap a target to look at it. In a real system each would flicker at the rate on its label. Here we only simulate what your brain would do.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="short">Find the shortest recording that still picks the right target 90% of the time.</li>
+<li data-task="close">Move the targets to 0.2 Hz apart. How much longer do you need?</li>
+<li data-task="rest">Look at nothing, and see what the machine does.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Three electrodes over visual cortex record a response at the tag and at twice the tag, at half the size, under 1/f background that the channels partly share. Matching uses canonical correlation with two harmonics. Accuracy comes from 60 simulated tries per setting, so expect a few points of wobble. Real responses differ a lot between people and between frequencies, and arrive with a delay we’ve left out.</p></div></details>
+</figure>
+
+<p>You met the reason for the second task in <a href="signals.html">Chapter&nbsp;5</a>: telling two frequencies apart takes time, roughly one over the difference. Clever systems get around it by giving nearby frequencies different starting phases and by learning each person’s response in advance. That’s how a 40-key speller got down to half a second of flicker per character and 5.32 bits a second.⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup> A later version averaged 325 bits a minute when people were told what to type and 199 when they typed freely.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> Keep both numbers in mind whenever you read only the first.</p>
+<p>The third task shows a problem that every BCI has. Choosing the best of six always gives an answer, even when you’re looking out of the window. A system for daily life has to know when you <em>aren’t</em> talking to it.</p>
+<div class="call call--trap"><b class="call-t">Trap: is it a brain interface at all?</b><p>If your system needs people to move their eyes, an eye tracker might do the same job, cheaper and faster. Ask that early. The best reasons to use EEG anyway are people whose eye movements are unreliable, and projects where you want to learn EEG.</p></div>
+
+<h2 id="imagery"><span class="sec-n">7.4</span>Imagining a movement</h2>
+<p>Close your eyes and imagine squeezing your right hand. Over your left motor cortex, the mu and beta rhythms probably just got weaker. This is <a class="term" href="glossary.html#erd" data-term="erd">event-related desynchronization</a>,⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup> and it comes without any screen or flashing. Imagine left, right, feet or tongue, and a decoder can tell them apart well enough to steer something. The usual recipe is CSP plus LDA, which you met in <a href="machine-learning.html">Chapter&nbsp;6</a>.</p>
+<p>It’s also the least dependable family. In our run on 30 people in that chapter, honest accuracy for left against right averaged 58%, and only 6 of 30 cleared the bar for one person’s data. An often-quoted estimate says that these systems fail for 15 to 30% of users at first.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup></p>
+<p>The field has called this “BCI illiteracy”. It’s a poor name. It blames the person for not matching the machine, and it assumes a fixed trait where the evidence doesn’t show one.⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> When the decoder adapts together with the user, some people who couldn’t control anything gained control within one session.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup> Two pilots with spinal cord injuries trained for a BCI race at the Cybathlon, and the team documented the pilots themselves learning, not only the software.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup> It’s a skill. Would you call someone violin-illiterate after an hour?</p>
+
+<h2 id="inside"><span class="sec-n">7.5</span>Inside the skull</h2>
+<p>Put electrodes into motor cortex and everything changes. Instead of a faint echo of a rhythm, you get dozens of neurons, each with a favorite direction (<a href="brain.html">Chapter&nbsp;2</a>). Now the person can simply <em>try</em> to move, and the decoder follows.</p>
+
+<figure class="bench" id="sim-cortex" data-sim="cortex" aria-labelledby="sim-cortex-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 7.3</span>
+<h3 id="sim-cortex-t">You are the motor cortex</h3><div class="bench-tools"></div>
+<p class="bench-intro">Your pointer is your intention. Forty neurons try to pass it on, and a decoder moves the cursor. Hold it inside the target to score.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="ten">Reach ten targets yourself.</li>
+<li data-task="lag">Add 300 ms of delay and reach three targets. What did you have to change?</li>
+<li data-task="kill">Lose a fifth of the neurons and reach a target anyway. Then recalibrate and reach three more.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Each neuron fires at random around a rate that depends on the direction and speed you intend. The decoder is the best linear readout of velocity from those rates, updated every 20 ms and then smoothed. The lost neurons all prefer similar directions, which is the unkind case. Your intention is taken to be the line from the cursor to your pointer. In a real BCI there’s no pointer, only the wish to get there, and the neurons’ behavior also changes when people learn.</p></div></details>
+</figure>
+
+<p>You probably changed how you steered, without being asked. You led the cursor in small steps when it was late, and aimed off to one side when it drifted. People do that with real implants too. The decoder and the person are both learning, and a good design gives each of them something steady to learn from. How that goes well, and how it goes wrong, is the subject of <a href="colearning.html">Chapter&nbsp;D1</a>.</p>
+<p>Here is how far it has come. Almost every row is one person.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Year</th><th scope="col">What was shown</th><th scope="col">Who</th></tr></thead>
+<tbody>
+<tr><td class="num">2006</td><td>A cursor, simulated e-mail and a TV, from 96 electrodes in motor cortex⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup></td><td>One person, three years after a spinal cord injury</td></tr>
+<tr><td class="num">2012</td><td>A robot arm that let her drink her coffee without help⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup></td><td>A woman almost 15 years after a stroke</td></tr>
+<tr><td class="num">2013</td><td>A robot arm moved in seven dimensions after 13 weeks of training⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a></sup></td><td>One person with tetraplegia</td></tr>
+<tr><td class="num">2021</td><td>90 characters a minute from attempted handwriting⁠<sup class="cites"><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup></td><td>One person with a paralyzed hand</td></tr>
+<tr><td class="num">2021</td><td>Attempted speech to text: 15 words a minute, from a list of 50 words⁠<sup class="cites"><a class="cite" href="#ref-17" aria-label="Reference 17">17</a></sup></td><td>One person who can’t speak after a stroke</td></tr>
+<tr><td class="num">2023</td><td>62 and 78 words a minute with large vocabularies. About one word in four was wrong⁠<sup class="cites"><a class="cite" href="#ref-18" aria-label="Reference 18">18</a><a class="cite" href="#ref-19" aria-label="Reference 19">19</a></sup></td><td>Two people, two teams</td></tr>
+<tr><td class="num">2024</td><td>97.5% of words right from a 125,000-word vocabulary, for over eight months⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup></td><td>A man with ALS</td></tr>
+<tr><td class="num">2025</td><td>His own voice, synthesized as he tries to speak, with intonation and short melodies⁠<sup class="cites"><a class="cite" href="#ref-20" aria-label="Reference 20">20</a></sup></td><td>A man with ALS</td></tr>
+</tbody></table></div>
+<p>Natural conversation runs at about 160 words a minute.⁠<sup class="cites"><a class="cite" href="#ref-18" aria-label="Reference 18">18</a></sup> The gap is closing, and accuracy has started to matter more than speed. How such a system gets from activity to a sentence, and how much of that sentence a language model wrote, is the subject of <a href="speech.html">Chapter&nbsp;D2</a>.</p>
+<p>Keep the scale in mind. By the end of 2023, 21 research groups had implanted 67 people, over 25 years, and no such device was approved for sale.⁠<sup class="cites"><a class="cite" href="#ref-21" aria-label="Reference 21">21</a></sup> Companies have been moving quickly since then, so check the date on anything you read, including this page. The other open question is how long implants last. In a study of Utah arrays, mostly in monkeys, recordings lasted 622 days on average and up to nine years in one case.⁠<sup class="cites"><a class="cite" href="#ref-22" aria-label="Reference 22">22</a></sup></p>
+
+<h2 id="score"><span class="sec-n">7.6</span>Keeping score</h2>
+<p>How do you compare a yes-or-no switch with a 40-key speller? The usual answer is the <a class="term" href="glossary.html#itr" data-term="itr">information transfer rate</a>. For <math alttext="N"><mrow><mi>N</mi></mrow></math> equally likely choices and accuracy <span class="nb"><math alttext="P"><mrow><mi>P</mi></mrow></math>,</span> each selection is worth</p>
+<div class="eq"><math display="block" alttext="B = \log_2 N + P \log_2 P + (1-P)\log_2\frac{1-P}{N-1}"><mrow><mi>B</mi><mo>=</mo><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.167em"/><mi>N</mi><mo>+</mo><mi>P</mi><mspace width="0.167em"/><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.167em"/><mi>P</mi><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy="false">)</mo><mspace width="0.167em"/><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.167em"/><mfrac><mrow><mn>1</mn><mo>−</mo><mi>P</mi></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math><p class="where">bits per selection. Multiply by selections per minute for the rate</p></div>
+<p>It’s a fair way to compare methods in the lab, and a poor way to predict whether anyone can write an e-mail.</p>
+
+<figure class="bench" id="sim-itr" data-sim="itr" aria-labelledby="sim-itr-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 7.4</span>
+<h3 id="sim-itr-t">Bits are not words</h3><div class="bench-tools"></div>
+<p class="bench-intro">Two scores for the same system. One is the number papers report. The other counts letters that survive after you’ve fixed the mistakes.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="trap">Build a speller that scores 20 bits a minute or more and can never finish a word.</li>
+<li data-task="bit">How much is a perfect yes-or-no answer worth?</li>
+<li data-task="fifteen">Reach 15 usable letters a minute without going above 95% accuracy.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Bits follow the formula above. Usable letters assume that every wrong letter needs one backspace, that backspaces are as error-prone as letters, and that nobody uses word prediction. Then each selection moves you forward by <math alttext="2P-1"><mrow><mn>2</mn><mi>P</mi><mo>−</mo><mn>1</mn></mrow></math> letters on average, which is zero at 50%.</p></div></details>
+</figure>
+
+<h2 id="users"><span class="sec-n">7.7</span>What people actually want</h2>
+<p>Ask first. In a phone survey, 61 people with ALS were asked what a BCI would have to do. Accuracy of at least 90% would satisfy 84% of them, and 15 to 19 letters a minute would satisfy 72%. They also wanted it not to leave standby by accident more than once every two to four hours. Eighty-four percent would accept a cap, and 72% would accept outpatient surgery.⁠<sup class="cites"><a class="cite" href="#ref-23" aria-label="Reference 23">23</a></sup></p>
+<p>In another survey, 681 people with spinal cord injuries ranked what they’d most like back. For people with quadriplegia it was arm and hand function. For people with paraplegia it was sexual function. Bladder and bowel control mattered to both.⁠<sup class="cites"><a class="cite" href="#ref-24" aria-label="Reference 24">24</a></sup> Walking, which gets the headlines, wasn’t first for either group.</p>
+<p>None of that shows up in bits per minute. Neither do the caregiver who has to put on the cap, the gel in someone’s hair, or the battery that dies at dinner. For implants, the next step is to get rid of the plug on the head. <a href="chips.html">Chapter&nbsp;D7</a> shows why that’s hard: everything has to run on a few hundredths of a watt.</p>
+<div class="call call--bench"><b class="call-t">On the bench: your first BCI</b><p>Start with one that almost has to work: the eyes-closed alpha switch from <a href="recording.html">Chapter&nbsp;3</a>. Then P300 or SSVEP, with recorded data before live data. Measure accuracy online with the person in the loop, over several people, and report every one of them, including those it didn’t work for.</p></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>The Litt Lab works with recordings from inside the human brain, the Richardson Lab on interfaces that restore function after injury, sensory feedback included, and the Center for Neuroengineering and Therapeutics on building and testing such devices. Links are in our <a href="../penn.html">guide to neuro at Penn</a>.</p></div>
+
+<h2 id="evidence"><span class="sec-n">7.8<span class="deep-flag">Deep end</span></span>Adding up evidence</h2>
+<p>Behind the speller, the speech decoders and most reactive BCIs is one old idea: keep a running score of evidence, and stop when it’s good enough. For each flash <math alttext="k"><mrow><mi>k</mi></mrow></math> you have a measurement <span class="nb"><math alttext="s_k"><mrow><msub><mi>s</mi><mi>k</mi></msub></mrow></math>.</span> Compare how likely it is if the letter was lit with how likely it is if not:</p>
+<div class="eq"><math display="block" alttext="\Lambda(\text{letter}) = \sum_{k\,:\,\text{letter lit}} \ln \frac{p(s_k \mid \text{target})}{p(s_k \mid \text{other})}"><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false">(</mo><mtext>letter</mtext><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mspace width="0.167em"/><mo>:</mo><mspace width="0.167em"/><mtext>letter lit</mtext></mrow></munder><mspace width="0.167em"/><mi>ln</mi><mspace width="0.167em"/><mfrac><mrow><mi>p</mi><mo stretchy="false">(</mo><msub><mi>s</mi><mi>k</mi></msub><mo>∣</mo><mtext>target</mtext><mo stretchy="false">)</mo></mrow><mrow><mi>p</mi><mo stretchy="false">(</mo><msub><mi>s</mi><mi>k</mi></msub><mo>∣</mo><mtext>other</mtext><mo stretchy="false">)</mo></mrow></mfrac></mrow></math><p class="where">for bell-curved scores a distance <math alttext="d"><mrow><mi>d</mi></mrow></math> apart, each term is just <math alttext="d\,s_k - d^2/2"><mrow><mi>d</mi><mspace width="0.167em"/><msub><mi>s</mi><mi>k</mi></msub><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></math></p></div>
+<p>To turn scores into probabilities, bring in what you believed before looking:</p>
+<div class="eq"><math display="block" alttext="P(\text{letter} \mid \text{EEG}) \propto P(\text{letter} \mid \text{text})\; e^{\Lambda(\text{letter})}"><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>letter</mtext><mo>∣</mo><mtext>EEG</mtext><mo stretchy="false">)</mo><mo>∝</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>letter</mtext><mo>∣</mo><mtext>text</mtext><mo stretchy="false">)</mo><mspace width="0.278em"/><msup><mi>e</mi><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false">(</mo><mtext>letter</mtext><mo stretchy="false">)</mo></mrow></msup></mrow></math></div>
+<p>The first factor is the language model. It’s a head start, measured in the same currency as brain evidence: a letter that’s ten times more likely in context starts <math alttext="\ln 10 \approx 2.3"><mrow><mi>ln</mi><mspace width="0.167em"/><mn>10</mn><mo>≈</mo><mn>2.3</mn></mrow></math> ahead. In the bench, at the typical setting, that’s worth between four and five flashes of the right row. With a strong enough model and weak enough brain signals, the output is mostly the model. So when you read about a decoder that produces fluent sentences, ask what it produces when the brain data are replaced with noise.</p>
+<p>The same formula says when to stop. Instead of a fixed number of rounds, stop as soon as one letter passes 95%. Easy letters finish early, hard ones get more flashes, and the average speeds up at the same accuracy.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Reactive BCIs read your response to something shown. Active ones read something you do on purpose. Passive ones just watch.</li>
+<li>Evidence takes time. Every BCI trades speed against accuracy, and the fastest useful setting is rarely the most accurate.</li>
+<li>Implants are far better, and nearly everything we know about them comes from a few dozen people.</li>
+<li>Control is a skill shared by the person and the decoder. Don’t blame one for the other.</li>
+<li>Ask users what they need before choosing what to optimize.</li>
+</ol>
+</section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>A speller with 36 keys is right 50% of the time and makes 30 selections a minute. It scores about 48 bits a minute. How fast can someone write with it, if every mistake must be deleted?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>About 15 letters a minute</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>Not at all, on average</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>About 30 letters a minute</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Every correct letter is matched by a wrong one that needs a correct backspace. Progress per selection is 2 × 0.5 − 1 = 0. The bits are real, but this keyboard can’t use them.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">2</span>You want two SSVEP targets at 10.0 and 10.2 Hz and only half a second per choice. What’s the main problem?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>The visual cortex can’t follow 10 Hz</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>Half a second isn’t long enough to tell rates 0.2 Hz apart by frequency alone</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>The two targets would cancel out</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Frequency resolution is about one over the duration, so 0.2 Hz needs around 5 seconds, less if other cues help. Giving the targets different phases is one such cue.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">3</span>After some electrodes fail, an implanted cursor drifts steadily to the left. What’s the best explanation?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>The person is imagining moving left</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>The remaining neurons have become noisier</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>The decoder reads the missing spikes as a message</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>A decoder expects each neuron’s usual background rate. Silence looks like a strong “not my direction” from every lost cell. Tell the decoder which channels are gone, or recalibrate.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">4</span>A company reports that its headset “types sentences from thought”. What would you ask for first?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>The number of electrodes</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>The information transfer rate</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>The output when the brain signal is replaced with noise</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>A strong language model writes fluent sentences on its own. The difference between real and fake brain input is what the headset contributes.</div></fieldset>
+</section>
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">Farwell LA, Donchin E. <cite>Talking off the top of your head: toward a mental prosthesis utilizing event-related brain potentials.</cite> <i>Electroencephalography and Clinical Neurophysiology</i> 70:510–⁠523 (1988). <a href="https://doi.org/10.1016/0013-4694(88)90149-6" target="_blank" rel="noopener">doi:10.1016/0013-4694(88)90149-6</a><span class="ref-note">The first P300 speller. Worth reading for its last paragraph alone.</span></li>
+<li id="ref-2" data-n="2">Card NS, Wairagkar M, Iacobacci C, et al. <cite>An Accurate and Rapidly Calibrating Speech Neuroprosthesis.</cite> <i>New England Journal of Medicine</i> 391:609–⁠618 (2024). <a href="https://doi.org/10.1056/NEJMoa2314132" target="_blank" rel="noopener">doi:10.1056/NEJMoa2314132</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11328962/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">One man, 256 electrodes, and months of real conversations. Free to read.</span></li>
+<li id="ref-3" data-n="3">Zander TO, Kothe C. <cite>Towards passive brain–computer interfaces: applying brain–computer interface technology to human–machine systems in general.</cite> <i>Journal of Neural Engineering</i> 8:025005 (2011). <a href="https://doi.org/10.1088/1741-2560/8/2/025005" target="_blank" rel="noopener">doi:10.1088/1741-2560/8/2/025005</a><span class="ref-note">Defines passive BCIs and discusses uses for people without disabilities.</span></li>
+<li id="ref-4" data-n="4">Lin Z, Zhang C, Wu W, et al. <cite>Frequency Recognition Based on Canonical Correlation Analysis for SSVEP-Based BCIs.</cite> <i>IEEE Transactions on Biomedical Engineering</i> 53:2610–⁠2614 (2006). <a href="https://doi.org/10.1109/TBME.2006.886577" target="_blank" rel="noopener">doi:10.1109/TBME.2006.886577</a><span class="ref-note">Canonical correlation for frequency tagging, still the baseline.</span></li>
+<li id="ref-5" data-n="5">Fisher RS, Acharya JN, Baumer FM, et al. <cite>Visually sensitive seizures: An updated review by the Epilepsy Foundation.</cite> <i>Epilepsia</i> 63:739–⁠768 (2022). <a href="https://doi.org/10.1111/epi.17175" target="_blank" rel="noopener">doi:10.1111/epi.17175</a><span class="ref-note">Who is at risk from flashing light, and at which rates. Read it before you build a speller.</span></li>
+<li id="ref-6" data-n="6">Chen X, Wang Y, Nakanishi M, et al. <cite>High-speed spelling with a noninvasive brain–computer interface.</cite> <i>Proceedings of the National Academy of Sciences</i> 112:E6058–⁠67 (2015). <a href="https://doi.org/10.1073/pnas.1508080112" target="_blank" rel="noopener">doi:10.1073/pnas.1508080112</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4640776/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Forty keys with coded frequencies and phases. Free to read.</span></li>
+<li id="ref-7" data-n="7">Nakanishi M, Wang Y, Chen X, et al. <cite>Enhancing Detection of SSVEPs for a High-Speed Brain Speller Using Task-Related Component Analysis.</cite> <i>IEEE Transactions on Biomedical Engineering</i> 65:104–⁠112 (2018). <a href="https://doi.org/10.1109/TBME.2017.2694818" target="_blank" rel="noopener">doi:10.1109/TBME.2017.2694818</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5783827/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The method most fast SSVEP spellers now build on. Free to read.</span></li>
+<li id="ref-8" data-n="8">Pfurtscheller G, Neuper C. <cite>Motor imagery activates primary sensorimotor area in humans.</cite> <i>Neuroscience Letters</i> 239:65–⁠68 (1997). <a href="https://doi.org/10.1016/S0304-3940(97)00889-6" target="_blank" rel="noopener">doi:10.1016/S0304-3940(97)00889-6</a><span class="ref-note">Imagining a hand movement changes the opposite side of the brain. Three people, and a whole field followed.</span></li>
+<li id="ref-9" data-n="9">Pfurtscheller G, Lopes da Silva FH. <cite>Event-related EEG/MEG synchronization and desynchronization: basic principles.</cite> <i>Clinical Neurophysiology</i> 110:1842–⁠1857 (1999). <a href="https://doi.org/10.1016/S1388-2457(99)00141-8" target="_blank" rel="noopener">doi:10.1016/S1388-2457(99)00141-8</a><span class="ref-note">How rhythms weaken and rebound around movements.</span></li>
+<li id="ref-10" data-n="10">Vidaurre C, Blankertz B. <cite>Towards a Cure for BCI Illiteracy.</cite> <i>Brain Topography</i> 23:194–⁠198 (2010). <a href="https://doi.org/10.1007/s10548-009-0121-6" target="_blank" rel="noopener">doi:10.1007/s10548-009-0121-6</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2874052/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Letting the user and the decoder adapt together. Free to read.</span></li>
+<li id="ref-11" data-n="11">Thompson MC. <cite>Critiquing the Concept of BCI Illiteracy.</cite> <i>Science and Engineering Ethics</i> 25:1217–⁠1233 (2019). <a href="https://doi.org/10.1007/s11948-018-0061-1" target="_blank" rel="noopener">doi:10.1007/s11948-018-0061-1</a><span class="ref-note">Why “BCI illiteracy” is a bad idea, argued carefully.</span></li>
+<li id="ref-12" data-n="12">Perdikis S, Tonin L, Saeedi S, et al. <cite>The Cybathlon BCI race: Successful longitudinal mutual learning with two tetraplegic users.</cite> <i>PLOS Biology</i> 16:e2003787 (2018). <a href="https://doi.org/10.1371/journal.pbio.2003787" target="_blank" rel="noopener">doi:10.1371/journal.pbio.2003787</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5944920/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">How two pilots trained for a BCI race, and what changed in their brains. Free to read.</span></li>
+<li id="ref-13" data-n="13">Hochberg LR, Serruya MD, Friehs GM, et al. <cite>Neuronal ensemble control of prosthetic devices by a human with tetraplegia.</cite> <i>Nature</i> 442:164–⁠171 (2006). <a href="https://doi.org/10.1038/nature04970" target="_blank" rel="noopener">doi:10.1038/nature04970</a><span class="ref-note">The first person to use a Utah array for control, in detail.</span></li>
+<li id="ref-14" data-n="14">Hochberg LR, Bacher D, Jarosiewicz B, et al. <cite>Reach and grasp by people with tetraplegia using a neurally controlled robotic arm.</cite> <i>Nature</i> 485:372–⁠375 (2012). <a href="https://doi.org/10.1038/nature11076" target="_blank" rel="noopener">doi:10.1038/nature11076</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3640850/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Reaching and grasping with a robot arm.</span></li>
+<li id="ref-15" data-n="15">Collinger JL, Wodlinger B, Downey JE, et al. <cite>High-performance neuroprosthetic control by an individual with tetraplegia.</cite> <i>The Lancet</i> 381:557–⁠564 (2013). <a href="https://doi.org/10.1016/S0140-6736(12)61816-9" target="_blank" rel="noopener">doi:10.1016/S0140-6736(12)61816-9</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3641862/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Seven dimensions of robot arm. Free to read.</span></li>
+<li id="ref-16" data-n="16">Willett FR, Avansino DT, Hochberg LR, et al. <cite>High-performance brain-to-text communication via handwriting.</cite> <i>Nature</i> 593:249–⁠254 (2021). <a href="https://doi.org/10.1038/s41586-021-03506-2" target="_blank" rel="noopener">doi:10.1038/s41586-021-03506-2</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8163299/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Handwriting, decoded. Free to read.</span></li>
+<li id="ref-17" data-n="17">Moses DA, Metzger SL, Liu JR, et al. <cite>Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria.</cite> <i>New England Journal of Medicine</i> 385:217–⁠227 (2021). <a href="https://doi.org/10.1056/NEJMoa2027540" target="_blank" rel="noopener">doi:10.1056/NEJMoa2027540</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8972947/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The first sentences decoded from someone who couldn’t speak. Free to read.</span></li>
+<li id="ref-18" data-n="18">Willett FR, Kunz EM, Fan C, et al. <cite>A high-performance speech neuroprosthesis.</cite> <i>Nature</i> 620:1031–⁠1036 (2023). <a href="https://doi.org/10.1038/s41586-023-06377-x" target="_blank" rel="noopener">doi:10.1038/s41586-023-06377-x</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10468393/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Large-vocabulary speech from four small arrays. Free to read.</span></li>
+<li id="ref-19" data-n="19">Metzger SL, Littlejohn KT, Silva AB, et al. <cite>A high-performance neuroprosthesis for speech decoding and avatar control.</cite> <i>Nature</i> 620:1037–⁠1046 (2023). <a href="https://doi.org/10.1038/s41586-023-06443-4" target="_blank" rel="noopener">doi:10.1038/s41586-023-06443-4</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10826467/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Speech, voice and a talking avatar from electrodes on the brain’s surface.</span></li>
+<li id="ref-20" data-n="20">Wairagkar M, Card NS, Singer-Clark T, et al. <cite>An instantaneous voice-synthesis neuroprosthesis.</cite> <i>Nature</i> 644:145–⁠152 (2025). <a href="https://doi.org/10.1038/s41586-025-09127-3" target="_blank" rel="noopener">doi:10.1038/s41586-025-09127-3</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12369848/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">From text to voice, with almost no delay. Free to read.</span></li>
+<li id="ref-21" data-n="21">Patrick-Krueger KM, Burkhart I, Contreras-Vidal JL. <cite>The state of clinical trials of implantable brain–computer interfaces.</cite> <i>Nature Reviews Bioengineering</i> 3:50–⁠67 (2024). <a href="https://doi.org/10.1038/s44222-024-00239-5" target="_blank" rel="noopener">doi:10.1038/s44222-024-00239-5</a><span class="ref-note">Every implanted BCI trial up to 2023, counted.</span></li>
+<li id="ref-22" data-n="22">Sponheim C, Papadourakis V, Collinger JL, et al. <cite>Longevity and reliability of chronic unit recordings using the Utah, intracortical multi-electrode arrays.</cite> <i>Journal of Neural Engineering</i> 18:066044 (2021). <a href="https://doi.org/10.1088/1741-2552/ac3eaf" target="_blank" rel="noopener">doi:10.1088/1741-2552/ac3eaf</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8981395/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">How long Utah arrays keep recording.</span></li>
+<li id="ref-23" data-n="23">Huggins JE, Wren PA, Gruis KL. <cite>What would brain-computer interface users want? Opinions and priorities of potential users with amyotrophic lateral sclerosis.</cite> <i>Amyotrophic Lateral Sclerosis</i> 12:318–⁠324 (2011). <a href="https://doi.org/10.3109/17482968.2011.572978" target="_blank" rel="noopener">doi:10.3109/17482968.2011.572978</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3286341/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What 61 people with ALS want from a BCI. Free to read.</span></li>
+<li id="ref-24" data-n="24">Anderson KD. <cite>Targeting Recovery: Priorities of the Spinal Cord-Injured Population.</cite> <i>Journal of Neurotrauma</i> 21:1371–⁠1383 (2004). <a href="https://doi.org/10.1089/neu.2004.21.1371" target="_blank" rel="noopener">doi:10.1089/neu.2004.21.1371</a><span class="ref-note">What 681 people with spinal cord injuries want back.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="machine-learning.html"><span class="mono">← Chapter 6</span><b>Machine learning</b></a>
+<a class="ch-fwd" href="mechatronics.html" data-part="action"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="mechatronics"></canvas></div><span><span class="mono">Next · Chapter 8</span><b>Making something <em>move.</em></b><small>Muscle signals, motors, feedback control and robot arms: the body at the far end of the loop.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"bci": {"t": "Brain–computer interface", "d": "A system that measures brain activity and turns it into commands for a device in real time. Also called a BCI, BMI (brain–machine interface) or neuroprosthesis."}, "p300": {"t": "P300", "d": "A positive bump roughly 300 ms or more after something rare or awaited turns up and is noticed."}, "ssvep": {"t": "SSVEP", "d": "Steady-state visual evoked potential: the rhythm visual cortex produces when you look at something flickering at a steady rate."}, "cca": {"t": "Canonical correlation analysis (CCA)", "d": "Finds the mixture of one set of signals that best matches a mixture of another set. In SSVEP systems it matches electrodes to sine waves."}, "erd": {"t": "Event-related desynchronization (ERD)", "d": "A drop in the strength of a rhythm around an event, such as mu fading when you move or imagine moving."}, "itr": {"t": "Information transfer rate (ITR)", "d": "How many bits of choice a system delivers per minute, given the number of options, the accuracy and the speed."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/bci.js"></script>
+</body>
+</html>

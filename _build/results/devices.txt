@@ -1,0 +1,94 @@
+webkit 26.4
+ok   404.html 390 px, 0 simulations  
+ok   about.html 390 px, 0 simulations  
+ok   events.html 390 px, 0 simulations  
+ok   index.html 390 px, 0 simulations  
+ok   join.html 390 px, 0 simulations  
+ok   learn.html 390 px, 0 simulations  
+ok   penn.html 390 px, 0 simulations  
+ok   projects.html 390 px, 0 simulations  
+ok   primer/bci.html 390 px, 4 simulations  
+ok   primer/brain.html 390 px, 3 simulations  
+ok   primer/chips.html 390 px, 3 simulations  
+ok   primer/colearning.html 390 px, 3 simulations  
+ok   primer/connections.html 390 px, 3 simulations  
+ok   primer/electronics.html 390 px, 3 simulations  
+ok   primer/glossary.html 390 px, 0 simulations  
+ok   primer/index.html 390 px, 0 simulations  
+ok   primer/light.html 390 px, 3 simulations  
+ok   primer/loop.html 390 px, 2 simulations  
+ok   primer/machine-learning.html 390 px, 4 simulations  
+ok   primer/mechatronics.html 390 px, 5 simulations  
+ok   primer/neurons.html 390 px, 5 simulations  
+ok   primer/people.html 390 px, 3 simulations  
+ok   primer/recording.html 390 px, 4 simulations  
+ok   primer/signals.html 390 px, 6 simulations  
+ok   primer/speech.html 390 px, 3 simulations  
+ok   primer/states.html 390 px, 3 simulations  
+ok   primer/stimulation.html 390 px, 4 simulations  
+ok   primer/timing.html 390 px, 3 simulations  
+ok   primer/toolkit.html 390 px, 2 simulations  
+ok   404.html 1280 px, 0 simulations  
+ok   about.html 1280 px, 0 simulations  
+ok   events.html 1280 px, 0 simulations  
+ok   index.html 1280 px, 0 simulations  
+ok   join.html 1280 px, 0 simulations  
+ok   learn.html 1280 px, 0 simulations  
+ok   penn.html 1280 px, 0 simulations  
+ok   projects.html 1280 px, 0 simulations  
+ok   primer/bci.html 1280 px, 4 simulations  
+ok   primer/brain.html 1280 px, 3 simulations  
+ok   primer/chips.html 1280 px, 3 simulations  
+ok   primer/colearning.html 1280 px, 3 simulations  
+ok   primer/connections.html 1280 px, 3 simulations  
+ok   primer/electronics.html 1280 px, 3 simulations  
+ok   primer/glossary.html 1280 px, 0 simulations  
+ok   primer/index.html 1280 px, 0 simulations  
+ok   primer/light.html 1280 px, 3 simulations  
+ok   primer/loop.html 1280 px, 2 simulations  
+ok   primer/machine-learning.html 1280 px, 4 simulations  
+ok   primer/mechatronics.html 1280 px, 5 simulations  
+ok   primer/neurons.html 1280 px, 5 simulations  
+ok   primer/people.html 1280 px, 3 simulations  
+ok   primer/recording.html 1280 px, 4 simulations  
+ok   primer/signals.html 1280 px, 6 simulations  
+ok   primer/speech.html 1280 px, 3 simulations  
+ok   primer/states.html 1280 px, 3 simulations  
+ok   primer/stimulation.html 1280 px, 4 simulations  
+ok   primer/timing.html 1280 px, 3 simulations  
+ok   primer/toolkit.html 1280 px, 2 simulations  
+ok   closeloop b.ctl.who.set('you') finger on the handle: page scrolled 0 px
+ok   closeloop  finger elsewhere: page scrolled 105 px
+ok   dipole  finger on the handle: page scrolled 0 px
+ok   dipole  finger elsewhere: page scrolled 139 px
+ok   popvec  finger on the handle: page scrolled 0 px
+ok   popvec  finger elsewhere: page scrolled 105 px
+ok   strength  finger on the handle: page scrolled 0 px
+ok   strength  finger elsewhere: page scrolled 105 px
+ok   classify  finger on the handle: page scrolled 0 px
+ok   classify  finger elsewhere: page scrolled 139 px
+ok   arm  finger on the handle: page scrolled 0 px
+ok   cortex  finger on the handle: page scrolled 0 px
+ok   stdp  finger elsewhere: page scrolled 137 px
+ok   phones  finger elsewhere: page scrolled 105 px
+ok   invent  finger elsewhere: page scrolled 105 px
+ok   ghostlink  finger on the handle: page scrolled 0 px
+ok   ghostlink  finger elsewhere: page scrolled 105 px
+ok   swing  finger on the handle: page scrolled 0 px
+ok   swing  finger elsewhere: page scrolled 105 px
+ok   flow  finger on the handle: page scrolled 0 px
+ok   flow  finger elsewhere: page scrolled 105 px
+ok   hmm  finger elsewhere: page scrolled 138 px
+ok   whose  finger on the handle: page scrolled 0 px
+ok   whose  finger elsewhere: page scrolled 105 px
+ok   unglow  finger elsewhere: page scrolled 137 px
+ok   unglow  finger elsewhere: page scrolled 142 px
+ok   rotate  finger on the handle: page scrolled 0 px
+ok   rotate  finger elsewhere: page scrolled 105 px
+ok   chase b.ctl.b.set(0.1);b.ctl.c.set(0.8) finger on the handle: page scrolled 0 px
+ok   chase  finger elsewhere: page scrolled 150 px
+ok   offmanifold  finger elsewhere: page scrolled 105 px
+ok   quiet  finger elsewhere: page scrolled 105 px
+ok   heat  finger elsewhere: page scrolled 105 px
+ok   throwaway  finger elsewhere: page scrolled 145 px
+all fine

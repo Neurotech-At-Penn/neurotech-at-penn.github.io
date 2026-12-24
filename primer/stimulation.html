@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stimulation · The Neurotech Primer · Neurotech@Penn</title>
+  <meta name="description" content="How electrical, magnetic, ultrasonic and optical stimulation of the nervous system works, hands on: strength and duration, charge limits, cochlear implants, adaptive deep brain stimulation, and why not to try it at home.">
+  <meta name="theme-color" content="#011f5b">
+  <link rel="canonical" href="https://neurotech-at-penn.github.io/primer/stimulation.html">
+  <link rel="icon" href="../favicon.ico?v=5a609eb1" sizes="32x32">
+  <link rel="icon" href="../assets/img/favicon.svg?v=7e150aa9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=ebdc2c13">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neurotech@Penn">
+  <meta property="og:title" content="Stimulation · The Neurotech Primer · Neurotech@Penn">
+  <meta property="og:description" content="How electrical, magnetic, ultrasonic and optical stimulation of the nervous system works, hands on: strength and duration, charge limits, cochlear implants, adaptive deep brain stimulation, and why not to try it at home.">
+  <meta property="og:url" content="https://neurotech-at-penn.github.io/primer/stimulation.html">
+  <meta property="og:image" content="https://neurotech-at-penn.github.io/assets/img/og-primer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Math&display=swap">
+  <link rel="stylesheet" href="../assets/css/primer.css">
+</head>
+<body data-header="light" data-chapter="stimulation" data-part="action" data-live="loop neurons brain recording electronics signals machine-learning bci mechatronics stimulation people toolkit colearning speech connections timing states light chips">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html" aria-label="Neurotech@Penn home">
+      <svg class="crest-mark" viewBox="0 0 640 600" fill="none" stroke="currentColor" aria-hidden="true"><path class="crest-red" stroke="none" d="M105 5H535V60H105ZM320 82L342 98Q327 104 320 113Q313 104 298 98ZM214 159L106 237C108 263 113 285 119 303L180 258Q188 206 214 159ZM440 169L534 237C532 263 527 285 521 303L460 258Q459 211 440 169Z"/><path stroke-width="10" d="M105 5H535V214C535 288 510 331 494 357C458 415 385 476 320 497C255 476 182 415 146 357C130 331 105 288 105 214Z"/><path stroke-width="10" stroke-linejoin="round" stroke-linecap="round" d="M235 178C230 163 240 146 247 141 256 134 278 124 294 123 312 123 316 144 315 154 315 222 315 302 315 374 317 394 302 406 284 404 285 403 275 406 270 393 261 391 234 384 232 360 231 344 233 339 236 336 227 337 208 328 205 310 205 293 210 290 215 285 208 290 198 280 198 258 199 243 209 232 217 232 217 232 208 223 210 205 215 191 221 183 235 178ZM282 163C266 173 270 193 289 208 294 210 305 217 315 219M241 207C250 214 257 208 270 207 293 205 308 217 315 230M240 259C245 252 248 245 265 247 280 250 283 264 282 275 282 278 283 285 277 292M241 304C249 307 253 306 257 305 279 297 283 281 308 280M289 330C279 342 268 339 269 355 269 361 271 363 270 363"/><path stroke-width="10" d="M355 142V168L335 188V403L355 383V334L413 276M402 151L355 198V281L335 301"/><path stroke-width="9.5" d="M343 126a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM401 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM412 265a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z"/><path stroke-width="10" d="M415 194V222L375 262V309M408 184a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM409 324L375 358M409 317a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z"/><g class="crest-red crest-seam" stroke-width="5" stroke-linejoin="round"><path d="M0 480C18 474 38 469 58 463C60 445 59 425 62 407C81 420 105 433 124 441C133 445 149 447 149 460C150 466 142 473 138 481L128 518 60 516C40 508 15 496 0 480Z"/><path d="M640 480C622 474 602 469 582 463C580 445 581 425 578 407C559 420 535 433 516 441C507 445 491 447 491 460C490 466 498 473 502 481L512 518 580 516C600 508 625 496 640 480Z"/></g><path class="crest-red" stroke="none" d="M138 481C197 499 257 507 320 506C383 507 443 499 502 481L567 505L580 516C588 524 592 530 592 539C592 553 576 560 560 564C485 585 403 597 320 595C237 597 155 585 80 564C64 560 48 553 48 539C48 530 52 524 60 516L73 505Z"/><path class="crest-seam" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M138 481C142 473 150 466 149 460C149 447 133 445 124 441C105 433 81 420 62 407C59 425 60 445 58 463C38 469 18 474 0 480C15 496 40 508 60 516M502 481C498 473 490 466 491 460C491 447 507 445 516 441C535 433 559 420 578 407C581 425 580 445 582 463C602 469 622 474 640 480C625 496 600 508 580 516M119 464C112 462 104 464 106 469C108 475 126 479 138 481C197 499 257 507 320 506C383 507 443 499 502 481C514 479 532 475 534 469C536 464 528 462 521 464M134 452C139 454 144 459 140 462C132 466 119 456 105 456C86 457 88 474 83 487C78 501 72 507 60 516M506 452C501 454 496 459 500 462C508 466 521 456 535 456C554 457 552 474 557 487C562 501 568 507 580 516M60 516C52 524 48 530 48 539C48 553 64 560 80 564C155 585 237 597 320 595C403 597 485 585 560 564C576 560 592 553 592 539C592 530 588 524 580 516"/><path class="crest-motto" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" d="M111 505L109 513C109 507 106 502 101 501C93 499 87 504 84 513C81 522 84 530 92 532C96 533 101 533 105 529L105 530C101 535 96 536 90 535C81 532 76 522 79 511C82 501 92 495 101 498C106 500 109 502 111 505ZM134 507C144 510 149 520 146 530C144 540 134 547 125 544C116 542 110 532 113 522C115 511 125 505 134 507ZM134 510C127 508 120 514 118 523C116 532 119 540 125 542C132 544 139 538 141 529C144 520 140 511 134 510ZM182 522L180 530C180 523 176 519 171 518C164 517 158 523 156 532C154 541 157 549 165 550C168 551 170 551 172 550L174 540L172 538L172 537L183 539L183 540L180 541L177 552C173 554 169 554 164 553C154 551 148 542 150 531C153 520 162 514 172 516C176 517 179 519 182 522ZM184 556L184 555L188 554L193 523L190 521L190 520L203 522L203 523L199 524L193 555L197 557L197 558ZM212 558L216 527L211 526C208 526 207 527 206 531L205 530L206 523L233 527L232 534L231 534C231 530 230 529 227 528L222 528L218 559L221 561L221 562L208 560L208 559ZM252 531C261 531 269 539 269 550C269 561 261 569 252 569C242 569 234 561 234 550C234 539 242 531 252 531ZM252 533C245 533 239 541 239 550C239 559 245 567 252 567C258 567 264 559 264 550C264 541 258 533 252 533ZM322 535L321 543C319 537 316 534 310 534C303 534 298 540 298 550C298 560 303 566 311 566C316 566 319 564 322 560L323 561C320 566 316 569 310 569C300 569 292 561 292 550C292 539 300 531 310 531C315 531 318 532 322 535ZM328 568L328 567L332 566L332 534L328 533L328 532L339 532C346 532 350 535 350 541C350 546 347 549 343 550C345 551 347 553 348 557C350 562 352 565 356 567L356 568L351 568C348 566 346 562 344 557C342 553 340 551 337 551L337 566L341 567L341 568ZM337 534L337 549L338 549C342 549 345 546 345 541C345 536 342 534 338 534ZM358 568L358 567L362 566L362 534L358 533L358 532L378 532L378 539L377 539C377 535 375 534 372 534L367 534L367 549L371 549C373 549 374 547 375 545L376 545L376 554L375 554C374 552 373 551 371 551L367 551L367 566L373 566C376 566 377 564 379 560L380 560L379 568ZM401 531C410 531 418 539 418 550C418 561 410 569 401 569C391 569 383 561 383 550C383 539 391 531 401 531ZM401 533C394 533 388 541 388 550C388 559 394 567 401 567C407 567 413 559 413 550C413 541 407 533 401 533ZM438 522L450 520L451 521L447 523L460 547L464 520L460 519L460 518L469 517L470 518L466 520L461 556L460 556L442 524L439 523ZM480 552L480 551L483 548L477 518L473 517L472 516L485 513L485 514L482 516L489 547L493 548L493 549ZM488 512L500 509L501 511L497 513L512 536L514 509L510 508L509 507L519 505L519 506L516 508L513 545L512 545L492 514L489 514ZM539 498C548 495 558 501 561 511C564 521 559 532 550 535C541 537 531 531 528 521C525 511 530 501 539 498ZM540 500C533 502 530 511 533 520C536 529 543 534 549 532C556 530 559 522 556 513C553 504 546 499 540 500Z"/></svg>
+      <span class="brand-word">Neurotech<b>@</b>Penn</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../events.html">Events</a></li>
+        <li><a href="../newsletter.html">Newsletter</a></li>
+        <li><a href="../penn.html">Neuro at Penn</a></li>
+        <li><a href="../learn.html">Learn</a></li>
+        <li><a href="../primer/index.html" aria-current="page">Primer</a></li>
+        <li><a class="nav-cta" href="../join.html">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<main id="main">
+<section class="ch-hero" data-ch="stimulation">
+  <div class="wrap ch-hero-grid">
+    <div class="ch-hero-text">
+      <p class="crumbs"><a href="index.html">The Primer</a><span>/</span>Chapter 9<span>/</span>Stimulation</p>
+      <h1 data-split>Writing <em>back.</em></h1>
+      <p class="lede reveal">Recording listens. Stimulation answers. Here is how a current outside a neuron makes it fire, how to do that without harm, and what it has done for people so far.</p>
+      <dl class="ch-meta reveal">
+        <div><dt>Time</dt><dd>About 30 min</dd></div>
+        <div><dt>Simulations</dt><dd><a href="#sim-strength">4 to play with</a></dd></div>
+        <div><dt>Builds on</dt><dd><a href="neurons.html">Neurons</a> · <a href="electronics.html">Electronics</a></dd></div>
+        <div><dt>Sources</dt><dd><a href="#references">31 cited</a></dd></div>
+      </dl>
+    </div>
+    <div class="plate plate--hero" aria-hidden="true"><canvas data-plate="stimulation"></canvas></div>
+  </div>
+</section>
+<div class="wrap ch-layout">
+  <aside class="ch-side"><nav class="toc" aria-label="On this page"><p class="toc-t">On this page</p><ol><li><a href="#fire"><span>9.1</span>Making a neuron fire from outside</a></li><li><a href="#harm"><span>9.2</span>Without doing harm</a></li><li><a href="#hear"><span>9.3</span>Hearing through a handful of channels</a></li><li><a href="#deep"><span>9.4</span>A stimulator that listens</a></li><li><a href="#more"><span>9.5</span>Seizures, steps and touch</a></li><li><a href="#outside"><span>9.6</span>From outside the head</a></li><li><a href="#light"><span>9.7</span>Light</a></li><li><a href="#home"><span>9.8</span>Please don’t try this at home</a></li><li class=deep><a href="#cable"><span>9.9</span>Why the second derivative</a></li><li class="toc-x"><a href="#check"><span>✓</span>Check yourself</a></li><li><a href="#references"><span>¶</span>References</a></li></ol></nav></aside>
+  <article class="ch-body">
+<p class="lead">One of the most successful neural interfaces doesn’t read the brain at all. It writes. By December 2019, about 736,900 cochlear implants had been fitted around the world,⁠<sup class="cites"><a class="cite" href="#ref-1" aria-label="Reference 1">1</a></sup> each one turning sound into small currents that a nerve can understand.</p>
+
+<p>Everything in this chapter puts energy into living tissue, so it comes with a different standard from the rest of the course. A bad recording wastes an afternoon. A bad pulse can injure someone. We’ll build the ideas with simulations, and with simulations only. Nothing here is medical advice. If you’re thinking about a treatment for yourself or someone else, that’s a conversation for a doctor.</p>
+
+<h2 id="fire"><span class="sec-n">9.1</span>Making a neuron fire from outside</h2>
+<p>A neuron fires when the voltage across its membrane rises far enough (<a href="neurons.html">Chapter&nbsp;1</a>). An electrode outside the cell can’t reach the inside, but it can change the voltage <em>outside</em>, and that’s half of the difference.</p>
+<p>Now think of a long fiber passing by. If the outside voltage changed by the same amount everywhere, nothing much would happen, since no current would flow along the fiber. What counts is how the voltage <em>varies</em> along it.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> Close to a small electrode it varies a lot. A negative electrode pulls the stretch right beneath it toward firing and pushes the stretches on either side away from it. A positive electrode does the reverse, which is why it usually takes less current to fire a passing fiber with a negative one.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup></p>
+
+<figure class="bench" id="sim-strength" data-sim="strength" aria-labelledby="sim-strength-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 9.1</span>
+<h3 id="sim-strength-t">Hard, or long?</h3><div class="bench-tools"></div>
+<p class="bench-intro">Send a pulse and watch the voltage along the fiber, slowed down more than a thousand times. Or tap anywhere on the plot below to try that combination of width and current.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="edge">At a width of 100 µs, find the weakest pulse that still fires the fiber.</li>
+<li data-task="cheap">Fire it with as little charge as you can. Are long weak pulses cheaper, or short strong ones?</li>
+<li data-task="chron">Show the curve. Fire the fiber at the width where it needs twice the current of a very long pulse.</li>
+<li data-task="anode">Make the electrode positive and fire the fiber anyway.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Forty-one bare patches of membrane, 1 mm apart, joined by perfectly insulated stretches, as in McNeal’s classic model.⁠<sup class="cites"><a class="cite" href="#ref-4" aria-label="Reference 4">4</a></sup> Each patch uses the Hodgkin–Huxley equations from Chapter 1, sped up to 27 °C as others have done for the auditory nerve,⁠<sup class="cites"><a class="cite" href="#ref-5" aria-label="Reference 5">5</a></sup> with ten times as many channels per area. The tissue is uniform and the electrode is a point. The numbers are in a realistic range, but don’t take them as settings for anything.</p></div></details>
+</figure>
+
+<p>You’ve just measured a <b>strength–duration curve</b>. Two numbers describe it. The current that a very long pulse needs is the <a class="term" href="glossary.html#rheobase" data-term="rheobase">rheobase</a>. The width at which you need twice that is the <a class="term" href="glossary.html#chronaxie" data-term="chronaxie">chronaxie</a>. Most insulated fibers in the brain have chronaxies of 50 to 100 µs. When gray matter is stimulated, it’s often 200 to 700 µs, and it isn’t clear what exactly is responding.⁠<sup class="cites"><a class="cite" href="#ref-2" aria-label="Reference 2">2</a></sup></p>
+<p>That last part is worth keeping in mind. An electrode doesn’t switch on “a spot”. It fires whatever fibers happen to pass by, and those may belong to cells far away. Their spikes also run in both directions, including the wrong one.</p>
+
+<h2 id="harm"><span class="sec-n">9.2</span>Without doing harm</h2>
+<p>Metal carries current with electrons, tissue carries it with ions. Where they meet, a pulse can do one of two things. It can pile up charge on the surface, which can be taken back. Or it can drive a chemical reaction, which may not be reversible.⁠<sup class="cites"><a class="cite" href="#ref-6" aria-label="Reference 6">6</a></sup> Push too far and water itself breaks down. The surroundings turn acidic or alkaline, gas forms, and the electrode can dissolve.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup></p>
+<p>So nearly all stimulators send a second phase, the mirror image of the first, that takes the charge back. This is <a class="term" href="glossary.html#charge-balance" data-term="charge-balance">charge balance</a>. It’s necessary, and it’s not enough. Cells can also be harmed by being driven too hard, and with common electrode materials that seems to happen first.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup></p>
+
+<figure class="bench" id="sim-shannon" data-sim="shannon" aria-labelledby="sim-shannon-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 9.2</span>
+<h3 id="sim-shannon-t">A budget for charge</h3><div class="bench-tools"></div>
+<p class="bench-intro">The dot is your stimulator. It starts near a deep brain electrode’s size. The red band comes from animal experiments that are more than 30 years old.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="cross">Keep the current and shrink the electrode until you’ve gone too far.</li>
+<li data-task="climb">Take away the mirror image and watch the voltage on the metal.</li>
+<li data-task="tiny">Set up a 50 µm electrode that delivers 20 µA without passing 4 nC per phase.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The red lines are Shannon’s rule, log D = k − log Q, for k between 1.5 and 2.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> The electrode is a flat disk. For the voltage we assumed that the metal can take 50 µC/cm² before water breaks down and that it leaks slowly; real values depend on the material and are lower in tissue than in salt water.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> This is a teaching picture. It can’t tell you whether a device is safe.</p></div></details>
+</figure>
+
+<p>The rule behind the red band is Shannon’s equation.⁠<sup class="cites"><a class="cite" href="#ref-8" aria-label="Reference 8">8</a></sup> It’s simple and still widely used, and it’s easy to forget how little it rests on: flat platinum disks on the surface of the brain, one pulse width and one pulse rate. It leaves out how often you pulse and for how long. For tiny electrodes it fails altogether. There, damage has been seen at around 4 nC per phase, far below the line, and the authors of that number warn against reading too much into it as well.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup> For brain electrodes of the usual size, 30 µC/cm² is the commonly recommended limit.⁠<sup class="cites"><a class="cite" href="#ref-7" aria-label="Reference 7">7</a></sup></p>
+
+<h2 id="hear"><span class="sec-n">9.3</span>Hearing through a handful of channels</h2>
+<p>In the inner ear, position stands for pitch. High notes excite one end of the cochlea and low notes the other. A <a class="term" href="glossary.html#cochlear-implant" data-term="cochlear-implant">cochlear implant</a> uses that map. It splits sound into frequency bands, measures how loud each one is from moment to moment, and drives one electrode per band.</p>
+<p>That sounds like far too little. A healthy ear has thousands of hair cells, and here are a dozen or two contacts. In 1995, a group tested how little is enough. They kept only the loudness of a few bands and filled them with noise. Listeners understood speech well with just three.⁠<sup class="cites"><a class="cite" href="#ref-9" aria-label="Reference 9">9</a></sup> You can try it yourself.</p>
+
+<figure class="bench" id="sim-vocoder" data-sim="vocoder" aria-labelledby="sim-vocoder-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 9.3</span>
+<h3 id="sim-vocoder-t">Three channels of speech</h3><div class="bench-tools"></div>
+<p class="bench-intro">Play the sentence through the implant, then pick what you heard. The volume starts low. Headphones help.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="one">Listen through a single channel. What’s left of the voice?</li>
+<li data-task="few">Get three sentences right with four channels or fewer.</li>
+<li data-task="tune">Switch to the tune. Try it with 4 channels, then with 16 or more.</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>The sound is split into bands between 100 and 3,700 Hz. In each, the slow changes in loudness (up to 50 Hz) are kept and everything else is replaced by noise. A real implant sends pulses to electrodes whose currents overlap, often at a different place in the cochlea than the ear expects, and people need months to get used to it. Picking from four sentences is also much easier than understanding a conversation. The speech comes from the <a href="https://www.voiptroubleshooter.com/open_speech/index.html" rel="noopener">Open Speech Repository</a>. The tune is Beethoven’s.</p></div></details>
+</figure>
+
+<p>Your brain did most of that work. Once you knew a sentence, you probably couldn’t un-hear it. People with implants rely on the same talent. In quiet, the average user follows a predictable conversation with relative ease. In a noisy workplace, the same person has a great deal of trouble.⁠<sup class="cites"><a class="cite" href="#ref-10" aria-label="Reference 10">10</a></sup></p>
+<p>The tune shows why music is harder. The slow ups and downs of each band carry most of speech, while melody lives in the fast fine structure underneath,⁠<sup class="cites"><a class="cite" href="#ref-11" aria-label="Reference 11">11</a></sup> and that is what gets thrown away.</p>
+
+<h2 id="deep"><span class="sec-n">9.4</span>A stimulator that listens</h2>
+<p>In <a class="term" href="glossary.html#dbs" data-term="dbs">deep brain stimulation</a>, a thin lead sits in a small region deep in the brain and pulses around the clock. In a trial with 156 people with advanced Parkinson’s disease, it improved quality of life and movement more than medication alone over six months. It’s still brain surgery. Serious side effects were more common too, 13% against 4%, and one person died of bleeding in the brain.⁠<sup class="cites"><a class="cite" href="#ref-12" aria-label="Reference 12">12</a></sup></p>
+<p>But the brain it stimulates changes from second to second. In people with Parkinson’s, the same lead can pick up a beta rhythm that comes in bursts, and long bursts go along with worse movement.⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup> So why not stimulate only when they appear?</p>
+
+<figure class="bench" id="sim-adbs" data-sim="adbs" aria-labelledby="sim-adbs-t">
+<header class="bench-head"><span class="bench-code"><i></i>Sim 9.4</span>
+<h3 id="sim-adbs-t">Only when needed</h3><div class="bench-tools"></div>
+<p class="bench-intro">Nonstop stimulation is the starting point. Let the stimulator listen instead, and find settings that keep the benefit.</p>
+</header>
+<div class="bench-rig"><noscript><p class="bench-fail">This simulation needs JavaScript. The text around it covers the same ideas.</p></noscript></div>
+<div class="bench-try"><h4>Try this</h4><ol class="try"><li data-task="half">Keep three quarters of the benefit with at most half of the stimulation.</li>
+<li data-task="twitchy">Make it trigger almost all the time.</li>
+<li data-task="late">Make it react too late to be useful.</li>
+<li data-task="random">Give the same amount at random times. Does timing matter?</li></ol></div>
+<details class="bench-model"><summary>What’s in the model, and what’s left out</summary><div><p>Bursts arrive at random and last about half a second on average. In the model, stimulation ends a burst shortly after it switches on. In people, adaptive stimulation does cut long bursts short,⁠<sup class="cites"><a class="cite" href="#ref-13" aria-label="Reference 13">13</a></sup> though not this neatly. “Benefit” here only means less beta. In people, what matters is how they move and feel, and beta is an imperfect stand-in for that.</p></div></details>
+</figure>
+
+<p>The first test in people worked much like your settings. In eight people with Parkinson’s, stimulating only when beta was high cut stimulation time by 56%. Their movement scores improved more than with nonstop stimulation, by 27% in the blinded ratings.⁠<sup class="cites"><a class="cite" href="#ref-14" aria-label="Reference 14">14</a></sup> Later, four men used such a system over the long term in a blinded trial. The best signal turned out not to be beta but a gamma rhythm that stimulation itself had set off, and both movement and quality of life were better than with their carefully tuned regular settings.⁠<sup class="cites"><a class="cite" href="#ref-15" aria-label="Reference 15">15</a></sup> Eight people and four people are small numbers. In February 2025, the company Medtronic announced approval for an adaptive system in the US.⁠<sup class="cites"><a class="cite" href="#ref-16" aria-label="Reference 16">16</a></sup> These systems watch how strong a rhythm is. <a href="timing.html">Chapter&nbsp;D4</a> goes one step finer and asks at which moment of the cycle a pulse should come.</p>
+
+<h2 id="more"><span class="sec-n">9.5</span>Seizures, steps and touch</h2>
+<ul>
+<li><b>Epilepsy.</b> A device in the skull watches for the start of a seizure and answers with a short burst. In 230 people followed for up to nine years, seizures fell by a median of 75%. The study had no comparison group by then, so some of that may have other causes.⁠<sup class="cites"><a class="cite" href="#ref-17" aria-label="Reference 17">17</a></sup></li>
+<li><b>Spinal cord injury.</b> Stimulating the nerve roots of the lower spinal cord in a pattern that matches each movement let three people with complete paralysis stand, walk, cycle and swim within a day. Doing so outside the lab took further rehabilitation.⁠<sup class="cites"><a class="cite" href="#ref-18" aria-label="Reference 18">18</a></sup> In 2023, one person’s brain signals were used to steer such a stimulator. He could later walk on crutches even with it switched off.⁠<sup class="cites"><a class="cite" href="#ref-19" aria-label="Reference 19">19</a></sup></li>
+<li><b>Touch.</b> Small currents in the part of cortex that handles touch can create the feeling of being touched. With that feedback, a person with tetraplegia who steered a robot arm by brain signals needed half as long on a clinical arm test: a median of 10.2 seconds instead of 20.9.⁠<sup class="cites"><a class="cite" href="#ref-20" aria-label="Reference 20">20</a></sup></li>
+</ul>
+
+<h2 id="outside"><span class="sec-n">9.6</span>From outside the head</h2>
+<p>All of the above needs surgery. Can you stimulate through the skull? Yes, with trade-offs.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Method</th><th scope="col">How it works</th><th scope="col">What’s been shown</th></tr></thead>
+<tbody>
+<tr><td><a class="term" href="glossary.html#tms" data-term="tms">TMS</a>, magnetic pulses</td><td>A brief magnetic pulse sets up a current in the cortex, strong enough to make neurons fire⁠<sup class="cites"><a class="cite" href="#ref-21" aria-label="Reference 21">21</a></sup></td><td>Used in clinics for depression. In one trial with 29 people, scores fell by 52.5% with real and 11.1% with fake stimulation⁠<sup class="cites"><a class="cite" href="#ref-22" aria-label="Reference 22">22</a></sup>. Seizures are the most serious risk, and rare when guidelines are followed⁠<sup class="cites"><a class="cite" href="#ref-23" aria-label="Reference 23">23</a></sup></td></tr>
+<tr><td><a class="term" href="glossary.html#tdcs" data-term="tdcs">tDCS</a>, weak steady current</td><td>One or two milliamps through the scalp. Too weak to make neurons fire</td><td>Shifts how easily motor cortex responds, by up to 40% for minutes⁠<sup class="cites"><a class="cite" href="#ref-24" aria-label="Reference 24">24</a></sup>. At 2 mA the field in the brain is at the lower limit of what works in animals⁠<sup class="cites"><a class="cite" href="#ref-25" aria-label="Reference 25">25</a></sup></td></tr>
+<tr><td><a class="term" href="glossary.html#focused-ultrasound" data-term="focused-ultrasound">Focused ultrasound</a></td><td>Sound waves that meet at a point</td><td>A focus of about 5 by 18 mm, and changed responses to touch in healthy people⁠<sup class="cites"><a class="cite" href="#ref-26" aria-label="Reference 26">26</a></sup>. How it works on neurons is still being studied</td></tr>
+<tr><td>Temporal interference</td><td>Two fast electric fields that beat against each other deep inside</td><td>Drove deep neurons in living mice without driving those above⁠<sup class="cites"><a class="cite" href="#ref-27" aria-label="Reference 27">27</a></sup></td></tr>
+</tbody></table></div>
+<p>Why is tDCS so weak? Skin and skull divert most of it. In measurements on human cadavers and rodents, about 75% of the current never got past them.⁠<sup class="cites"><a class="cite" href="#ref-28" aria-label="Reference 28">28</a></sup></p>
+<div class="call call--trap"><b class="call-t">Trap: the control group that isn’t one</b><p>People often improve because they expect to, and because bad phases pass. That’s why trials compare against <a class="term" href="glossary.html#sham" data-term="sham">sham</a> stimulation that looks and feels the same. Look at the 11.1% above. Without it, you’d credit the machine with all 52.5%.</p></div>
+
+<h2 id="light"><span class="sec-n">9.7</span>Light</h2>
+<p>In 2005, researchers put a light-sensitive protein from algae into neurons and made them fire with flashes of light, one spike at a time.⁠<sup class="cites"><a class="cite" href="#ref-29" aria-label="Reference 29">29</a></sup> <a class="term" href="glossary.html#optogenetics" data-term="optogenetics">Optogenetics</a> can address one cell type and leave its neighbors alone, something no electrode can do. It needs a gene to be delivered first, so it’s mostly a tool for animal research. There’s one striking exception. In 2021, a blind person could find, count and touch objects, with the protein in one eye and goggles that turned the scene into light pulses. Without the goggles, nothing.⁠<sup class="cites"><a class="cite" href="#ref-30" aria-label="Reference 30">30</a></sup></p>
+
+<h2 id="home"><span class="sec-n">9.8</span>Please don’t try this at home</h2>
+<p>A weak-current stimulator looks simple enough to build yourself, and some people do. Researchers who study the method wrote them an open letter.⁠<sup class="cites"><a class="cite" href="#ref-31" aria-label="Reference 31">31</a></sup> Their reasons are worth knowing:</p>
+<ul>
+<li>The current reaches well beyond the electrode, and changes in one region spread to others.</li>
+<li>What you do during stimulation changes what it does to you.</li>
+<li>Getting better at one thing can mean getting worse at another, and studies rarely check.</li>
+<li>Changes can last. Some were still there six months later, and nobody knows whether they can always be undone.</li>
+<li>With identical settings, up to 30% of people respond in the opposite direction.</li>
+<li>Daily use for months has never been formally studied.</li>
+</ul>
+<div class="call call--bench"><b class="call-t">Our rule</b><p>Neurotech@Penn does not stimulate people: not members, not friends, not yourself. If a project needs it, it belongs in a research lab with ethics approval, medical oversight and equipment made for the purpose. There’s plenty to build on the listening side, and in simulation.</p></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>The Center for Neuroengineering and Therapeutics builds and tests devices that restore function lost to disease or injury. Its people, and labs that take students, are in our <a href="../penn.html">guide to neuro at Penn</a>.</p></div>
+
+<h2 id="cable"><span class="sec-n">9.9<span class="deep-flag">Deep end</span></span>Why the second derivative</h2>
+<p>Write down the currents at one point of a thin fiber. Whatever flows in along the fiber has to leave through the membrane. With <math alttext="V"><mrow><mi>V</mi></mrow></math> the voltage across the membrane, measured from rest, and <math alttext="V_e"><mrow><msub><mi>V</mi><mi>e</mi></msub></mrow></math> the voltage outside:</p>
+<div class="eq"><math display="block" alttext="\tau \frac{\partial V}{\partial t} + V - \lambda^2 \frac{\partial^2 V}{\partial x^2} = \lambda^2 \frac{\partial^2 V_e}{\partial x^2}"><mrow><mi>τ</mi><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>V</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>V</mi><mo>−</mo><msup><mi>λ</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">∂</mi><mn>2</mn></msup><mi>V</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><mfrac><mrow><msup><mi mathvariant="normal">∂</mi><mn>2</mn></msup><msub><mi>V</mi><mi>e</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow></math><p class="where"><math alttext="\lambda"><mrow><mi>λ</mi></mrow></math> is how far a voltage spreads along the fiber, <math alttext="\tau"><mrow><mi>τ</mi></mrow></math> how fast the membrane reacts</p></div>
+<p>The left side is the ordinary cable equation. The right side is the push from outside. Rattay called it the activating function.⁠<sup class="cites"><a class="cite" href="#ref-3" aria-label="Reference 3">3</a></sup> For a point electrode that sends a current <math alttext="I"><mrow><mi>I</mi></mrow></math> into tissue with resistivity <span class="nb"><math alttext="\rho_e"><mrow><msub><mi>ρ</mi><mi>e</mi></msub></mrow></math>,</span> at a distance <math alttext="z"><mrow><mi>z</mi></mrow></math> from the fiber:</p>
+<div class="eq"><math display="block" alttext="V_e = \frac{\rho_e I}{4\pi\sqrt{x^2+z^2}} \qquad \left.\frac{\partial^2 V_e}{\partial x^2}\right|_{x=0} = -\frac{\rho_e I}{4\pi z^3}"><mrow><msub><mi>V</mi><mi>e</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>ρ</mi><mi>e</mi></msub><mi>I</mi></mrow><mrow><mn>4</mn><mi>π</mi><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mspace width="2em"/><msub><mrow><mfrac><mrow><msup><mi mathvariant="normal">∂</mi><mn>2</mn></msup><msub><mi>V</mi><mi>e</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>|</mo></mrow><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mfrac><mrow><msub><mi>ρ</mi><mi>e</mi></msub><mi>I</mi></mrow><mrow><mn>4</mn><mi>π</mi><msup><mi>z</mi><mn>3</mn></msup></mrow></mfrac></mrow></math></div>
+<p>Everything you saw in the first bench is in there. A negative <math alttext="I"><mrow><mi>I</mi></mrow></math> makes the push positive, so a cathode excites directly below. The sign flips at <span class="nb"><math alttext="x = \pm z/\sqrt{2}"><mrow><mi>x</mi><mo>=</mo><mo>±</mo><mi>z</mi><mo lspace="0.05em" rspace="0.05em">/</mo><msqrt><mn>2</mn></msqrt></mrow></math>,</span> which gives the stretches on either side that are pushed away from firing. And the push fades with the cube of the distance, so an electrode has a small neighborhood.</p>
+<p>It also tells you where else a fiber is vulnerable. In a uniform field the second derivative is zero, and a long straight fiber feels nothing. But where it ends or bends, current that was flowing along the inside has to get out, and the membrane there takes the push.</p>
+<p>For short pulses there’s a simpler rule. The threshold current is close to <span class="nb"><math alttext="I_{rh}\,(1 + t_c/w)"><mrow><msub><mi>I</mi><mrow><mi>r</mi><mi>h</mi></mrow></msub><mspace width="0.167em"/><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>t</mi><mi>c</mi></msub><mo lspace="0.05em" rspace="0.05em">/</mo><mi>w</mi><mo stretchy="false">)</mo></mrow></math>,</span> with rheobase <span class="nb"><math alttext="I_{rh}"><mrow><msub><mi>I</mi><mrow><mi>r</mi><mi>h</mi></mrow></msub></mrow></math>,</span> chronaxie <math alttext="t_c"><mrow><msub><mi>t</mi><mi>c</mi></msub></mrow></math> and pulse width <span class="nb"><math alttext="w"><mrow><mi>w</mi></mrow></math>.</span> Multiply by <math alttext="w"><mrow><mi>w</mi></mrow></math> and the threshold <em>charge</em> becomes a straight line, <span class="nb"><math alttext="I_{rh}(w + t_c)"><mrow><msub><mi>I</mi><mrow><mi>r</mi><mi>h</mi></mrow></msub><mo stretchy="false">(</mo><mi>w</mi><mo>+</mo><msub><mi>t</mi><mi>c</mi></msub><mo stretchy="false">)</mo></mrow></math>.</span> That’s why short pulses are cheap.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Fibers respond to how voltage varies along them, not to voltage itself. A negative electrode usually needs less current.</li>
+<li>Short pulses need more current and less charge.</li>
+<li>Take back the charge you put in, stay well below known limits, and remember how few experiments those limits rest on.</li>
+<li>Good stimulation is about timing and place as much as strength, and a sham group tells you what it really did.</li>
+<li>Don’t stimulate yourself or anyone else outside a proper study.</li>
+</ol>
+</section>
+
+<section class="quiz" id="check" aria-labelledby="check-t"><header><h2 id="check-t">Check yourself</h2><p class="quiz-tally mono" aria-live="polite"></p></header>
+<fieldset class="q" data-a="b"><legend><span class="q-n">1</span>You halve the pulse width, from 100 to 50 µs, for a fiber with a chronaxie of 100 µs. What happens to the threshold?</legend>
+<label><input type="radio" name="q1" value="a"><span class="q-l">A</span><span>The current doubles and the charge stays the same</span></label>
+<label><input type="radio" name="q1" value="b"><span class="q-l">B</span><span>The current goes up by half and the charge goes down by a quarter</span></label>
+<label><input type="radio" name="q1" value="c"><span class="q-l">C</span><span>The current stays the same and the charge halves</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>With I = rheobase × (1 + 100/w), the current goes from 2 to 3 times rheobase. Charge goes from 2 × 100 to 3 × 50, which is 25% less.</div></fieldset>
+<fieldset class="q" data-a="b"><legend><span class="q-n">2</span>A stimulator’s pulses are perfectly charge-balanced. Is it safe?</legend>
+<label><input type="radio" name="q2" value="a"><span class="q-l">A</span><span>Yes, since no net charge is delivered</span></label>
+<label><input type="radio" name="q2" value="b"><span class="q-l">B</span><span>Not necessarily. A single phase can already be too much, and overdriven cells can be harmed too</span></label>
+<label><input type="radio" name="q2" value="c"><span class="q-l">C</span><span>Yes, as long as the electrode is platinum</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Balance prevents slow build-up. It doesn’t limit what happens within a phase, or how hard the tissue is being driven.</div></fieldset>
+<fieldset class="q" data-a="c"><legend><span class="q-n">3</span>People with implants often follow speech well in quiet but find melodies hard. Why?</legend>
+<label><input type="radio" name="q3" value="a"><span class="q-l">A</span><span>The electrodes can’t carry high frequencies</span></label>
+<label><input type="radio" name="q3" value="b"><span class="q-l">B</span><span>Music is louder than speech</span></label>
+<label><input type="radio" name="q3" value="c"><span class="q-l">C</span><span>Speech survives in the slow loudness of a few bands. Melody depends on fine detail that is discarded</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Three or four bands of envelope carry a lot of speech. Pitch mostly lives in the fine structure within each band.</div></fieldset>
+<fieldset class="q" data-a="a"><legend><span class="q-n">4</span>A study gives 20 people a new brain stimulation and finds 40% fewer symptoms after a month. There’s no other group. What do you know?</legend>
+<label><input type="radio" name="q4" value="a"><span class="q-l">A</span><span>That symptoms went down. How much of it was the stimulation, you can’t say</span></label>
+<label><input type="radio" name="q4" value="b"><span class="q-l">B</span><span>That the stimulation works in 40% of people</span></label>
+<label><input type="radio" name="q4" value="c"><span class="q-l">C</span><span>That it works, but the group was too small to be sure how well</span></label>
+<p class="verdict" aria-live="polite"></p><div class="why" hidden>Expectation, attention and natural ups and downs all look the same as a treatment effect until there’s a sham group to compare with.</div></fieldset>
+</section>
+<div class="done-row"><button type="button" class="done-btn" data-done aria-pressed="false"><i aria-hidden="true"></i><span>Mark chapter complete</span></button><p class="muted">Progress is saved in this browser only. No account, nothing sent anywhere.</p></div>
+<section class="refs" id="references" aria-labelledby="refs-t"><h2 id="refs-t">References</h2>
+<p class="refs-lead">Every number on this page comes from one of these. The line under each entry says what we used it for.</p><ol>
+<li id="ref-1" data-n="1">National Institute on Deafness and Other Communication Disorders. <cite>Cochlear Implants.</cite> <i>NIDCD fact sheet</i>. <a href="https://www.nidcd.nih.gov/health/cochlear-implants" target="_blank" rel="noopener">nidcd.nih.gov/health/cochlear-implants</a><span class="ref-note">The US institute’s plain-language page on cochlear implants.</span></li>
+<li id="ref-2" data-n="2">Ranck JB. <cite>Which elements are excited in electrical stimulation of mammalian central nervous system: A review.</cite> <i>Brain Research</i> 98:417–⁠440 (1975). <a href="https://doi.org/10.1016/0006-8993(75)90364-9" target="_blank" rel="noopener">doi:10.1016/0006-8993(75)90364-9</a><span class="ref-note">Old, short, and still the best summary of what an electrode excites.</span></li>
+<li id="ref-3" data-n="3">Rattay F. <cite>Analysis of Models for External Stimulation of Axons.</cite> <i>IEEE Transactions on Biomedical Engineering</i> BME-33:974–⁠977 (1986). <a href="https://doi.org/10.1109/TBME.1986.325670" target="_blank" rel="noopener">doi:10.1109/TBME.1986.325670</a><span class="ref-note">The activating function, in the original.</span></li>
+<li id="ref-4" data-n="4">McNeal DR. <cite>Analysis of a Model for Excitation of Myelinated Nerve.</cite> <i>IEEE Transactions on Biomedical Engineering</i> BME-23:329–⁠337 (1976). <a href="https://doi.org/10.1109/TBME.1976.324593" target="_blank" rel="noopener">doi:10.1109/TBME.1976.324593</a><span class="ref-note">The model behind our first bench.</span></li>
+<li id="ref-5" data-n="5">Rattay F, Potrusil T, Wenger C, et al. <cite>Impact of Morphometry, Myelinization and Synaptic Current Strength on Spike Conduction in Human and Cat Spiral Ganglion Neurons.</cite> <i>PLoS ONE</i> 8:e79256 (2013). <a href="https://doi.org/10.1371/journal.pone.0079256" target="_blank" rel="noopener">doi:10.1371/journal.pone.0079256</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3832640/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Hodgkin–Huxley fibers for the human auditory nerve. Free to read.</span></li>
+<li id="ref-6" data-n="6">Merrill DR, Bikson M, Jefferys JGR. <cite>Electrical stimulation of excitable tissue: design of efficacious and safe protocols.</cite> <i>Journal of Neuroscience Methods</i> 141:171–⁠198 (2005). <a href="https://doi.org/10.1016/j.jneumeth.2004.10.020" target="_blank" rel="noopener">doi:10.1016/j.jneumeth.2004.10.020</a><span class="ref-note">The review to read before you design a stimulator.</span></li>
+<li id="ref-7" data-n="7">Cogan SF, Ludwig KA, Welle CG, et al. <cite>Tissue damage thresholds during therapeutic electrical stimulation.</cite> <i>Journal of Neural Engineering</i> 13:021001 (2016). <a href="https://doi.org/10.1088/1741-2560/13/2/021001" target="_blank" rel="noopener">doi:10.1088/1741-2560/13/2/021001</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5386002/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What we know about tissue damage, and how thin the evidence is. Free to read.</span></li>
+<li id="ref-8" data-n="8">Shannon RV. <cite>A model of safe levels for electrical stimulation.</cite> <i>IEEE Transactions on Biomedical Engineering</i> 39:424–⁠426 (1992). <a href="https://doi.org/10.1109/10.126616" target="_blank" rel="noopener">doi:10.1109/10.126616</a><span class="ref-note">The line on the plot. Two pages.</span></li>
+<li id="ref-9" data-n="9">Shannon RV, Zeng FG, Kamath V, et al. <cite>Speech Recognition with Primarily Temporal Cues.</cite> <i>Science</i> 270:303–⁠304 (1995). <a href="https://doi.org/10.1126/science.270.5234.303" target="_blank" rel="noopener">doi:10.1126/science.270.5234.303</a><span class="ref-note">The three-band experiment you just repeated.</span></li>
+<li id="ref-10" data-n="10">Wilson BS, Dorman MF. <cite>Cochlear implants: A remarkable past and a brilliant future.</cite> <i>Hearing Research</i> 242:3–⁠21 (2008). <a href="https://doi.org/10.1016/j.heares.2008.06.005" target="_blank" rel="noopener">doi:10.1016/j.heares.2008.06.005</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3707130/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">A friendly history of cochlear implants. Free to read.</span></li>
+<li id="ref-11" data-n="11">Smith ZM, Delgutte B, Oxenham AJ. <cite>Chimaeric sounds reveal dichotomies in auditory perception.</cite> <i>Nature</i> 416:87–⁠90 (2002). <a href="https://doi.org/10.1038/416087a" target="_blank" rel="noopener">doi:10.1038/416087a</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2268248/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Sounds with the loudness of one recording and the detail of another. Free to read.</span></li>
+<li id="ref-12" data-n="12">Deuschl G, Schade-Brittinger C, Krack P, et al. <cite>A Randomized Trial of Deep-Brain Stimulation for Parkinson's Disease.</cite> <i>New England Journal of Medicine</i> 355:896–⁠908 (2006). <a href="https://doi.org/10.1056/NEJMoa060281" target="_blank" rel="noopener">doi:10.1056/NEJMoa060281</a><span class="ref-note">A large trial of deep brain stimulation against medication.</span></li>
+<li id="ref-13" data-n="13">Tinkhauser G, Pogosyan A, Little S, et al. <cite>The modulatory effect of adaptive deep brain stimulation on beta bursts in Parkinson’s disease.</cite> <i>Brain</i> 140:1053–⁠1067 (2017). <a href="https://doi.org/10.1093/brain/awx010" target="_blank" rel="noopener">doi:10.1093/brain/awx010</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5382944/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Stimulation that listens trims the long bursts. Free to read.</span></li>
+<li id="ref-14" data-n="14">Little S, Pogosyan A, Neal S, et al. <cite>Adaptive deep brain stimulation in advanced Parkinson disease.</cite> <i>Annals of Neurology</i> 74:449–⁠457 (2013). <a href="https://doi.org/10.1002/ana.23951" target="_blank" rel="noopener">doi:10.1002/ana.23951</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3886292/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The first test of adaptive stimulation in people with Parkinson’s. Free to read.</span></li>
+<li id="ref-15" data-n="15">Oehrn CR, Cernera S, Hammer LH, et al. <cite>Chronic adaptive deep brain stimulation versus conventional stimulation in Parkinson’s disease: a blinded randomized feasibility trial.</cite> <i>Nature Medicine</i> 30:3345–⁠3356 (2024). <a href="https://doi.org/10.1038/s41591-024-03196-z" target="_blank" rel="noopener">doi:10.1038/s41591-024-03196-z</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11826929/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Long-term adaptive stimulation, blinded, in four people. Free to read.</span></li>
+<li id="ref-16" data-n="16">Medtronic. <cite>Medtronic earns U.S. FDA approval for the world’s first Adaptive deep brain stimulation system for people with Parkinson’s.</cite> <i>Company press release, 24 February 2025</i>. <a href="https://news.medtronic.com/2025-02-24-Medtronic-earns-U-S-FDA-approval-for-the-worlds-first-Adaptive-deep-brain-stimulation-system-for-people-with-Parkinsons" target="_blank" rel="noopener">news.medtronic.com/2025-02-24-Medtronic-earns-U-S-FDA-a…</a><span class="ref-note">The company’s own announcement, so read it as one.</span></li>
+<li id="ref-17" data-n="17">Nair DR, Laxer KD, Weber PB, et al. <cite>Nine-year prospective efficacy and safety of brain-responsive neurostimulation for focal epilepsy.</cite> <i>Neurology</i> 95:e1244–e1256 (2020). <a href="https://doi.org/10.1212/WNL.0000000000010154" target="_blank" rel="noopener">doi:10.1212/WNL.0000000000010154</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7538230/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Nine years of responsive stimulation for epilepsy. Free to read.</span></li>
+<li id="ref-18" data-n="18">Rowald A, Komi S, Demesmaeker R, et al. <cite>Activity-dependent spinal cord neuromodulation rapidly restores trunk and leg motor functions after complete paralysis.</cite> <i>Nature Medicine</i> 28:260–⁠271 (2022). <a href="https://doi.org/10.1038/s41591-021-01663-5" target="_blank" rel="noopener">doi:10.1038/s41591-021-01663-5</a><span class="ref-note">Three people, one day, and a carefully placed electrode.</span></li>
+<li id="ref-19" data-n="19">Lorach H, Galvez A, Spagnolo V, et al. <cite>Walking naturally after spinal cord injury using a brain–spine interface.</cite> <i>Nature</i> 618:126–⁠133 (2023). <a href="https://doi.org/10.1038/s41586-023-06094-5" target="_blank" rel="noopener">doi:10.1038/s41586-023-06094-5</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10232367/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">A bridge from brain to spinal cord. Free to read.</span></li>
+<li id="ref-20" data-n="20">Flesher SN, Downey JE, Weiss JM, et al. <cite>A brain-computer interface that evokes tactile sensations improves robotic arm control.</cite> <i>Science</i> 372:831–⁠836 (2021). <a href="https://doi.org/10.1126/science.abd0380" target="_blank" rel="noopener">doi:10.1126/science.abd0380</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8715714/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">What touch adds to a robot arm. Free to read.</span></li>
+<li id="ref-21" data-n="21">Barker AT, Jalinous R, Freeston IL. <cite>Non-invasive magnetic stimulation of human motor cortex.</cite> <i>The Lancet</i> 325:1106–⁠1107 (1985). <a href="https://doi.org/10.1016/S0140-6736(85)92413-4" target="_blank" rel="noopener">doi:10.1016/S0140-6736(85)92413-4</a><span class="ref-note">One page that started magnetic stimulation of the brain.</span></li>
+<li id="ref-22" data-n="22">Cole EJ, Phillips AL, Bentzley BS, et al. <cite>Stanford Neuromodulation Therapy (SNT): A Double-Blind Randomized Controlled Trial.</cite> <i>American Journal of Psychiatry</i> 179:132–⁠141 (2022). <a href="https://doi.org/10.1176/appi.ajp.2021.20101429" target="_blank" rel="noopener">doi:10.1176/appi.ajp.2021.20101429</a><span class="ref-note">An intense five-day magnetic treatment for depression, against sham.</span></li>
+<li id="ref-23" data-n="23">Rossi S, Antal A, Bestmann S, et al. <cite>Safety and recommendations for TMS use in healthy subjects and patient populations, with updates on training, ethical and regulatory issues: Expert Guidelines.</cite> <i>Clinical Neurophysiology</i> 132:269–⁠306 (2021). <a href="https://doi.org/10.1016/j.clinph.2020.10.003" target="_blank" rel="noopener">doi:10.1016/j.clinph.2020.10.003</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9094636/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The safety guidelines for magnetic stimulation. Free to read.</span></li>
+<li id="ref-24" data-n="24">Nitsche MA, Paulus W. <cite>Excitability changes induced in the human motor cortex by weak transcranial direct current stimulation.</cite> <i>The Journal of Physiology</i> 527:633–⁠639 (2000). <a href="https://doi.org/10.1111/j.1469-7793.2000.t01-1-00633.x" target="_blank" rel="noopener">doi:10.1111/j.1469-7793.2000.t01-1-00633.x</a><span class="ref-note">The paper that restarted interest in weak currents. Free to read.</span></li>
+<li id="ref-25" data-n="25">Huang Y, Liu AA, Lafon B, et al. <cite>Measurements and models of electric fields in the in vivo human brain during transcranial electric stimulation.</cite> <i>eLife</i> 6:e18834 (2017). <a href="https://doi.org/10.7554/eLife.18834" target="_blank" rel="noopener">doi:10.7554/eLife.18834</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5370189/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Measured inside people’s heads: how much of the current arrives. Free to read.</span></li>
+<li id="ref-26" data-n="26">Legon W, Sato TF, Opitz A, et al. <cite>Transcranial focused ultrasound modulates the activity of primary somatosensory cortex in humans.</cite> <i>Nature Neuroscience</i> 17:322–⁠329 (2014). <a href="https://doi.org/10.1038/nn.3620" target="_blank" rel="noopener">doi:10.1038/nn.3620</a><span class="ref-note">Focused ultrasound on the human touch cortex.</span></li>
+<li id="ref-27" data-n="27">Grossman N, Bono D, Dedic N, et al. <cite>Noninvasive Deep Brain Stimulation via Temporally Interfering Electric Fields.</cite> <i>Cell</i> 169:1029–⁠1041.e16 (2017). <a href="https://doi.org/10.1016/j.cell.2017.05.024" target="_blank" rel="noopener">doi:10.1016/j.cell.2017.05.024</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5520675/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Two fields that only work where they overlap. Free to read.</span></li>
+<li id="ref-28" data-n="28">Vöröslakos M, Takeuchi Y, Brinyiczki K, et al. <cite>Direct effects of transcranial electric stimulation on brain circuits in rats and humans.</cite> <i>Nature Communications</i> 9:483 (2018). <a href="https://doi.org/10.1038/s41467-018-02928-3" target="_blank" rel="noopener">doi:10.1038/s41467-018-02928-3</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5797140/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">The same question in cadavers and rats, with a sobering answer. Free to read.</span></li>
+<li id="ref-29" data-n="29">Boyden ES, Zhang F, Bamberg E, et al. <cite>Millisecond-timescale, genetically targeted optical control of neural activity.</cite> <i>Nature Neuroscience</i> 8:1263–⁠1268 (2005). <a href="https://doi.org/10.1038/nn1525" target="_blank" rel="noopener">doi:10.1038/nn1525</a><span class="ref-note">The start of optogenetics in neurons.</span></li>
+<li id="ref-30" data-n="30">Sahel JA, Boulanger-Scemama E, Pagot C, et al. <cite>Partial recovery of visual function in a blind patient after optogenetic therapy.</cite> <i>Nature Medicine</i> 27:1223–⁠1229 (2021). <a href="https://doi.org/10.1038/s41591-021-01351-4" target="_blank" rel="noopener">doi:10.1038/s41591-021-01351-4</a><span class="ref-note">One person, one eye, and a protein from algae.</span></li>
+<li id="ref-31" data-n="31">Wurzman R, Hamilton RH, Pascual‐Leone A, et al. <cite>An open letter concerning do‐it‐yourself users of transcranial direct current stimulation.</cite> <i>Annals of Neurology</i> 80:1–⁠4 (2016). <a href="https://doi.org/10.1002/ana.24689" target="_blank" rel="noopener">doi:10.1002/ana.24689</a> · <a class="free" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6050584/" target="_blank" rel="noopener">Free full text</a><span class="ref-note">Researchers write to people who stimulate themselves. Read it if you’re tempted. Free to read.</span></li>
+</ol>
+</section>
+  </article>
+</div>
+<nav class="ch-next wrap" aria-label="Chapters">
+<a class="ch-prev" href="mechatronics.html"><span class="mono">← Chapter 8</span><b>Mechatronics</b></a>
+<a class="ch-fwd" href="people.html" data-part="ground"><div class="plate plate--next" aria-hidden="true"><canvas data-plate="people"></canvas></div><span><span class="mono">Next · Chapter 10</span><b>Studies, safety, <em>ethics.</em></b><small>Good experiments, honest statistics, consent, regulation and neural-data law. The part that decides whether any of it matters.</small></span></a>
+</nav>
+<script type="application/json" id="terms">{"rheobase": {"t": "Rheobase", "d": "The smallest current that can fire a neuron or fiber if the pulse is allowed to be very long."}, "chronaxie": {"t": "Chronaxie", "d": "The pulse width at which a neuron or fiber needs twice its rheobase to fire. Short for insulated fibers, longer for cell bodies."}, "charge-balance": {"t": "Charge balance", "d": "Following each stimulation pulse with an opposite one, so that no charge is left on the electrode."}, "cochlear-implant": {"t": "Cochlear implant", "d": "A device that turns sound into currents along the inner ear, so that people who are deaf or severely hard of hearing can perceive it."}, "dbs": {"t": "Deep brain stimulation", "d": "DBS: continuous electrical pulses from a lead implanted deep in the brain, powered by a stimulator under the skin. Used mainly for Parkinson’s disease and tremor."}, "tms": {"t": "Transcranial magnetic stimulation (TMS)", "d": "A brief magnetic pulse outside the head that sets up a current in the cortex below, strong enough to make neurons fire."}, "tdcs": {"t": "Transcranial direct current stimulation (tDCS)", "d": "A weak steady current through the scalp that slightly shifts how readily neurons fire, without making them fire."}, "focused-ultrasound": {"t": "Focused ultrasound", "d": "Sound waves from many directions that meet at one point in the body, able to change how neurons there behave."}, "sham": {"t": "Sham", "d": "Fake treatment that looks and feels like the real one, used to find out how much of an effect comes from expectation."}, "optogenetics": {"t": "Optogenetics", "d": "Making chosen neurons sensitive to light by giving them a gene for a light-sensitive protein."}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="../index.html" style="color:var(--paper)"><img src="../assets/img/logo-on-dark.svg" width="92" height="110" alt=""><span class="brand-word">Neurotech<b style="color:var(--aqua)">@</b>Penn</span></a>
+        <p class="footer-tag">Students building at the edge of <em>brain</em> and machine.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../about.html">About &amp; team</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../events.html">Events</a></li>
+          <li><a href="../newsletter.html">Newsletter</a></li>
+          <li><a href="../penn.html">Neuro at Penn</a></li>
+          <li><a href="../learn.html">Neurotech 101</a></li>
+          <li><a href="../primer/index.html">The Primer (full course)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul>
+          <li><a href="../join.html">Join the club</a></li>
+          <li><a data-link="discord" data-hide-empty href="https://discord.gg/gyQdZsWyeP">Discord</a></li>
+          <li><a data-link="newsletter" href="https://groups.google.com/g/neurotech_at_penn">Get the newsletter</a></li>
+          <li><a href="../join.html#partner">Partner with us</a></li>
+          <li><a data-link="whatsapp" data-hide-empty href="https://chat.whatsapp.com/CyaGIf04j8jGX8tmBey2QQ">WhatsApp community</a></li>
+          <li><a data-link="pennClubs" data-hide-empty href="https://pennclubs.com/club/neurotechpenn-nap/">Penn Clubs page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a data-link="linkedin" data-hide-empty href="https://www.linkedin.com/company/penn-neurotech">LinkedIn</a></li>
+          <li><a data-link="instagram" data-hide-empty href="https://www.instagram.com/penn.neurotech/">Instagram</a></li>
+          <li><a data-link="youtube" data-hide-empty href="https://www.youtube.com/@PennNeurotech">YouTube</a></li>
+          <li><a data-link="spotify" data-hide-empty href="https://open.spotify.com/user/31smnwjvheslyw6rb2y2hp2zsyme">Spotify</a></li>
+          <li><a data-link="github" data-hide-empty href="https://github.com/penn-neurotech">GitHub</a></li>
+          <li><a data-link="email" data-hide-empty href="#"><span data-email-text>Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">Neurotech<span>@</span>Penn</div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Neurotech@Penn · A student organization at the University of Pennsylvania</span>
+      <span>Philadelphia, PA · 39.95° N, 75.19° W</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/content.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/primer/core.js"></script>
+<script src="../assets/js/primer/plates.js"></script>
+<script src="../assets/js/primer/stimulation.js"></script>
+</body>
+</html>

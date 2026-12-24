@@ -1,0 +1,178 @@
+lede: A brain–computer interface turns a pattern of brain activity into an action, live, without muscles. Here is how each kind does it, how fast it really is, and who it’s for.
+description: How brain–computer interfaces work, hands on: P300 spellers, SSVEP, motor imagery, implanted cursors and speech, information transfer rate, and what users actually ask for.
+---
+<p class="lead">In 1988, two psychologists built a typewriter that ran on surprise. It typed 2.3 characters a minute, and the person typing didn’t move a muscle.[[c:farwell1988]] In 2024, a team reported on a man with ALS who had held conversations through electrodes in his brain for more than 248 hours, at about 32 words a minute, with 97.5% of the words right.[[c:card2024]]</p>
+
+<p>Those two systems have almost nothing in common, except the loop from [[ch:loop]]: measure, decode, act, and let the person see what happened. This chapter walks through the main families, from the outside of the head to the inside. You’ll build a small version of each.</p>
+
+<h2 id="kinds">Three ways to get a signal</h2>
+<p>It helps to ask where the brain activity comes from. In an <strong>active</strong> [[t:bci|BCI]] you produce it on purpose, for instance by imagining a movement. In a <strong>reactive</strong> one the machine shows you things and reads your response to the one you care about. A <strong>passive</strong> one watches in the background, for workload or drowsiness, and you don’t send commands at all.[[c:zander2011]]</p>
+<p>Reactive systems are the easiest to get working, since they lean on responses you don’t have to learn. Active ones feel more natural and take more practice. Passive ones are the easiest to oversell.</p>
+
+<h2 id="surprise">Typing with surprise</h2>
+<aside class="side"><b>Our flashes are slow</b> Real spellers flash several times a second. Ours stays below two, faintly, because flashing light can trigger seizures. The warning further down applies here as well.</aside>
+<p>Show someone a grid of letters and ask them to watch one. Light up the rows and columns in random order. Whenever theirs lights up, the brain responds with a [[t:p300|P300]], the bump you averaged out of noise in [[ch:recording]]. Find the row with the biggest response and the column with the biggest response. The letter is where they cross.[[c:farwell1988]]</p>
+<p>The catch is that a single response is hard to see, so you flash again and again and add up the evidence. More flashes, fewer mistakes, slower typing. Every reactive BCI lives on that trade.</p>
+
+<figure class="bench" data-sim="speller" data-title="A typewriter that runs on surprise" data-tag="A P300 speller: 36 characters, 12 flashes a round">
+<p class="intro">Tap the letter you want. The machine doesn’t know which one it is. It only gets your brain’s noisy answer to each flash.</p>
+<ol class="try">
+<li data-task="spell">Get it to type PENN without a mistake.</li>
+<li data-task="few">Use a single round per letter, for eight letters. How often is it right?</li>
+<li data-task="best">Find the number of rounds that gives the most correct letters a minute. Is it the most accurate setting?</li>
+<li data-task="prior">Type PENN with three rounds or fewer, with help from the language model.</li>
+</ol>
+<div class="model">
+<p>After each flash, the analysis of the EEG is boiled down to one number: how P300-like the response was. Flashes of your letter average one unit higher than the others at the “typical” setting, against noise of one unit. Evidence adds up as described in the Deep end below. Letters a minute assumes five flashes a second, a one-second pause, and that every error costs a backspace and a retry. The language model counts which letter follows which in the text of this course, so it is unusually fond of neurons. Real responses vary with attention, overlap when flashes come quickly, and shrink as people tire.</p>
+</div>
+</figure>
+
+<p>Notice that the fastest setting isn’t the most accurate one, and also that being too hasty is worse than being slow. The language model helps for free. If you’ve typed PE and the evidence is torn between N and 1, a decent guess is N. Every modern system for spelling or speech uses the same idea with a much bigger model. It has a cost worth remembering: the machine starts putting words in your mouth.</p>
+
+<h2 id="tags">Typing by looking</h2>
+<p>Here’s a different trick. Let every key on the screen flicker at its own rate. When you look at one, your visual cortex follows along at the same rate, and at multiples of it. This is a [[t:ssvep|steady-state visual evoked potential]], and you can read it from a single electrode at the back of the head.</p>
+<p>To find out which rate it is, compare the recording with a sine wave for each key, at the flicker rate and its harmonics. [[t:cca|Canonical correlation analysis]] does this for all electrodes together: it finds the mixture of channels and the mixture of sines that match best, and reports how well.[[c:lin2006]] The key with the best match wins. No training needed.</p>
+<div class="call call--trap"><b class="call-t">Safety: before anything flickers</b><p>Flashing light can set off a seizure in up to 1 in 4,000 people, and more often in young ones. Rates from 3 to 60 flashes a second are the risky ones, and 15 to 20 above all.[[c:fisher2022]] Spellers like this one work inside that range, and so do the flashing rows of a P300 speller. So ask everyone about seizures and epilepsy, in their family too, before you show them anything that flashes. If the answer is “yes” or “maybe”, don’t do it, and don’t count on people knowing that they’re sensitive. Keep the flashing area small and the contrast low, never test alone, and stop at the first odd feeling.</p></div>
+
+<figure class="bench" data-sim="ssvep" data-title="Six rates, one gaze" data-tag="Frequency tagging, decoded with canonical correlation (nothing on this screen flickers)">
+<p class="intro">Tap a target to look at it. In a real system each would flicker at the rate on its label. Here we only simulate what your brain would do.</p>
+<ol class="try">
+<li data-task="short">Find the shortest recording that still picks the right target 90% of the time.</li>
+<li data-task="close">Move the targets to 0.2 Hz apart. How much longer do you need?</li>
+<li data-task="rest">Look at nothing, and see what the machine does.</li>
+</ol>
+<div class="model">
+<p>Three electrodes over visual cortex record a response at the tag and at twice the tag, at half the size, under 1/f background that the channels partly share. Matching uses canonical correlation with two harmonics. Accuracy comes from 60 simulated tries per setting, so expect a few points of wobble. Real responses differ a lot between people and between frequencies, and arrive with a delay we’ve left out.</p>
+</div>
+</figure>
+
+<p>You met the reason for the second task in [[ch:signals]]: telling two frequencies apart takes time, roughly one over the difference. Clever systems get around it by giving nearby frequencies different starting phases and by learning each person’s response in advance. That’s how a 40-key speller got down to half a second of flicker per character and 5.32 bits a second.[[c:chen2015]] A later version averaged 325 bits a minute when people were told what to type and 199 when they typed freely.[[c:nakanishi2018]] Keep both numbers in mind whenever you read only the first.</p>
+<p>The third task shows a problem that every BCI has. Choosing the best of six always gives an answer, even when you’re looking out of the window. A system for daily life has to know when you <em>aren’t</em> talking to it.</p>
+<div class="call call--trap"><b class="call-t">Trap: is it a brain interface at all?</b><p>If your system needs people to move their eyes, an eye tracker might do the same job, cheaper and faster. Ask that early. The best reasons to use EEG anyway are people whose eye movements are unreliable, and projects where you want to learn EEG.</p></div>
+
+<h2 id="imagery">Imagining a movement</h2>
+<p>Close your eyes and imagine squeezing your right hand. Over your left motor cortex, the mu and beta rhythms probably just got weaker. This is [[t:erd|event-related desynchronization]],[[c:pfurtscheller1997,pfurtscheller1999]] and it comes without any screen or flashing. Imagine left, right, feet or tongue, and a decoder can tell them apart well enough to steer something. The usual recipe is CSP plus LDA, which you met in [[ch:machine-learning]].</p>
+<p>It’s also the least dependable family. In our run on 30 people in that chapter, honest accuracy for left against right averaged 58%, and only 6 of 30 cleared the bar for one person’s data. An often-quoted estimate says that these systems fail for 15 to 30% of users at first.[[c:vidaurre2010]]</p>
+<p>The field has called this “BCI illiteracy”. It’s a poor name. It blames the person for not matching the machine, and it assumes a fixed trait where the evidence doesn’t show one.[[c:thompson2019]] When the decoder adapts together with the user, some people who couldn’t control anything gained control within one session.[[c:vidaurre2010]] Two pilots with spinal cord injuries trained for a BCI race at the Cybathlon, and the team documented the pilots themselves learning, not only the software.[[c:perdikis2018]] It’s a skill. Would you call someone violin-illiterate after an hour?</p>
+
+<h2 id="inside">Inside the skull</h2>
+<p>Put electrodes into motor cortex and everything changes. Instead of a faint echo of a rhythm, you get dozens of neurons, each with a favorite direction ([[ch:brain]]). Now the person can simply <em>try</em> to move, and the decoder follows.</p>
+
+<figure class="bench" data-sim="cortex" data-title="You are the motor cortex" data-tag="A cursor driven by simulated neurons, with you in the loop">
+<p class="intro">Your pointer is your intention. Forty neurons try to pass it on, and a decoder moves the cursor. Hold it inside the target to score.</p>
+<ol class="try">
+<li data-task="ten">Reach ten targets yourself.</li>
+<li data-task="lag">Add 300 ms of delay and reach three targets. What did you have to change?</li>
+<li data-task="kill">Lose a fifth of the neurons and reach a target anyway. Then recalibrate and reach three more.</li>
+</ol>
+<div class="model">
+<p>Each neuron fires at random around a rate that depends on the direction and speed you intend. The decoder is the best linear readout of velocity from those rates, updated every 20 ms and then smoothed. The lost neurons all prefer similar directions, which is the unkind case. Your intention is taken to be the line from the cursor to your pointer. In a real BCI there’s no pointer, only the wish to get there, and the neurons’ behavior also changes when people learn.</p>
+</div>
+</figure>
+
+<p>You probably changed how you steered, without being asked. You led the cursor in small steps when it was late, and aimed off to one side when it drifted. People do that with real implants too. The decoder and the person are both learning, and a good design gives each of them something steady to learn from. How that goes well, and how it goes wrong, is the subject of [[ch:colearning]].</p>
+<p>Here is how far it has come. Almost every row is one person.</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th scope="col">Year</th><th scope="col">What was shown</th><th scope="col">Who</th></tr></thead>
+<tbody>
+<tr><td class="num">2006</td><td>A cursor, simulated e-mail and a TV, from 96 electrodes in motor cortex[[c:hochberg2006]]</td><td>One person, three years after a spinal cord injury</td></tr>
+<tr><td class="num">2012</td><td>A robot arm that let her drink her coffee without help[[c:hochberg2012]]</td><td>A woman almost 15 years after a stroke</td></tr>
+<tr><td class="num">2013</td><td>A robot arm moved in seven dimensions after 13 weeks of training[[c:collinger2013]]</td><td>One person with tetraplegia</td></tr>
+<tr><td class="num">2021</td><td>90 characters a minute from attempted handwriting[[c:willett2021]]</td><td>One person with a paralyzed hand</td></tr>
+<tr><td class="num">2021</td><td>Attempted speech to text: 15 words a minute, from a list of 50 words[[c:moses2021]]</td><td>One person who can’t speak after a stroke</td></tr>
+<tr><td class="num">2023</td><td>62 and 78 words a minute with large vocabularies. About one word in four was wrong[[c:willett2023,metzger2023]]</td><td>Two people, two teams</td></tr>
+<tr><td class="num">2024</td><td>97.5% of words right from a 125,000-word vocabulary, for over eight months[[c:card2024]]</td><td>A man with ALS</td></tr>
+<tr><td class="num">2025</td><td>His own voice, synthesized as he tries to speak, with intonation and short melodies[[c:wairagkar2025]]</td><td>A man with ALS</td></tr>
+</tbody></table></div>
+<p>Natural conversation runs at about 160 words a minute.[[c:willett2023]] The gap is closing, and accuracy has started to matter more than speed. How such a system gets from activity to a sentence, and how much of that sentence a language model wrote, is the subject of [[ch:speech]].</p>
+<p>Keep the scale in mind. By the end of 2023, 21 research groups had implanted 67 people, over 25 years, and no such device was approved for sale.[[c:patrick2024]] Companies have been moving quickly since then, so check the date on anything you read, including this page. The other open question is how long implants last. In a study of Utah arrays, mostly in monkeys, recordings lasted 622 days on average and up to nine years in one case.[[c:sponheim2021]]</p>
+
+<h2 id="score">Keeping score</h2>
+<p>How do you compare a yes-or-no switch with a 40-key speller? The usual answer is the [[t:itr|information transfer rate]]. For $N$ equally likely choices and accuracy $P$, each selection is worth</p>
+<div class="eq">$$B = \log_2 N + P \log_2 P + (1-P)\log_2\frac{1-P}{N-1}$$<p class="where">bits per selection. Multiply by selections per minute for the rate</p></div>
+<p>It’s a fair way to compare methods in the lab, and a poor way to predict whether anyone can write an e-mail.</p>
+
+<figure class="bench" data-sim="itr" data-title="Bits are not words" data-tag="Information transfer rate against usable text">
+<p class="intro">Two scores for the same system. One is the number papers report. The other counts letters that survive after you’ve fixed the mistakes.</p>
+<ol class="try">
+<li data-task="trap">Build a speller that scores 20 bits a minute or more and can never finish a word.</li>
+<li data-task="bit">How much is a perfect yes-or-no answer worth?</li>
+<li data-task="fifteen">Reach 15 usable letters a minute without going above 95% accuracy.</li>
+</ol>
+<div class="model">
+<p>Bits follow the formula above. Usable letters assume that every wrong letter needs one backspace, that backspaces are as error-prone as letters, and that nobody uses word prediction. Then each selection moves you forward by $2P-1$ letters on average, which is zero at 50%.</p>
+</div>
+</figure>
+
+<h2 id="users">What people actually want</h2>
+<p>Ask first. In a phone survey, 61 people with ALS were asked what a BCI would have to do. Accuracy of at least 90% would satisfy 84% of them, and 15 to 19 letters a minute would satisfy 72%. They also wanted it not to leave standby by accident more than once every two to four hours. Eighty-four percent would accept a cap, and 72% would accept outpatient surgery.[[c:huggins2011]]</p>
+<p>In another survey, 681 people with spinal cord injuries ranked what they’d most like back. For people with quadriplegia it was arm and hand function. For people with paraplegia it was sexual function. Bladder and bowel control mattered to both.[[c:anderson2004]] Walking, which gets the headlines, wasn’t first for either group.</p>
+<p>None of that shows up in bits per minute. Neither do the caregiver who has to put on the cap, the gel in someone’s hair, or the battery that dies at dinner. For implants, the next step is to get rid of the plug on the head. [[ch:chips]] shows why that’s hard: everything has to run on a few hundredths of a watt.</p>
+<div class="call call--bench"><b class="call-t">On the bench: your first BCI</b><p>Start with one that almost has to work: the eyes-closed alpha switch from [[ch:recording]]. Then P300 or SSVEP, with recorded data before live data. Measure accuracy online with the person in the loop, over several people, and report every one of them, including those it didn’t work for.</p></div>
+<div class="call call--penn"><b class="call-t">At Penn</b><p>The Litt Lab works with recordings from inside the human brain, the Richardson Lab on interfaces that restore function after injury, sensory feedback included, and the Center for Neuroengineering and Therapeutics on building and testing such devices. Links are in our <a href="../penn.html">guide to neuro at Penn</a>.</p></div>
+
+<h2 id="evidence" data-deep>Adding up evidence</h2>
+<p>Behind the speller, the speech decoders and most reactive BCIs is one old idea: keep a running score of evidence, and stop when it’s good enough. For each flash $k$ you have a measurement $s_k$. Compare how likely it is if the letter was lit with how likely it is if not:</p>
+<div class="eq">$$\Lambda(\text{letter}) = \sum_{k\,:\,\text{letter lit}} \ln \frac{p(s_k \mid \text{target})}{p(s_k \mid \text{other})}$$<p class="where">for bell-curved scores a distance $d$ apart, each term is just $d\,s_k - d^2/2$</p></div>
+<p>To turn scores into probabilities, bring in what you believed before looking:</p>
+<div class="eq">$$P(\text{letter} \mid \text{EEG}) \propto P(\text{letter} \mid \text{text})\; e^{\Lambda(\text{letter})}$$</div>
+<p>The first factor is the language model. It’s a head start, measured in the same currency as brain evidence: a letter that’s ten times more likely in context starts $\ln 10 \approx 2.3$ ahead. In the bench, at the typical setting, that’s worth between four and five flashes of the right row. With a strong enough model and weak enough brain signals, the output is mostly the model. So when you read about a decoder that produces fluent sentences, ask what it produces when the brain data are replaced with noise.</p>
+<p>The same formula says when to stop. Instead of a fixed number of rounds, stop as soon as one letter passes 95%. Easy letters finish early, hard ones get more flashes, and the average speeds up at the same accuracy.</p>
+
+<section class="keep"><h2>Keep these five</h2>
+<ol>
+<li>Reactive BCIs read your response to something shown. Active ones read something you do on purpose. Passive ones just watch.</li>
+<li>Evidence takes time. Every BCI trades speed against accuracy, and the fastest useful setting is rarely the most accurate.</li>
+<li>Implants are far better, and nearly everything we know about them comes from a few dozen people.</li>
+<li>Control is a skill shared by the person and the decoder. Don’t blame one for the other.</li>
+<li>Ask users what they need before choosing what to optimize.</li>
+</ol>
+</section>
+
+[[quiz]]
+? A speller with 36 keys is right 50% of the time and makes 30 selections a minute. It scores about 48 bits a minute. How fast can someone write with it, if every mistake must be deleted?
+- About 15 letters a minute
+* Not at all, on average
+- About 30 letters a minute
+= Every correct letter is matched by a wrong one that needs a correct backspace. Progress per selection is 2 × 0.5 − 1 = 0. The bits are real, but this keyboard can’t use them.
+? You want two SSVEP targets at 10.0 and 10.2 Hz and only half a second per choice. What’s the main problem?
+- The visual cortex can’t follow 10 Hz
+* Half a second isn’t long enough to tell rates 0.2 Hz apart by frequency alone
+- The two targets would cancel out
+= Frequency resolution is about one over the duration, so 0.2 Hz needs around 5 seconds, less if other cues help. Giving the targets different phases is one such cue.
+? After some electrodes fail, an implanted cursor drifts steadily to the left. What’s the best explanation?
+- The person is imagining moving left
+- The remaining neurons have become noisier
+* The decoder reads the missing spikes as a message
+= A decoder expects each neuron’s usual background rate. Silence looks like a strong “not my direction” from every lost cell. Tell the decoder which channels are gone, or recalibrate.
+? A company reports that its headset “types sentences from thought”. What would you ask for first?
+- The number of electrodes
+- The information transfer rate
+* The output when the brain signal is replaced with noise
+= A strong language model writes fluent sentences on its own. The difference between real and fake brain input is what the headset contributes.
+[[/quiz]]
+=== refs ===
+farwell1988: The first P300 speller. Worth reading for its last paragraph alone.
+card2024: One man, 256 electrodes, and months of real conversations. Free to read.
+zander2011: Defines passive BCIs and discusses uses for people without disabilities.
+lin2006: Canonical correlation for frequency tagging, still the baseline.
+fisher2022: Who is at risk from flashing light, and at which rates. Read it before you build a speller.
+chen2015: Forty keys with coded frequencies and phases. Free to read.
+nakanishi2018: The method most fast SSVEP spellers now build on. Free to read.
+pfurtscheller1997: Imagining a hand movement changes the opposite side of the brain. Three people, and a whole field followed.
+pfurtscheller1999: How rhythms weaken and rebound around movements.
+vidaurre2010: Letting the user and the decoder adapt together. Free to read.
+thompson2019: Why “BCI illiteracy” is a bad idea, argued carefully.
+perdikis2018: How two pilots trained for a BCI race, and what changed in their brains. Free to read.
+hochberg2006: The first person to use a Utah array for control, in detail.
+hochberg2012: Reaching and grasping with a robot arm.
+collinger2013: Seven dimensions of robot arm. Free to read.
+willett2021: Handwriting, decoded. Free to read.
+moses2021: The first sentences decoded from someone who couldn’t speak. Free to read.
+willett2023: Large-vocabulary speech from four small arrays. Free to read.
+metzger2023: Speech, voice and a talking avatar from electrodes on the brain’s surface.
+wairagkar2025: From text to voice, with almost no delay. Free to read.
+patrick2024: Every implanted BCI trial up to 2023, counted.
+sponheim2021: How long Utah arrays keep recording.
+huggins2011: What 61 people with ALS want from a BCI. Free to read.
+anderson2004: What 681 people with spinal cord injuries want back.
